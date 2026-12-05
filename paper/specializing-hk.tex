@@ -21,8 +21,7 @@
  \newtheorem{prop}[thm]{Proposition}
 \theoremstyle{definition}
  \newtheorem{defn}[thm]{Definition}
- \newtheorem{hyp}[thm]{Hypothesis}
-\theoremstyle{remark}
+ \theoremstyle{remark}
  \newtheorem{rem}[thm]{Remark}
  \newtheorem{ter}[thm]{Terminology}
  \newtheorem{nota}[thm]{Notation}
@@ -137,7 +136,7 @@
 \email{yimu.yin@hotmail.com}
 
 \begin{abstract}
-We work out in detail how the Hrushovski-Kazhdan integral with volume forms, which is constructed over algebraically closed valued fields of equicharacteristic zero, specializes to Haar integrals over nonarchimedean local fields of sufficiently large residue characteristic. The specialization is defined on the $\RV$-side by counting rational points with weights; it sends the motivic integral of a definable set with a volume form to the Haar integral over its rational points, uniformly in parameters and in the local field, and the change of variables formula for definable bijections follows formally. On bounded objects it is a homomorphism of rings, and we show that the restriction to bounded objects cannot be dropped. We follow the approach of Hrushovski and Kazhdan and carry out explicitly the passage from henselian fields of residue characteristic zero to local fields. As an application we give a new proof of their uniform formula for $p$-adic integrals, in which the tensor decomposition of the $\RV$-categories, which is not available in the form that is used there, is replaced by a monomial decomposition, and we deduce the rationality of Igusa integrals, uniformly for large residue characteristic. The formalism extends to integrals with an additive character: identities that hold by the cancellation rule of Hrushovski and Kazhdan specialize to identities between exponential integrals over local fields. As an illustration we show how the analogue of Bernstein's theorem for local fields follows from the corresponding statement about the motivic Fourier transform, which we take as a hypothesis.
+We work out in detail how the Hrushovski-Kazhdan integral with volume forms, which is constructed over algebraically closed valued fields of equicharacteristic zero, specializes to Haar integrals over nonarchimedean local fields of sufficiently large residue characteristic. The specialization is defined on the $\RV$-side by counting rational points with weights; it sends the motivic integral of a definable set with a volume form to the Haar integral over its rational points, uniformly in parameters and in the local field, and the change of variables formula for definable bijections follows formally. On bounded objects it is a homomorphism of rings, and we show that the restriction to bounded objects cannot be dropped. We follow the approach of Hrushovski and Kazhdan and carry out explicitly the passage from henselian fields of residue characteristic zero to local fields. As an application we give a new proof of their uniform formula for $p$-adic integrals, in which the tensor decomposition of the $\RV$-categories, which is not available in the form that is used there, is replaced by a monomial decomposition, and we deduce the rationality of Igusa integrals, uniformly for large residue characteristic. The formalism extends to integrals with an additive character: identities that hold by the cancellation rule of Hrushovski and Kazhdan specialize to identities between exponential integrals over local fields. As an illustration we prove the statement about the motivic Fourier transform of the absolute value of a polynomial that corresponds to Bernstein's theorem, and deduce the analogue of Bernstein's theorem for local fields of large residue characteristic.
 \end{abstract}
 
 \maketitle
@@ -204,7 +203,7 @@ Let $\bm E_i = (A_i, \omega_i, \xi_i)$ be definable families of exponential data
 for all $L \in \gL$ with $p_L > N$, all $b$ in $L$ and all additive characters $\psi$ of $L$ that are trivial on the maximal ideal and nontrivial on the valuation ring.
 \end{thmA}
 
-As an illustration we consider the Fourier transform of $\abs{G}$ for a polynomial $G$. The statement of \cite[Corollary~11.10]{hrushovski:kazhdan:integration:vf}, the analogue for local fields of a theorem of Bernstein \cite{bernstein:joseph:1972}, is that this distribution is given by a locally constant function away from a proper Zariski closed set, for large residue characteristic and uniformly in $G$ of bounded degree. We show that it follows from the corresponding statement about the motivic Fourier transform (Theorem~\ref{bern:local}). The motivic statement is formulated as Hypothesis~\ref{HK:bern}, and we explain there why we do not take it as a quoted result.
+As an illustration we consider the Fourier transform of $\abs{G}$ for a polynomial $G$. The statement of \cite[Corollary~11.10]{hrushovski:kazhdan:integration:vf}, the analogue for local fields of a theorem of Bernstein \cite{bernstein:joseph:1972}, is that this distribution is given by a locally constant function away from a proper Zariski closed set, for large residue characteristic and uniformly in $G$ of bounded degree. We prove the corresponding statement about the motivic Fourier transform (Theorem~\ref{HK:bern}), by a direct argument that replaces the definable distributions of \cite[\S~11]{hrushovski:kazhdan:integration:vf}, and deduce the statement for local fields by specialization (Theorem~\ref{bern:local}).
 
 In \S~\ref{sec:F} we specialize the coefficient rings $\KRC$ and $\KCC$ of the Fourier transform of \cite{F}, which are built from the category of the bounded integral: there are ring homomorphisms from $\KRC$ and $\KCC$ to the rings of real and complex functions on the local fields, with characters, modulo equality for large residue characteristic, which send the integral of a function to the Haar integral of its specialization and the Fourier transform to the Fourier transform (Propositions~\ref{sp:KRC}--\ref{sp:dist}). They factor through ultraproducts of local fields (Proposition~\ref{sp:ultra}). Proposition~\ref{density} shows that every quantifier-free formula over $\varpi$ that is satisfiable in an algebraically closed valued field is satisfiable in local fields of arbitrarily large residue characteristic, so that relations over bases generated by finitely many points can be tested on local fields. In \S~\ref{sec:laurent} the local fields are replaced by a field of Laurent series $k(\!(t)\!)$ over a field of characteristic zero, and numbers by classes of varieties: Theorem~\ref{laurent:real} constructs a ring homomorphism from the ring of the bounded integral over $k(\!(t)\!)$, and from $\KRC$, to the Grothendieck ring of varieties over $k$, localized; it is a motivic integral over jets of points (Proposition~\ref{jet:formula}), it has a version for families with a Fubini theorem (Proposition~\ref{laurent:fubini}), and it extends to $\KCC$ with values in the Grothendieck ring of varieties with exponentials (Theorem~\ref{laurent:exp}).
 
@@ -215,7 +214,7 @@ The subject of this paper is the general formalism of specialization: Theorems~\
 The following statements are quoted from the literature and are not proved here. They are stated in the text as a theorem, a proposition or a fact with a reference; we list them with the places where they are used.
 \begin{itemize}
  \item Theorem~\ref{main:prop:HK}, the motivic integral and its kernel \cite{hrushovski:kazhdan:integration:vf}: used in Proposition~\ref{rat:pts}, Theorem~\ref{vol:ev}, Corollary~\ref{change:var} and Corollary~\ref{diamond:spec}.
- \item Facts~\ref{special:exists} and \ref{special:int}, on special bijections \cite{Yin:special:trans, Yin:int:acvf}: used in Theorems~\ref{vol:ev} and \ref{unif:int}.
+ \item Facts~\ref{special:exists} and \ref{special:int}, on special bijections \cite{Yin:special:trans, Yin:int:acvf}: used in Theorems~\ref{vol:ev} and \ref{unif:int} and in Lemma~\ref{rv:dep}.
  \item Fact~\ref{func:closed}, that henselian substructures are definably closed \cite{Yin:special:trans}: used in Lemma~\ref{hen:basic}, and through it in every certificate.
  \item Theorem~\ref{FY:main}, the bounded integral \cite{FY:bounded}, and Corollary~6.23 of \cite{FY:bounded}: used in Corollary~\ref{diamond:spec}, in \S~\ref{sec:F} and in Theorem~\ref{laurent:real}, only through their statements.
  \item The definitions and the elementary properties of the rings $\KRC$, $\KCC$, of the functions with values in them, of their integrals and of the Fourier transform, from \cite{F}: used only in \S\S~\ref{sec:F} and \ref{sec:laurent}.
@@ -224,7 +223,6 @@ The following statements are quoted from the literature and are not proved here.
  \item Fact~\ref{vfqe}, the elimination of field quantifiers \cite{Yin:special:trans}, and two results on $\ACVF$ from the same paper ($C$-minimality, and the coding of finite sets in $\RV$): used only in \S~\ref{sec:def}.
  \item Facts~\ref{coh:decom} and \ref{gam:struc}, on definable sets in $\RV$ and in $\Gamma$ \cite{FY:Fubini, hrushovski:kazhdan:integration:vf}: used in Lemma~\ref{adapt:decom} and Theorem~\ref{unif:int}. Proposition~\ref{red:D:iso} \cite{FY:bounded} is used only for the comparison with the tensor product in \S~\ref{sec:unif} and in the remarks.
  \item Fact~\ref{semilin}, on the integral points of rational polyhedra \cite{ginsburg:spanier:1966, eilenberg:schutzenberger:1969}: used only in Corollary~\ref{denef}.
- \item Hypothesis~\ref{HK:bern}, on the motivic Fourier transform of $\abs{G}$, is neither proved here nor quoted, and Theorem~\ref{bern:local} is conditional on it. It is the motivic form of \cite[Corollary~11.10]{hrushovski:kazhdan:integration:vf}; after its statement we explain what is missing in the derivation from \cite{hrushovski:kazhdan:integration:vf}.
  \item Standard facts on $\ACVF$, quoted with a reference at the place where they are used: quantifier elimination in $\lan{}{RV}{}$ (\S~\ref{sec:notation}); the $\VF$-dimension and the Jacobian (\S~\ref{sec:notation}, Definition~\ref{defn:cats}); that the value at $x$ of a definable function into $\Gamma$ lies in the divisible hull of $\Gamma(\bb S \la x \ra)$ (proof of Lemma~\ref{gam:present}); and that definable bijections preserve the finiteness of the fibers over $\VF^k$ (Notation~\ref{nota:contr}).
 \end{itemize}
 Everything else is proved here. Over a local field we use only elementary measure theory: the Tonelli and Fubini theorems, the behavior of the Haar measure under translations and homotheties, the summation of geometric series, and the orthogonality of characters of a finite group.
@@ -1107,7 +1105,7 @@ where the geometric series converge. This is the value at $(q_L, q_L^{-s_1}, \ld
 
 \section{Integration with an additive character}\label{sec:add}
 
-In \cite[\S~11]{hrushovski:kazhdan:integration:vf} integrals with an additive character are obtained from integrals of bounded objects by imposing one rule: the integral of a function that is invariant under the translations by $\OO$ vanishes. In this section we show that an identity which holds by this rule specializes to an identity between integrals with additive characters over local fields (Theorem~\ref{exp:spec}). As an illustration we then show how the analogue of Bernstein's theorem for local fields follows from the corresponding statement about the motivic Fourier transform (Theorem~\ref{bern:local}); that statement is taken as a hypothesis.
+In \cite[\S~11]{hrushovski:kazhdan:integration:vf} integrals with an additive character are obtained from integrals of bounded objects by imposing one rule: the integral of a function that is invariant under the translations by $\OO$ vanishes. In this section we show that an identity which holds by this rule specializes to an identity between integrals with additive characters over local fields (Theorem~\ref{exp:spec}). As an illustration we then prove the motivic form of Bernstein's theorem on the Fourier transform of the absolute value of a polynomial (Theorem~\ref{HK:bern}) and deduce the analogue of Bernstein's theorem for local fields (Theorem~\ref{bern:local}).
 
 \subsection{Exponential data}
 
@@ -1210,27 +1208,31 @@ This is an exponential datum of dimension $n$ over any base that contains $\bb S
 \mdl F(\abs{G}_L)(\varphi) = q_L^{-n \gamma} \, (\bm D_{a, \gamma})_L(\psi) \quad \text{for the characteristic function $\varphi$ of } \go(a, \gamma)(L).
 \end{equation}
 
-\begin{hyp}\label{HK:bern}
-Let $\bb S$ be a base and $G \in \VF(\bb S)[y_1, \ldots, y_n]$ a nonzero polynomial. There are a definable open set $V \sub \VF^n$ with $\dim_{\VF}(\VF^n \mi V) < n$ and a definable function $\rho : V \fun \Gamma$ such that for all $a \in V$:
+\subsection{The motivic statement}\label{sec:bern:mot}
+
+By (\ref{fourier:cube}), the integral of $\bm D_{a, \gamma}$, multiplied by $\vol(\go(0, \gamma))$, plays the role of the value of the Fourier transform of $\abs{G}$ at the cube $\go(a, \gamma)$. The following theorem is therefore the motivic form of the statement that the Fourier transform of $\abs{G}$ is given by a locally constant function away from a proper Zariski closed set.
+
+\begin{thm}\label{HK:bern}
+Let $\bb S$ be a base and $G \in \VF(\bb S)[y_1, \ldots, y_n]$ a nonzero polynomial. There are a nonzero polynomial $P_G \in \VF(\bb S)[x_1, \ldots, x_n]$ and a definable function $e : V \fun \VF^\times$ on the open set $V = \set{a \in \VF^n \given P_G(a) \neq 0}$ such that, with $\rho(a) = \vv(e(a))$, for all $a \in V$:
 \begin{enumerate}
  \item $\go(a, \rho(a)) \sub V$;
- \item for all $a' \in \go(a, \rho(a))$ and all $r' \in \VF^\times$ with $\vv(r') \geq \rho(a)$, the combination $\bm D_{a', \vv(r')} - \bm D_{a, \rho(a)}$ is stably negligible over $\bb S \la a, a', r' \ra$.
+ \item for all $a' \in \go(a, \rho(a))$, all $r' \in \VF^\times$ with $\vv(r') \geq \rho(a)$, all $c \in \VF$ and all $t \in \OO$, the condition (\ref{negl}) holds with $j = n$ for the combination $\bm D_{a', \vv(r')} - \bm D_{a, \rho(a)}$ over the base $\bb S \la a, a', r' \ra$. In particular this combination is stably negligible over $\bb S \la a, a', r' \ra$.
 \end{enumerate}
-\end{hyp}
+\end{thm}
 
-This is the motivic form of the statement that the Fourier transform of $\abs{G}$ is given by a locally constant function away from a set of smaller dimension. We explain its relation to \cite{hrushovski:kazhdan:integration:vf}, and why we state it as a hypothesis and not as a quoted fact. In \cite[\S~11.2]{hrushovski:kazhdan:integration:vf} the Fourier transform of $\abs{G}$ is the function on open polydiscs that sends $U$ to $\int_y \abs{G(y)} \int_{x \in U} \psi(x \cdot y)$. For $U = \go(a, \gamma)$ the inner integral is evaluated by the cancellation rule, as in Lemma~\ref{cube}: it equals $\vol(\go(0, \gamma)) \psi(a \cdot y)$ if $\vv(y_i) \geq - \gamma$ for all $i$ and vanishes otherwise. So the value at $\go(a, \gamma)$ is $\vol(\go(0, \gamma))$ times the integral of $\bm D_{a, \gamma}$ in the sense of Remark~\ref{rem:HK11}, which is the motivic form of (\ref{fourier:cube}). By \cite[Lemma~11.9]{hrushovski:kazhdan:integration:vf} this function is a definable distribution $d$. In the proof of \cite[Proposition~11.8]{hrushovski:kazhdan:integration:vf}, to a definable distribution one attaches a definable function $c$ on $\VF^n$ into a power of $\RV \cup \Gamma$; the union $V$ of the open polydiscs $W$ on which $c$ is constant has a complement of dimension less than $n$; and for each such $W$ there is an element $r$ of the dimension-free coefficient ring such that $d(U) = r \vol(U)$ for all open polydiscs $U \sub W$. Given this, for $a \in V$ the set of the $\rho \in \Gamma$ such that $c$ is constant on $\go(a, \rho)$ is a nonempty final segment of $\Gamma$ that is definable over $a$, and since $\Gamma(\bb S)$ is nontrivial we may choose an element $\rho(a)$ of it definably; if $a' \in \go(a, \rho(a))$ and $\gamma' \geq \rho(a)$ then $\go(a', \gamma')$ and $\go(a, \rho(a))$ are polydiscs in the same $W$, so $d$ takes on them the values $r \vol(\go(0, \gamma'))$ and $r \vol(\go(0, \rho(a)))$ with the same $r$, and dividing by the volumes, which are invertible in the dimension-free ring, one gets (2).
+We prove it in \S~\ref{sec:bern:proof}, after deducing from it the statement for local fields.
 
-Two points of this derivation are not covered by what is written in \cite{hrushovski:kazhdan:integration:vf}. First, \cite[Proposition~11.8]{hrushovski:kazhdan:integration:vf} is stated for distributions with values in the group ring of $\VF / \MM$ over the dimension-free ring, and its proof begins by reducing to distributions with values in the dimension-free ring itself, for which the function $c$ is then constructed. The values of the Fourier transform are integrals with an additive character, that is, classes in the quotient of Remark~\ref{rem:HK11}, and the reduction is not available for them as it stands. Secondly, it has to be checked that the equality of the two values of $d$ holds over the base generated by $a$, $a'$ and $r'$, as (2) requires. We have not carried this out. So Theorem~\ref{bern:local} below is conditional. Its proof, which is the specialization, uses the hypothesis only through the notion of stable negligibility.
+\subsection{The analogue of Bernstein's theorem for local fields}
 
 \begin{thm}\label{bern:local}
-Suppose that Hypothesis~\ref{HK:bern} holds for every henselian substructure $\bb S$ and every nonzero polynomial over it. Let $n, d \geq 1$ be integers. Then there is an integer $N$ such that, for every nonarchimedean local field $L$ with $p_L > N$, every $\psi \in \Psi_L$ and every nonzero polynomial $G \in L[y_1, \ldots, y_n]$ of degree at most $d$, there are a nonzero polynomial $P \in L[x_1, \ldots, x_n]$ and a locally constant function $g$ on $W = \set{x \in L^n \given P(x) \neq 0}$ such that $\mdl F(\abs{G}_L)$ agrees with $g$ on $W$.
+Let $n, d \geq 1$ be integers. Then there is an integer $N$ such that, for every nonarchimedean local field $L$ with $p_L > N$, every $\psi \in \Psi_L$ and every nonzero polynomial $G \in L[y_1, \ldots, y_n]$ of degree at most $d$, there are a nonzero polynomial $P \in L[x_1, \ldots, x_n]$ and a locally constant function $g$ on $W = \set{x \in L^n \given P(x) \neq 0}$ such that $\mdl F(\abs{G}_L)$ agrees with $g$ on $W$.
 \end{thm}
 \begin{proof}
 Let $B$ be the set of the nonzero tuples $b = (b_\nu)_\nu$ in $\VF$ indexed by the multi-indices $\nu$ of degree at most $d$ in $n$ variables, and let $G_b = \sum_\nu b_\nu y^\nu$. Let $\mdl P(L, b)$ be the property that the conclusion of the theorem holds for $G = G_b$ and all $\psi \in \Psi_L$. By Lemma~\ref{cert:ops} it is enough to show that $\mdl P$ is certified at $(\bb M, b)$ for every $\aleph_1$-saturated $\bb M \models \hen_0$ and every $b \in B(\bb M)$; the choice of $\varpi_L$ is immaterial for $\mdl P$.
 
-Fix such $\bb M$ and $b$. Let $V$ and $\rho$ be as in Hypothesis~\ref{HK:bern}, applied to $G_b$ over the base $\bb M$, and let $P$ be a nonzero polynomial over $\VF(\bb M)$ that vanishes on $\VF^n \mi V$ (Lemma~\ref{dim:zar}). Let $m$ be a tuple in $\bb M$ over which $V$, $\rho$ and $P$ are defined. Let $\Theta_0(y, z)$ be the formula which says, of a structure $K$ and tuples $b'$, $m'$ in it, that the polynomial $P$ with the parameters $m'$ is not zero, that every point of $K^n$ at which it does not vanish lies in $V(K)$, that the formula for $\rho$ defines a function on $V(K)$, and that for all $a \in V(K)$ and all $a' \in K^n$ with $\vv(a'_i - a_i) > \rho(a)$ for all $i$ we have $a' \in V(K)$. Then $\bb M \models \Theta_0(b, m)$.
+Fix such $\bb M$ and $b$. Let $P = P_{G_b}$, $V$ and $\rho$ be as in Theorem~\ref{HK:bern}, applied to $G_b$ over the base $\bb M$, which is a base by Fact~\ref{func:closed}. Let $m$ be a tuple in $\bb M$ over which $V$, $\rho$ and $P$ are defined. Let $\Theta_0(y, z)$ be the formula which says, of a structure $K$ and tuples $b'$, $m'$ in it, that the polynomial $P$ with the parameters $m'$ is not zero, that every point of $K^n$ at which it does not vanish lies in $V(K)$, that the formula for $\rho$ defines a function on $V(K)$, and that for all $a \in V(K)$ and all $a' \in K^n$ with $\vv(a'_i - a_i) > \rho(a)$ for all $i$ we have $a' \in V(K)$. Then $\bb M \models \Theta_0(b, m)$.
 
-Let $\delta$ be the formula that defines the set of the tuples $(a, a', r', c, t)$ with $a \in V$, $a' \in \go(a, \rho(a))$, $r' \neq 0$, $\vv(r') \geq \rho(a)$ and $t \in \OO$. Let $(a, a', r', c, t)$ be such a tuple in $\bb M$. By the hypothesis there is a $j$ such that (\ref{negl}) holds over $\bb M$ for the combination $\bm D_{a', \vv(r')} - \bm D_{a, \rho(a)}$. As in the proof of Theorem~\ref{exp:spec}, it follows from Lemma~\ref{bdd:cert} that the following property of $(L, b, m, a, a', r', c, t)$ is certified at this tuple: the four numbers
+Let $\delta$ be the formula that defines the set of the tuples $(a, a', r', c, t)$ with $a \in V$, $a' \in \go(a, \rho(a))$, $r' \neq 0$, $\vv(r') \geq \rho(a)$ and $t \in \OO$. Let $(a, a', r', c, t)$ be such a tuple in $\bb M$. By Theorem~\ref{HK:bern}, (\ref{negl}) holds over $\bb M$ with $j = n$ for the combination $\bm D_{a', \vv(r')} - \bm D_{a, \rho(a)}$. As in the proof of Theorem~\ref{exp:spec}, it follows from Lemma~\ref{bdd:cert} that the following property of $(L, b, m, a, a', r', c, t)$ is certified at this tuple: the four numbers
 \[
 \vol_L(\bm D_{a', \vv(r')}[c]), \quad \vol_L(\bm D_{a', \vv(r')}[c + t]), \quad \vol_L(\bm D_{a, \rho(a)}[c]), \quad \vol_L(\bm D_{a, \rho(a)}[c+t])
 \]
@@ -1248,13 +1250,111 @@ since this cube has measure $q_L^{-n \gamma}$ and $g$ is constant on it. Finally
 \end{proof}
 
 \begin{rem}
-(1) The conclusion of Theorem~\ref{bern:local} is the statement of \cite[Corollary~11.10]{hrushovski:kazhdan:integration:vf}. The real and complex case is due to Bernstein \cite{bernstein:joseph:1972}. For $p$-adic fields and in the framework of constructible exponential functions, results of this kind are due to Cluckers and Loeser \cite{cluckers:loeser:2010}.
+(1) The conclusion of Theorem~\ref{bern:local} is the statement of \cite[Corollary~11.10]{hrushovski:kazhdan:integration:vf}. The real and complex case is due to Bernstein \cite{bernstein:joseph:1972}. For a fixed local field of characteristic zero, without a bound on the residue characteristic, the conclusion is proved by Aizenbud and Drinfeld with a resolution of singularities \cite[Theorem~A]{aizenbud:drinfeld}. For constructible exponential functions and distributions, which behave uniformly in the local field, see \cite{cluckers:loeser:2010, CHLR, aizenbud:cluckers}. Theorem~\ref{bern:local} is obtained here by specialization from the motivic statement, Theorem~\ref{HK:bern}, which uses neither resolution nor wave front sets.
 
 (2) The restriction to characters in $\Psi_L$ is harmless: every nontrivial additive character of $L$ is of the form $x \efun \psi(ex)$ with $\psi \in \Psi_L$ and $e \in L^\times$, and the substitution $y \efun ey$ preserves the class of polynomials of degree at most $d$. The theorem asserts the existence of $P$ and $g$ for each $G$; we do not claim that they depend definably on the coefficients of $G$.
 
 (3) Theorem~\ref{exp:spec} and the proof above apply in the same way to any other identity between motivic exponential integrals of bounded objects, once it is expressed as the stable negligibility of a combination of exponential data.
 \end{rem}
 
+
+\subsection{Proof of Theorem~\ref{HK:bern}}\label{sec:bern:proof}
+
+The proof rests on three lemmas. The first says that the class of a member of a definable family of objects is controlled by finitely many values of $\rv$ at the parameter.
+
+\begin{lem}\label{rv:dep}
+Let $\bb S$ be a base, $W \sub \VF^l$ a definable set, and $X \sub W \times \VF^k \times \RVV^m$ and $\omega : X \fun \Gamma$ definable sets and functions such that, for every $p \in W$, $\bm X(p) = (X_p, \omega(p, \cdot))$ is an object of $\mgVF[k]$. Then there are finitely many polynomials $R_1, \ldots, R_N \in \VF(\bb S)[z_1, \ldots, z_l]$ and a definable family of isomorphisms $F_{p, p'} : \bm X(p) \fun \bm X(p')$ in $\mgVF[k]$, indexed by the pairs $(p, p') \in W^2$ such that $\rv(R_i(p)) = \rv(R_i(p'))$ for all $i$. In particular $F_{p, p'}$ is defined over $\bb S \la p, p' \ra$.
+\end{lem}
+\begin{proof}
+Let $(n_0, \tau)$ be a presentation of $\omega$ (Lemma~\ref{gam:present}). For $p \in W$, $\tau(p, \cdot)$ is a presentation of the form of $\bm X(p)$, and by Fact~\ref{special:int} over the base $\bb S \la p \ra$ there is a resolution $T_p$ of $\bm X(p)$ with respect to it. The loci and foci of the centripetal transformations that make up $T_p$ are defined with parameters in $\bb S \la p \ra$, and every element of $\bb S \la p \ra$ is the value at $p$ of an $\bb S$-definable function. So $T_p$ is obtained by substituting $p$ for the variables $z$ in a finite list $\theta$ of formulas over $\bb S$; we call $\theta$ a recipe. For a fixed recipe $\theta$, the set of the $p \in W$ for which $\theta(p)$ describes a resolution of $\bm X(p)$ with respect to $\tau(p, \cdot)$ is definable: the conditions are that the loci are $\RV$-pullbacks, that the foci are functions with the domains and values required in Definition~\ref{defn:special:bijection}, that the image is an $\RV$-pullback and that the last step is a regularization. By compactness finitely many recipes $\theta_1, \ldots, \theta_r$ suffice. Let $W_\nu$ be the set of the $p$ for which $\theta_\nu$ describes a resolution and no $\theta_\mu$ with $\mu < \nu$ does, and for $p \in W_\nu$ let $T_p$ be the resolution described by $\theta_\nu(p)$.
+
+For $p \in W_\nu$ the contraction $\bm U_{T_p} = (U_p, f_p, \bar \omega_p)$ of Notation~\ref{nota:contr} is given by formulas in $p$ and in variables of the sort $\RV$: the set $U_p$ and the graph of $f_p$ are defined by such formulas, and $\bar \omega_p(u) = n_0^{-1} \vrv(u_\tau)$, where $u_\tau$ is the coordinate of $u$ that comes from $\tau$. Since $\ACVF$ eliminates quantifiers, we may take these formulas, and the formulas that define the sets $W_\nu$, to be quantifier-free. In a quantifier-free formula of $\lan{}{RV}{}$ with parameters in $\bb S$, the variables $z$ of the sort $\VF$ occur only in terms $\rv(R(z))$, where $R$ is a polynomial over $\VF(\bb S)$, as in the proof of Lemma~\ref{borel}; an equation $R(z) = 0$ is the condition $\rv(R(z)) = \infty$. Let $R_1, \ldots, R_N$ be the polynomials that occur in all these formulas. If $\rv(R_i(p)) = \rv(R_i(p'))$ for all $i$, then $p$ and $p'$ lie in the same set $W_\nu$, and $\bm U_{T_p} = \bm U_{T_{p'}}$. By Fact~\ref{special:int}, $T_p$ and $T_{p'}$ induce isomorphisms of $\bm X(p)$ and of $\bm X(p')$ onto the object $\mgL \bm U_{T_p}$, and $F_{p, p'} = T_{p'}^{-1} \circ T_p$, composed on these lifts, is as required. It is given by one formula in $(p, p')$ on each set $W_\nu \times W_\nu$, so the family is definable.
+\end{proof}
+
+The second lemma makes finitely many such values constant in the frequency variable on a cube around a point outside a hypersurface, uniformly in the phase variable after a shift that does not change the phase modulo $\MM$.
+
+\begin{lem}\label{unif:const}
+Let $K = \VF(\bb S)$ and $\pi \in K^\times$ with $\vv(\pi) > 0$. Let $Q_1, \ldots, Q_m \in K[x_1, \ldots, x_n, z]$ be nonzero polynomials, $d_j = \deg_z Q_j$, $D = \sum_j d_j$, let $L_j \in K[x]$ be the coefficient of $z^{d_j}$ in $Q_j$, and let $V = \set{a \given \prod_j L_j(a) \neq 0}$. There is a definable function $e : V \fun \VF^\times$ such that, with $\rho(a) = \vv(e(a))$, for every $a \in V$:
+\begin{enumerate}
+ \item $\go(a, \rho(a)) \sub V$;
+ \item for every $z_0 \in \VF$ there is an integer $i$ with $0 \leq i \leq D$ such that, with $z^* = z_0 + i \pi$,
+ \[
+ \rv(Q_j(u, z^*)) = \rv(Q_j(a, z^*)) \neq \infty \quad \text{for all } u \in \go(a, \rho(a)) \text{ and all } j.
+ \]
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For $a \in V$ write $Q_j(a + H, z) = \sum_{\alpha, k} c_{j \alpha k}(a) H^\alpha z^k$, where $H = (H_1, \ldots, H_n)$, $\alpha$ ranges over multi-indices, $k \leq d_j$ and $c_{j \alpha k} \in K[x]$. Let $\beta(a)$ be the largest of $\vv(\pi)$ and of the numbers $\abs{\vv(c_{j \alpha k}(a))}$ for the triples $(j, \alpha, k)$ with $c_{j \alpha k}(a) \neq 0$. It is the valuation of the first element of largest valuation, in a fixed order, in the list formed by $\pi$ and the elements $c_{j \alpha k}(a)^{\pm 1}$ that are defined; so $\beta(a) = \vv(g(a))$ for a definable function $g : V \fun \VF^\times$, and $\beta(a) > 0$. Let $e(a) = g(a)^{5D + 2m + 3}$, so that $\rho(a) = (5D + 2m + 3) \beta(a)$.
+
+Fix $a \in V$, write $\beta = \beta(a)$, and for $u \in \go(a, \rho(a))$ let $h = \min_i \vv(u_i - a_i)$, so that $h > \rho(a)$. The terms of $Q_j(u, w) - Q_j(a, w)$ are the elements $c_{j \alpha k}(a) (u - a)^\alpha w^k$ with $\alpha \neq 0$; since $h > 0$ and $k \leq d_j$,
+\begin{equation}\label{unif:diff}
+\vv\bigl(Q_j(u, w) - Q_j(a, w)\bigr) \geq h - \beta + d_j \min(0, \vv(w)) \quad \text{for all } w \in \VF.
+\end{equation}
+
+(1) We have $L_j(a) = c_{j 0 d_j}(a) \neq 0$, so $\vv(L_j(a)) \leq \beta$, and the same expansion gives $\vv(L_j(u) - L_j(a)) \geq h - \beta > \beta$. Hence $L_j(u) \neq 0$.
+
+(2) Suppose first that $\vv(z_0) < -2\beta$, and take $i = 0$. For $k < d_j$ we have $\vv(c_{j 0 k}(a) z_0^k) \geq -\beta + k \vv(z_0) > \beta + d_j \vv(z_0)$, since $(d_j - k)(-\vv(z_0)) > 2 \beta$. So the leading term dominates: $\vv(Q_j(a, z_0)) = \vv(L_j(a)) + d_j \vv(z_0) \leq \beta + d_j \vv(z_0)$. By (\ref{unif:diff}) and $h > 2\beta$, $\vv(Q_j(u, z_0) - Q_j(a, z_0)) > \vv(Q_j(a, z_0))$, which is the assertion.
+
+Suppose now that $\vv(z_0) \geq -2\beta$. The polynomial $Q(z) = \prod_j Q_j(a, z)$ has degree $D$ and leading coefficient $\prod_j L_j(a)$, so its $D$th difference with step $\pi$ is
+\[
+\sum_{i = 0}^{D} (-1)^{D - i} \binom{D}{i} Q(z_0 + i \pi) = D! \, \pi^D \prod_j L_j(a),
+\]
+whose valuation is at most $(D + m) \beta$, since the residue characteristic is $0$. Hence $\vv(Q(z^*)) \leq (D + m) \beta$ for $z^* = z_0 + i \pi$ with a suitable $i$. Since $\vv(z^*) \geq -2 \beta$, each factor satisfies $\vv(Q_j(a, z^*)) \geq -(1 + 2 d_j) \beta$, and therefore
+\[
+\vv(Q_j(a, z^*)) \leq (D + m) \beta + \sum_{l \neq j} (1 + 2 d_l) \beta \leq (3D + 2m) \beta;
+\]
+in particular $Q_j(a, z^*) \neq 0$. By (\ref{unif:diff}), $\vv(Q_j(u, z^*) - Q_j(a, z^*)) \geq h - (1 + 2D) \beta > (3D + 2m) \beta$, since $h > (5D + 2m + 3) \beta$. This proves the assertion.
+\end{proof}
+
+The third lemma expresses the compatibility of the Fourier transform with the subdivision of cubes. The factor $\MM^n$, whose volume is $1$ at every local field, is the domain of an averaging variable.
+
+\begin{lem}\label{avg}
+Let $b \in \VF^n$ and $r, s \in \VF^\times$ with $\gamma = \vv(r) \leq \vv(s)$. For $\zeta \in \VF$ let
+\[
+\bm A_\zeta = \bigl( \set{(h, y) \in \MM^n \times Y_{\vv(s)} \given (b + r h) \cdot y - \zeta \in \MM}, \ \vv \circ G \bigr),
+\]
+where the form depends only on $y$. Then $\bm A_\zeta$ is a bounded object of $\mgVF[2n]$ over $\bb S \la b, r, s, \zeta \ra$, and for all $c \in \VF$ and $t \in \OO$,
+\[
+[\bm A_c] - [\bm A_{c + t}] = [\MM^n \times \bm D_{b, \gamma}[c]] - [\MM^n \times \bm D_{b, \gamma}[c + t]] \quad \text{in } \ggk^{\bdd} \mgVF[2n]_{\bb S \la b, r, s, c, t \ra}.
+\]
+\end{lem}
+\begin{proof}
+The coordinates of the points of $\bm A_\zeta$ are bounded below by $\min(0, -\vv(s))$, and $\vv \circ G$ is bounded below on $Y_{\vv(s)}$; so $\bm A_\zeta$ is bounded. Since $\gamma \leq \vv(s)$, $Y_\gamma \sub Y_{\vv(s)}$. If $y \in Y_\gamma$ and $h \in \MM^n$ then $\vv(r h_i y_i) > \gamma - \gamma = 0$ for all $i$, so $(b + r h) \cdot y - \zeta \in \MM$ if and only if $b \cdot y - \zeta \in \MM$. Hence the part of $\bm A_\zeta$ with $y \in Y_\gamma$ is $\MM^n \times \bm D_{b, \gamma}[\zeta]$. Let $\bm R_\zeta$ be the part with $y \in Y_{\vv(s)} \mi Y_\gamma$, and for such $y$ let $i(y)$ be the least $i$ with $\vv(y_i) < -\gamma$. The map
+\[
+(h, y) \efun \bigl(h + \tfrac{t}{r y_{i(y)}} e_{i(y)}, \, y\bigr),
+\]
+where $e_i$ is the $i$th standard vector, sends $\bm R_c$ onto $\bm R_{c + t}$: the added coordinate has valuation $\vv(t) - \gamma - \vv(y_{i(y)}) > 0$, so the first component stays in $\MM^n$, and the phase $(b + r h) \cdot y$ increases by exactly $t$. Its inverse subtracts the same vector, its Jacobian is $1$ and it does not change $y$, so it is an isomorphism $\bm R_c \fun \bm R_{c + t}$ over $\bb S \la b, r, s, c, t \ra$. Therefore $[\bm A_c] - [\bm A_{c+t}] = [\MM^n \times \bm D_{b, \gamma}[c]] + [\bm R_c] - [\MM^n \times \bm D_{b, \gamma}[c+t]] - [\bm R_{c+t}]$, which is the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{HK:bern}]
+Let $K = \VF(\bb S)$. The objects
+\[
+\bm X(u, z, s) = \bm D_{u, \vv(s)}[z] = \bigl( \set{y \in Y_{\vv(s)} \given u \cdot y - z \in \MM}, \ \vv \circ G \bigr),
+\]
+with $(u, z, s) \in W = \VF^n \times \VF \times \VF^\times$, form a definable family as in Lemma~\ref{rv:dep}, with $k = n$. Let $R_1, \ldots, R_N \in K[x, z, s]$ be the polynomials given by that lemma, where $x = (x_1, \ldots, x_n)$ are the variables of $u$. Write $R_i = \sum_k Q_{ik}(x, z) s^k$, let $Q_1, \ldots, Q_m$ be the nonzero polynomials among the $Q_{ik}$ together with the constant $1$, and choose $\pi \in K^\times$ with $\vv(\pi) > 0$, which is possible since $\Gamma(\bb S)$ is nontrivial and $\bb S$ is $\VF$-generated. Let $P_G = \prod_j L_j$, $V$ and $e$ be as in Lemma~\ref{unif:const}. Then $P_G \neq 0$, and (1) is Lemma~\ref{unif:const}(1).
+
+For (2), fix $a \in V$, $a' \in \go(a, \rho(a))$, $r' \in \VF^\times$ with $\vv(r') \geq \rho(a)$, $c \in \VF$ and $t \in \OO$, and let $\bb T = \bb S \la a, a', r', c, t \ra$, a base. For $\zeta \in \{c, c + t\}$ let $\zeta^* = \zeta + i_\zeta \pi$ be as in Lemma~\ref{unif:const}(2), with $z_0 = \zeta$. Then $\zeta^* \in \VF(\bb T)$ and $\zeta^* - \zeta \in \MM$, so $\bm X(u, \zeta^*, s) = \bm X(u, \zeta, s)$ for all $u$ and $s$. By Lemma~\ref{unif:const}(2), for every $i$ and every $k$ with $Q_{ik} \neq 0$, the element $Q_{ik}(u, \zeta^*)$ is nonzero and its valuation does not depend on $u \in \go(a, \rho(a))$. For each $i$ with $R_i \neq 0$ let $k_i$ be the least $k$ with $Q_{ik} \neq 0$. Choose $s \in \VF(\bb T)^\times$ with $\vv(s) \geq \vv(r')$ and
+\[
+\vv(Q_{i k_i}(a, \zeta^*)) + k_i \vv(s) < \vv(Q_{ik}(a, \zeta^*)) + k \vv(s)
+\]
+for both values of $\zeta$, all $i$ with $R_i \neq 0$ and all $k > k_i$ with $Q_{ik} \neq 0$. These are finitely many conditions of the form $\vv(s) > \delta$ with $\delta \in \Q \otimes \Gamma(\bb T)$, so such an $s$ exists in the $\VF$-generated structure $\bb T$. Then, for $u \in \go(a, \rho(a))$, the lowest power of $s$ dominates in $R_i(u, \zeta^*, s)$, and by Lemma~\ref{unif:const}(2)
+\[
+\rv(R_i(u, \zeta^*, s)) = \rv(Q_{i k_i}(u, \zeta^*)) \rv(s)^{k_i} = \rv(R_i(a, \zeta^*, s)).
+\]
+By Lemma~\ref{rv:dep} the isomorphisms $F_u = F_{(u, \zeta^*, s), (a, \zeta^*, s)}$ form a $\bb T$-definable family of isomorphisms $\bm D_{u, \vv(s)}[\zeta] \fun \bm D_{a, \vv(s)}[\zeta]$, $u \in \go(a, \rho(a))$.
+
+Now let $(b, r)$ be one of the pairs $(a, e(a))$ and $(a', r')$, and $\gamma = \vv(r)$. In both cases $\rho(a) \leq \gamma \leq \vv(s)$, and $b + r h \in \go(a, \rho(a))$ for $h \in \MM^n$. With the notation of Lemma~\ref{avg}, consider the map $\Phi(h, y) = (h, F_{b + r h}(y))$ from $\bm A_\zeta$ to $\MM^n \times \bm D_{a, \vv(s)}[\zeta]$. A definable set $E \sub \VF^{2n}$ whose fibers $E_h$ all have $\VF$-dimension less than $n$ has $\VF$-dimension less than $2n$: otherwise it contains an open polydisc \cite[Lemma~5.13(1)]{hrushovski:kazhdan:integration:vf}, and the fibers of a polydisc are polydiscs in $\VF^n$. Apply this to the set of the points of $\bm A_\zeta$ at which $F_{b + rh}$ is not defined or (\ref{cond:mg}) fails for it, and to the complement of the image in $\MM^n \times \bm D_{a, \vv(s)}[\zeta]$: each of them has fibers of $\VF$-dimension less than $n$, since each $F_u$ is a morphism of $\mgVF[n]$. So $\Phi$ is a definable bijection outside definable sets of $\VF$-dimension less than $2n$. Where $\Phi$ is differentiable, its Jacobian matrix is block triangular, with the identity in the $h$-block and the Jacobian matrix of $F_{b + rh}$ at $y$ in the $y$-block, so its Jacobian is that of $F_{b + rh}$, and $\Phi$ satisfies (\ref{cond:mg}) outside a set of $\VF$-dimension less than $2n$. So $[\bm A_\zeta] = [\MM^n \times \bm D_{a, \vv(s)}[\zeta]]$ over $\bb T$, and by Lemma~\ref{avg},
+\[
+[\MM^n \times \bm D_{b, \gamma}[c]] - [\MM^n \times \bm D_{b, \gamma}[c + t]] = [\MM^n \times \bm D_{a, \vv(s)}[c]] - [\MM^n \times \bm D_{a, \vv(s)}[c + t]]
+\]
+in $\ggk^{\bdd} \mgVF[2n]_{\bb T}$. The right-hand side is the same for both pairs. Equating the left-hand sides for $(b, \gamma) = (a', \vv(r'))$ and $(b, \gamma) = (a, \rho(a))$ and rearranging gives (\ref{negl}) with $j = n$ for $\bm D_{a', \vv(r')} - \bm D_{a, \rho(a)}$.
+\end{proof}
+
+\begin{rem}\label{rem:bern:HK}
+(1) In \cite[\S~11.2]{hrushovski:kazhdan:integration:vf} the corresponding statement is derived from Lemma~11.9 there, by which the Fourier transform of $\abs{G}$ is a definable distribution, and Proposition~11.8, by which a definable distribution agrees with a function away from a set of smaller dimension. The proof of Proposition~11.8 first reduces to distributions with values in the dimension-free ring $R_{\mathrm{df}}$, and then attaches to each point $a$ a code in $\RV \cup \Gamma$ of the function $\rho \efun d(\go(a, \rho))$, which is constant on a polydisc around a generic point. The values of the Fourier transform are integrals with an additive character, that is, classes in the quotient of Remark~\ref{rem:HK11}, to which neither the reduction nor the coding applies as it stands. The proof above does not use distributions. Lemma~\ref{rv:dep} replaces the coding: it controls the classes of the phase fibers $\bm D_{u, \gamma}[z]$, which are ordinary bounded objects, by finitely many values of $\rv$. Lemma~\ref{unif:const} gives a cube around a point of $V$, which does not depend on $z$, such that for every $z$ some representative $z^*$ of $z + \MM$ makes these values constant in $u$ on the cube; the cutoff $\vv(s)$ is chosen afterwards. Lemma~\ref{avg} is the defining property of a distribution \cite[Definition~11.5]{hrushovski:kazhdan:integration:vf}, written out for the objects $\bm D_{b, \gamma}$.
+
+(2) The argument of this subsection was found in an independent attempt on the problem made with the Codex model gpt-6.2-astra; we have checked it and arranged it into the lemmas above.
+\end{rem}
 
 \section{The coefficient rings of the Fourier transform}\label{sec:F}
 
@@ -1668,11 +1768,20 @@ For the exponential realization the phase over $K_2$ is the coefficient of $s^0$
 
 \begin{thebibliography}{99}
 
+\bibitem{aizenbud:cluckers}
+Avraham Aizenbud and Raf Cluckers, {WF-holonomicity of $\mathscr{C}^{\exp}$-class distributions on non-archimedean local fields}, arXiv:1909.09048.
+
+\bibitem{aizenbud:drinfeld}
+Avraham Aizenbud and Vladimir Drinfeld, {The wave front set of the Fourier transform of algebraic measures}, arXiv:1212.3630.
+
 \bibitem{bourbaki:ac}
 Nicolas Bourbaki, {\em Alg\`ebre commutative, Chapitres~5 \`a~7}, Masson, Paris, 1985.
 
 \bibitem{bernstein:joseph:1972}
 I.~N. Bern\v{s}te\u{\i}n, {Analytic continuation of generalized functions with respect to a parameter}, {\em Funkcional. Anal. i Prilo\v{z}en.} \textbf{6} (1972), no.~4, 26--40.
+
+\bibitem{CHLR}
+Raf Cluckers, Immanuel Halupczok, Fran\c{c}ois Loeser and Michel Raibaut, {Distributions and wave front sets in the uniform non-archimedean setting}, {\em Transactions of the London Mathematical Society} \textbf{5} (2018), no.~1, 97--131.
 
 \bibitem{cluckers:loeser:2010}
 Raf Cluckers and Fran\c{c}ois Loeser, {Constructible exponential functions, motivic {F}ourier transform and transfer principle}, {\em Annals of Mathematics} \textbf{171} (2010), no.~2, 1011--1065.

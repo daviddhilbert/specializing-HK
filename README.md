@@ -8,8 +8,8 @@ The paper is in [`paper/specializing-hk.tex`](paper/specializing-hk.tex), with a
 The subject is the general formalism of specialization, for volume forms that take values in the
 value group, including integrals with an additive character. Two applications are included: a
 uniform formula for integrals over local fields with the rationality of Igusa integrals, and the
-analogue of Bernstein's theorem for local fields. The second is conditional on a statement about
-the motivic Fourier transform, which is formulated as a hypothesis and not proved.
+analogue of Bernstein's theorem for local fields. The second is obtained by specialization from the
+corresponding statement about the motivic Fourier transform of |G|, which is proved in the paper.
 
 ## Contents of the paper
 
@@ -27,8 +27,9 @@ the motivic Fourier transform, which is formulated as a hypothesis and not prove
    replaced by a monomial decomposition), and the rationality of Igusa integrals, uniformly for
    large residue characteristic.
 7. Integrals with an additive character: combinations of exponential data that vanish by the
-   cancellation rule specialize to zero. As an illustration, the analogue of Bernstein's theorem
-   for local fields is derived from a hypothesis on the motivic Fourier transform of |G|.
+   cancellation rule specialize to zero. As an illustration, the motivic Fourier transform of |G|
+   is shown to be locally constant away from a hypersurface, and the analogue of Bernstein's
+   theorem for local fields of large residue characteristic follows.
 8. The coefficient rings of the Fourier transform of
    [Fourier-ACVF](https://github.com/daviddhilbert/Fourier-ACVF) (release v1.0.0): their
    specialization to local fields with characters, together with functions, integrals, the
