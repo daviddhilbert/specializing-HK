@@ -1,0 +1,46 @@
+name: Paper
+
+# Compiles the paper from a clean checkout and checks that it has no undefined reference or
+# citation and no label defined twice. Only GitHub's own checkout action is used, and nothing is
+# uploaded: the PDF and the log stay on the runner.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.tex"
+      - "ci/compile-paper.sh"
+      - ".github/workflows/paper.yml"
+  pull_request:
+    paths:
+      - "**/*.tex"
+      - "ci/compile-paper.sh"
+      - ".github/workflows/paper.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    name: Compile the paper
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      # texlive-fonts-extra provides dsfont (\mathds).
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended \
+            texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra
+
+      - name: Compile the paper
+        run: bash ci/compile-paper.sh
