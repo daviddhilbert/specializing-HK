@@ -1,0 +1,38 @@
+[
+  {
+    "number": 1,
+    "title": "Introduction",
+    "label": "section-1",
+    "intro": "This stage-1 blueprint follows Yimu Yin's \\emph{Specialization of the Hrushovski--Kazhdan integral to local fields} in Sections~2--5 and~9. Proposition~4.18 is marked \\emph{later}. \\emph{Provided} entries refer to provider declarations that give a quoted input. An \\emph{adapter} translates an available result to the paper's interface. \\emph{Cited} results enter as explicit hypotheses. \\emph{Planned} entries need declarations in this package. The numbered entries retain the paper's numbering."
+  },
+  {
+    "number": 2,
+    "title": "Preliminaries",
+    "label": "sec:prelim",
+    "intro": "The VF/RV setting, presentations of value-group functions and measured categories lead to the positive HK integral. Special bijections compute the integral through contractions. Monomial decompositions and value-group structure give a decomposition adapted to a definable map."
+  },
+  {
+    "number": 3,
+    "title": "Henselian substructures and rational points",
+    "label": "sec:hen",
+    "intro": "Functional closure makes definable bijections restrict to henselian traces. Infinite rational RV fibres provide polynomial avoidance, which lets the positive integral descend to the rational-trace quotients."
+  },
+  {
+    "number": 4,
+    "title": "Local fields",
+    "label": "sec:local",
+    "intro": "Interpret common quantifier-free codes in pointed henselian models and local fields. Use compactness to turn certificates at henselian points into uniform large-prime cutoffs. Local RV evaluation and Haar volume agree along specialization of the positive integral, with change of variables and semiring maps to germs."
+  },
+  {
+    "number": 5,
+    "title": "Rings of bounded objects",
+    "label": "sec:bdd",
+    "intro": "Base-valued bounds yield finite volume certificates and permit cancellation in groupification. Comparing the positive lift and the bounded integral gives real-valued specialization for the doubly bounded RV and proper-invariant VF rings."
+  },
+  {
+    "number": 9,
+    "title": "The coefficient rings of the Fourier transform",
+    "label": "sec:F",
+    "intro": "Normalize volume using the self-dual measure. A bridge for signed families transfers fibrewise coefficient equalities, character sums give complex specialization, and the resulting operations commute with Fourier transforms and uniform distributions. Certificates also give specialization over the local-field ultraproduct."
+  }
+]

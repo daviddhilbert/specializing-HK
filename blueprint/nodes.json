@@ -1,0 +1,3470 @@
+[
+ {
+  "id": "notation-2-1",
+  "label": null,
+  "section": 2,
+  "number": "Notation 2.1",
+  "kind": "notation",
+  "title": "Setting, fibres, hulls and cubes",
+  "statement": "Work in a sufficiently saturated $\\bb U\\models\\ACVF$ in the two-sorted language $\\lan{}{RV}{}$, with $\\VF$, $\\RV$ and $\\rv$. Write $\\RVV=\\RV\\cup\\{\\infty\\}$, $\\rv(0)=\\infty$, and $\\vv=\\vrv\\circ\\rv$, with $\\Gamma$ the imaginary value sort. Write $\\OO$, $\\MM$ and $\\K$ for the valuation ring, maximal ideal and residue field. For a substructure $\\bb M$, $\\Gamma(\\bb M)=\\vrv(\\RV(\\bb M)\\mi\\{\\infty\\})$ and for $X\\sub\\VF^n\\times\\RVV^m$ its trace is $X(\\bb M)=X\\cap(\\VF(\\bb M)^n\\times\\RV(\\bb M)^m)$. The map $\\vrv$ takes values in $\\Gamma_\\infty$. Quantifier-free formulas compute traces. A base $\\bb S$ is definably closed, $\\VF$-generated ($\\RV(\\bb S)=\\rv(\\VF(\\bb S))$ in the extended sort) and has nontrivial value group. Definability is over $\\bb S$. Put $\\bb S\\la a\\ra=\\dcl(\\bb S,a)$, a base for a $\\VF$-tuple $a$. Fix quantifier-free presentations of definable sets.\n\nWrite $\\gamma^\\sharp=\\vrv^{-1}(\\gamma)$, $I^\\sharp=\\vrv^{-1}(I)$ and $U^\\sharp=\\rv^{-1}(U)$. An $\\RV$-polydisc is $t^\\sharp\\times\\{s\\}$ for $t\\in\\RVV^n$ and $s\\in\\RVV^m$, degenerate when some coordinate of $t$ is $\\infty$. The hull $\\RVH(A)$ is the union of those meeting $A$, and an $\\RV$-pullback equals its hull. The cubes $\\go(a,\\gamma)$ and $\\gc(a,\\gamma)$ impose $\\vv(x_i-a_i)>\\gamma$ and $\\vv(x_i-a_i)\\ge\\gamma$ in every coordinate. Write $A_{\\VF}, A_{\\RV}$ for the two projections and $A_t$ for fibres.",
+  "proof": null,
+  "uses": [
+   "input-acvf-qe"
+  ],
+  "proof_uses": [],
+  "lean_status": "planned",
+  "scope_note": "Use the paper’s actual value group of the real base and distinguish it from its divisible hull. Logic/Presentations.lean supplies trace and graph codes.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.notation_2_1",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "lemma-2-2",
+  "label": "gam:present",
+  "section": 2,
+  "number": "Lemma 2.2",
+  "kind": "lemma",
+  "title": "Presenting a value-group function",
+  "statement": "If $\\omega:X\\fun\\Gamma$ is definable, there are $n\\ge 1$ and a definable $\\tau:X\\fun\\RV$ with $n\\omega=\\vrv\\circ\\tau$. The pair $(n,\\tau)$ is a presentation. For any definably closed $\\bb M\\supseteq\\bb S$, $\\omega(X(\\bb M))\\sub\\Q\\otimes\\Gamma(\\bb M)$.",
+  "proof": "For each $x$, apply the pointwise bound over $\\dcl(\\bb S,x)$ to obtain a multiple and an RV witness definable over $x$. Compactness gives finitely many definable pieces with such witnesses. Take a common multiple of the denominators and raise each RV witness to the matching power. Definable closure keeps its values in $\\RV(\\bb M)$.",
+  "uses": [
+   "notation-2-1"
+  ],
+  "proof_uses": [
+   "input-divisible-hull",
+   "input-compactness"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.lemma_2_2",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "lemma-2-3",
+  "label": "dim:zar",
+  "section": 2,
+  "number": "Lemma 2.3",
+  "kind": "lemma",
+  "title": "Polynomial vanishing on a small set",
+  "statement": "If $A\\sub\\VF^n$ is definable and $\\dim_{\\VF}(A)<n$, some nonzero $P\\in\\VF(\\bb S)[x_1,\\ldots,x_n]$ vanishes on $A$.",
+  "proof": "The Zariski closure is proper and invariant over $\\bb S$. Descend its ideal to the fixed field $\\VF(\\bb S)$ in characteristic zero and choose a nonzero polynomial in the descended ideal. For the empty set take $1$.",
+  "uses": [
+   "notation-2-1",
+   "input-vf-dimension"
+  ],
+  "proof_uses": [
+   "input-zariski-dimension"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.lemma_2_3",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "definition-2-4",
+  "label": "defn:cats",
+  "section": 2,
+  "number": "Definition 2.4",
+  "kind": "definition",
+  "title": "Measured categories and positive classes",
+  "statement": "For $k\\ge0$ use the following groupoids over $\\bb S$.\n\\begin{enumerate}\n\\item $\\mgVF[k]$ has definable $(A,\\omega)$ with $A\\sub\\VF^k\\times\\RVV^m$, finite fibres over $\\VF^k$, and $\\omega:A\\fun\\Gamma$. Morphisms are definable bijections off loci of $\\VF$-dimension less than $k$, taken up to agreement off such loci, with $\\omega(x)=\\sigma(F(x))+\\vv(\\jcb_{\\VF}F(x))$ off such a locus.\n\\item $\\mgRV[k]$ has definable $(U,f,\\omega)$ with $U$ in $\\RVV$, finite-to-one $f:U\\fun\\RV^k$ and $\\omega:U\\fun\\Gamma$. An arrow is a definable bijection preserving the combined weight $\\omega_f(u)=\\omega(u)+\\sum_i\\vrv(f_i(u))$.\n\\item $\\mgRES[k]$ is the full subcategory with finite value image $\\vrv(U)$.\n\\item $\\mG[k]$ has definable $(I,\\sigma)$ with $I$ a finite disjoint union of subsets of $\\Gamma^k$ and $\\sigma:I\\fun\\Gamma$. An arrow is a bijection induced by a definable bijection of the full RV preimages and preserving the combined weight $\\sigma(\\gamma)+\\sum_i\\gamma_i$. Write $\\mG^{\\fin}[k]$ for the full subcategory with finite $I$.\n\\end{enumerate}\nDisjoint unions use RV tags, products add forms, and the Grothendieck semigroups of isomorphism classes give the graded positive semirings.",
+  "proof": null,
+  "uses": [
+   "notation-2-1",
+   "input-vf-dimension",
+   "input-vf-jacobian"
+  ],
+  "proof_uses": [],
+  "lean_status": "planned",
+  "scope_note": "Expose the Γ-ground measured category operations and the degree-zero convention.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.definition_2_4",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "notation-2-5",
+  "label": "nota:isp",
+  "section": 2,
+  "number": "Notation 2.5",
+  "kind": "notation",
+  "title": "Lift and the point/cone congruence",
+  "statement": "For $\\bm U=(U,f,\\omega)$ set $\\bb L\\bm U=\\bigcup_{u\\in U}f(u)^\\sharp\\times\\{u\\}$ and $\\mgL\\bm U=(\\bb L\\bm U,\\bb L\\omega)$ with $\\bb L\\omega(a,u)=\\omega(u)$. In degree one put $\\bone=(\\{1\\},\\id,0)$ and $\\bR=(\\rv(\\MM\\mi\\{0\\}),\\id,0)$, lifting to $1+\\MM$ and $\\MM\\mi\\{0\\}$. The homogeneous semiring congruence $\\mgisp$ is generated by $([\\bone],[\\bR])$. In degree $k$ its chains replace $c+d[\\bone]$ by $c+d[\\bR]$ or conversely, with $c$ of degree $k$ and $d$ of degree $k-1$.",
+  "proof": null,
+  "uses": [
+   "definition-2-4"
+  ],
+  "proof_uses": [],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.notation_2_5",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "theorem-2-6",
+  "label": "main:prop:HK",
+  "section": 2,
+  "number": "Theorem 2.6",
+  "kind": "theorem",
+  "title": "The positive HK integral",
+  "statement": "For every base $\\bb S$ and every $k\\ge0$, lift induces a surjective semigroup homomorphism $\\gsk\\mgRV[k]\\fun\\gsk\\mgVF[k]$ with kernel congruence $\\mgisp$. Its inverse on the quotient is $\\int_+^\\mu:\\gsk\\mgVF[k]\\fun\\gsk\\mgRV[k]/\\mgisp$, characterized by $\\int_+^\\mu[\\bm A]=[\\bm U]/\\mgisp$ iff $[\\bm A]=[\\mgL\\bm U]$. The maps assemble to a graded semiring isomorphism.",
+  "proof": null,
+  "uses": [
+   "notation-2-5"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Hrushovski–Kazhdan, Integration in valued fields, Theorem 8.29. Compare the named-base common-blowup presentation with the literal positive homogeneous congruence and transport the VF object operations. Use the positive descent before groupification.",
+  "declarations": [
+   {
+    "name": "IntegrationInACVF.Section7.HK.gamma_named_lift_on_classes_bijective",
+    "provider": "integration_in_acvf",
+    "file": "section 7/Integration7/GammaNamedAllDegreeClasses.lean",
+    "line": 46
+   },
+   {
+    "name": "IntegrationInACVF.Section7.HK.gammaNamedGradedIntegrationEquiv",
+    "provider": "integration_in_acvf",
+    "file": "section 7/Integration7/GammaNamedTheorem710.lean",
+    "line": 64
+   },
+   {
+    "name": "IntegrationInACVF.Section7.HK.gamma_named_theorem_7_10",
+    "provider": "integration_in_acvf",
+    "file": "section 7/Integration7/GammaNamedTheorem710.lean",
+    "line": 90
+   },
+   {
+    "name": "IntegrationInACVF.Section7.HK.gammaBlowupUniversalDescend",
+    "provider": "integration_in_acvf",
+    "file": "section 7/Integration7/GammaNamedTheorem713.lean",
+    "line": 249
+   },
+   {
+    "name": "IntegrationInACVF.Section7.HK.gamma_named_theorem_7_13",
+    "provider": "integration_in_acvf",
+    "file": "section 7/Integration7/GammaNamedTheorem713.lean",
+    "line": 390
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.theorem_2_6",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "definition-2-7",
+  "label": "defn:special:bijection",
+  "section": 2,
+  "number": "Definition 2.7",
+  "kind": "definition",
+  "title": "Special bijections",
+  "statement": "Regularization is $\\can(a,t)=(a,\\rv(a),t)$. On a regularized $A$, let $C\\sub\\RVH(A)$ be an $\\RV$-pullback. A focus $\\lambda:\\pr_{\\tilde i}(C\\cap A)\\fun\\VF$ is definable with $(\\lambda(x),x)\\in C$, inserting the first entry in coordinate $i$. The centripetal transformation sends $(a,x)\\in C\\cap A$ to $(a-\\lambda(x),x)$ and is the identity off $C$. It is injective. A special bijection is a finite composition of regularizations and centripetal transformations.",
+  "proof": null,
+  "uses": [
+   "notation-2-1"
+  ],
+  "proof_uses": [],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.definition_2_7",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "fact-2-8",
+  "label": "special:exists",
+  "section": 2,
+  "number": "Fact 2.8",
+  "kind": "fact",
+  "title": "Special deformation to a pullback",
+  "statement": "For every definable $A\\sub\\VF^n\\times\\RVV^m$ there is a special bijection $T$ on $\\can(A)$ with image an $\\RV$-pullback.",
+  "proof": null,
+  "uses": [
+   "definition-2-7"
+  ],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": "Yin, Special transformations, Corollary 5.6. Apply the real-base result to the regularized set.",
+  "declarations": [
+   {
+    "name": "SpecialTransformations.Section5.IsDeformedRVPullback",
+    "provider": "special_transformations",
+    "file": "Section5/Core.lean",
+    "line": 703
+   },
+   {
+    "name": "SpecialTransformations.Section5.Paper.corollary_5_6",
+    "provider": "special_transformations",
+    "file": "Section5/Surjectivity.lean",
+    "line": 130
+   },
+   {
+    "name": "SpecialTransformations.Section5.Paper.corollary_5_6_gamma",
+    "provider": "special_transformations",
+    "file": "Section5/GammaInvariantLogic.lean",
+    "line": 471
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "notation-2-9",
+  "label": "nota:contr",
+  "section": 2,
+  "number": "Notation 2.9",
+  "kind": "notation",
+  "title": "Resolution and contraction",
+  "statement": "For $\\bm A=(A,\\omega)\\in\\mgVF[k]$ and a presentation $(n,\\tau)$, let $A^\\tau$ be the graph of $\\tau$ on $A$. A resolution is a special bijection on $\\can(A^\\tau)$ with pullback image $A^\\flat$ and a final regularization. For $U=A^\\flat_{\\RV}$ the projection $f:U\\fun\\RVV^k$ to the last RV coordinates gives $A^\\flat=\\bigcup_{u\\in U}f(u)^\\sharp\\times\\{u\\}$. The carried $\\tau$ coordinate gives the descended form $\\bar\\omega$ and $f$ has finite fibres. The contraction is $\\bm U_T=(U^\\circ,f\\rest U^\\circ,\\bar\\omega\\rest U^\\circ)$ with $U^\\circ=f^{-1}(\\RV^k)$. The labels excluded are those of degenerate polydiscs.",
+  "proof": null,
+  "uses": [
+   "definition-2-4",
+   "definition-2-7",
+   "lemma-2-2",
+   "input-finite-rv-fibres"
+  ],
+  "proof_uses": [],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.notation_2_9",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "fact-2-10",
+  "label": "special:int",
+  "section": 2,
+  "number": "Fact 2.10",
+  "kind": "fact",
+  "title": "Computing the integral by resolution",
+  "statement": "Every $\\bm A\\in\\mgVF[k]$ admits a resolution. For any resolution $T$ its Jacobian is $1$ off a definable set of $\\VF$-dimension less than $k$, and the preimage of the degenerate polydiscs also has dimension less than $k$. Thus $T$ induces an isomorphism $\\bm A\\fun\\mgL\\bm U_T$ and $\\int_+^\\mu[\\bm A]=[\\bm U_T]/\\mgisp$.",
+  "proof": null,
+  "uses": [
+   "notation-2-9",
+   "theorem-2-6",
+   "fact-2-8"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Retain the actual chain on the graph of the chosen RV presentation. Append the final regularization, show smallness of the degenerate preimage, and identify the resulting essential lift with the integral class.",
+  "declarations": [
+   {
+    "name": "SpecialTransformations.Section9.lemma_9_11_ae",
+    "provider": "special_transformations",
+    "file": "Section9/SpecialJacobianAE.lean",
+    "line": 18
+   },
+   {
+    "name": "SpecialTransformations.Section9.lemma_9_11_zero_arity",
+    "provider": "special_transformations",
+    "file": "Section9/SpecialJacobianAE.lean",
+    "line": 41
+   },
+   {
+    "name": "SpecialTransformations.Section10.exists_lift_preserving_rv_determined_map",
+    "provider": "special_transformations",
+    "file": "Section10/RVVolumeSurjectivity.lean",
+    "line": 249
+   },
+   {
+    "name": "SpecialTransformations.Section10.theorem_10_4_gamma_volume",
+    "provider": "special_transformations",
+    "file": "Section10/GammaVolumeSurjectivity.lean",
+    "line": 128
+   },
+   {
+    "name": "IntegrationInACVF.Section7.HK.gamma_named_class_integration_lift",
+    "provider": "integration_in_acvf",
+    "file": "section 7/Integration7/GammaNamedTheorem710.lean",
+    "line": 40
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.fact_2_10",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "proposition-2-11",
+  "label": "red:D:iso",
+  "section": 2,
+  "number": "Proposition 2.11",
+  "kind": "proposition",
+  "title": "Measured tensor presentation",
+  "statement": "The graded homomorphism $\\mu\\Psi:\\gsk\\mgRES[*]\\otimes_{\\gsk\\mG^{\\fin}[*]}\\gsk\\mG[*]\\fun\\gsk\\mgRV[*]$ sends $[(X,f,\\omega)]\\otimes[(I,\\sigma)]$ to $[(X\\times I^\\sharp,f\\times\\id,\\omega+\\sigma\\circ\\vrv)]$ and is surjective. Its kernel congruence is generated by the pairs $[\\bm X]\\otimes[(I,\\sigma)]$ and $[\\bm X]\\otimes[(I+\\delta e_i,\\sigma_\\delta)]$, where $\\bm X=(X,f,\\omega)\\in\\mgRES[*]$, $(I,\\sigma)\\in\\mG[m]$, $m\\ge1$, $e_i$ is a standard vector, $\\sigma_\\delta(\\eta)=\\sigma(\\eta-\\delta e_i)-\\delta$, and the definable $\\delta$ admits a definable $X\\fun\\delta^\\sharp$.",
+  "proof": null,
+  "uses": [
+   "definition-2-4"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Forey–Yin, Bounded integral and motivic Milnor fiber, Proposition 3.18. Translate the measured tensor context and coefficient shifts using the combined weight and named value group.",
+  "declarations": [
+   {
+    "name": "DiamondIntegral.Section3.proposition_3_18_measured",
+    "provider": "fubini_theorems",
+    "file": "FubiniTheorems/Prerequisites/Grothendieck/TensorPresentationContext.lean",
+    "line": 35
+   },
+   {
+    "name": "DiamondIntegral.Section3.proposition_3_18_measured_kernel",
+    "provider": "fubini_theorems",
+    "file": "FubiniTheorems/Prerequisites/Grothendieck/TensorPresentationContext.lean",
+    "line": 46
+   },
+   {
+    "name": "DiamondIntegral.Section3.proposition_3_18_measured_graded",
+    "provider": "fubini_theorems",
+    "file": "FubiniTheorems/Prerequisites/Grothendieck/TensorPresentationContext.lean",
+    "line": 57
+   },
+   {
+    "name": "DiamondIntegral.Section3.gammaGroundMeasuredCoefficientPair",
+    "provider": "fubini_theorems",
+    "file": "FubiniTheorems/Prerequisites/Grothendieck/MeasuredTensorCoefficientRelations.lean",
+    "line": 90
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.proposition_2_11",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "remark-2-12",
+  "label": "rem:1010",
+  "section": 2,
+  "number": "Remark 2.12",
+  "kind": "remark",
+  "title": "When the tensor presentation fails",
+  "statement": "The measured map is an isomorphism if every definable value has a definable RV representative, for example if $\\Gamma(\\bb S)$ is divisible. Over $\\C(\\!(t)\\!)$ with $\\vv(t)=1$, take $X=\\set{s\\in\\RV\\given s^3=\\rv(t)}$ in degree zero. Then $[X]\\otimes[((0,\\infty),0)]$ and $[X]\\otimes[((1/3,\\infty),-1/3)]$ are distinct with equal images. They remain distinct after forgetting volume forms, so the unmeasured presentation also fails to be injective. In the categories without forms whose maps preserve $\\sum_i\\vrv\\circ f_i$, the object $(\\set{u\\in\\RV\\given 0<\\vrv(u)<\\vv(t)},u\\efun u^2)$ is outside the tensor image.",
+  "proof": "Definable representatives turn each coefficient shift into a morphism. For the cube-root example $(x,u)\\efun(x,xu)$ identifies the images. On the unmeasured side the endpoint invariant distinguishes the tensor classes, since rational RV points over the Laurent-series base have integral values. Use the squared-weight obstruction for failure of surjectivity.",
+  "uses": [
+   "proposition-2-11"
+  ],
+  "proof_uses": [
+   "fact-3-2",
+   "fact-2-14",
+   "input-divisible-hull",
+   "input-tensor-counterexamples"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.remark_2_12",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "fact-2-13",
+  "label": "coh:decom",
+  "section": 2,
+  "number": "Fact 2.13",
+  "kind": "fact",
+  "title": "Monomial decomposition",
+  "statement": "For $M=(m_{ab})\\in\\GL_m(\\Z)$ put $(h_M(u))_a=\\prod_b u_b^{m_{ab}}$, so $h_M^{-1}=h_{M^{-1}}$ and $\\vrv(h_M(u))=M\\vrv(u)$. For definable $U\\sub\\RV^m$ there is a finite definable partition $(D_i)_i$ of $\\vrv(U)$ with $h_{M_i}(U\\cap\\vrv^{-1}(D_i))=V_i\\times I_i^\\sharp$, where $M_i\\in\\GL_m(\\Z)$, $0\\le m_i\\le m$, $V_i\\sub\\RV^{m_i}$ has singleton value image and $I_i\\sub\\Gamma^{m-m_i}$ is definable.",
+  "proof": null,
+  "uses": [
+   "notation-2-1"
+  ],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": "Forey–Yin, Fubini theorems for motivic volume, Lemma 2.1.",
+  "declarations": [
+   {
+    "name": "DiamondIntegral.Section5.monomial_decomposition_5_12",
+    "provider": "fubini_theorems",
+    "file": "FubiniTheorems/Decomposition/MonomialMatrixForm.lean",
+    "line": 96
+   },
+   {
+    "name": "DiamondIntegral.Section5.GroundMonomialPiece.matrix_image",
+    "provider": "fubini_theorems",
+    "file": "FubiniTheorems/Decomposition/MonomialMatrixForm.lean",
+    "line": 70
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "fact-2-14",
+  "label": "gam:struc",
+  "section": 2,
+  "number": "Fact 2.14",
+  "kind": "fact",
+  "title": "Residue orthogonality and value-group structure",
+  "statement": "If $U$ is definable in $\\RV$ with $\\vrv(U)$ finite, any definable $U\\fun\\Gamma$ has finite image. The value group is stably embedded with induced structure that of a divisible ordered abelian group. Over a definably closed $\\bb M$, an $\\bb M$-definable subset of $\\Gamma^m$ is the $e$-slice of an ordered-group set $\\Delta\\sub\\Gamma^{m+r}$ definable without parameters, for $e\\in(\\Q\\otimes\\Gamma(\\bb M))^r$. Parameter-free sets are finite unions of loci each defined by finitely many homogeneous integer-linear equalities and strict inequalities, which also define sets in $\\Q^m$ and $\\R^m$. Parameter-free definable maps between them are piecewise rational-linear.",
+  "proof": null,
+  "uses": [
+   "notation-2-1"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Hrushovski–Kazhdan, Integration in valued fields, §§2.1, 3.1 and Lemma 3.10. Apply finite columns to function graphs, and derive the all-arity rational-linear presentation from half-space codes on graphs.",
+  "declarations": [
+   {
+    "name": "DiamondIntegral.Section3.residue_gamma_tuple_finite_columns",
+    "provider": "fubini_theorems",
+    "file": "FubiniTheorems/Prerequisites/Grothendieck/ResidueGammaTupleColumns.lean",
+    "line": 25
+   },
+   {
+    "name": "DiamondIntegral.Section8.Hm.values_finite_of_volume",
+    "provider": "diamond_integral",
+    "file": "section 8/MapLattice.lean",
+    "line": 43
+   },
+   {
+    "name": "DiamondIntegral.Section2.GammaStable.gamma_stably_embedded",
+    "provider": "diamond_integral",
+    "file": "section 2/GammaStableEmbedding.lean",
+    "line": 353
+   },
+   {
+    "name": "DiamondIntegral.Section2.GammaStable.HalfspaceBoolean.codeSet_definable",
+    "provider": "diamond_integral",
+    "file": "section 2/GammaStableEmbedding.lean",
+    "line": 302
+   },
+   {
+    "name": "DiamondIntegral.Section5.GammaQE.gamma_piecewise_rational_affine",
+    "provider": "fubini_theorems",
+    "file": "FubiniTheorems/Decomposition/GammaQEFiniteLaws.lean",
+    "line": 25
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.fact_2_14",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "lemma-2-15",
+  "label": "adapt:decom",
+  "section": 2,
+  "number": "Lemma 2.15",
+  "kind": "lemma",
+  "title": "Monomial decomposition adapted to a map",
+  "statement": "For definable $U\\sub\\RV^m$ and $h:U\\fun\\Gamma^l$ there is a finite definable partition $(U_i)_i$ and on each part data as in Fact~\\ref{coh:decom}, with a definable $h_i:I_i\\fun\\Gamma^l$, such that $h_{M_i}(U_i)=V_i\\times I_i^\\sharp$ and $h(u)=h_i(\\gamma)$ whenever $h_{M_i}(u)\\in V_i\\times\\gamma^\\sharp$.",
+  "proof": "The images of the value fibres under $h$ are finite and have uniformly bounded size by compactness. Partition using their lexicographic enumeration so that $h=c\\circ\\vrv$ on each part. Apply monomial decomposition and set $h_i(\\gamma)=c(M_i^{-1}(\\beta_i,\\gamma))$ for $\\vrv(V_i)=\\{\\beta_i\\}$.",
+  "uses": [
+   "fact-2-13"
+  ],
+  "proof_uses": [
+   "fact-2-14",
+   "input-compactness"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.lemma_2_15",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "input-acvf-qe",
+  "label": null,
+  "section": 2,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Quantifier elimination for ACVF",
+  "statement": "Equicharacteristic-zero algebraically closed valued fields eliminate quantifiers in $\\lan{}{RV}{}$.",
+  "proof": null,
+  "uses": [],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": "Yin, Special transformations, Theorem 2.3. Use canonical interpretations and the sorted interface on the tagged carrier.",
+  "declarations": [
+   {
+    "name": "SpecialTransformations.Milestone0.theorem_2_3_quantifier_elimination",
+    "provider": "acvf_qe",
+    "file": "Proofs/Theorem23.lean",
+    "line": 71
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "input-compactness",
+  "label": null,
+  "section": 2,
+  "number": "Input",
+  "kind": "fact",
+  "title": "First-order compactness",
+  "statement": "A first-order theory is satisfiable if every finite subtheory is satisfiable. A sentence entailed by a theory follows from a finite subtheory.",
+  "proof": null,
+  "uses": [],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": null,
+  "declarations": [
+   {
+    "name": "FirstOrder.Language.Theory.isSatisfiable_iff_isFinitelySatisfiable",
+    "provider": "mathlib",
+    "file": "Mathlib/ModelTheory/Satisfiability.lean",
+    "line": 101
+   },
+   {
+    "name": "FirstOrder.Language.Theory.models_iff_finset_models",
+    "provider": "mathlib",
+    "file": "Mathlib/ModelTheory/Satisfiability.lean",
+    "line": 369
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "input-divisible-hull",
+  "label": null,
+  "section": 2,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Pointwise divisible-hull bound",
+  "statement": "A $\\Gamma$-value definable over a definably closed real substructure $\\bb M$ lies in $\\Q\\otimes\\Gamma(\\bb M)$.",
+  "proof": null,
+  "uses": [
+   "fact-2-14"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Forey–Yin, Bounded integral and motivic Milnor fiber, Remark 3.14. Extend the field-generated hull result to the real dcl of a mixed tuple using stable embedding and the singleton case of the half-space description.",
+  "declarations": [
+   {
+    "name": "DiamondIntegral.Section3.remark_3_14",
+    "provider": "diamond_integral",
+    "file": "section 3/GammaDivisibleHull.lean",
+    "line": 93
+   },
+   {
+    "name": "DiamondIntegral.Section3.remark_3_14_converse",
+    "provider": "diamond_integral",
+    "file": "section 3/GammaDivisibleHull.lean",
+    "line": 149
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.input_divisible_hull",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "input-vf-dimension",
+  "label": null,
+  "section": 2,
+  "number": "Input",
+  "kind": "fact",
+  "title": "VF-dimension and invariance",
+  "statement": "$\\VF$-dimension is defined on mixed definable sets and is invariant under definable bijections.",
+  "proof": null,
+  "uses": [],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": "Forey–Yin, Bounded integral and motivic Milnor fiber, §2, and Hrushovski–Kazhdan, Integration in valued fields, §3.8.",
+  "declarations": [
+   {
+    "name": "DiamondIntegral.Section2.vfDimension",
+    "provider": "fubini_theorems",
+    "file": "FubiniTheorems/Prerequisites/Definability/Dimension.lean",
+    "line": 40
+   },
+   {
+    "name": "SpecialTransformations.Section4.vfDim_eq_of_bijective",
+    "provider": "special_transformations",
+    "file": "Section4/VFCategories.lean",
+    "line": 25
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "input-zariski-dimension",
+  "label": null,
+  "section": 2,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Zariski-closure dimension",
+  "statement": "For nonempty definable $A\\sub\\VF^n$, $\\dim_{\\VF}(A)$ equals the dimension of its Zariski closure.",
+  "proof": null,
+  "uses": [
+   "input-vf-dimension"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Identify the dimension of the closure with the Krull dimension of the coordinate-ring quotient and combine the two inequalities. Treat the empty set directly in Lemma 2.3.",
+  "declarations": [
+   {
+    "name": "SpecialTransformations.Section4.vfZariski_dimension_le",
+    "provider": "special_transformations",
+    "file": "Section4/ZariskiDimensionUpper.lean",
+    "line": 39
+   },
+   {
+    "name": "SpecialTransformations.Section4.vfDim_le_vfZariski_dimension",
+    "provider": "special_transformations",
+    "file": "Section4/ZariskiDimensionLower.lean",
+    "line": 45
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.input_zariski_dimension",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "input-vf-jacobian",
+  "label": null,
+  "section": 2,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Generic VF Jacobian",
+  "statement": "The $\\VF$-Jacobian used for essential bijections of degree $k$ with finite $\\RV$-fibres is defined off a definable locus of $\\VF$-dimension less than $k$.",
+  "proof": null,
+  "uses": [
+   "input-vf-dimension"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Use the mixed-map generic good locus and restrict the total determinant graph to that locus. Include the empty VF tuple convention.",
+  "declarations": [
+   {
+    "name": "SpecialTransformations.Section9.continuouslyPartiallyDifferentiable_ae",
+    "provider": "special_transformations",
+    "file": "Section9/PartialDerivativesAE.lean",
+    "line": 202
+   },
+   {
+    "name": "SpecialTransformations.Section9.exists_mixedRVJacobian_good_locus",
+    "provider": "special_transformations",
+    "file": "Section9/RVJacobianException.lean",
+    "line": 40
+   },
+   {
+    "name": "SpecialTransformations.Section9.exists_totalMixedJacobianMap",
+    "provider": "special_transformations",
+    "file": "Section9/MixedJacobianValue.lean",
+    "line": 128
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.input_vf_jacobian",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "input-finite-rv-fibres",
+  "label": null,
+  "section": 2,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Preservation of finite RV fibres",
+  "statement": "A definable bijection preserves the property that every fibre over the $\\VF$ projection is finite.",
+  "proof": null,
+  "uses": [],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": "Yin, Special transformations, Lemma 4.13, with the dimension-zero characterization of finite fibres.",
+  "declarations": [
+   {
+    "name": "SpecialTransformations.Section4.Paper.lemma_4_13",
+    "provider": "special_transformations",
+    "file": "Section4/RVFibreInvariance.lean",
+    "line": 63
+   },
+   {
+    "name": "SpecialTransformations.Section4.rvFibreDim_eq_zero_iff_finite_fibres",
+    "provider": "special_transformations",
+    "file": "Section4/RVFibreDimension.lean",
+    "line": 78
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "input-tensor-counterexamples",
+  "label": null,
+  "section": 2,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Tensor-product counterexamples",
+  "statement": "For $\\bb S=\\C(\\!(t)\\!)$, the residue cube-root witness gives two distinct unmeasured tensor classes with equal images. In the unmeasured weight-preserving categories, the object $(\\set{u\\in\\RV\\given 0<\\vrv(u)<\\vv(t)}, u\\efun u^2)$ is outside the tensor image.",
+  "proof": null,
+  "uses": [],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Instantiate the noncube witness at the Laurent-series generator and identify the unmeasured presentations. For the squared structural map, extract the finite-weight part and the finite residue factors of a proposed tensor image.",
+  "declarations": [
+   {
+    "name": "DiamondIntegral.Section4.Proposition318Witness.proposition_3_18_unmeasured_kernel_nontrivial",
+    "provider": "diamond_integral",
+    "file": "section 4/Proposition318Witness.lean",
+    "line": 547
+   },
+   {
+    "name": "DiamondIntegral.Section4.Proposition318CubeRoots.proposition_3_18_kernel_nontrivial_of_noncube",
+    "provider": "diamond_integral",
+    "file": "section 4/Proposition318CubeRoots.lean",
+    "line": 175
+   },
+   {
+    "name": "DiamondIntegral.Section8.Remark87.remark_8_7",
+    "provider": "diamond_integral",
+    "file": "section 8/Remark87.lean",
+    "line": 165
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.input_tensor_counterexamples",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "definition-3-1",
+  "label": null,
+  "section": 3,
+  "number": "Definition 3.1",
+  "kind": "definition",
+  "title": "Henselian substructures",
+  "statement": "A substructure $\\bb M\\sub\\bb U$ is henselian if it is $\\VF$-generated, $\\VF(\\bb M)$ is a field, and its induced valued field $(\\VF(\\bb M),\\OO(\\bb M))$ is henselian and nontrivially valued.",
+  "proof": null,
+  "uses": [
+   "notation-2-1"
+  ],
+  "proof_uses": [],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.definition_3_1",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "fact-3-2",
+  "label": "func:closed",
+  "section": 3,
+  "number": "Fact 3.2",
+  "kind": "fact",
+  "title": "Henselian definable and functional closure",
+  "statement": "Every henselian substructure $\\bb M$ is definably closed, hence a base. Every $\\bb M$-definable function $f:X\\fun Y$ between definable sets sends $X(\\bb M)$ into $Y(\\bb M)$.",
+  "proof": null,
+  "uses": [
+   "definition-3-1"
+  ],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": "Yin, Special transformations, Lemma 6.2. Apply the functional-closure equivalence to the real sorts. Read imaginary values using Lemma 2.2.",
+  "declarations": [
+   {
+    "name": "SpecialTransformations.Section6.Paper.lemma_6_2",
+    "provider": "special_transformations",
+    "file": "Section6/HenselianAlgebraicClosure.lean",
+    "line": 23
+   },
+   {
+    "name": "SpecialTransformations.Section6.functionallyClosed_iff_dclClosed",
+    "provider": "hilbert_mathlib",
+    "file": "HilbertMathlib/Foundation/ModelTheory/FunctionalClosure.lean",
+    "line": 105
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "lemma-3-3",
+  "label": "hen:basic",
+  "section": 3,
+  "number": "Lemma 3.3",
+  "kind": "lemma",
+  "title": "Bijections and polydiscs on rational points",
+  "statement": "Let $\\bb M$ be henselian.\n\\begin{enumerate}\n\\item An $\\bb M$-definable bijection $X\\fun Y$ restricts to a bijection $X(\\bb M)\\fun Y(\\bb M)$.\n\\item For $\\bm U=(U,f,\\omega)\\in\\mgRV[k]_{\\bb M}$, $(\\bb L\\bm U)(\\bb M)=\\bigcup_{u\\in U(\\bb M)} f(u)^\\sharp(\\bb M)\\times\\{u\\}$, with each $f(u)^\\sharp(\\bb M)$ a product of $k$ infinite subsets of $\\VF(\\bb M)$.\n\\item If $X\\sub\\VF^k$ is $\\bb M$-definable with $\\dim_{\\VF}(X)<k$ and $t\\in\\RV(\\bb M)^k$ has no infinite coordinate, then $t^\\sharp(\\bb M)\\not\\sub X$.\n\\end{enumerate}",
+  "proof": "Apply functional closure to both directions of the bijection and to $f$. A nonzero rational RV fibre is $c(1+\\MM(\\bb M))$ for a rational $c$, and is infinite by nontriviality. By Lemma~\\ref{dim:zar}, a small set lies in a nonzero polynomial's zero set. Such a polynomial cannot vanish on the product of infinite fibres.",
+  "uses": [
+   "definition-3-1",
+   "notation-2-5",
+   "input-vf-dimension"
+  ],
+  "proof_uses": [
+   "fact-3-2",
+   "lemma-2-3"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.lemma_3_3",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "definition-3-4",
+  "label": null,
+  "section": 3,
+  "number": "Definition 3.4",
+  "kind": "definition",
+  "title": "Rational-trace congruences",
+  "statement": "Over a henselian $\\bb M$, let $I_{\\bb M}$ on $\\gsk\\mgVF[k]$ be the semigroup congruence generated by pairs with equal rational traces and equal forms on that trace. Let $I^{\\RV}_{\\bb M}$ on $\\gsk\\mgRV[k]$ be generated by pairs with equal rational RV traces and equal combined weights there.",
+  "proof": null,
+  "uses": [
+   "definition-2-4",
+   "definition-3-1",
+   "fact-3-2"
+  ],
+  "proof_uses": [],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.definition_3_4",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "proposition-3-5",
+  "label": "rat:pts",
+  "section": 3,
+  "number": "Proposition 3.5",
+  "kind": "proposition",
+  "title": "The integral on rational-trace quotients",
+  "statement": "Over any henselian $\\bb M$, $\\int_+^\\mu$ descends to a surjective homomorphism $\\int_{\\bb M}:\\gsk\\mgVF[k]/I_{\\bb M}\\fun\\gsk\\mgRV[k]/(I^{\\RV}_{\\bb M}+\\mgisp)$, where the sum is the generated congruence.",
+  "proof": "Split off the common locus where both objects and their forms agree. Each remainder has empty rational trace. Choose a lift representing the integral of a remainder by Theorem~\\ref{main:prop:HK}. A rational RV label would give a rational point of the lifted polydisc outside the exceptional set by Lemma~\\ref{hen:basic}; its inverse would be a rational point of the remainder. Hence the RV remainder has empty trace. Descend and inherit surjectivity.",
+  "uses": [
+   "definition-3-4",
+   "theorem-2-6"
+  ],
+  "proof_uses": [
+   "lemma-3-3"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.proposition_3_5",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "setup-local",
+  "label": null,
+  "section": 4,
+  "number": "Local field setup",
+  "kind": "definition",
+  "title": "Pointed local fields and normalized Haar measure",
+  "statement": "A nonarchimedean local field $L$ is a finite extension of $\\Q_p$ or $\\F_p(\\!(t)\\!)$. Write $\\OO_L,\\MM_L,q_L,p_L$ for its valuation ring, maximal ideal, residue cardinality and residue characteristic. Its normalized valuation is $\\vv_L:L^\\times\\fun\\Z$. Use $L$ as the VF sort, $L^\\times/(1+\\MM_L)$ as the countable nonzero RV sort, adjoin $\\infty$, and identify its value group with $\\Z$. Put $q_L^{-\\infty}=0$. Normalize Haar measure by $\\mu_L(\\MM_L)=1$, use products on $L^k$ and mass one on $L^0$, and have $\\mu_L(aE)=q_L^{-\\vv_L(a)}\\mu_L(E)$ for measurable $E$ and $a\\ne0$. In particular,\n\\begin{equation}\\label{vol:rv:disc}\n\\mu_L(t^\\sharp(L))=q_L^{-\\sum_i\\vrv(t_i)}\\quad(t\\in\\RV(L)^k).\n\\end{equation}\nFix $\\varpi\\in\\MM\\mi\\{0\\}$ and $\\bb S_\\varpi=\\dcl(\\varpi)$, whose field sort is the $\\varpi$-adic henselization of $\\Q(\\varpi)$, so $\\bb S_\\varpi$ is a henselian base. In $\\lan{}{RV}{}(\\varpi)$, $\\hen$ is the theory of henselian valued fields with the named nonzero element in the maximal ideal. The theory $\\hen_0$ adds the sentences $\\chi_p$ excluding each positive residue characteristic $p$. The class $\\gL$ consists of all pairs $(L,\\varpi_L)$ with $\\varpi_L\\in\\MM_L\\mi\\{0\\}$. Each satisfies $\\hen$ and all $\\chi_p$ for $p\\ne p_L$.",
+  "proof": "Normalize additive Haar measure on the compact open maximal ideal. Count residue cosets to get $\\mu_L(\\OO_L)=q_L$ and compute scaling by a uniformizer and by units. A nonzero RV fibre is a multiplicative translate of $1+\\MM_L$; take products, including the empty product. For $\\bb S_\\varpi$: the valuation of $\\Q(\\varpi)$ is the $\\varpi$-adic one, since nonzero integers are units. The substructure generated by the henselization $F^h$ is henselian, hence definably closed by Fact~3.2, so $\\VF(\\bb S_\\varpi)\\sub F^h$. Conversely, an element $a'$ with the type of $a\\in F^h$ over $\\varpi$ gives a valuation-preserving isomorphism $F(a)\\fun F(a')$; by conjugacy of extensions it extends to an element of the decomposition group, so $a'=a$ and $a\\in\\dcl(\\varpi)$. Immediacy gives $\\Gamma(\\bb S_\\varpi)=\\Z\\vv(\\varpi)$ and residue field $\\Q$.",
+  "uses": [
+   "notation-2-1",
+   "definition-3-1",
+   "fact-3-2",
+   "input-henselization"
+  ],
+  "proof_uses": [
+   "input-haar-translation",
+   "input-tonelli",
+   "input-henselization",
+   "fact-3-2"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.setup_local",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "lemma-4-1",
+  "label": "hen0:models",
+  "section": 4,
+  "number": "Lemma 4.1",
+  "kind": "lemma",
+  "title": "Pointed completeness and henselian embedding",
+  "statement": "The pointed theory $\\ACVF\\cup\\{\\varpi\\in\\MM\\mi\\{0\\}\\}$ is complete. Every $\\hen_0$ model is isomorphic in $\\lan{}{RV}{}(\\varpi)$ to a henselian substructure of a model of that theory.",
+  "proof": "The least nonzero coefficient of an integer polynomial $P$ gives $\\rv(P(\\varpi))=\\rv(a_j)\\rv(\\varpi)^j$ since nonzero integers are units. The pointed copies of $\\Q(\\varpi)$ fix the same quantifier-free theory. Apply ACVF QE for completeness. Extend the valuation to an algebraic closure and name the image of $\\varpi$.",
+  "uses": [
+   "setup-local"
+  ],
+  "proof_uses": [
+   "input-acvf-qe",
+   "input-henselian-envelope"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.lemma_4_1",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "setup-replace-U",
+  "label": null,
+  "section": 4,
+  "number": "Ambient replacement",
+  "kind": "convention",
+  "title": "Transport into a common saturated ambient",
+  "statement": "When a model $\\bb M\\models\\hen_0$ is given, assume $\\bb S_\\varpi\\sub\\bb M\\sub\\bb U$, replacing $\\bb U$ by a sufficiently saturated model as necessary.",
+  "proof": "Embed the given pointed model, enlarge the ambient to the required saturation and homogeneity, and identify the pointed definable closures by completeness and unique definability.",
+  "uses": [
+   "lemma-4-1",
+   "setup-local"
+  ],
+  "proof_uses": [
+   "fact-3-2"
+  ],
+  "lean_status": "planned",
+  "scope_note": "Choose the ambient cardinal after the size of the given model is known.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.setup_replace_U",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "convention-4-2",
+  "label": "conv:formulas",
+  "section": 4,
+  "number": "Convention 4.2",
+  "kind": "convention",
+  "title": "Quantifier-free codes and local interpretation",
+  "statement": "Over $\\bb S_\\varpi$ use quantifier-free $\\lan{}{RV}{}(\\varpi)$ set and graph formulas and presentations for forms. Interpret a chosen formula in $K\\models\\hen_0$ or $K=L\\in\\gL$, giving $X(K)$. This is the trace in a $\\hen_0$ model and is independent of the code for all sufficiently large $p_L$ in local fields. For a presentation $(n,\\tau)$ use $\\omega(x)=\\vrv(t)/n$ for the unique assigned nonzero RV value $t$, and $\\infty$ if there is no such unique value. Use the formulas constructed from the input formulas for products, disjoint unions and lifts, including $\\rv(x)=f(u)$ and form $\\omega(u)$ for the lift. Local numerical quantities have total interpretations, while validity of the interpreted objects and the comparison for alternate codes hold for sufficiently large $p_L$.",
+  "proof": null,
+  "uses": [
+   "setup-replace-U",
+   "lemma-2-2",
+   "notation-2-5"
+  ],
+  "proof_uses": [
+   "lemma-4-4"
+  ],
+  "lean_status": "planned",
+  "scope_note": "Use WithTop ℚ for forms. Specify a default for failure of a structural RV graph and distinguish unconditional constructed-code identities from certificate-guarded ones.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.convention_4_2",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "definition-4-3",
+  "label": null,
+  "section": 4,
+  "number": "Definition 4.3",
+  "kind": "definition",
+  "title": "Definable families of measured objects",
+  "statement": "A definable family in $\\mgRV[k]$ over $B$ is $(U,f,\\omega)$ with $U\\sub B\\times\\RVV^m$ and each $(U_b,f_b,\\omega_b)$ a degree-$k$ object, with $f_b$ finite-to-one into $\\RV^k$. Each fibre is an object over any base containing $b$, including $\\bb M\\models\\hen_0$ for $b\\in B(\\bb M)$. Define families of $\\mgVF[k]$ objects and sets similarly. The base obtained by adjoining $b$ is available for $\\VF$-tuples, and mixed tuples can use an enclosing base.",
+  "proof": null,
+  "uses": [
+   "definition-2-4",
+   "convention-4-2"
+  ],
+  "proof_uses": [],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.definition_4_3",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "lemma-4-4",
+  "label": "compact",
+  "section": 4,
+  "number": "Lemma 4.4",
+  "kind": "lemma",
+  "title": "Finite certificate cover at large primes",
+  "statement": "Let $\\beta(y)$ be a pointed formula and $\\mdl W$ a set of pointed formulas in $y$. Suppose every $b\\in\\beta(\\bb M)$ in every $\\aleph_1$-saturated $\\bb M\\models\\hen_0$ satisfies a member of $\\mdl W$. Then a finite $\\mdl W_0\\sub\\mdl W$ covers every $b\\in\\beta(L)$ for all $L\\in\\gL$ with $p_L>N$, for some $N$.",
+  "proof": "If no such cutoff and finite family exist, name a tuple $c$ and adjoin $\\beta(c)$ and all negated members of $\\mdl W$ at $c$ to $\\hen_0$. Every finite fragment has a local-field model. Compactness and a countably saturated elementary extension contradict the cover assumption.",
+  "uses": [
+   "setup-local"
+  ],
+  "proof_uses": [
+   "input-compactness",
+   "input-saturated-extension"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.lemma_4_4",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "definition-4-5",
+  "label": "defn:cert",
+  "section": 4,
+  "number": "Definition 4.5",
+  "kind": "definition",
+  "title": "Certificates",
+  "statement": "For a property $\\mdl P(L,b)$ of a fixed tuple sort, a certificate is a formula $\\Theta(y)$ in $\\lan{}{RV}{}(\\varpi)$ such that $L\\models\\Theta(b)$ implies $\\mdl P(L,b)$ for every $L\\in\\gL$ and every $b$. It certifies at $(\\bb M,b)$ with $\\bb M\\models\\hen_0$ if it holds there. A property is certified there if some such formula holds.",
+  "proof": null,
+  "uses": [
+   "setup-local"
+  ],
+  "proof_uses": [],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.definition_4_5",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "lemma-4-6",
+  "label": "cert:ops",
+  "section": 4,
+  "number": "Lemma 4.6",
+  "kind": "lemma",
+  "title": "Certificate calculus",
+  "statement": "\\begin{enumerate}\n\\item Certification at every $b\\in\\beta(\\bb M)$ in every $\\aleph_1$-saturated $\\hen_0$ model implies $\\mdl P(L,b)$ for all $b\\in\\beta(L)$ at large $p_L$.\n\\item Two properties certified at $(\\bb M,b)$ have a certified conjunction.\n\\item If $\\mdl P(L,b,m)$ implies $\\mdl Q(L,b)$ for every $m$, certification of $\\mdl P$ at $(\\bb M,(b,m))$ gives certification of $\\mdl Q$ at $(\\bb M,b)$.\n\\item In an $\\aleph_1$-saturated $\\bb M\\models\\hen_0$, if $\\mdl P(L,b,a)$ is certified at $(\\bb M,(b,a))$ for every $a\\in\\delta(b,\\bb M)$, the property $\\forall a\\in\\delta(b,L)\\;\\mdl P(L,b,a)$ is certified at $(\\bb M,b)$.\n\\end{enumerate}",
+  "proof": "Use the finite-cover lemma, conjunction and existential quantification, respectively. For the last part countability of the language and saturation yield a finite subcover of $\\delta(b,\\bb M)$ by certificates. Universally quantify the implication from $\\delta$ to their disjunction.",
+  "uses": [
+   "definition-4-5"
+  ],
+  "proof_uses": [
+   "lemma-4-4"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.lemma_4_6",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "lemma-4-7",
+  "label": "base:spec",
+  "section": 4,
+  "number": "Lemma 4.7",
+  "kind": "lemma",
+  "title": "Specializing the pointed base and coded functions",
+  "statement": "Let $\\gF$ be the filter generated by $\\{L:p_L>N\\}$.\n\\begin{enumerate}\n\\item Each $a\\in\\VF(\\bb S_\\varpi)$ has a quantifier-free singleton formula $\\phi_a$ with $\\hen_0\\models\\exists!y\\,\\phi_a(y)$. Its local value $a_L$ is uniquely determined for $p_L$ large, and its class in $(\\prod_{L\\in\\gL} L)/\\gF$ is independent of the formula.\n\\item $a\\efun(a_L)_L$ is an injective ring homomorphism to that quotient. If $\\vv(a)=m\\vv(\\varpi)$ then $\\vv_L(a_L)=m\\vv_L(\\varpi_L)$ eventually. If $m=0$ and $a$ has residue $r\\in\\Q$, the residue of $a_L$ is eventually the image of $r$.\n\\item A quantifier-free definable family of maps $g_b:X_b\\fun Y_b$ between sets in the VF and RV sorts gives maps $X_b(L)\\fun Y_b(L)$ for $p_L$ sufficiently large, uniformly for $b\\in B(L)$.\n\\end{enumerate}",
+  "proof": "Choose singleton codes by QE. In each pointed algebraic closure uniqueness follows by completeness and the point lies in the henselian substructure by closure. Express agreement of codes, field operations, nonvanishing, valuations and residues by sentences valid in $\\hen_0$. Quantify over the family base for the function-graph sentence. For each sentence retain finitely many characteristic exclusions.",
+  "uses": [
+   "setup-local",
+   "convention-4-2",
+   "input-henselization"
+  ],
+  "proof_uses": [
+   "lemma-4-1",
+   "setup-replace-U",
+   "fact-3-2",
+   "input-acvf-qe",
+   "input-compactness"
+  ],
+  "lean_status": "planned",
+  "scope_note": "Use the dependent Filter.Product for the varying fields. Extend singleton evaluations arbitrarily where uniqueness fails and prove independence in the filter product.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.lemma_4_7",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "lemma-4-8",
+  "label": "qf:guard",
+  "section": 4,
+  "number": "Lemma 4.8",
+  "kind": "lemma",
+  "title": "Quantifier-free guards for certificates",
+  "statement": "Let $B$ be definable over $\\bb S_\\varpi$.\n\\begin{enumerate}\n\\item If $b\\in B$ and $\\Theta$ holds in every $\\hen_0$ model at tuples with the quantifier-free type of $b$, some quantifier-free $\\phi$ holds at $b$ and $\\hen_0\\models\\forall y(\\phi(y)\\limplies\\Theta(y))$.\n\\item If quantifier-free $\\phi_j$ cover $B$ and each $\\phi_j\\limplies\\Theta_j$ is valid in $\\hen_0$, then finitely many of the $\\phi_j$ cover $B(L)$ for every $L$ with $p_L>N$, for some $N$, and the corresponding implications hold in each such $L$.\n\\end{enumerate}",
+  "proof": "Apply compactness to the quantifier-free type together with the negation of $\\Theta$. For the second part use saturation for a finite cover in $\\bb U$. Its universal quantifier-free implication descends by pointed completeness and the substructure embedding. Compactness gives a cutoff for the cover and the finite list of implications.",
+  "uses": [
+   "convention-4-2"
+  ],
+  "proof_uses": [
+   "lemma-4-1",
+   "input-compactness"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.lemma_4_8",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "lemma-4-9",
+  "label": "borel",
+  "section": 4,
+  "number": "Lemma 4.9",
+  "kind": "lemma",
+  "title": "Borel quantifier-free VF fibres",
+  "statement": "If $\\phi(x,t)$ is a quantifier-free pointed formula over $L\\in\\gL$, with $x$ in $\\VF^n$ and $t$ in the RV sort, then for fixed $t$ the set $\\{x\\in L^n:L\\models\\phi(x,t)\\}$ is Borel.",
+  "proof": "Each $\\rv(P(x))$ for a VF polynomial is locally constant off the polynomial's closed zero set and constant there. It is Borel into countable discrete RV. Reduce atomic formulas to relations on such RV terms and take finite Boolean combinations.",
+  "uses": [
+   "setup-local",
+   "convention-4-2"
+  ],
+  "proof_uses": [],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.lemma_4_9",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "definition-4-10",
+  "label": "defn:ev",
+  "section": 4,
+  "number": "Definition 4.10",
+  "kind": "definition",
+  "title": "Local RV evaluation and VF volume",
+  "statement": "For coded $\\bm U=(U,f,\\omega)\\in\\mgRV[k]$ and $\\bm A=(A,\\omega)\\in\\mgVF[k]$ with $m$ RV coordinates, possibly with parameters in $L$, define in $[0,\\infty]$\n\\[\n\\ev_L(\\bm U)=\\sum_{u\\in U(L)}q_L^{-\\omega_f(u)},\\qquad\n\\vol_L(\\bm A)=\\sum_{t\\in\\RVV(L)^m}\\int_{A_t(L)}q_L^{-\\omega(x,t)}\\,d\\mu_L(x).\n\\]\nThese are additive on disjoint unions and multiplicative on products, with $0\\cdot\\infty=0$. In every $L$, $\\ev_L(\\bone)=\\ev_L(\\bR)=1$. When $f$ maps $U(L)$ into $\\RV(L)^k$, $\\vol_L(\\mgL\\bm U)=\\ev_L(\\bm U)$.",
+  "proof": "Use Borel fibres and countable RV graphs for measurability. Tonelli gives the product law. There are $q_L-1$ RV elements of each integer value, so the positive cone sums to $(q_L-1)\\sum_{j\\ge1}q_L^{-j}=1$. For the constructed lift sum the polydisc volumes in \\eqref{vol:rv:disc}.",
+  "uses": [
+   "definition-2-4",
+   "notation-2-5",
+   "convention-4-2",
+   "setup-local"
+  ],
+  "proof_uses": [
+   "lemma-4-9",
+   "input-tonelli"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.definition_4_10",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "theorem-4-11",
+  "label": "ev:isp",
+  "section": 4,
+  "number": "Theorem 4.11",
+  "kind": "theorem",
+  "title": "Specializing the positive RV congruence",
+  "statement": "Let $\\bm U,\\bm V$ be definable families in $\\mgRV[k]$ over $B$. If $[\\bm U_b]$ and $[\\bm V_b]$ are congruent modulo $\\mgisp$ over every $\\bb M\\models\\hen_0$ at all $b\\in B(\\bb M)$, then $\\ev_L(\\bm U_b)=\\ev_L(\\bm V_b)$ for all $L$ with $p_L>N$ and $b\\in B(L)$, for one $N$.",
+  "proof": "At a henselian point, encode the finite congruence chain by the formulas for its intermediate objects and weight-preserving bijections. On the trace these maps are bijections preserving combined weights. For local models of the certificate, replace the two degree-one generators using equal evaluations, additivity and multiplicativity. In degree zero use a single isomorphism. Existentially bind the witnesses and apply the certificate cutoff.",
+  "uses": [
+   "definition-4-3",
+   "notation-2-5",
+   "definition-4-10"
+  ],
+  "proof_uses": [
+   "lemma-3-3",
+   "definition-4-5",
+   "lemma-4-6"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.theorem_4_11",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "lemma-4-12",
+  "label": "special:cert",
+  "section": 4,
+  "number": "Lemma 4.12",
+  "kind": "lemma",
+  "title": "Certifying the volume of a resolution",
+  "statement": "Let $\\bb M\\models\\hen_0$, let $T$ be a resolution of $\\bm A\\in\\mgVF[k]_{\\bb M}$, and let $m$ define the data including the contraction $\\bm U_T$. Then $\\vol_L(\\bm A)=\\ev_L(\\bm U_T)$ for the codes at local parameters $m'$ is certified at $(\\bb M,m)$.",
+  "proof": "Certify the graph of the RV presentation, all intermediate regularizations and centripetal steps, and the final polydisc decomposition with carried form. Functional closure and trace bijections verify these clauses at $\\bb M$. Regularization only relabels countably many fibres. A centripetal step translates one coordinate in each Borel fibre, preserving its measure by Tonelli. In the final sum discard the measure-zero degenerate polydiscs and apply \\eqref{vol:rv:disc} to the others.",
+  "uses": [
+   "notation-2-9",
+   "definition-4-5",
+   "definition-4-10"
+  ],
+  "proof_uses": [
+   "fact-3-2",
+   "lemma-3-3",
+   "convention-4-2",
+   "lemma-4-9",
+   "input-tonelli",
+   "input-haar-translation",
+   "setup-local"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.lemma_4_12",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "theorem-4-13",
+  "label": "vol:ev",
+  "section": 4,
+  "number": "Theorem 4.13",
+  "kind": "theorem",
+  "title": "Specializing the positive HK integral",
+  "statement": "Let $\\bm A$ and $\\bm U$ be definable families over $B$ in $\\mgVF[k]$ and $\\mgRV[k]$. Suppose $\\int_+^\\mu[\\bm A_b]=[\\bm U_b]/\\mgisp$ over $\\bb M$ for all $\\bb M\\models\\hen_0$ and $b\\in B(\\bb M)$. Then $\\vol_L(\\bm A_b)=\\ev_L(\\bm U_b)$ for every $b\\in B(L)$ and every $L$ with $p_L>N$, for one $N$.",
+  "proof": "Resolve each henselian fibre and use Lemma~\\ref{special:cert} to match its volume with the contraction's evaluation. The proof of Theorem~\\ref{ev:isp} certifies equality of the contraction's and the given RV object's evaluations. Conjoin, quantify auxiliary parameters and apply the certificate cutoff.",
+  "uses": [
+   "definition-4-3",
+   "theorem-2-6",
+   "definition-4-10"
+  ],
+  "proof_uses": [
+   "fact-2-10",
+   "lemma-4-12",
+   "theorem-4-11",
+   "lemma-4-6"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.theorem_4_13",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "remark-4-14",
+  "label": null,
+  "section": 4,
+  "number": "Remark 4.14",
+  "kind": "remark",
+  "title": "Relations proved over smaller bases",
+  "statement": "The hypotheses of Theorems~\\ref{ev:isp} and~\\ref{vol:ev} hold if the respective relations hold over $\\bb S_\\varpi\\la b\\ra$ for each $b\\in B$ when this is a base, or over any base contained in $\\bb M$. An isomorphism over a smaller base remains one over the larger base. The henselian formulation also admits mixed tuples, for which the point extension need not be a base.",
+  "proof": null,
+  "uses": [
+   "theorem-4-11",
+   "theorem-4-13",
+   "notation-2-1"
+  ],
+  "proof_uses": [],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.remark_4_14",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "corollary-4-15",
+  "label": "change:var",
+  "section": 4,
+  "number": "Corollary 4.15",
+  "kind": "corollary",
+  "title": "Change of variables",
+  "statement": "Let $\\bm A,\\bm B$ be definable families in $\\mgVF[k]$ over $B$. If $\\bm A_b\\cong\\bm B_b$ over $\\bb M$ for every $\\bb M\\models\\hen_0$ and $b\\in B(\\bb M)$, then $\\vol_L(\\bm A_b)=\\vol_L(\\bm B_b)$ for all $L$ with $p_L>N$ and all $b\\in B(L)$, for one $N$. For a family of essential bijections $F_b$ with Jacobian balance, the two integrals of $q_L^{-\\omega}$ and $q_L^{-\\sigma}$ agree. Off the trace of a definable lower-dimensional set the domain weight is $q_L^{-\\sigma(F_b(x))}\\abs{\\jcb_{\\VF}F_b(x)}_L$, with $\\abs c_L=q_L^{-\\vv_L(c)}$ and the ambient Jacobian read by its defining graph.",
+  "proof": "Resolve one object at each henselian point. Both integrals equal the class of the same contraction, yielding two certified equalities with a common RV evaluation. Specialize the graph of the weight-balance equality on the good locus.",
+  "uses": [
+   "definition-4-3",
+   "definition-4-10",
+   "definition-2-4"
+  ],
+  "proof_uses": [
+   "theorem-2-6",
+   "fact-2-10",
+   "theorem-4-13",
+   "lemma-4-6"
+  ],
+  "lean_status": "planned",
+  "scope_note": "For the integrand identity, interpret the ambient determinant-value graph in the local model. Comparison with an analytic derivative would require an additional theorem.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.corollary_4_15",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "corollary-4-16",
+  "label": "null",
+  "section": 4,
+  "number": "Corollary 4.16",
+  "kind": "corollary",
+  "title": "Lower-dimensional fibres have measure zero",
+  "statement": "If $X\\sub B\\times\\VF^k$ is a definable family and $\\dim_{\\VF}(X_b)<k$ for every $b\\in B$, then $\\mu_L(X_b(L))=0$ for all $L$ with $p_L>N$ and $b\\in B(L)$, for one $N$.",
+  "proof": "The zero-form object on $X_b$ is essentially isomorphic to the empty object. Apply change of variables.",
+  "uses": [
+   "definition-4-3",
+   "definition-4-10",
+   "input-vf-dimension"
+  ],
+  "proof_uses": [
+   "definition-2-4",
+   "corollary-4-15"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.corollary_4_16",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "corollary-4-17",
+  "label": "germ:hom",
+  "section": 4,
+  "number": "Corollary 4.17",
+  "kind": "corollary",
+  "title": "Semiring specialization to germs",
+  "statement": "Over $\\bb S_\\varpi$, for $\\gF$ generated by the sets $\\{L:p_L>N\\}$, the local maps induce semiring homomorphisms\n\\[\n\\ev:\\gsk\\mgRV[*]/\\mgisp\\fun[0,\\infty]^{\\gL}/\\gF,\\qquad\n\\vol:\\gsk\\mgVF[*]\\fun[0,\\infty]^{\\gL}/\\gF,\n\\]\nwith $\\vol=\\ev\\circ\\int_+^\\mu$. The target is functions modulo agreement for large $p_L$, with $0\\cdot\\infty=0$.",
+  "proof": "Use compactness for independence of formulas and the two specialization theorems at a one-point base. The local sum and product identities pass to germs.",
+  "uses": [
+   "notation-2-5",
+   "theorem-2-6",
+   "definition-4-10"
+  ],
+  "proof_uses": [
+   "lemma-4-4",
+   "convention-4-2",
+   "theorem-4-11",
+   "theorem-4-13"
+  ],
+  "lean_status": "planned",
+  "scope_note": "Use Filter.Germ largeP ℝ≥0∞ for the fixed target.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.corollary_4_17",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "proposition-4-18",
+  "label": "density",
+  "section": 4,
+  "number": "Proposition 4.18",
+  "kind": "proposition",
+  "title": "Local points at large residue characteristic",
+  "statement": "If a quantifier-free pointed formula $\\phi(y)$ in VF variables holds at $b\\in\\bb U$, it holds at a local point $b'$ for arbitrarily large $p_L$. Put $F=\\VF(\\bb S_\\varpi\\la b\\ra)$. If $\\vv(\\varpi)\\notin 2\\Gamma_F$ and $b_1$ is a unit with nonsquare residue in $k_F$, one can in addition require $\\vv_L(\\varpi_L)$ odd and $b'_1$ a unit with nonsquare residue.",
+  "proof": null,
+  "uses": [
+   "setup-local",
+   "convention-4-2"
+  ],
+  "proof_uses": [],
+  "lean_status": "later",
+  "scope_note": "Outside stage 1. Included to retain the paper's number.",
+  "declarations": [],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "input-henselization",
+  "label": null,
+  "section": 4,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Henselization of the pointed base",
+  "statement": "For a valued subfield $F$ of an algebraically closed valued field, the fixed field $F^h$ of the decomposition group of the valuation on the algebraic closure $F^a$ of $F$ is a henselian, immediate extension of $F$; and the extensions of a valuation of a field to a normal algebraic extension are conjugate.",
+  "proof": null,
+  "uses": [],
+  "proof_uses": [],
+  "lean_status": "cited",
+  "scope_note": "special_transformations carries the same premise as its assumption 'Immediate henselization' (Engler–Prestel, Theorems 4.1.3, 5.2.2 and 5.2.5); reuse that hypothesis package where possible, and check whether its Section9 henselization constructions discharge it.",
+  "declarations": [],
+  "lean_target": null,
+  "cited": {
+   "reference": "Antonio J. Engler and Alexander Prestel, Valued Fields, Springer Monographs in Mathematics, Springer, Berlin, 2005, Theorems 5.2.2 and 5.2.5 (the henselization and its immediacy) and §3.2 (conjugacy of extensions of valuations).",
+   "form": "Explicit hypotheses of the construction of the pointed base (setup-local). The identification of the field sort of dcl of the point with the henselization of the rational function field is then proved from them and Fact 3.2, as in the paper, and used in Lemma 4.7 and Proposition 9.2."
+  }
+ },
+ {
+  "id": "input-henselian-envelope",
+  "label": null,
+  "section": 4,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Algebraically closed envelope of a henselian field",
+  "statement": "The canonical equicharacteristic-zero henselian structure embeds in an $\\ACVF$ model via a valued algebraic closure, with henselian image.",
+  "proof": null,
+  "uses": [],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": "Use the canonical native hypotheses on the reduct and transport the distinguished constant along the embedding in Lemma 4.1.",
+  "declarations": [
+   {
+    "name": "SpecialTransformations.Section6.UniformNormalizedElimination.nativeEnvelope",
+    "provider": "special_transformations",
+    "file": "Section6/NativeEnvelopeConstruction.lean",
+    "line": 24
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "input-saturated-extension",
+  "label": null,
+  "section": 4,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Saturated elementary extension",
+  "statement": "Every nonempty structure in a countable language has an $\\aleph_1$-saturated elementary extension.",
+  "proof": null,
+  "uses": [],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": null,
+  "declarations": [
+   {
+    "name": "CountableSaturatedExtension.exists_saturated_elementary_extension",
+    "provider": "hilbert_mathlib",
+    "file": "HilbertMathlib/Foundation/ModelTheory/CountableSaturatedExtension.lean",
+    "line": 256
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "input-tonelli",
+  "label": null,
+  "section": 4,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Tonelli and Fubini for product measures",
+  "statement": "For a measurable nonnegative integrand, integration against a product of sigma-finite measures equals the iterated lower integral. For an integrable signed or complex integrand, the same identity holds for the integral.",
+  "proof": null,
+  "uses": [],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": null,
+  "declarations": [
+   {
+    "name": "MeasureTheory.lintegral_prod",
+    "provider": "mathlib",
+    "file": "Mathlib/MeasureTheory/Measure/Prod.lean",
+    "line": 1033
+   },
+   {
+    "name": "MeasureTheory.integral_prod",
+    "provider": "mathlib",
+    "file": "Mathlib/MeasureTheory/Integral/Prod.lean",
+    "line": 443
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "input-haar-translation",
+  "label": null,
+  "section": 4,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Translation invariance of additive Haar measure",
+  "statement": "For additive Haar measure $\\mu$, translation by an element preserves the measure of any Borel set.",
+  "proof": null,
+  "uses": [],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": "The additive declaration is generated from measure_preimage_mul by to_additive.",
+  "declarations": [
+   {
+    "name": "MeasureTheory.measure_preimage_add",
+    "provider": "mathlib",
+    "file": "Mathlib/MeasureTheory/Group/Measure.lean",
+    "line": 234
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "definition-5-1",
+  "label": "defn:bdd",
+  "section": 5,
+  "number": "Definition 5.1",
+  "kind": "definition",
+  "title": "Bounded measured VF objects",
+  "statement": "An object $(A,\\omega)\\in\\mgVF[k]_{\\bb S}$ is bounded if some $\\gamma\\in\\Gamma(\\bb S)$ satisfies $\\vv(a_i)\\ge\\gamma$ for all VF coordinates and $\\omega(a,t)\\ge\\gamma$ for all $(a,t)\\in A$. Write $\\mgVF^{\\bdd}[k]$ for the full subcategory. Its Grothendieck semigroup groupifies to $\\ggk^{\\bdd}\\mgVF[k]$, and the direct sum is a graded commutative ring.",
+  "proof": null,
+  "uses": [
+   "definition-2-4"
+  ],
+  "proof_uses": [],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.definition_5_1",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "remark-5-2",
+  "label": "rem:unbdd",
+  "section": 5,
+  "number": "Remark 5.2",
+  "kind": "remark",
+  "title": "Collapse after unbounded groupification",
+  "statement": "Put $\\bm M=(\\MM,0)$, $\\bm O=(\\OO,0)$, $\\bm O^\\times=(\\OO\\mi\\MM,0)$ and $\\bm T=(\\MM\\mi\\{0\\},-\\vv)$. The first three are bounded and $\\bm T$ is unbounded. In the positive semigroup of degree two,\n\\[\n[\\bm T][\\bm M]=[\\bm O][\\bm M]+[\\bm T][\\bm M].\n\\]\nThus $[\\bm O\\times\\bm M]$ vanishes after unbounded groupification although $\\vol_L(\\bm O\\times\\bm M)=q_L$ for every $L$. The numerical positive equality is $\\infty=q_L+\\infty$, since $\\vol_L(\\bm T)=\\infty$. On the RV side the unbounded retractions land in a quotient killing the affine line.",
+  "proof": "Omit $d=0$ and split $\\bm T\\times\\bm M$ into $0<\\vv(a)<\\vv(d)$ and $0<\\vv(d)\\le\\vv(a)$. The map $(a,b)\\efun(a,ab)$ identifies the first with $\\bm M^2$ up to lower-dimensional sets, using Jacobian $a$. The map $(a,d)\\efun(a/d,d)$ on the second has Jacobian $1/d$ and gives $(\\bm O^\\times\\uplus\\bm T)\\times\\bm M$ up to such sets. Add and use $[\\bm O]=[\\bm O^\\times]+[\\bm M]$. For $\\bm T$ each positive valuation shell contributes $q_L-1$.",
+  "uses": [
+   "definition-5-1",
+   "definition-4-10"
+  ],
+  "proof_uses": [
+   "input-unbounded-retraction",
+   "corollary-4-17",
+   "setup-local"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.remark_5_2",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "lemma-5-3",
+  "label": "bdd:cert",
+  "section": 5,
+  "number": "Lemma 5.3",
+  "kind": "lemma",
+  "title": "Certifying equality of finite bounded volumes",
+  "statement": "Let $\\bb M\\models\\hen_0$ and let $\\bm A,\\bm B\\in\\mgVF[k]_{\\bb M}$ be bounded with equal classes in $\\ggk^{\\bdd}\\mgVF[k]_{\\bb M}$. If $m$ defines them, the property $\\vol_L(\\bm A)=\\vol_L(\\bm B)<\\infty$ for their codes at $m'$ is certified at $(\\bb M,m)$.",
+  "proof": "Choose a bounded stabilizer $\\bm Z$ so $\\bm A\\uplus\\bm Z\\cong\\bm B\\uplus\\bm Z$. Certify equality of the sums by change of variables. Certify also a common lower bound $\\vv(c)$ on coordinates and forms from a nonzero base element $c$ and a common finite upper bound on RV multiplicities by compactness. The resulting upper bound is a finite constant times the mass of the bounding box. Cancel the finite stabilizer and existentially bind the extra parameters.",
+  "uses": [
+   "definition-5-1",
+   "definition-4-5",
+   "definition-4-10"
+  ],
+  "proof_uses": [
+   "lemma-4-6",
+   "corollary-4-15",
+   "input-compactness",
+   "convention-4-2",
+   "setup-local"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.lemma_5_3",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "corollary-5-4",
+  "label": "bdd:ring",
+  "section": 5,
+  "number": "Corollary 5.4",
+  "kind": "corollary",
+  "title": "Real-valued specialization on bounded classes",
+  "statement": "Over $\\bb S_\\varpi$, $\\vol_L$ induces a ring homomorphism $\\vol:\\ggk^{\\bdd}\\mgVF[*]\\fun\\R^{\\gL}/\\gF$ sending $[(\\MM,0)]$ to $1$. It extends at this class to the localization and to its degree-zero component, which is nonzero.",
+  "proof": "Certified finite equality gives well-defined real germs. The local sum and product laws give the ring homomorphism and the Haar normalization gives the image of the class. Apply localization.",
+  "uses": [
+   "definition-5-1",
+   "definition-4-10",
+   "corollary-4-17"
+  ],
+  "proof_uses": [
+   "lemma-5-3",
+   "lemma-4-6",
+   "setup-local"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.corollary_5_4",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "remark-5-5",
+  "label": "rem:rv:forms",
+  "section": 5,
+  "number": "Remark 5.5",
+  "kind": "remark",
+  "title": "Forgetting RV volume forms",
+  "statement": "Composing an RV-valued form with $\\vrv$ gives a $\\Gamma$-form, and preservation with the RV Jacobian implies preservation with the $\\Gamma$-Jacobian. Boundedness of the valuations of all coordinates and of the original form implies the bound in Definition~\\ref{defn:bdd}. This gives a forgetful homomorphism from the Grothendieck ring of bounded RV-form VF objects to $\\ggk^{\\bdd}\\mgVF[*]$. The bound in Definition~\\ref{defn:bdd} imposes no bound on RV coordinates; a converse would involve a change of presentation and is unused.",
+  "proof": "Apply $\\vrv$ to the multiplicative balance law and use the common lower bound on the VF coordinates and on the valued form. Forgetting commutes with disjoint unions and products.",
+  "uses": [
+   "definition-5-1",
+   "definition-2-4"
+  ],
+  "proof_uses": [],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.remark_5_5",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "theorem-5-6",
+  "label": "FY:main",
+  "section": 5,
+  "number": "Theorem 5.6",
+  "kind": "theorem",
+  "title": "The bounded motivic integral",
+  "statement": "In $\\mgRV^{\\dbd}[k]$ the RV domain is doubly bounded, with valuations bounded above and below. The category $\\mgVF^\\diamond[k]$ uses proper-invariant objects and the everywhere-defined morphisms of Forey--Yin, with the same disjoint unions and products. The measured lift lands in the latter category and induces a surjection $\\gsk\\mgRV^{\\dbd}[k]\\fun\\gsk\\mgVF^\\diamond[k]$. Its graded ring map is surjective with homogeneous kernel ideal $J_{\\mathrm{var}}$. The inverse on the quotient is the bounded integral\n\\[\n\\int^\\diamond:\\ggk\\mgVF^\\diamond[*]\\fun\\ggk\\mgRV^{\\dbd}[*]/J_{\\mathrm{var}}.\n\\]",
+  "proof": null,
+  "uses": [
+   "notation-2-5",
+   "input-diamond-forgetful"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Forey–Yin, Bounded integral and motivic Milnor fiber, Theorem 7.26 and Remark 7.25. Identify the presentations by object generators and relations, their degree pieces, lift and homogeneous kernel with the paper’s measured categories.",
+  "declarations": [
+   {
+    "name": "DiamondIntegral.Section7.Theorem726.exists_chart_lift",
+    "provider": "diamond_integral",
+    "file": "section 7/Theorem726.lean",
+    "line": 83
+   },
+   {
+    "name": "DiamondIntegral.Section7.Theorem726.theorem_7_26",
+    "provider": "diamond_integral",
+    "file": "section 7/Theorem726.lean",
+    "line": 347
+   },
+   {
+    "name": "DiamondIntegral.Section7.Theorem726.theorem_7_26_graded",
+    "provider": "diamond_integral",
+    "file": "section 7/Theorem726.lean",
+    "line": 353
+   },
+   {
+    "name": "DiamondIntegral.Section7.Theorem726.theorem_7_26_graded_mem",
+    "provider": "diamond_integral",
+    "file": "section 7/Theorem726.lean",
+    "line": 357
+   },
+   {
+    "name": "DiamondIntegral.Section7.Theorem726.remark_7_25_kernel",
+    "provider": "diamond_integral",
+    "file": "section 7/Theorem726.lean",
+    "line": 365
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.theorem_5_6",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "corollary-5-7",
+  "label": "diamond:spec",
+  "section": 5,
+  "number": "Corollary 5.7",
+  "kind": "corollary",
+  "title": "Specialization of the bounded motivic integral",
+  "statement": "Over $\\bb S_\\varpi$, the local maps induce ring homomorphisms\n\\[\n\\vol^\\diamond:\\ggk\\mgVF^\\diamond[*]\\fun\\R^{\\gL}/\\gF,\\qquad\n\\ev^{\\dbd}:\\ggk\\mgRV^{\\dbd}[*]/J_{\\mathrm{var}}\\fun\\R^{\\gL}/\\gF,\n\\]\nwith $\\vol^\\diamond=\\ev^{\\dbd}\\circ\\int^\\diamond$.",
+  "proof": "First use the forgetful maps and the positive specialization. A definable interval of bounds on the RV domain yields a bound by a multiple of $\\vv(\\varpi)$, using the description of the pointed value group and of definable endpoints. Transfer the bound to large primes; finitely many values and finitely many RV elements per value give finite evaluations. The positive lift computes the same finite volume and is surjective on positive diamond classes. Groupify into real germs; equality on lifts kills $J_{\\mathrm{var}}$ and gives the desired factorization.",
+  "uses": [
+   "theorem-5-6",
+   "definition-4-10",
+   "corollary-4-17"
+  ],
+  "proof_uses": [
+   "input-diamond-forgetful",
+   "theorem-2-6",
+   "fact-2-14",
+   "input-henselization",
+   "convention-4-2",
+   "lemma-4-4",
+   "setup-local"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.corollary_5_7",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "input-diamond-forgetful",
+  "label": null,
+  "section": 5,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Forgetful maps from bounded measured categories",
+  "statement": "The doubly bounded RV category and the proper-invariant VF category map into the full measured categories, with the same disjoint unions and products and compatible lifts.",
+  "proof": null,
+  "uses": [
+   "notation-2-5"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Compare the measured Section 3 targets and named-base HK classes. Reconcile the provider bound on the structural image with the paper's bound on the domain, including extended RV coordinates.",
+  "declarations": [
+   {
+    "name": "DiamondIntegral.Section6.DiamondCategory.VFObject",
+    "provider": "diamond_integral",
+    "file": "section 6/DiamondCategory.lean",
+    "line": 42
+   },
+   {
+    "name": "DiamondIntegral.Section6.DiamondLift.liftObject",
+    "provider": "diamond_integral",
+    "file": "section 6/DiamondLift.lean",
+    "line": 62
+   },
+   {
+    "name": "DiamondIntegral.Section7.Corollary727.forgetMVF",
+    "provider": "diamond_integral",
+    "file": "section 7/Corollary727.lean",
+    "line": 440
+   },
+   {
+    "name": "DiamondIntegral.Section7.Corollary727.forgetMRV",
+    "provider": "diamond_integral",
+    "file": "section 7/Corollary727.lean",
+    "line": 448
+   },
+   {
+    "name": "DiamondIntegral.Section7.Corollary727.forgetMVF_class_iso",
+    "provider": "diamond_integral",
+    "file": "section 7/Corollary727.lean",
+    "line": 539
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.input_diamond_forgetful",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "input-diamond-boundedness",
+  "label": null,
+  "section": 5,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Diamond objects have a base-valued bound",
+  "statement": "A proper-invariant object has bounded VF coordinates and bounded form values, and hence is bounded in the sense of Definition~\\ref{defn:bdd}. Its class maps to the bounded VF Grothendieck ring.",
+  "proof": null,
+  "uses": [
+   "definition-5-1",
+   "input-diamond-forgetful",
+   "fact-2-14"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Forey–Yin, Bounded integral and motivic Milnor fiber, Corollary 6.23. Extract the ambient bounds and use definable endpoints and nontriviality to choose a common lower bound in the actual base value group.",
+  "declarations": [
+   {
+    "name": "DiamondIntegral.Section6.corollary_6_23_discharged",
+    "provider": "diamond_integral",
+    "file": "section 6/Section6GammaLinearityDischarged.lean",
+    "line": 780
+   },
+   {
+    "name": "DiamondIntegral.Section6.ProperInvariantGeometry",
+    "provider": "diamond_integral",
+    "file": "section 6/InvariantHull.lean",
+    "line": 89
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.input_diamond_boundedness",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "input-unbounded-retraction",
+  "label": null,
+  "section": 5,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Retractions in the unbounded RV ring",
+  "statement": "The retractions from the unbounded measured RV Grothendieck ring to its residue part take values in a quotient in which the class of the affine line vanishes.",
+  "proof": null,
+  "uses": [
+   "definition-2-4"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Forey–Yin, Bounded integral and motivic Milnor fiber, Proposition 4.7. Identify the provider's residue quotient and its affine-line class in the measured RV presentation.",
+  "declarations": [
+   {
+    "name": "DiamondIntegral.Section4.Section3LinkedRetractionStatements.proposition_4_7_discharged",
+    "provider": "diamond_integral",
+    "file": "section 4/Section4GammaLinearityDischarged.lean",
+    "line": 23
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.input_unbounded_retraction",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "defn-F-rings",
+  "label": null,
+  "section": 9,
+  "number": "Fourier coefficient rings",
+  "kind": "definition",
+  "title": "Coefficient rings, functions and representatives",
+  "statement": "Write $\\ggk^\\diamond_{\\bb S}=\\ggk\\mgVF^\\diamond[*]_{\\bb S}$. For $\\gamma\\in\\Gamma(\\bb S)$ write $\\bm o_\\gamma,\\bm c_\\gamma,\\bm a_\\gamma$ for the degree-one zero-form open disc, closed disc and sphere classes, and $[\\gamma]_0$ for a point with form $\\gamma$. Put $u=\\bm c_0\\bm o_0$. Adjoin $X=\\sqrt u$ of degree one with $X^2=u$ and invert $X$. The degree-zero part is $\\KRC_{\\bb S}$, with homogeneous generators $x\\sqrt u^{-k}$ for $\\deg x=k$, and $\\bm q=\\bm c_0\\sqrt u^{-1}$, $\\bm q^{-1}=\\bm o_0\\sqrt u^{-1}$.\n\nFor definable $A\\sub\\VF^n$, a real representative is a finite signed sum of objects $\\bm X_i\\in\\mgVF^\\diamond[n+k_i]$ lying over $A$. Its value at $a$ is $\\sum_i\\epsilon_i[\\bm X_{i,a}]\\sqrt u^{-k_i}\\in\\KRC_{\\bb S\\la a\\ra}$. Equality of values defines $\\fn(A,\\KRC)$. Write $\\fn^b(\\Omega)$ for the $\\MM$-invariant bounded-support real functions and $\\fn^b(\\VF/\\OO)$ for the $\\OO$-invariant ideal. The product is $\\bm q\\int_x\\Phi(x)\\Psi(a-x)$ and $\\KCC=\\fn^b(\\Omega)/\\fn^b(\\VF/\\OO)$. A complex function on $A$ is represented by $\\tilde f\\in\\fn(A\\times\\VF,\\KRC)$ with $\\MM$-invariance in the character coordinate, modulo equality in $\\KCC$ at each point. The proper-invariant classes map to the bounded measured VF ring. The definable radii used in Fourier theory can lie in $\\Q\\otimes\\Gamma(\\bb S)$.",
+  "proof": null,
+  "uses": [
+   "theorem-5-6",
+   "input-diamond-boundedness",
+   "fact-2-14",
+   "input-krc-normalization",
+   "input-real-representatives",
+   "input-kcc-quotient",
+   "input-complex-representatives"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Assemble the normalization and representative comparisons in the paper's notation. For functions on general A, use the nonunital ring interface.",
+  "declarations": [
+   {
+    "name": "FourierSection2.Setting.KRCDiamond",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedSetting.lean",
+    "line": 51
+   },
+   {
+    "name": "FourierSection2.Bounded.oD",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedRing.lean",
+    "line": 442
+   },
+   {
+    "name": "FourierSection2.Bounded.cD",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedRing.lean",
+    "line": 445
+   },
+   {
+    "name": "FourierSection2.Bounded.aD",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedRing.lean",
+    "line": 448
+   },
+   {
+    "name": "FourierSection2.Bounded.uD",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedRing.lean",
+    "line": 466
+   },
+   {
+    "name": "FourierSection2.Bounded.KRCD",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedRing.lean",
+    "line": 471
+   },
+   {
+    "name": "FourierSection2.Bounded.qD",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedRing.lean",
+    "line": 477
+   },
+   {
+    "name": "FourierSection2.Bounded.qInvD",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedRing.lean",
+    "line": 479
+   },
+   {
+    "name": "FourierSection2.Setting.jj",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedFieldGenerated.lean",
+    "line": 183
+   },
+   {
+    "name": "FourierSection2.Bounded.toKRC_parity_exists",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedNotationFacts.lean",
+    "line": 50
+   },
+   {
+    "name": "FourierSection2.Bounded.toKRC_parity_unique",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedNotationFacts.lean",
+    "line": 87
+   },
+   {
+    "name": "FourierSection2.Bounded.Rep",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedFunctions.lean",
+    "line": 225
+   },
+   {
+    "name": "FourierSection2.Bounded.Rep.value",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedFunctions.lean",
+    "line": 232
+   },
+   {
+    "name": "FourierSection2.Bounded.Rep.Equivalent",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedFunctions.lean",
+    "line": 240
+   },
+   {
+    "name": "FourierSection2.Bounded.Fn",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedFunctions.lean",
+    "line": 251
+   },
+   {
+    "name": "FourierSection2.Setting.funOn",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedFunOn.lean",
+    "line": 388
+   },
+   {
+    "name": "FourierSection2.Setting.Fun.value_mul",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedFnRing.lean",
+    "line": 304
+   },
+   {
+    "name": "FourierSection3.Bdd.Inv",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedConv.lean",
+    "line": 51
+   },
+   {
+    "name": "FourierSection3.Bdd.convFun",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedConv.lean",
+    "line": 167
+   },
+   {
+    "name": "FourierSection3.Bdd.starFun",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedConv.lean",
+    "line": 176
+   },
+   {
+    "name": "FourierSection3.Bdd.FnOmega",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedKCCRing.lean",
+    "line": 69
+   },
+   {
+    "name": "FourierSection3.Bdd.fnVOIdeal",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedKCCRing.lean",
+    "line": 103
+   },
+   {
+    "name": "FourierSection3.Bdd.KCC",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedKCCRing.lean",
+    "line": 110
+   },
+   {
+    "name": "FourierSection3.Bdd.theorem_3_5_antiDiag",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedT35AntiDiag.lean",
+    "line": 917
+   },
+   {
+    "name": "FourierSection3.Bdd.theorem_3_5_antiDiag_mul",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedT35AntiDiag.lean",
+    "line": 924
+   },
+   {
+    "name": "FourierSection3.Bdd.IRep",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedIntegrable.lean",
+    "line": 77
+   },
+   {
+    "name": "FourierSection3.Bdd.irepO",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedIntegrable.lean",
+    "line": 80
+   },
+   {
+    "name": "FourierSection3.Bdd.IFn",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedIntegrable.lean",
+    "line": 88
+   },
+   {
+    "name": "FourierSection3.Bdd.ifnAKCC",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedConvSubgroup.lean",
+    "line": 131
+   },
+   {
+    "name": "FourierSection4.Bdd.valueKCC",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedFourierIFn.lean",
+    "line": 76
+   },
+   {
+    "name": "FourierSection4.Bdd.ifn_ext",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedFourierIFn.lean",
+    "line": 84
+   },
+   {
+    "name": "FourierSection4.Bdd.mulIFn",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedProduct.lean",
+    "line": 314
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.defn_F_rings",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "base-change",
+  "label": null,
+  "section": 9,
+  "number": "Base change",
+  "kind": "definition",
+  "title": "Enlarging the coefficient base",
+  "statement": "For bases $\\bb S\\sub\\bb S'$, the same diamond objects and morphisms induce a graded ring map $\\ggk^\\diamond_{\\bb S}\\fun\\ggk^\\diamond_{\\bb S'}$ fixing $u$, and hence base change on $\\KRC$. The same real representatives give base change on $\\fn(A,\\KRC)$, with point values mapped from $\\bb S\\la a\\ra$ to $\\bb S'\\la a\\ra$. It commutes with integrals and fibre integrals, preserves support and the two additive invariances, and thus preserves normalized convolution. It induces base change on $\\KCC$ extending the real map and preserving $\\exp(a)$ for $a\\in\\VF(\\bb S)$, and on $\\fn(A,\\KCC)$ by the same representatives, commuting with integration. No finite-generation assumption is needed on the enlarged base.",
+  "proof": null,
+  "uses": [
+   "defn-F-rings"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Use inclusion in a common ambient, keeping each radius witness and each point-adjoined base change. Compare the representative and quotient maps with the provider inclusion maps.",
+  "declarations": [
+   {
+    "name": "FourierSection2.Bounded.baseChangeKRC",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedRing.lean",
+    "line": 543
+   },
+   {
+    "name": "FourierSection3.Bdd.funBc",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedBase.lean",
+    "line": 205
+   },
+   {
+    "name": "FourierSection3.Bdd.funBc_value",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedBase.lean",
+    "line": 210
+   },
+   {
+    "name": "FourierSection3.Bdd.funBc_integral",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedBase.lean",
+    "line": 215
+   },
+   {
+    "name": "FourierSection4.Bdd.ifnBc",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedFourierIFn.lean",
+    "line": 101
+   },
+   {
+    "name": "FourierSection4.Bdd.funBc_pint",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedInvA.lean",
+    "line": 169
+   },
+   {
+    "name": "FourierSection5.Bdd.kccBc",
+    "provider": "fourier_acvf",
+    "file": "section 5/FourierSection5/BoundedBC.lean",
+    "line": 48
+   },
+   {
+    "name": "FourierSection5.Bdd.valueKCC_ifnBc",
+    "provider": "fourier_acvf",
+    "file": "section 5/FourierSection5/BoundedBC.lean",
+    "line": 85
+   },
+   {
+    "name": "FourierSection5.Bdd.integralIFn_ifnBc",
+    "provider": "fourier_acvf",
+    "file": "section 5/FourierSection5/BoundedBC.lean",
+    "line": 92
+   },
+   {
+    "name": "FourierSection5.Bdd.kccBc_kccExp",
+    "provider": "fourier_acvf",
+    "file": "section 5/FourierSection5/BoundedFourierBall.lean",
+    "line": 58
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.base_change",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "defn-dx",
+  "label": null,
+  "section": 9,
+  "number": "Local Fourier measure",
+  "kind": "definition",
+  "title": "Character pairs and self-dual measure",
+  "statement": "Work over $\\bb S_\\varpi$ or its VF point extensions. Let $\\Psi_L$ consist of additive characters $L\\fun\\C^\\times$ trivial on $\\MM_L$ and nontrivial on $\\OO_L$. Write $\\gP$ for the pairs $(L,\\psi)$ with $L\\in\\gL$ and $\\psi\\in\\Psi_L$. Pull the large-residue filter back to $\\gP$. Use $dx=q_L^{-1/2}\\mu_L$ on $L$, with product measures on $L^n$. The annihilator of $\\OO_L$ under $\\psi(xy)$ is $\\MM_L$ and $dx(\\OO_L)dx(\\MM_L)=1$, giving the self-dual normalization.",
+  "proof": "Test a point outside $\\MM_L$ by multiplying elements of $\\OO_L$ into a coset on which the character is nontrivial. The two masses are $q_L^{1/2}$ and $q_L^{-1/2}$.",
+  "uses": [
+   "setup-local",
+   "corollary-4-17"
+  ],
+  "proof_uses": [],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.defn_dx",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "proposition-9-1",
+  "label": "sp:KRC",
+  "section": 9,
+  "number": "Proposition 9.1",
+  "kind": "proposition",
+  "title": "Specialization of real coefficients",
+  "statement": "There is a unique ring homomorphism $\\mathrm{sp}:\\KRC_{\\bb S_\\varpi}\\fun\\R^{\\gL}/\\gF$ with\n\\[\n\\mathrm{sp}([\\bm X]\\sqrt u^{-k})=(q_L^{-k/2}\\vol_L(\\bm X))_L\n=\\left(\\int_{X(L)}q_L^{-\\omega}\\,dx\\right)_L\n\\]\nfor each $\\bm X=(X,\\omega)\\in\\mgVF^\\diamond[k]$.",
+  "proof": "$\\vol^\\diamond(u)=(q_L)_L$. Extend the graded volume map's domain by sending the adjoined square root to $(q_L^{1/2})_L$, invert this unit and restrict to degree zero. The normalization of product measure gives the second formula, and homogeneous object generators give uniqueness.",
+  "uses": [
+   "defn-F-rings",
+   "defn-dx",
+   "corollary-5-7"
+  ],
+  "proof_uses": [
+   "input-krc-normalization",
+   "setup-local"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.proposition_9_1",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "proposition-9-2",
+  "label": "sp:values",
+  "section": 9,
+  "number": "Proposition 9.2",
+  "kind": "proposition",
+  "title": "Normalized discs, spheres and residue counts",
+  "statement": "For large $p_L$ let $e=\\vv_L(\\varpi_L)$. Read $\\Gamma(\\bb S_\\varpi)=\\Z\\vv(\\varpi)$ and its divisible hull by $\\vv(\\varpi)\\efun e$.\n\\begin{enumerate}\n\\item For $\\gamma=m\\vv(\\varpi)$, the images under $\\mathrm{sp}$ of $\\bm o_\\gamma\\sqrt u^{-1}$, $\\bm c_\\gamma\\sqrt u^{-1}$, $\\bm a_\\gamma\\sqrt u^{-1}$ and $[\\gamma]_0$ are $q_L^{-1/2-me}$, $q_L^{1/2-me}$, $(q_L-1)q_L^{-1/2-me}$ and $q_L^{-me}$, respectively. In particular $\\bm q$ gives $q_L^{1/2}$ and $\\bm c_0\\bm o_0^{-1}$ gives $q_L$.\n\\item For $\\delta=(r/s)\\vv(\\varpi)$, $r,s\\in\\Z$, $s\\ge1$, the normalized open and closed classes give $q_L^{-1/2-\\lfloor re/s\\rfloor}$ and $q_L^{1/2-\\lceil re/s\\rceil}$. Both are units, using $\\bm o_\\delta\\bm c_{-\\delta}=\\bm o_0\\bm c_0$. The ratio $\\bm c_\\delta\\bm o_\\delta^{-1}$ gives $q_L$ if $s\\mid re$ and $1$ otherwise. For $\\delta=-\\vv(\\varpi)/2$ it gives $1$ for odd $e$ and $q_L$ for even $e$.\n\\item For definable $\\bar Y\\sub\\K^n$, the class $\\llbracket\\bar Y\\rrbracket=\\bm o_0^{-n}[\\mathrm{red}^{-1}(\\bar Y)]$ gives $\\abs{\\bar Y(\\K_L)}$, using the quantifier-free formula in the residue field.\n\\end{enumerate}",
+  "proof": "Translate the radius inequalities by taking powers in RV, and use $\\mu_L(\\{x:\\vv_L(x)\\ge j\\})=q_L^{1-j}$ with floor and ceiling cutoffs. The residue preimage is a union of disjoint cosets of $\\MM_L^n$, each of mass one for $\\mu_L$. Apply Proposition~\\ref{sp:KRC} and the normalization by the open unit disc.",
+  "uses": [
+   "defn-F-rings",
+   "defn-dx",
+   "proposition-9-1",
+   "input-henselization"
+  ],
+  "proof_uses": [
+   "convention-4-2",
+   "setup-local",
+   "input-opposite-radius-units"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.proposition_9_2",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "proposition-9-3",
+  "label": "bridge",
+  "section": 9,
+  "number": "Proposition 9.3",
+  "kind": "proposition",
+  "title": "Bridge lemma for signed families",
+  "statement": "Let $\\bm X_i$ be finitely many definable families in $\\mgVF^\\diamond[k_i]$ over $B$ and $\\epsilon_i\\in\\{\\pm1\\}$. Suppose $\\sum_i\\epsilon_i[\\bm X_{i,b}]\\sqrt u^{-k_i}=0$ in $\\KRC_{\\bb M}$ for every $\\bb M\\models\\hen_0$ and $b\\in B(\\bb M)$. Then for some $N$, all $p_L>N$ and all $b\\in B(L)$, the volumes $\\vol_L(\\bm X_{i,b})$ are finite and $\\sum_i\\epsilon_i q_L^{-k_i/2}\\vol_L(\\bm X_{i,b})=0$.",
+  "proof": "Separate parities in the free module with basis $1,\\sqrt u$. In each parity, equalize degrees with powers of $u$ and clear localization by an additional power of $u$. The positive and negative disjoint unions now agree in the diamond ring and hence in the bounded measured ring. Lemma~\\ref{bdd:cert} supplies a bounded stabilizing object and a certificate of finite equality. Keep the product and disjoint-union codes, divide by the common positive power of $q_L$, quantify witness parameters and use Lemma~\\ref{cert:ops}.",
+  "uses": [
+   "defn-F-rings",
+   "definition-4-3",
+   "definition-4-10"
+  ],
+  "proof_uses": [
+   "input-krc-normalization",
+   "input-diamond-boundedness",
+   "lemma-5-3",
+   "lemma-4-6",
+   "convention-4-2",
+   "setup-local"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.proposition_9_3",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "corollary-9-4",
+  "label": "sp:fn",
+  "section": 9,
+  "number": "Corollary 9.4",
+  "kind": "corollary",
+  "title": "Real functions, integration and affine maps",
+  "statement": "Let $A\\sub\\VF^n$ be definable over $\\bb S_\\varpi$ and let $f\\in\\fn(A,\\KRC)$ have representative $\\sum_i\\epsilon_i\\bm X_i$. Write $f_L(a)=\\sum_i\\epsilon_i q_L^{-k_i/2}\\vol_L(\\bm X_{i,a})$ for $a\\in A(L)$ and $\\gP_A=\\{(L,a):a\\in A(L)\\}$.\n\\begin{enumerate}\n\\item The class of $(f_L(a))_{(L,a)}$ in $\\R^{\\gP_A}/\\gF$ is independent of the representative and is a ring homomorphism in $f$ for pointwise operations.\n\\item For large $p_L$, $\\mathrm{sp}(\\int_A f)=\\int_{A(L)}f_L\\,dx$. For $E\\sub[n]$, $\\pr_E(f)$ specializes to $a\\efun\\int_{A_a(L)}f_L\\,dx$ over the complementary coordinates.\n\\item For the affine bijection $\\phi(x)=Mx+w$, with $M\\in\\GL_n(\\VF(\\bb S_\\varpi))$ and $w\\in\\VF(\\bb S_\\varpi)^n$, $(f\\circ\\phi)_L=f_L\\circ\\phi_L$ eventually, and $\\mathrm{sp}([\\vv(\\det M)]_0)=\\abs{\\det M_L}_L$.\n\\end{enumerate}\nThe assertions hold for definable families over $\\bb S_\\varpi\\la c\\ra$ uniformly in $c\\in C(L)$.",
+  "proof": "Apply the bridge to the difference of representatives after pointwise base change. Fibre products give multiplicativity. Use the representative integral formula and Fubini with normalized product measure, also with selected coordinates as parameters. Transport the affine representative, then specialize the entries and determinant by Lemma~\\ref{base:spec} and the determinant weight by Proposition~\\ref{sp:values}.",
+  "uses": [
+   "defn-F-rings",
+   "defn-dx",
+   "lemma-4-7",
+   "input-real-integration"
+  ],
+  "proof_uses": [
+   "proposition-9-3",
+   "base-change",
+   "definition-4-10",
+   "proposition-9-1",
+   "proposition-9-2",
+   "input-tonelli",
+   "input-affine-substitution",
+   "convention-4-2"
+  ],
+  "lean_status": "planned",
+  "scope_note": "Use a nonunital homomorphism on arbitrary function domains and total real-valued codes at exceptional primes.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.corollary_9_4",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "proposition-9-5",
+  "label": "sp:KCC",
+  "section": 9,
+  "number": "Proposition 9.5",
+  "kind": "proposition",
+  "title": "Complex coefficients, functions and character sums",
+  "statement": "Over $\\bb S_\\varpi$ and for large $p_L$ the following hold.\n\\begin{enumerate}\n\\item If $\\Phi\\in\\fn^b(\\Omega)$ then $\\Phi_L$ is $\\MM_L$-invariant and vanishes outside $\\go(0,\\gamma)(L)$ for a base radius $\\gamma$. Thus $\\mathrm{sp}_\\psi(\\Phi)=\\sum_{d\\in L/\\MM_L}\\Phi_L(d)\\psi(d)$ is finite for every $\\psi\\in\\Psi_L$.\n\\item If $\\Phi\\in\\fn^b(\\VF/\\OO)$ then $\\mathrm{sp}_\\psi(\\Phi)=0$ for all such $\\psi$.\n\\item Normalized convolution specializes to $(\\Phi*\\Psi)_L(a)=\\sum_{x\\in L/\\MM_L}\\Phi_L(x)\\Psi_L(a-x)$ and $\\mathrm{sp}_\\psi(\\Phi*\\Psi)=\\mathrm{sp}_\\psi(\\Phi)\\mathrm{sp}_\\psi(\\Psi)$.\n\\item The character sums give a ring map $\\mathrm{sp}:\\KCC_{\\bb S_\\varpi}\\fun\\C^{\\gP}/\\gF$ extending real specialization, with $\\mathrm{sp}(\\exp(a))=(\\psi(a_L))_{(L,\\psi)}$ for $a\\in\\VF(\\bb S_\\varpi)$.\n\\item For $f\\in\\fn(A,\\KCC)$ with representative $\\tilde f$, the sum $f_{L,\\psi}(a)=\\sum_{d\\in L/\\MM_L}\\tilde f_L(a,d)\\psi(d)$ gives a germ on triples $(L,\\psi,a)$ with $a\\in A(L)$, independent of the representative. It is a ring homomorphism for pointwise products and satisfies $\\mathrm{sp}(\\int_A f)=\\int_{A(L)} f_{L,\\psi}\\,dx$ for large $p_L$. A finite list of functions and identities admits one cutoff, uniform in $a$ and $\\psi$.\n\\end{enumerate}\nThe same holds for definable families of representatives over $C$, uniformly in $c\\in C(L)$.",
+  "proof": "Transfer invariance and support over all parameters by the bridge. Group the finite sum by $\\OO_L$-cosets to kill the ideal by orthogonality on $\\OO_L/\\MM_L$. Since $q_L^{1/2}dx(\\MM_L)=1$, real integration of the affine convolution integrand gives discrete convolution, and the character turns it into multiplication. Use the indicators of $\\MM$ and $a+\\MM$ for scalars and exponentials. Apply these arguments to each character fibre. For the integral, use a common bounded character-support set over the integration domain at fixed family parameter, so the finite sum commutes with integration.",
+  "uses": [
+   "defn-F-rings",
+   "defn-dx",
+   "corollary-9-4",
+   "input-coefficient-exponential",
+   "input-complex-integration"
+  ],
+  "proof_uses": [
+   "proposition-9-3",
+   "base-change",
+   "input-invariant-representatives",
+   "input-character-orthogonality",
+   "proposition-9-1",
+   "proposition-9-2",
+   "lemma-4-7",
+   "input-affine-substitution"
+  ],
+  "lean_status": "planned",
+  "scope_note": "For functions on arbitrary A use a nonunital ring homomorphism. Retain the character support witness uniformly over integration variables.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.proposition_9_5",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "proposition-9-6",
+  "label": "sp:SB",
+  "section": 9,
+  "number": "Proposition 9.6",
+  "kind": "proposition",
+  "title": "Schwartz functions, Fourier transform and convolution",
+  "statement": "Let $f,g\\in\\mathscr S_n$ over $\\bb S_\\varpi$, with a representative of $f$ supported in $\\go(0,\\alpha)$ and constant on the polydiscs of radius $\\beta$, for radii $\\alpha,\\beta\\in\\Gamma(\\bb S_\\varpi)$. For $p_L$ large and all $\\psi\\in\\Psi_L$:\n\\begin{enumerate}\n\\item $f_{L,\\psi}$ vanishes outside $\\go(0,\\alpha)(L)$ and is constant on cosets of $\\go(0,\\beta)(L)$, so it is Schwartz--Bruhat.\n\\item $(\\widehat f)_{L,\\psi}=\\mathcal F_\\psi(f_{L,\\psi})$, with $\\mathcal F_\\psi(h)(y)=\\int h(x)\\psi(x\\cdot y)\\,dx$.\n\\item $(f*g)_{L,\\psi}=f_{L,\\psi}*g_{L,\\psi}$ for convolution with respect to $dx$, also for convolution and Fourier transform in any selected variables.\n\\end{enumerate}\nThese hold for definable families over $\\bb S_\\varpi\\la c\\ra$, uniformly in $c$ and $\\psi$. In particular $\\widehat{\\bm 1}_{\\MM}=\\bm q^{-1}\\bm 1_{\\OO}$ gives $\\mathcal F_\\psi(\\bm 1_{\\MM_L})=q_L^{-1/2}\\bm 1_{\\OO_L}$.",
+  "proof": "Transfer support and invariance via the bridge. Choose $\\epsilon\\in\\Gamma(\\bb S_\\varpi)$ with $\\epsilon<-\\beta$. Outside the frequency box the motivic transform vanishes by dual-support control and the local transform vanishes by translation and nontriviality on the constancy subgroup. Inside use the bounded translated representative $\\tilde f(x,d-x\\cdot y)$, reindex the character sum, then specialize integration by Proposition~\\ref{sp:KCC}. For convolution use affine pullback, products and integration, also on a block of coordinates.",
+  "uses": [
+   "proposition-9-5",
+   "input-schwartz-space",
+   "input-fourier-transform",
+   "input-convolution",
+   "input-selected-coordinates",
+   "defn-dx"
+  ],
+  "proof_uses": [
+   "proposition-9-3",
+   "proposition-9-2",
+   "corollary-9-4",
+   "input-fourier-ball",
+   "input-haar-translation"
+  ],
+  "lean_status": "planned",
+  "scope_note": "Choose bounds in the actual value group by enlarging a support ball and shrinking a constancy ball when starting with a definable radius in its divisible hull.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.proposition_9_6",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "defn-uniform",
+  "label": null,
+  "section": 9,
+  "number": "Uniformity",
+  "kind": "definition",
+  "title": "Uniform almost integrable functions and distributions",
+  "statement": "An almost integrable function is given by compatible Schwartz functions $\\bm h_e$ on the closed boxes $\\gc(0,\\vv(e))$, over $\\bb S\\la e\\ra$ for $e\\in\\VF^\\times$. A distribution is given by $\\mathfrak D_{c,e}\\in\\mathscr S_n$ for $c,e\\in\\VF^\\times$ with compatibility, invariance and coherence. Uniformity means there is a single definable family of representatives over $e$, or over $(c,e)$, whose fibre is a representative of the corresponding Schwartz function.",
+  "proof": null,
+  "uses": [
+   "defn-F-rings",
+   "input-distribution-formulas"
+  ],
+  "proof_uses": [],
+  "lean_status": "planned",
+  "scope_note": "Each fibre has an admissible bounded representative. The total family may have unbounded support as the box and cube radii vary.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.defn_uniform",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "proposition-9-7",
+  "label": "sp:dist",
+  "section": 9,
+  "number": "Proposition 9.7",
+  "kind": "proposition",
+  "title": "Uniform functions and distributions",
+  "statement": "Let $\\bm h,\\mathfrak D$ be uniform over $\\bb S_\\varpi$, in degree $n$, with $H(e,x)=\\bm h_e(x)$ and $D(c,e,a)=\\mathfrak D_{c,e}(a)$. For large $p_L$ and all $\\psi\\in\\Psi_L$:\n\\begin{enumerate}\n\\item $\\bm h_{L,\\psi}(x)=H_{L,\\psi}(e,x)$ for any $e\\in L^\\times$ with $x\\in\\gc(0,\\vv_L(e))(L)$ is well defined and locally constant.\n\\item $\\mathfrak D_{L,\\psi}(\\go(a,\\vv_L(c)))=D_{L,\\psi}(c,e,a)$ for any $e\\in L^\\times$ with $a\\in\\gc(0,\\vv_L(e))(L)$ is well defined for $c\\in L^\\times$, $a\\in L^n$, and is finitely additive on open cubes, and defines a distribution on $L^n$.\n\\item Taking the regular distribution of $\\bm h$ with respect to $dx$ and the Fourier transform of $\\mathfrak D$ commutes with specialization.\n\\end{enumerate}",
+  "proof": "Transfer the finitely many compatibility, invariance, coherence, regular-distribution and Fourier identities for the definable families, uniformly in $c,e$ and $\\psi$. Coherence specializes to subdivision sums, since the normalized inverse open-disc volume gives the reciprocal mass of a subcube. Extend the cube values uniquely to a linear functional on locally constant compactly supported test functions by finite compact-open refinements.",
+  "uses": [
+   "defn-uniform",
+   "defn-dx",
+   "proposition-9-5",
+   "proposition-9-6"
+  ],
+  "proof_uses": [
+   "input-distribution-formulas",
+   "proposition-9-2",
+   "corollary-9-4"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.proposition_9_7",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "proposition-9-8",
+  "label": "sp:ultra",
+  "section": 9,
+  "number": "Proposition 9.8",
+  "kind": "proposition",
+  "title": "Specialization over a local-field ultraproduct",
+  "statement": "Let $\\mdl U$ be an ultrafilter on $\\gL$ containing $\\gF$, and choose $\\psi_L\\in\\Psi_L$ for each $L$. Then $L^*=\\prod_{\\mdl U}L$ with $\\varpi^*=(\\varpi_L)_L$ models $\\hen_0$ and is viewed as a henselian substructure of an $\\ACVF$ model. There are ring homomorphisms\n\\[\n\\mathrm{sp}^*:\\KRC_{L^*}\\fun\\prod_{\\mdl U}\\R,\\qquad\n\\mathrm{sp}^*:\\KCC_{L^*}\\fun\\prod_{\\mdl U}\\C.\n\\]\nFor a degree-$k$ object $\\bm X$ with a code at $m^*=(m_L)_{\\mdl U}$, the first sends $[\\bm X]\\sqrt u^{-k}$ to $(q_L^{-k/2}\\vol_L(\\bm X_{m_L}))_{\\mdl U}$; the second uses the corresponding sums with $\\psi_L$. Composing with base change from $\\bb S_\\varpi$ gives the image of $\\mathrm{sp}$ in the indicated ultraproduct. The analogues of Corollary~\\ref{sp:fn} through Proposition~\\ref{sp:dist} hold with ultrafilter-large agreement and ultraproducts of the factor integrals.",
+  "proof": "Łoś gives the pointed henselian theory as $\\mdl U$ contains all large-prime tails. Real coefficient equalities yield finite certificates at $L^*$ by clearing normalization and bounded stabilization, which hold in ultrafilter-many factors. For the complex quotient, the tails witness countable incompleteness; saturation of $L^*$ itself turns every pairwise invariance certificate into one formula covering all pairs. Apply Łoś again and evaluate with the chosen characters. The same factorwise formulas prove the base-change and function compatibilities.",
+  "uses": [
+   "setup-local",
+   "defn-F-rings",
+   "defn-dx",
+   "base-change",
+   "corollary-4-17"
+  ],
+  "proof_uses": [
+   "input-los",
+   "input-ultraproduct-saturation",
+   "lemma-4-1",
+   "setup-replace-U",
+   "proposition-9-3",
+   "lemma-5-3",
+   "lemma-4-6",
+   "proposition-9-1",
+   "corollary-9-4",
+   "proposition-9-5",
+   "proposition-9-6",
+   "proposition-9-7"
+  ],
+  "lean_status": "planned",
+  "scope_note": null,
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.proposition_9_8",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "input-krc-normalization",
+  "label": null,
+  "section": 9,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Bounded real coefficient ring and standard classes",
+  "statement": "The real coefficient ring is the degree-zero normalization of the diamond ring by $\\sqrt u$. It has normalized open and closed ball and sphere classes, the normalized constants $\\bm q,\\bm q^{-1}$ and the point-weight class $[\\gamma]_0$.",
+  "proof": null,
+  "uses": [
+   "theorem-5-6"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Compare Fourier's dehomogenization at u = 1 to the literal degree-zero localization by the square root. Preserve the images of homogeneous generators and the parity decomposition.",
+  "declarations": [
+   {
+    "name": "FourierSection2.Setting.KRCDiamond",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedSetting.lean",
+    "line": 51
+   },
+   {
+    "name": "FourierSection2.Bounded.oD",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedRing.lean",
+    "line": 442
+   },
+   {
+    "name": "FourierSection2.Bounded.cD",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedRing.lean",
+    "line": 445
+   },
+   {
+    "name": "FourierSection2.Bounded.aD",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedRing.lean",
+    "line": 448
+   },
+   {
+    "name": "FourierSection2.Bounded.uD",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedRing.lean",
+    "line": 466
+   },
+   {
+    "name": "FourierSection2.Bounded.KRCD",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedRing.lean",
+    "line": 471
+   },
+   {
+    "name": "FourierSection2.Bounded.qD",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedRing.lean",
+    "line": 477
+   },
+   {
+    "name": "FourierSection2.Bounded.qInvD",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedRing.lean",
+    "line": 479
+   },
+   {
+    "name": "FourierSection2.Setting.jj",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedFieldGenerated.lean",
+    "line": 183
+   },
+   {
+    "name": "FourierSection2.Bounded.toKRC_parity_exists",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedNotationFacts.lean",
+    "line": 50
+   },
+   {
+    "name": "FourierSection2.Bounded.toKRC_parity_unique",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedNotationFacts.lean",
+    "line": 87
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.input_krc_normalization",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "input-opposite-radius-units",
+  "label": null,
+  "section": 9,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Products of opposite-radius disc classes",
+  "statement": "For a definable radius $\\delta$ in the divisible hull, $\\bm o_\\delta\\bm c_{-\\delta}=\\bm o_0\\bm c_0$. The two normalized factors are units in $\\KRC$.",
+  "proof": null,
+  "uses": [
+   "input-krc-normalization"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Fourier, Corollary 6.8(1). Use the named-radius product identity in the normalized presentation and transport it through the comparison, including fractional radii.",
+  "declarations": [
+   {
+    "name": "FourierSection6.corollary_6_8_one",
+    "provider": "fourier_acvf",
+    "file": "section 6/FourierSection6/Technicalities.lean",
+    "line": 74
+   },
+   {
+    "name": "FourierSection6.corollary_6_8_one_named",
+    "provider": "fourier_acvf",
+    "file": "section 6/FourierSection6/Technicalities.lean",
+    "line": 77
+   },
+   {
+    "name": "FourierSection3.Bdd.oD_mul_cD_named",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedDualVol.lean",
+    "line": 569
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.input_opposite_radius_units",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "input-real-representatives",
+  "label": null,
+  "section": 9,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Real function representatives and pointwise products",
+  "statement": "Real motivic functions are signed finite sums of homogeneous objects modulo equality of normalized fibre values over each point extension. Product is represented by fibre products; functions on $A$ use representatives over $A$.",
+  "proof": null,
+  "uses": [
+   "input-krc-normalization"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Fourier, §2. Identify the two-list representatives and the support-over-A condition. Combine the submodule presentation with the pointwise multiplication law.",
+  "declarations": [
+   {
+    "name": "FourierSection2.Bounded.Rep",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedFunctions.lean",
+    "line": 225
+   },
+   {
+    "name": "FourierSection2.Bounded.Rep.value",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedFunctions.lean",
+    "line": 232
+   },
+   {
+    "name": "FourierSection2.Bounded.Rep.Equivalent",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedFunctions.lean",
+    "line": 240
+   },
+   {
+    "name": "FourierSection2.Bounded.Fn",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedFunctions.lean",
+    "line": 251
+   },
+   {
+    "name": "FourierSection2.Setting.funOn",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedFunOn.lean",
+    "line": 388
+   },
+   {
+    "name": "FourierSection2.Setting.Fun.value_mul",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedFnRing.lean",
+    "line": 304
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.input_real_representatives",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "input-real-integration",
+  "label": null,
+  "section": 9,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Integration of real representatives and fibres",
+  "statement": "The integral of a representative $\\sum_i\\epsilon_i\\bm X_i$ over $A\\sub\\VF^n$ is $\\sum_i\\epsilon_i[\\bm X_i]\\sqrt u^{-(n+k_i)}$ for $\\deg\\bm X_i=n+k_i$. This descends to functions, and the partial integral $\\pr_E$ is computed over the complementary coordinates.",
+  "proof": null,
+  "uses": [
+   "input-real-representatives"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Fourier, §2 and Lemma A. Match the permutation-based fibre formula and the two point-adjoined bases with the coordinate-subset formulation.",
+  "declarations": [
+   {
+    "name": "FourierSection2.Bounded.Rep.integral",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedFunctions.lean",
+    "line": 236
+   },
+   {
+    "name": "FourierSection2.Setting.Fun.integralOn",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedFunOn.lean",
+    "line": 395
+   },
+   {
+    "name": "FourierSection2.Setting.lemmaA_on",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedFunOn.lean",
+    "line": 400
+   },
+   {
+    "name": "FourierSection2.Setting.Fun.prE",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedAffine.lean",
+    "line": 601
+   },
+   {
+    "name": "FourierSection2.Setting.Fun.prPerm_value",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedAffine.lean",
+    "line": 538
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.input_real_integration",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "input-affine-substitution",
+  "label": null,
+  "section": 9,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Motivic affine substitution",
+  "statement": "An affine bijection transports real function representatives with matching fibres and transforms the integral by the determinant point-weight factor.",
+  "proof": null,
+  "uses": [
+   "input-real-integration"
+  ],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": "Fourier, §2.",
+  "declarations": [
+   {
+    "name": "FourierSection2.Setting.Fun.integral_affine",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedAffine.lean",
+    "line": 438
+   },
+   {
+    "name": "FourierSection2.Setting.Fun.InsideOn.affine",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedFunOn.lean",
+    "line": 413
+   },
+   {
+    "name": "FourierSection2.Setting.jj",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedFieldGenerated.lean",
+    "line": 183
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "input-kcc-quotient",
+  "label": null,
+  "section": 9,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Complex coefficients and normalized convolution",
+  "statement": "$\\KCC$ is the ring of bounded-support $\\MM$-invariant real functions modulo the $\\OO$-invariant ideal, with product $\\bm q$ times convolution.",
+  "proof": null,
+  "uses": [
+   "input-real-integration"
+  ],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": "Fourier, Definition 3.2 and Theorem 3.5.",
+  "declarations": [
+   {
+    "name": "FourierSection3.Bdd.Inv",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedConv.lean",
+    "line": 51
+   },
+   {
+    "name": "FourierSection3.Bdd.convFun",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedConv.lean",
+    "line": 167
+   },
+   {
+    "name": "FourierSection3.Bdd.starFun",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedConv.lean",
+    "line": 176
+   },
+   {
+    "name": "FourierSection3.Bdd.FnOmega",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedKCCRing.lean",
+    "line": 69
+   },
+   {
+    "name": "FourierSection3.Bdd.fnVOIdeal",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedKCCRing.lean",
+    "line": 103
+   },
+   {
+    "name": "FourierSection3.Bdd.KCC",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedKCCRing.lean",
+    "line": 110
+   },
+   {
+    "name": "FourierSection3.Bdd.theorem_3_5_antiDiag",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedT35AntiDiag.lean",
+    "line": 917
+   },
+   {
+    "name": "FourierSection3.Bdd.theorem_3_5_antiDiag_mul",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedT35AntiDiag.lean",
+    "line": 924
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "input-invariant-representatives",
+  "label": null,
+  "section": 9,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Invariant representatives for coset functions",
+  "statement": "$\\MM$-invariant or $\\OO$-invariant real motivic functions admit representatives with equal individual fibre classes at points in a common coset over the joint point extension.",
+  "proof": null,
+  "uses": [
+   "input-kcc-quotient"
+  ],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": "Fourier, Lemma 3.3.",
+  "declarations": [
+   {
+    "name": "FourierSection3.Bdd.lemma_3_3_MM_obj",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedLemma33.lean",
+    "line": 348
+   },
+   {
+    "name": "FourierSection3.Bdd.lemma_3_3_OO_obj",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedLemma33.lean",
+    "line": 357
+   },
+   {
+    "name": "FourierSection3.Bdd.exists_mm_rep",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedCodes.lean",
+    "line": 316
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "input-coefficient-exponential",
+  "label": null,
+  "section": 9,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Coefficient inclusion and exponential",
+  "statement": "The inclusion $\\KRC\\fun\\KCC$ uses the scalar times $\\bm 1_{\\MM}$. The exponential $\\exp(a)$ is the class of $\\bm 1_{a+\\MM}$ and takes addition to multiplication.",
+  "proof": null,
+  "uses": [
+   "input-kcc-quotient"
+  ],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": "Fourier, Notation 3.6.",
+  "declarations": [
+   {
+    "name": "FourierSection3.Bdd.toKCC",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedKCCRing.lean",
+    "line": 113
+   },
+   {
+    "name": "FourierSection3.Bdd.toKCC_injective",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedKCCRing.lean",
+    "line": 128
+   },
+   {
+    "name": "FourierSection3.Bdd.kccExp",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedExp.lean",
+    "line": 185
+   },
+   {
+    "name": "FourierSection3.Bdd.kccExp_add",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedExp.lean",
+    "line": 190
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "input-complex-representatives",
+  "label": null,
+  "section": 9,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Representatives and products for complex functions",
+  "statement": "A function in $\\fn(A,\\KCC)$ is represented by a real function with an extra character coordinate, invariant under $\\MM$ there, modulo pointwise $\\OO$-invariant differences. Multiplication is normalized convolution in that coordinate.",
+  "proof": null,
+  "uses": [
+   "input-kcc-quotient"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Fourier, Definition 3.7 and Notation 3.8. Move the provider's first character coordinate to the last and compare extension by zero and the reduced point extensions.",
+  "declarations": [
+   {
+    "name": "FourierSection3.Bdd.IRep",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedIntegrable.lean",
+    "line": 77
+   },
+   {
+    "name": "FourierSection3.Bdd.irepO",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedIntegrable.lean",
+    "line": 80
+   },
+   {
+    "name": "FourierSection3.Bdd.IFn",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedIntegrable.lean",
+    "line": 88
+   },
+   {
+    "name": "FourierSection3.Bdd.ifnAKCC",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedConvSubgroup.lean",
+    "line": 131
+   },
+   {
+    "name": "FourierSection4.Bdd.valueKCC",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedFourierIFn.lean",
+    "line": 76
+   },
+   {
+    "name": "FourierSection4.Bdd.ifn_ext",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedFourierIFn.lean",
+    "line": 84
+   },
+   {
+    "name": "FourierSection4.Bdd.mulIFn",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedProduct.lean",
+    "line": 314
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.input_complex_representatives",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "input-complex-integration",
+  "label": null,
+  "section": 9,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Integration of complex representatives",
+  "statement": "The complex integral is represented by $d\\efun\\int_A\\tilde f(-,d)$, retaining the character coordinate, and descends to the quotient.",
+  "proof": null,
+  "uses": [
+   "input-complex-representatives",
+   "input-real-integration"
+  ],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": "Fourier, Proposition 3.9.",
+  "declarations": [
+   {
+    "name": "FourierSection3.Bdd.leb",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedIntegrable.lean",
+    "line": 93
+   },
+   {
+    "name": "FourierSection3.Bdd.integralIFn",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedIntegrable.lean",
+    "line": 111
+   },
+   {
+    "name": "FourierSection3.Bdd.integralIFn_mk",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedIntegrable.lean",
+    "line": 119
+   },
+   {
+    "name": "FourierSection3.Bdd.integralIFnKCC",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedProp39.lean",
+    "line": 245
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "input-fourier-base-change",
+  "label": null,
+  "section": 9,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Base change for Fourier coefficients and functions",
+  "statement": "Inclusion of VF-generated bases in a common ambient induces maps on the normalized rings and representative quotients, compatible with values, partial and total integration, and the exponential.",
+  "proof": null,
+  "uses": [
+   "input-complex-integration",
+   "input-coefficient-exponential"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Transport the two paper bases into the same ambient and compare their real-part inclusions with the provider settings. Retain the same representatives and the maps on point extensions.",
+  "declarations": [
+   {
+    "name": "FourierSection2.Bounded.baseChangeKRC",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedRing.lean",
+    "line": 543
+   },
+   {
+    "name": "FourierSection3.Bdd.funBc",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedBase.lean",
+    "line": 205
+   },
+   {
+    "name": "FourierSection3.Bdd.funBc_value",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedBase.lean",
+    "line": 210
+   },
+   {
+    "name": "FourierSection3.Bdd.funBc_integral",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedBase.lean",
+    "line": 215
+   },
+   {
+    "name": "FourierSection4.Bdd.ifnBc",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedFourierIFn.lean",
+    "line": 101
+   },
+   {
+    "name": "FourierSection4.Bdd.funBc_pint",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedInvA.lean",
+    "line": 169
+   },
+   {
+    "name": "FourierSection5.Bdd.kccBc",
+    "provider": "fourier_acvf",
+    "file": "section 5/FourierSection5/BoundedBC.lean",
+    "line": 48
+   },
+   {
+    "name": "FourierSection5.Bdd.valueKCC_ifnBc",
+    "provider": "fourier_acvf",
+    "file": "section 5/FourierSection5/BoundedBC.lean",
+    "line": 85
+   },
+   {
+    "name": "FourierSection5.Bdd.integralIFn_ifnBc",
+    "provider": "fourier_acvf",
+    "file": "section 5/FourierSection5/BoundedBC.lean",
+    "line": 92
+   },
+   {
+    "name": "FourierSection5.Bdd.kccBc_kccExp",
+    "provider": "fourier_acvf",
+    "file": "section 5/FourierSection5/BoundedFourierBall.lean",
+    "line": 58
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.input_fourier_base_change",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "input-character-orthogonality",
+  "label": null,
+  "section": 9,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Finite character orthogonality",
+  "statement": "The sum of a nontrivial additive character over a finite additive group is zero.",
+  "proof": null,
+  "uses": [],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": "Apply the theorem to the additive group of the residue field with values in ℂ.",
+  "declarations": [
+   {
+    "name": "AddChar.sum_eq_zero_of_ne_one",
+    "provider": "mathlib",
+    "file": "Mathlib/NumberTheory/LegendreSymbol/AddCharacter.lean",
+    "line": 240
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "input-schwartz-space",
+  "label": null,
+  "section": 9,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Schwartz space and uniform radii",
+  "statement": "In bounded Fourier theory $\\mathscr S_n=\\fn(\\VF^n,\\KCC)$, with bounded support and a uniform local constancy radius for representatives.",
+  "proof": null,
+  "uses": [
+   "input-complex-representatives"
+  ],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": "Fourier, §4.",
+  "declarations": [
+   {
+    "name": "FourierSection4.Bdd.schwartzSpace",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedPaper.lean",
+    "line": 106
+   },
+   {
+    "name": "FourierSection4.Bdd.schwartzSpace_eq_univ",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedPaper.lean",
+    "line": 111
+   },
+   {
+    "name": "FourierSection4.Bdd.exists_support_radius",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedSuppRadius.lean",
+    "line": 236
+   },
+   {
+    "name": "FourierSection3.Bdd.exists_uniform_radius",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedRadius.lean",
+    "line": 119
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "input-fourier-transform",
+  "label": null,
+  "section": 9,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Motivic Fourier transform and dual support",
+  "statement": "$\\widehat f(y)=\\int_x f(x)\\exp(\\theta(x\\cdot y))$. Its representative at $y$ comes from translating the character coordinate by $x\\cdot y$, and the transform is supported in the closed dual ball of the uniform constancy ball.",
+  "proof": null,
+  "uses": [
+   "input-schwartz-space",
+   "input-complex-integration",
+   "input-coefficient-exponential"
+  ],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": "Fourier, Definition 4.1, Lemma 4.2 and Remark 4.3. Enlarge the closed dual ball to the open frequency box used in the specialization proof.",
+  "declarations": [
+   {
+    "name": "FourierSection4.Bdd.fourierIFn",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedSuppRadius.lean",
+    "line": 301
+   },
+   {
+    "name": "FourierSection4.Bdd.valueKCC_fourierIFn",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedSuppRadius.lean",
+    "line": 305
+   },
+   {
+    "name": "FourierSection4.Bdd.fourierAt",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedTwist.lean",
+    "line": 227
+   },
+   {
+    "name": "FourierSection4.Bdd.lastSlice_twist",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedExpSlice.lean",
+    "line": 116
+   },
+   {
+    "name": "FourierSection4.Bdd.fourierRep",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedGlobal.lean",
+    "line": 93
+   },
+   {
+    "name": "FourierSection4.Bdd.fourier_vanishes_outside",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedPaper.lean",
+    "line": 148
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "input-fourier-ball",
+  "label": null,
+  "section": 9,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Motivic transform of the maximal-ideal indicator",
+  "statement": "$\\widehat{\\bm 1}_{\\MM}=\\bm q^{-1}\\bm 1_{\\OO}$.",
+  "proof": null,
+  "uses": [
+   "input-fourier-transform"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Fourier, Lemma 3.14. Use the coded open unit ball, extend the base by the frequency, and combine the inside and outside formulas by extensionality.",
+  "declarations": [
+   {
+    "name": "FourierSection3.Bdd.Paper.charIFn",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedPaper.lean",
+    "line": 178
+   },
+   {
+    "name": "FourierSection3.Bdd.Paper.lemma_3_14_inside",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedPaper.lean",
+    "line": 207
+   },
+   {
+    "name": "FourierSection3.Bdd.Paper.lemma_3_14_outside",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedPaper.lean",
+    "line": 216
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.input_fourier_ball",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "input-convolution",
+  "label": null,
+  "section": 9,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Full motivic convolution",
+  "statement": "For $f,g\\in\\mathscr S_n$, $(f*g)(a)=\\int_x f(x)g(a-x)$, with the corresponding operation on families.",
+  "proof": null,
+  "uses": [
+   "input-schwartz-space",
+   "input-complex-integration"
+  ],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": "Fourier, Proposition 3.16.",
+  "declarations": [
+   {
+    "name": "FourierSection3.Bdd.convIFn",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedConvIFn.lean",
+    "line": 101
+   },
+   {
+    "name": "FourierSection3.Bdd.convIFnA",
+    "provider": "fourier_acvf",
+    "file": "section 3/FourierSection3/BoundedConvSubgroup.lean",
+    "line": 139
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "input-selected-coordinates",
+  "label": null,
+  "section": 9,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Fourier operations in selected coordinates",
+  "statement": "Fourier transforms and convolutions in selected coordinates are given by the corresponding block character twists or convolution products followed by integration over that block.",
+  "proof": null,
+  "uses": [
+   "input-fourier-transform",
+   "input-convolution",
+   "input-real-integration"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "Assemble block twists, coordinate permutations and partial integration into a coordinate-subset interface.",
+  "declarations": [
+   {
+    "name": "FourierSection4.Bdd.twistBlk",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedInvA.lean",
+    "line": 267
+   },
+   {
+    "name": "FourierSection4.Bdd.pint_twistBlk",
+    "provider": "fourier_acvf",
+    "file": "section 4/FourierSection4/BoundedInvA.lean",
+    "line": 294
+   },
+   {
+    "name": "FourierSection2.Setting.Fun.prE",
+    "provider": "fourier_acvf",
+    "file": "section 2/FourierSection2/BoundedAffine.lean",
+    "line": 601
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.Paper.input_selected_coordinates",
+   "file": "SpecializingHK/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "input-distribution-formulas",
+  "label": null,
+  "section": 9,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Motivic almost integrable functions and distributions",
+  "statement": "Almost integrable functions are compatible Schwartz restrictions to closed boxes. Distributions give compatible, invariant and coherent functions on open cubes, with the regular distribution given by integration and Fourier transform given by duality on test functions.",
+  "proof": null,
+  "uses": [
+   "input-fourier-transform"
+  ],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": "Fourier, Definitions 5.1, 5.5 and 5.9, Lemma 5.8 and Theorem 5.10. The provider includes bounded-range uniformity; the paper’s single global family of representatives is an additional condition.",
+  "declarations": [
+   {
+    "name": "FourierSection5.Bdd.AlmostInt",
+    "provider": "fourier_acvf",
+    "file": "section 5/FourierSection5/BoundedAlmostInt.lean",
+    "line": 57
+   },
+   {
+    "name": "FourierSection5.Bdd.AlmostInt.dist",
+    "provider": "fourier_acvf",
+    "file": "section 5/FourierSection5/BoundedAlmostInt.lean",
+    "line": 153
+   },
+   {
+    "name": "FourierSection5.Bdd.AlmostInt.funct_dist",
+    "provider": "fourier_acvf",
+    "file": "section 5/FourierSection5/BoundedAlmostInt.lean",
+    "line": 167
+   },
+   {
+    "name": "FourierSection5.Bdd.Dist",
+    "provider": "fourier_acvf",
+    "file": "section 5/FourierSection5/BoundedDist.lean",
+    "line": 122
+   },
+   {
+    "name": "FourierSection5.Bdd.Dist.val",
+    "provider": "fourier_acvf",
+    "file": "section 5/FourierSection5/BoundedDist.lean",
+    "line": 291
+   },
+   {
+    "name": "FourierSection5.Bdd.Dist.funct",
+    "provider": "fourier_acvf",
+    "file": "section 5/FourierSection5/BoundedDist.lean",
+    "line": 313
+   },
+   {
+    "name": "FourierSection5.Bdd.fourierDist",
+    "provider": "fourier_acvf",
+    "file": "section 5/FourierSection5/BoundedFourierDist.lean",
+    "line": 256
+   },
+   {
+    "name": "FourierSection5.Bdd.funct_fourierDist",
+    "provider": "fourier_acvf",
+    "file": "section 5/FourierSection5/BoundedFourierDist.lean",
+    "line": 259
+   },
+   {
+    "name": "FourierSection5.Bdd.val_fourierDist",
+    "provider": "fourier_acvf",
+    "file": "section 5/FourierSection5/BoundedFourierDist.lean",
+    "line": 273
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "input-los",
+  "label": null,
+  "section": 9,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Łoś’s theorem",
+  "statement": "A first-order formula holds at a tuple of the ultraproduct exactly when it holds at its representatives on an ultrafilter-large set of indices. In particular this holds for sentences.",
+  "proof": null,
+  "uses": [],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": null,
+  "declarations": [
+   {
+    "name": "FirstOrder.Language.Ultraproduct.realize_formula_cast",
+    "provider": "mathlib",
+    "file": "Mathlib/ModelTheory/Ultraproducts.lean",
+    "line": 146
+   },
+   {
+    "name": "FirstOrder.Language.Ultraproduct.sentence_realize",
+    "provider": "mathlib",
+    "file": "Mathlib/ModelTheory/Ultraproducts.lean",
+    "line": 154
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "input-ultraproduct-saturation",
+  "label": null,
+  "section": 9,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Saturation of a countably incomplete ultraproduct",
+  "statement": "For a countable language and a countably incomplete ultrafilter, an ultraproduct of a varying family of nonempty structures is $\\aleph_1$-saturated.",
+  "proof": null,
+  "uses": [],
+  "proof_uses": [],
+  "lean_status": "cited",
+  "scope_note": "First try generalizing CountableSaturatedExtension.CountableUltrapower.satAt in hilbert_mathlib from its fixed ultrapower to varying factors and an arbitrary countably incomplete ultrafilter.",
+  "declarations": [],
+  "lean_target": null,
+  "cited": {
+   "reference": "Chen Chung Chang and H. Jerome Keisler, Model Theory, 3rd ed., Studies in Logic and the Foundations of Mathematics 73, North-Holland, Amsterdam, 1990, Theorem 6.1.1.",
+   "form": "Pass saturation of the actual varying local-field ultraproduct, via the countably incomplete ultraproduct theorem, as an explicit hypothesis of Proposition 9.8."
+  }
+ }
+]

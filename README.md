@@ -38,6 +38,15 @@ corresponding statement about the motivic Fourier transform of |G|, which is pro
    ring of varieties over k (localized), its description by jets, a version for families with a
    Fubini theorem, and an exponential version on the complex coefficient ring.
 
+## Formalization
+
+A Lean 4 formalization is planned. The [blueprint](blueprint/README.md) for its first stage
+(Sections 2–5 and 9) lists every numbered item of these sections with its planned Lean statement,
+the declarations of the formalized dependencies
+([Fourier-ACVF](https://github.com/daviddhilbert/Fourier-ACVF) v1.0.0 and the projects it pins)
+that supply the quoted results, and the dependencies between items; see the
+[overview](blueprint/BLUEPRINT.md).
+
 ## Building
 
 ```sh
