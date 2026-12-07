@@ -67,15 +67,42 @@ jobs:
           python3 <<'PY'
           import json
           import os
+          import posixpath
+          import re
           import subprocess
-          from pathlib import PurePosixPath
+          from pathlib import Path, PurePosixPath
 
           tracked = subprocess.check_output(["git", "ls-files", "-z", "--", "formalization"]).split(b"\0")
-          packages = sorted({
+          found = sorted({
               str(path.parent)
               for path in map(PurePosixPath, map(os.fsdecode, filter(None, tracked)))
               if path.name in {"lakefile.lean", "lakefile.toml"}
           })
+
+          # A package that requires another one by path is built after it, and its dependencies
+          # are seeded from that package's (ci/seed-lake-packages.sh).
+          def path_requirements(package):
+              lakefile = Path(package, "lakefile.toml")
+              if not lakefile.exists():
+                  return []
+              text = lakefile.read_text()
+              return [posixpath.normpath(posixpath.join(package, m.group(1)))
+                      for m in re.finditer(r'^\s*path\s*=\s*"([^"]+)"', text, re.M)]
+
+          packages, visiting = [], set()
+          def visit(package):
+              if package in packages:
+                  return
+              if package in visiting:
+                  raise SystemExit(f"cyclic path requirements at {package}")
+              visiting.add(package)
+              for required in path_requirements(package):
+                  if required in found:
+                      visit(required)
+              packages.append(package)
+          for package in found:
+              visit(package)
+
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               print(f"directories={json.dumps(packages)}", file=output)
           print("Lean packages:", ", ".join(packages) or "none")
@@ -89,6 +116,8 @@ jobs:
     timeout-minutes: 360
     strategy:
       fail-fast: false
+      # One package at a time, in the order found above: a package required by path is built
+      # first, and the packages that require it reuse its dependency build.
       max-parallel: 1
       matrix:
         package: ${{ fromJSON(needs.discover.outputs.packages) }}

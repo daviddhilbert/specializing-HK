@@ -12,7 +12,10 @@ Usage, after `lake build` in each package, from the repository root:
 
 For each package folder the root module is read from its lakefile.toml (the
 `roots` of the library named in `defaultTargets`), and a small Lean file that
-imports it is run with `lake env lean` in that folder.
+imports it is elaborated with `lake lean` in that folder. (`lake env lean` does
+not work for the later sections: their modules share the root `SpecializingHK`
+with Section 2, and Lean looks a module up only in the first `LEAN_PATH` entry
+that holds its root folder. `lake lean` passes the imports to Lean explicitly.)
 """
 import re
 import subprocess
@@ -72,7 +75,7 @@ def audit(package: Path) -> bool:
     with tempfile.NamedTemporaryFile("w", suffix=".lean", delete=False) as f:
         f.write(source)
         path = f.name
-    result = subprocess.run(["lake", "env", "lean", path], cwd=package,
+    result = subprocess.run(["lake", "lean", path], cwd=package,
                             capture_output=True, text=True)
     Path(path).unlink(missing_ok=True)
     sys.stdout.write(result.stdout)
