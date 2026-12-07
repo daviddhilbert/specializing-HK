@@ -23,7 +23,7 @@ The Lean CI axiom audit will allow only `propext`, `Classical.choice` and `Quot.
 
 ## Lean package and pins
 
-The planned package is `specializing_hk`, with library `SpecializingHK` and Lean 4.35.0. It has one direct `require` of `fourier_acvf` at `b019595` (release v1.0.0). The release manifest supplies these pins.
+The planned package is `specializing_hk`, with library `SpecializingHK` and Lean 4.35.0. It has one direct `require` of `fourier_acvf` at `c3afe73` (release v1.1.1). The release manifest supplies these pins.
 
 | Package | Revision |
 | --- | --- |

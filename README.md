@@ -31,7 +31,7 @@ drafts.
 3. **The motivic Fourier transform over local fields and over fields of Laurent series**
    ([`motivic-fourier.tex`](paper/motivic-fourier.tex), [PDF](paper/motivic-fourier.pdf)):
    - the coefficient rings of the Fourier transform of
-     [Fourier-ACVF](https://github.com/daviddhilbert/Fourier-ACVF) (release v1.0.0): their
+     [Fourier-ACVF](https://github.com/daviddhilbert/Fourier-ACVF) (release v1.1.1): their
      specialization to local fields with characters, together with functions, integrals, the
      Fourier transform, distributions and ultraproducts;
    - realization over a field of Laurent series k((t)): a ring homomorphism to the Grothendieck ring
@@ -47,7 +47,7 @@ A Lean 4 formalization is starting in [`formalization/`](formalization/README.md
 and per section, one section at a time, beginning with paper I. The [blueprint](blueprint/README.md) for its first stage
 (paper I, and Section 3 of paper III) lists every numbered item of these sections with its planned Lean statement,
 the declarations of the formalized dependencies
-([Fourier-ACVF](https://github.com/daviddhilbert/Fourier-ACVF) v1.0.0 and the projects it pins)
+([Fourier-ACVF](https://github.com/daviddhilbert/Fourier-ACVF) v1.1.1 and the projects it pins)
 that supply the quoted results, and the dependencies between items; see the
 [overview](blueprint/BLUEPRINT.md).
 
