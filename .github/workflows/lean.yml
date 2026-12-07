@@ -1,0 +1,121 @@
+name: Lean
+
+# Builds every Lake package under formalization/ and audits its axioms: only propext,
+# Classical.choice and Quot.sound are allowed (ci/axiom_audit.py).
+#
+# Pushes to main and manual runs build on the self-hosted Mac mini when the repository variable
+# USE_SELF_HOSTED is 'true', keeping .lake between runs. The dependencies (Mathlib and the pinned
+# formalizations, about 80 GB compiled, most of it in no cache) are not downloaded or built there:
+# ci/seed-lake-packages.sh fills each package's .lake/packages with APFS clones of the build kept
+# by the diamond-integral runner on the same machine, at the same revisions.
+#
+# Pull requests, which may come from forks, run on a GitHub-hosted runner, where the dependencies
+# cannot be built; they get the light check only (ci/lean_light_check.py).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "formalization/**"
+      - "ci/axiom_audit.py"
+      - "ci/lean_light_check.py"
+      - "ci/seed-lake-packages.sh"
+      - ".github/workflows/lean.yml"
+  pull_request:
+    paths:
+      - "formalization/**"
+      - "ci/axiom_audit.py"
+      - "ci/lean_light_check.py"
+      - "ci/seed-lake-packages.sh"
+      - ".github/workflows/lean.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  light-check:
+    name: Light check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check for sorry, axioms and pins
+        run: python3 ci/lean_light_check.py
+
+  discover:
+    name: Find Lean packages
+    if: ${{ github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      packages: ${{ steps.packages.outputs.directories }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Find tracked Lake packages
+        id: packages
+        shell: bash
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import PurePosixPath
+
+          tracked = subprocess.check_output(["git", "ls-files", "-z", "--", "formalization"]).split(b"\0")
+          packages = sorted({
+              str(path.parent)
+              for path in map(PurePosixPath, map(os.fsdecode, filter(None, tracked)))
+              if path.name in {"lakefile.lean", "lakefile.toml"}
+          })
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print(f"directories={json.dumps(packages)}", file=output)
+          print("Lean packages:", ", ".join(packages) or "none")
+          PY
+
+  build:
+    name: Build and audit ${{ matrix.package }}
+    needs: discover
+    if: ${{ needs.discover.outputs.packages != '[]' }}
+    runs-on: ${{ vars.USE_SELF_HOSTED == 'true' && fromJSON('["self-hosted","macOS","ARM64","diamond-mac-mini"]') || 'ubuntu-latest' }}
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        package: ${{ fromJSON(needs.discover.outputs.packages) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          clean: ${{ runner.environment == 'github-hosted' }}
+
+      - name: Seed the dependencies from the diamond-integral runner
+        if: ${{ runner.environment == 'self-hosted' }}
+        run: bash ci/seed-lake-packages.sh "${{ matrix.package }}" "$RUNNER_WORKSPACE/../../../diamond-integral/_work/diamond-integral/diamond-integral"
+
+      - name: Set up Lean
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: ${{ matrix.package }}
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+
+      - name: Build
+        working-directory: ${{ matrix.package }}
+        run: lake build
+
+      - name: Axiom audit
+        run: python3 ci/axiom_audit.py "${{ matrix.package }}"
