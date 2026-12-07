@@ -43,7 +43,8 @@ Papers II and III cite statements of paper I as, for instance, Lemma I.4.4.
 
 ## Formalization
 
-A Lean 4 formalization is planned. The [blueprint](blueprint/README.md) for its first stage
+A Lean 4 formalization is starting in [`formalization/`](formalization/README.md), one folder per paper
+and per section, one section at a time, beginning with paper I. The [blueprint](blueprint/README.md) for its first stage
 (paper I, and Section 3 of paper III) lists every numbered item of these sections with its planned Lean statement,
 the declarations of the formalized dependencies
 ([Fourier-ACVF](https://github.com/daviddhilbert/Fourier-ACVF) v1.0.0 and the projects it pins)
