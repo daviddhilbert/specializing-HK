@@ -771,12 +771,12 @@
    "notation-2-1"
   ],
   "proof_uses": [],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "Section3.IsHenselian; the valuation ring does not depend on the compatible valuation used to define it.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.definition_3_1",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 3/SpecializingHK/PaperI/Section3/Paper.lean"
   },
   "cited": null
  },
@@ -793,8 +793,8 @@
    "definition-3-1"
   ],
   "proof_uses": [],
-  "lean_status": "provided",
-  "scope_note": "Yin, Special transformations, Lemma 6.2. Apply the functional-closure equivalence to the real sorts. Read imaginary values using Lemma I.2.2.",
+  "lean_status": "formalized",
+  "scope_note": "Yin, Special transformations, Lemma 6.2, for definable maps between subsets of VF^n × RV^m; values in Γ are read with Lemma I.2.2. fact_3_2_paperBase: a small henselian substructure is the base of a PaperBase.",
   "declarations": [
    {
     "name": "SpecialTransformations.Section6.Paper.lemma_6_2",
@@ -809,7 +809,10 @@
     "line": 105
    }
   ],
-  "lean_target": null,
+  "lean_target": {
+   "name": "SpecializingHK.PaperI.fact_3_2",
+   "file": "formalization/paper I/section 3/SpecializingHK/PaperI/Section3/Paper.lean"
+  },
   "cited": null
  },
  {
@@ -830,12 +833,12 @@
    "fact-3-2",
    "lemma-2-3"
   ],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "Part (3) is stated over a henselian base of the saturated setting, with a compatible valuation, as Lemma I.2.3 and the VF-dimension require.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.lemma_3_3",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 3/SpecializingHK/PaperI/Section3/Paper.lean"
   },
   "cited": null
  },
@@ -854,12 +857,12 @@
    "fact-3-2"
   ],
   "proof_uses": [],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "A(𝕄) = A'(𝕄) is read as equality of sets of tuples, also for objects with different numbers of RV coordinates.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.definition_3_4",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 3/SpecializingHK/PaperI/Section3/Paper.lean"
   },
   "cited": null
  },
@@ -879,12 +882,12 @@
   "proof_uses": [
    "lemma-3-3"
   ],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "Cf. Hrushovski–Kazhdan, Integration in valued fields, Proposition 12.6. The homomorphism is characterized by ∫_𝕄([𝐀]) = [𝐔] whenever [𝐀] = [𝕃𝐔]; proved for every k.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.proposition_3_5",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 3/SpecializingHK/PaperI/Section3/Paper.lean"
   },
   "cited": null
  },

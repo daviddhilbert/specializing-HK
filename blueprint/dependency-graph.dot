@@ -29,11 +29,11 @@ digraph specializing_hk_stage_1 {
   }
   subgraph cluster_3 {
     label="I.3. Henselian substructures and rational points";
-    "definition-3-1" [label="Definition I.3.1\nHenselian substructures", fillcolor="#d8e8fc", tooltip="planned"];
-    "fact-3-2" [label="Fact I.3.2\nHenselian definable and functional closure", fillcolor="#ccebd8", tooltip="provided"];
-    "lemma-3-3" [label="Lemma I.3.3\nBijections and polydiscs on rational points", fillcolor="#d8e8fc", tooltip="planned"];
-    "definition-3-4" [label="Definition I.3.4\nRational-trace congruences", fillcolor="#d8e8fc", tooltip="planned"];
-    "proposition-3-5" [label="Proposition I.3.5\nThe integral on rational-trace quotients", fillcolor="#d8e8fc", tooltip="planned"];
+    "definition-3-1" [label="Definition I.3.1\nHenselian substructures", fillcolor="#8fd19e", tooltip="formalized"];
+    "fact-3-2" [label="Fact I.3.2\nHenselian definable and functional closure", fillcolor="#8fd19e", tooltip="formalized"];
+    "lemma-3-3" [label="Lemma I.3.3\nBijections and polydiscs on rational points", fillcolor="#8fd19e", tooltip="formalized"];
+    "definition-3-4" [label="Definition I.3.4\nRational-trace congruences", fillcolor="#8fd19e", tooltip="formalized"];
+    "proposition-3-5" [label="Proposition I.3.5\nThe integral on rational-trace quotients", fillcolor="#8fd19e", tooltip="formalized"];
   }
   subgraph cluster_4 {
     label="I.4. Local fields";

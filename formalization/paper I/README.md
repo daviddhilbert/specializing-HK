@@ -5,7 +5,7 @@ Lean 4 formalization of paper I, [`paper/specializing-hk.tex`](../../paper/speci
 | Section | Title | Status |
 | --- | --- | --- |
 | [`section 2`](<section 2>) | Preliminaries | formalized: every item 2.1–2.15 and every input; three small parts not formalized are listed in its README |
-| [`section 3`](<section 3>) | Henselian substructures and rational points | not started |
+| [`section 3`](<section 3>) | Henselian substructures and rational points | formalized: every item 3.1–3.5; readings listed in its README |
 | [`section 4`](<section 4>) | Local fields | not started |
 | [`section 5`](<section 5>) | Rings of bounded objects | not started |
 
@@ -56,9 +56,10 @@ files (only Mathlib's, which come from its cache, agree), so Lake rejects a mixt
 previous section by path, all four sections share one dependency build; the later sections clone Section 2's
 `.lake/packages`. Locally this is Fourier-ACVF's dependency build. Of the modules paper I cites, it lacked only
 diamond-integral's `«section 8».Remark87` (needed in Section 2, and built there) and 157 diamond-integral modules of
-its sections 4–7 (needed in Section 5); Lake builds them on first use. CI seeds instead from diamond-integral's own
-build, which has all of diamond-integral but lacks about 285 modules of paper I's import closure elsewhere (mostly
-integration-in-ACVF's Section 7); the first CI run builds them and the runner keeps them.
+its sections 4–7 (needed in Section 5); Lake builds them on first use. CI seeds Section 2 instead from
+diamond-integral's own build, which covers everything Section 2 imports (the first CI run built and audited Section 2
+in under three minutes); the later sections reuse Section 2's dependency build, and modules they need beyond it are
+built on first use and kept by the runner.
 
 ## Plan
 
@@ -80,7 +81,7 @@ by an independent review, and the blueprint statuses are updated. Heavy results 
    literature hypothesis (2.6), special bijections, resolutions and contractions (2.7–2.10), the tensor presentation
    and its failure (2.11, 2.12), and the monomial decompositions (2.13–2.15). Done: about 5,700 lines in 23 modules.
 2. **Section 3, Henselian substructures and rational points** (Definition 3.1 – Proposition 3.5). Fact 3.2 comes from
-   special-transformations (Lemma 6.2). Estimate: 1,000–3,000 lines.
+   special-transformations (Lemma 6.2). Done: about 1,150 lines in 8 modules, with no literature hypothesis.
 3. **Section 4, Local fields** (the setup of 4.1, Lemmas 4.1–4.9, the specialization maps, Theorems 4.11 and 4.13,
    Corollaries 4.15–4.17). The cited input is the henselization of the pointed base (Engler–Prestel), as an explicit
    hypothesis. This is the largest section (9,000–18,000 lines).

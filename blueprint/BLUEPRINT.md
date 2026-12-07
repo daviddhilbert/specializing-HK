@@ -38,11 +38,11 @@ This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovsk
 
 | Number | Title | Status | Lean target or provider declaration | Note |
 | --- | --- | --- | --- | --- |
-| Definition I.3.1 | Henselian substructures | planned | `SpecializingHK.PaperI.definition_3_1` | — |
-| Fact I.3.2 | Henselian definable and functional closure | provided | `SpecialTransformations.Section6.Paper.lemma_6_2`, `SpecialTransformations.Section6.functionallyClosed_iff_dclClosed` | Yin, Special transformations, Lemma 6.2. Apply the functional-closure equivalence to the real sorts. Read imaginary values using Lemma I.2.2. |
-| Lemma I.3.3 | Bijections and polydiscs on rational points | planned | `SpecializingHK.PaperI.lemma_3_3` | — |
-| Definition I.3.4 | Rational-trace congruences | planned | `SpecializingHK.PaperI.definition_3_4` | — |
-| Proposition I.3.5 | The integral on rational-trace quotients | planned | `SpecializingHK.PaperI.proposition_3_5` | — |
+| Definition I.3.1 | Henselian substructures | formalized | `SpecializingHK.PaperI.definition_3_1` | Section3.IsHenselian; the valuation ring does not depend on the compatible valuation used to define it. |
+| Fact I.3.2 | Henselian definable and functional closure | formalized | `SpecializingHK.PaperI.fact_3_2` | Yin, Special transformations, Lemma 6.2, for definable maps between subsets of VF^n × RV^m; values in Γ are read with Lemma I.2.2. fact_3_2_paperBase: a small henselian substructure is the base of a PaperBase. |
+| Lemma I.3.3 | Bijections and polydiscs on rational points | formalized | `SpecializingHK.PaperI.lemma_3_3` | Part (3) is stated over a henselian base of the saturated setting, with a compatible valuation, as Lemma I.2.3 and the VF-dimension require. |
+| Definition I.3.4 | Rational-trace congruences | formalized | `SpecializingHK.PaperI.definition_3_4` | A(𝕄) = A'(𝕄) is read as equality of sets of tuples, also for objects with different numbers of RV coordinates. |
+| Proposition I.3.5 | The integral on rational-trace quotients | formalized | `SpecializingHK.PaperI.proposition_3_5` | Cf. Hrushovski–Kazhdan, Integration in valued fields, Proposition 12.6. The homomorphism is characterized by ∫_𝕄([𝐀]) = [𝐔] whenever [𝐀] = [𝕃𝐔]; proved for every k. |
 
 ## I.4. Local fields
 
@@ -140,10 +140,10 @@ This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovsk
 
 | Status | Nodes |
 | --- | ---: |
-| formalized | 23 |
-| provided | 16 |
+| formalized | 28 |
+| provided | 15 |
 | adapter | 14 |
 | cited | 2 |
-| planned | 39 |
+| planned | 35 |
 | later | 1 |
 | **Total** | **95** |
