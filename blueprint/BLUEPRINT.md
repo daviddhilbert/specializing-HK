@@ -10,29 +10,29 @@ This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovsk
 
 | Number | Title | Status | Lean target or provider declaration | Note |
 | --- | --- | --- | --- | --- |
-| Notation I.2.1 | Setting, fibres, hulls and cubes | planned | `SpecializingHK.PaperI.notation_2_1` | Use the paper’s actual value group of the real base and distinguish it from its divisible hull. Logic/Presentations.lean supplies trace and graph codes. |
-| Lemma I.2.2 | Presenting a value-group function | planned | `SpecializingHK.PaperI.lemma_2_2` | — |
-| Lemma I.2.3 | Polynomial vanishing on a small set | planned | `SpecializingHK.PaperI.lemma_2_3` | — |
-| Definition I.2.4 | Measured categories and positive classes | planned | `SpecializingHK.PaperI.definition_2_4` | Expose the Γ-ground measured category operations and the degree-zero convention. |
-| Notation I.2.5 | Lift and the point/cone congruence | planned | `SpecializingHK.PaperI.notation_2_5` | — |
-| Theorem I.2.6 | The positive HK integral | adapter | `SpecializingHK.PaperI.theorem_2_6` | Hrushovski–Kazhdan, Integration in valued fields, Theorem 8.29. Compare the named-base common-blowup presentation with the literal positive homogeneous congruence and transport the VF object operations. Use the positive descent before groupification. |
-| Definition I.2.7 | Special bijections | planned | `SpecializingHK.PaperI.definition_2_7` | — |
-| Fact I.2.8 | Special deformation to a pullback | provided | `SpecialTransformations.Section5.IsDeformedRVPullback`, `SpecialTransformations.Section5.Paper.corollary_5_6`, `SpecialTransformations.Section5.Paper.corollary_5_6_gamma` | Yin, Special transformations, Corollary 5.6. Apply the real-base result to the regularized set. |
-| Notation I.2.9 | Resolution and contraction | planned | `SpecializingHK.PaperI.notation_2_9` | — |
-| Fact I.2.10 | Computing the integral by resolution | adapter | `SpecializingHK.PaperI.fact_2_10` | Retain the actual chain on the graph of the chosen RV presentation. Append the final regularization, show smallness of the degenerate preimage, and identify the resulting essential lift with the integral class. |
-| Proposition I.2.11 | Measured tensor presentation | adapter | `SpecializingHK.PaperI.proposition_2_11` | Forey–Yin, Bounded integral and motivic Milnor fiber, Proposition 3.18. Translate the measured tensor context and coefficient shifts using the combined weight and named value group. |
-| Remark I.2.12 | When the tensor presentation fails | planned | `SpecializingHK.PaperI.remark_2_12` | — |
-| Fact I.2.13 | Monomial decomposition | provided | `DiamondIntegral.Section5.monomial_decomposition_5_12`, `DiamondIntegral.Section5.GroundMonomialPiece.matrix_image` | Forey–Yin, Fubini theorems for motivic volume, Lemma 2.1. |
-| Fact I.2.14 | Residue orthogonality and value-group structure | adapter | `SpecializingHK.PaperI.fact_2_14` | Hrushovski–Kazhdan, Integration in valued fields, §§2.1, 3.1 and Lemma 3.10. Apply finite columns to function graphs, and derive the all-arity rational-linear presentation from half-space codes on graphs. |
-| Lemma I.2.15 | Monomial decomposition adapted to a map | planned | `SpecializingHK.PaperI.lemma_2_15` | — |
-| Input | Quantifier elimination for ACVF | provided | `SpecialTransformations.Milestone0.theorem_2_3_quantifier_elimination` | Yin, Special transformations, Theorem 2.3. Use canonical interpretations and the sorted interface on the tagged carrier. |
-| Input | First-order compactness | provided | `FirstOrder.Language.Theory.isSatisfiable_iff_isFinitelySatisfiable`, `FirstOrder.Language.Theory.models_iff_finset_models` | — |
-| Input | Pointwise divisible-hull bound | adapter | `SpecializingHK.PaperI.input_divisible_hull` | Forey–Yin, Bounded integral and motivic Milnor fiber, Remark 3.14. Extend the field-generated hull result to the real dcl of a mixed tuple using stable embedding and the singleton case of the half-space description. |
-| Input | VF-dimension and invariance | provided | `DiamondIntegral.Section2.vfDimension`, `SpecialTransformations.Section4.vfDim_eq_of_bijective` | Forey–Yin, Bounded integral and motivic Milnor fiber, §2, and Hrushovski–Kazhdan, Integration in valued fields, §3.8. |
-| Input | Zariski-closure dimension | adapter | `SpecializingHK.PaperI.input_zariski_dimension` | Identify the dimension of the closure with the Krull dimension of the coordinate-ring quotient and combine the two inequalities. Treat the empty set directly in Lemma I.2.3. |
-| Input | Generic VF Jacobian | adapter | `SpecializingHK.PaperI.input_vf_jacobian` | Use the mixed-map generic good locus and restrict the total determinant graph to that locus. Include the empty VF tuple convention. |
-| Input | Preservation of finite RV fibres | provided | `SpecialTransformations.Section4.Paper.lemma_4_13`, `SpecialTransformations.Section4.rvFibreDim_eq_zero_iff_finite_fibres` | Yin, Special transformations, Lemma 4.13, with the dimension-zero characterization of finite fibres. |
-| Input | Tensor-product counterexamples | adapter | `SpecializingHK.PaperI.input_tensor_counterexamples` | Instantiate the noncube witness at the Laurent-series generator and identify the unmeasured presentations. For the squared structural map, extract the finite-weight part and the finite residue factors of a proposed tensor image. |
+| Notation I.2.1 | Setting, fibres, hulls and cubes | formalized | `SpecializingHK.PaperI.notation_2_1` | Section2.Setting keeps Γ(𝕊) and its divisible hull apart and defines traces, RV-polydiscs, RV-hulls and cubes in the paper's additive order. notation_2_1_dcl_isBase: 𝕊⟨a⟩ = dcl(𝕊, a) is a base for every VF tuple a. Fibres are taken over all VF or all RV coordinates. |
+| Lemma I.2.2 | Presenting a value-group function | formalized | `SpecializingHK.PaperI.lemma_2_2` | Part (2) is proved for every substructure containing 𝕊; definable closure is not needed. |
+| Lemma I.2.3 | Polynomial vanishing on a small set | formalized | `SpecializingHK.PaperI.lemma_2_3` | The hypothesis reads dim_VF(A) < n or A = ∅, since the providers' VF-dimension is ℕ-valued. |
+| Definition I.2.4 | Measured categories and positive classes | formalized | `SpecializingHK.PaperI.definition_2_4` | The categories μVF[k], μRV[k], μRES[k] and μΓ[k], with their operations, are the Γ-ground measured categories of diamond-integral and Fubini-theorems over the base. definition_2_4 restates the morphism condition of part (2); parts (1), (3) and (4) have no separate restatement. |
+| Notation I.2.5 | Lift and the point/cone congruence | formalized | `SpecializingHK.PaperI.notation_2_5` | μI_sp is the semiring congruence generated by ([𝟏], [𝐑]). notation_2_5_homogeneous: it is homogeneous; notation_2_5_degree and notation_2_5_chain give the chain description in degree k; notation_2_5_lifts gives 𝕃𝟏 = 1 + 𝔪 and 𝕃𝐑 = 𝔪 ∖ 0. |
+| Theorem I.2.6 | The positive HK integral | formalized | `SpecializingHK.PaperI.theorem_2_6` | Hrushovski–Kazhdan, Integration in valued fields, Theorem 8.29. Proved in diamond-integral, Section 3, with no literature hypothesis: degreewise (theorem_2_6) and as an isomorphism of semirings (theorem_2_6_semiring). |
+| Definition I.2.7 | Special bijections | formalized | `SpecializingHK.PaperI.definition_2_7` | Section2.SpecialBij: finite chains of regularizations and centripetal transformations, each centripetal step on a regularized set. Unlike special-transformations' SpecialBijection, the two kinds of steps need not alternate. |
+| Fact I.2.8 | Special deformation to a pullback | formalized | `SpecializingHK.PaperI.fact_2_8` | Yin, Special transformations, Corollary 5.6, applied to the regularized set. |
+| Notation I.2.9 | Resolution and contraction | formalized | `SpecializingHK.PaperI.notation_2_9` | Section2.Resolution on special-transformations' definable sets; graphTau, omegaBar and Resolution.contraction give A^τ, ω̄ and the contraction U_T. |
+| Fact I.2.10 | Computing the integral by resolution | formalized | `SpecializingHK.PaperI.fact_2_10` | Proved in full from special-transformations, integration-in-ACVF and diamond-integral, through a comparison of their encodings of definable sets: every resolution has Jacobian 1 and a degenerate preimage of VF-dimension less than k, induces an isomorphism 𝐀 → 𝕃𝐔_T, and ∫[𝐀] = [𝐔_T]/μI_sp. The isomorphism is stated to exist; T is not named as its map. |
+| Proposition I.2.11 | Measured tensor presentation | formalized | `SpecializingHK.PaperI.proposition_2_11` | Forey–Yin, Bounded integral and motivic Milnor fiber, Proposition 3.18, in the measured form of Fubini-theorems. |
+| Remark I.2.12 | When the tensor presentation fails | formalized | `SpecializingHK.PaperI.remark_2_12` | Proved: the isomorphism criterion and the divisible case; non-injectivity of the measured map, through the forgetful map to the unmeasured one; non-surjectivity (Forey–Yin, Remark 8.7); and the example over 𝕊 = ℂ((t)) inside Fubini-theorems' saturated Puiseux model, for the measured and the unmeasured map. The counterexamples take diamond-integral's Reichstein–Youssin input as an explicit hypothesis. The non-surjectivity statement takes the description of the image of the weight-preserving tensor map as hypotheses; those categories are not defined in Lean. |
+| Fact I.2.13 | Monomial decomposition | formalized | `SpecializingHK.PaperI.fact_2_13` | Forey–Yin, Fubini theorems for motivic volume, Lemma 2.1. |
+| Fact I.2.14 | Residue orthogonality and value-group structure | formalized | `SpecializingHK.PaperI.fact_2_14` | Hrushovski–Kazhdan, Integration in valued fields, §§2.1, 3.1 and Lemma 3.10. Part (2) is proved for every small substructure N, with half-space constants in Γ(N). The paragraph after the fact is proved: the normal form by homogeneous equations and strict inequalities, and piecewise linearity of maps into Γ^l, over N and without parameters. Not formalized: the converse of (2) and the reading of the formulas in ℚ^m and ℝ^m. |
+| Lemma I.2.15 | Monomial decomposition adapted to a map | formalized | `SpecializingHK.PaperI.lemma_2_15` | — |
+| Input | Quantifier elimination for ACVF | formalized | `SpecializingHK.PaperI.input_acvf_qe` | Yin, Special transformations, Theorem 2.3. |
+| Input | First-order compactness | formalized | `SpecializingHK.PaperI.input_compactness` | — |
+| Input | Pointwise divisible-hull bound | formalized | `SpecializingHK.PaperI.input_divisible_hull` | Forey–Yin, Bounded integral and motivic Milnor fiber, Remark 3.14, extended to every small substructure, with parameters of both sorts. |
+| Input | VF-dimension and invariance | formalized | `SpecializingHK.PaperI.input_vf_dimension` | Forey–Yin, Bounded integral and motivic Milnor fiber, §2, and Hrushovski–Kazhdan, Integration in valued fields, §3.8. |
+| Input | Zariski-closure dimension | formalized | `SpecializingHK.PaperI.input_zariski_dimension` | Stated for nonempty sets, mixed sets allowed; the empty set is treated in Lemma I.2.3. |
+| Input | Generic VF Jacobian | formalized | `SpecializingHK.PaperI.input_vf_jacobian` | Generic partial derivatives of definable maps VF^n → VF^m for every n, with dim_VF(∅) = −∞. The Jacobian of a resolution on a mixed domain is part of Fact I.2.10; that of a general essential bijection is not stated separately. |
+| Input | Preservation of finite RV fibres | formalized | `SpecializingHK.PaperI.input_finite_rv_fibres` | Yin, Special transformations, Lemma 4.13, with the dimension-zero characterization of finite fibres. |
+| Input | Tensor-product counterexamples | formalized | `SpecializingHK.PaperI.input_tensor_counterexamples` | Unmeasured non-injectivity from diamond-integral, Section 4, with its Reichstein–Youssin input as an explicit hypothesis; used in Remark I.2.12. |
 
 ## I.3. Henselian substructures and rational points
 
@@ -140,9 +140,10 @@ This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovsk
 
 | Status | Nodes |
 | --- | ---: |
-| provided | 22 |
-| adapter | 22 |
+| formalized | 23 |
+| provided | 16 |
+| adapter | 14 |
 | cited | 2 |
-| planned | 48 |
+| planned | 39 |
 | later | 1 |
 | **Total** | **95** |

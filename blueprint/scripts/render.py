@@ -13,6 +13,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 STATUS_COLORS = {
+    "formalized": "#8fd19e",
     "provided": "#ccebd8",
     "adapter": "#fce3a9",
     "cited": "#e7dcf7",
@@ -112,7 +113,7 @@ def validate(nodes, sections):
         status = node["lean_status"]
         require(status in STATUS_COLORS, f"{identifier} has an invalid status {status!r}")
         target = node["lean_target"]
-        if status in {"planned", "adapter"}:
+        if status in {"planned", "adapter", "formalized"}:
             require(isinstance(target, dict) and nonempty(target.get("name"))
                     and nonempty(target.get("file")), f"{identifier} needs a Lean target and file")
             require(target["name"] not in targets, f"Duplicate Lean target {target['name']}")
@@ -129,7 +130,7 @@ def validate(nodes, sections):
         require(isinstance(declarations, list), f"{identifier} has invalid declarations")
         if status in {"provided", "adapter"}:
             require(declarations, f"{identifier} needs provider declarations")
-        else:
+        elif status != "formalized":
             require(not declarations, f"{identifier} has unexpected provider declarations")
         for anchor in declarations:
             require(isinstance(anchor, dict)
@@ -203,7 +204,7 @@ def render_tex(nodes, sections, by_id):
                 names.insert(0, node["lean_target"]["name"])
             if names:
                 lines.append(r"\lean{" + ", ".join(names) + "}")
-            if node["lean_status"] == "provided":
+            if node["lean_status"] in {"provided", "formalized"}:
                 lines.append(r"\leanok")
             lines.append(node["statement"])
             if node["scope_note"]:
@@ -217,6 +218,8 @@ def render_tex(nodes, sections, by_id):
             lines.append(rf"\end{{{environment}}}")
             if node["proof"]:
                 lines.append(r"\begin{proof}[Proof outline]")
+                if node["lean_status"] == "formalized":
+                    lines.append(r"\leanok")
                 lines.extend(tex_uses(node["proof_uses"], by_id))
                 lines.extend([node["proof"], r"\end{proof}"])
             lines.append("")

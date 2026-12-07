@@ -1,0 +1,44 @@
+name = "specializing_hk_paper_i_section2"
+version = "0.1.0"
+description = "Paper I, Section 2 (Preliminaries) of specializing-HK: the Hrushovski-Kazhdan integral with Γ-volume forms"
+defaultTargets = ["SpecializingHKPaperISection2"]
+
+# The pins are those of Fourier-ACVF release v1.1.1 (commit c3afe73; the same as v1.0.0), which are the pins of
+# diamond-integral at 3924de2. Paper I does not use Fourier-ACVF itself; Fubini-theorems comes in
+# through diamond-integral.
+# Change a pin only as a deliberate, documented compatibility change.
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "acvf_qe"
+git = "https://github.com/daviddhilbert/ACVF-QE.git"
+rev = "1018f7a36f0c2435e9146915ef7a0f60ba19dbd4"
+
+[[require]]
+name = "hilbert-mathlib"
+git = "https://github.com/daviddhilbert/hilbert-mathlib.git"
+rev = "3f3efa86f6dd85c00db1cb9a7ad242b1e0a49ecf"
+
+[[require]]
+name = "special_transformations"
+git = "https://github.com/daviddhilbert/special-transformations.git"
+rev = "37e4dfacb293f38db28b2d8eca46a285eead3127"
+
+[[require]]
+name = "integration_in_acvf"
+git = "https://github.com/daviddhilbert/integration-in-ACVF.git"
+rev = "7238c3863ef7ea65ab3c21bcb0982be4cac9728f"
+
+[[require]]
+name = "diamond_integral"
+git = "https://github.com/daviddhilbert/diamond-integral.git"
+rev = "3924de213bae694a226810b5ee5aa0db8d208dec"
+
+[[lean_lib]]
+name = "SpecializingHKPaperISection2"
+roots = ["SpecializingHK.PaperI.Section2"]
+globs = ["SpecializingHK.PaperI.Section2.*"]

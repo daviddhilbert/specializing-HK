@@ -18,11 +18,12 @@ The VF/RV setting, presentations of value-group functions and measured categorie
 \label{notation-2-1}
 \uses{input-acvf-qe}
 \lean{SpecializingHK.PaperI.notation_2_1}
+\leanok
 Work in a sufficiently saturated $\bb U\models\ACVF$ in the two-sorted language $\lan{}{RV}{}$, with $\VF$, $\RV$ and $\rv$. Write $\RVV=\RV\cup\{\infty\}$, $\rv(0)=\infty$, and $\vv=\vrv\circ\rv$, with $\Gamma$ the imaginary value sort. Write $\OO$, $\MM$ and $\K$ for the valuation ring, maximal ideal and residue field. For a substructure $\bb M$, $\Gamma(\bb M)=\vrv(\RV(\bb M)\mi\{\infty\})$ and for $X\sub\VF^n\times\RVV^m$ its trace is $X(\bb M)=X\cap(\VF(\bb M)^n\times\RV(\bb M)^m)$. The map $\vrv$ takes values in $\Gamma_\infty$. Quantifier-free formulas compute traces. A base $\bb S$ is definably closed, $\VF$-generated ($\RV(\bb S)=\rv(\VF(\bb S))$ in the extended sort) and has nontrivial value group. Definability is over $\bb S$. Put $\bb S\la a\ra=\dcl(\bb S,a)$, a base for a $\VF$-tuple $a$. Fix quantifier-free presentations of definable sets.
 
 Write $\gamma^\sharp=\vrv^{-1}(\gamma)$, $I^\sharp=\vrv^{-1}(I)$ and $U^\sharp=\rv^{-1}(U)$. An $\RV$-polydisc is $t^\sharp\times\{s\}$ for $t\in\RVV^n$ and $s\in\RVV^m$, degenerate when some coordinate of $t$ is $\infty$. The hull $\RVH(A)$ is the union of those meeting $A$, and an $\RV$-pullback equals its hull. The cubes $\go(a,\gamma)$ and $\gc(a,\gamma)$ impose $\vv(x_i-a_i)>\gamma$ and $\vv(x_i-a_i)\ge\gamma$ in every coordinate. Write $A_{\VF}, A_{\RV}$ for the two projections and $A_t$ for fibres.
 
-\emph{Formalization.} Use the paper’s actual value group of the real base and distinguish it from its divisible hull. Logic/Presentations.lean supplies trace and graph codes.
+\emph{Formalization.} Section2.Setting keeps Γ(𝕊) and its divisible hull apart and defines traces, RV-polydiscs, RV-hulls and cubes in the paper's additive order. notation\_2\_1\_dcl\_isBase: 𝕊⟨a⟩ = dcl(𝕊, a) is a base for every VF tuple a. Fibres are taken over all VF or all RV coordinates.
 \end{notation}
 
 \setcounter{theorem}{1}
@@ -30,9 +31,13 @@ Write $\gamma^\sharp=\vrv^{-1}(\gamma)$, $I^\sharp=\vrv^{-1}(I)$ and $U^\sharp=\
 \label{gam:present}
 \uses{notation-2-1}
 \lean{SpecializingHK.PaperI.lemma_2_2}
+\leanok
 If $\omega:X\fun\Gamma$ is definable, there are $n\ge 1$ and a definable $\tau:X\fun\RV$ with $n\omega=\vrv\circ\tau$. The pair $(n,\tau)$ is a presentation. For any definably closed $\bb M\supseteq\bb S$, $\omega(X(\bb M))\sub\Q\otimes\Gamma(\bb M)$.
+
+\emph{Formalization.} Part (2) is proved for every substructure containing 𝕊; definable closure is not needed.
 \end{lemma}
 \begin{proof}[Proof outline]
+\leanok
 \uses{input-divisible-hull, input-compactness}
 For each $x$, apply the pointwise bound over $\dcl(\bb S,x)$ to obtain a multiple and an RV witness definable over $x$. Compactness gives finitely many definable pieces with such witnesses. Take a common multiple of the denominators and raise each RV witness to the matching power. Definable closure keeps its values in $\RV(\bb M)$.
 \end{proof}
@@ -42,9 +47,13 @@ For each $x$, apply the pointwise bound over $\dcl(\bb S,x)$ to obtain a multipl
 \label{dim:zar}
 \uses{notation-2-1, input-vf-dimension}
 \lean{SpecializingHK.PaperI.lemma_2_3}
+\leanok
 If $A\sub\VF^n$ is definable and $\dim_{\VF}(A)<n$, some nonzero $P\in\VF(\bb S)[x_1,\ldots,x_n]$ vanishes on $A$.
+
+\emph{Formalization.} The hypothesis reads dim\_VF(A) < n or A = ∅, since the providers' VF-dimension is ℕ-valued.
 \end{lemma}
 \begin{proof}[Proof outline]
+\leanok
 \uses{input-zariski-dimension}
 The Zariski closure is proper and invariant over $\bb S$. Descend its ideal to the fixed field $\VF(\bb S)$ in characteristic zero and choose a nonzero polynomial in the descended ideal. For the empty set take $1$.
 \end{proof}
@@ -54,6 +63,7 @@ The Zariski closure is proper and invariant over $\bb S$. Descend its ideal to t
 \label{defn:cats}
 \uses{notation-2-1, input-vf-dimension, input-vf-jacobian}
 \lean{SpecializingHK.PaperI.definition_2_4}
+\leanok
 For $k\ge0$ use the following groupoids over $\bb S$.
 \begin{enumerate}
 \item $\mgVF[k]$ has definable $(A,\omega)$ with $A\sub\VF^k\times\RVV^m$, finite fibres over $\VF^k$, and $\omega:A\fun\Gamma$. Morphisms are definable bijections off loci of $\VF$-dimension less than $k$, taken up to agreement off such loci, with $\omega(x)=\sigma(F(x))+\vv(\jcb_{\VF}F(x))$ off such a locus.
@@ -63,7 +73,7 @@ For $k\ge0$ use the following groupoids over $\bb S$.
 \end{enumerate}
 Disjoint unions use RV tags, products add forms, and the Grothendieck semigroups of isomorphism classes give the graded positive semirings.
 
-\emph{Formalization.} Expose the Γ-ground measured category operations and the degree-zero convention.
+\emph{Formalization.} The categories μVF[k], μRV[k], μRES[k] and μΓ[k], with their operations, are the Γ-ground measured categories of diamond-integral and Fubini-theorems over the base. definition\_2\_4 restates the morphism condition of part (2); parts (1), (3) and (4) have no separate restatement.
 \end{definition}
 
 \setcounter{theorem}{4}
@@ -71,17 +81,21 @@ Disjoint unions use RV tags, products add forms, and the Grothendieck semigroups
 \label{nota:isp}
 \uses{defn:cats}
 \lean{SpecializingHK.PaperI.notation_2_5}
+\leanok
 For $\bm U=(U,f,\omega)$ set $\bb L\bm U=\bigcup_{u\in U}f(u)^\sharp\times\{u\}$ and $\mgL\bm U=(\bb L\bm U,\bb L\omega)$ with $\bb L\omega(a,u)=\omega(u)$. In degree one put $\bone=(\{1\},\id,0)$ and $\bR=(\rv(\MM\mi\{0\}),\id,0)$, lifting to $1+\MM$ and $\MM\mi\{0\}$. The homogeneous semiring congruence $\mgisp$ is generated by $([\bone],[\bR])$. In degree $k$ its chains replace $c+d[\bone]$ by $c+d[\bR]$ or conversely, with $c$ of degree $k$ and $d$ of degree $k-1$.
+
+\emph{Formalization.} μI\_sp is the semiring congruence generated by ([𝟏], [𝐑]). notation\_2\_5\_homogeneous: it is homogeneous; notation\_2\_5\_degree and notation\_2\_5\_chain give the chain description in degree k; notation\_2\_5\_lifts gives 𝕃𝟏 = 1 + 𝔪 and 𝕃𝐑 = 𝔪 ∖ 0.
 \end{notation}
 
 \setcounter{theorem}{5}
 \begin{theorem}[{The positive HK integral}]
 \label{main:prop:HK}
 \uses{nota:isp}
-\lean{SpecializingHK.PaperI.theorem_2_6, IntegrationInACVF.Section7.HK.gamma_named_lift_on_classes_bijective, IntegrationInACVF.Section7.HK.gammaNamedGradedIntegrationEquiv, IntegrationInACVF.Section7.HK.gamma_named_theorem_7_10, IntegrationInACVF.Section7.HK.gammaBlowupUniversalDescend, IntegrationInACVF.Section7.HK.gamma_named_theorem_7_13}
+\lean{SpecializingHK.PaperI.theorem_2_6, DiamondIntegral.Section3.completedGammaGroundDegreeMeasuredLiftInput, DiamondIntegral.Section3.completedGammaGroundMeasuredLiftInput}
+\leanok
 For every base $\bb S$ and every $k\ge0$, lift induces a surjective semigroup homomorphism $\gsk\mgRV[k]\fun\gsk\mgVF[k]$ with kernel congruence $\mgisp$. Its inverse on the quotient is $\int_+^\mu:\gsk\mgVF[k]\fun\gsk\mgRV[k]/\mgisp$, characterized by $\int_+^\mu[\bm A]=[\bm U]/\mgisp$ iff $[\bm A]=[\mgL\bm U]$. The maps assemble to a graded semiring isomorphism.
 
-\emph{Formalization.} Hrushovski–Kazhdan, Integration in valued fields, Theorem 8.29. Compare the named-base common-blowup presentation with the literal positive homogeneous congruence and transport the VF object operations. Use the positive descent before groupification.
+\emph{Formalization.} Hrushovski–Kazhdan, Integration in valued fields, Theorem 8.29. Proved in diamond-integral, Section 3, with no literature hypothesis: degreewise (theorem\_2\_6) and as an isomorphism of semirings (theorem\_2\_6\_semiring).
 \end{theorem}
 
 \setcounter{theorem}{6}
@@ -89,18 +103,21 @@ For every base $\bb S$ and every $k\ge0$, lift induces a surjective semigroup ho
 \label{defn:special:bijection}
 \uses{notation-2-1}
 \lean{SpecializingHK.PaperI.definition_2_7}
+\leanok
 Regularization is $\can(a,t)=(a,\rv(a),t)$. On a regularized $A$, let $C\sub\RVH(A)$ be an $\RV$-pullback. A focus $\lambda:\pr_{\tilde i}(C\cap A)\fun\VF$ is definable with $(\lambda(x),x)\in C$, inserting the first entry in coordinate $i$. The centripetal transformation sends $(a,x)\in C\cap A$ to $(a-\lambda(x),x)$ and is the identity off $C$. It is injective. A special bijection is a finite composition of regularizations and centripetal transformations.
+
+\emph{Formalization.} Section2.SpecialBij: finite chains of regularizations and centripetal transformations, each centripetal step on a regularized set. Unlike special-transformations' SpecialBijection, the two kinds of steps need not alternate.
 \end{definition}
 
 \setcounter{theorem}{7}
 \begin{fact}[{Special deformation to a pullback}]
 \label{special:exists}
 \uses{defn:special:bijection}
-\lean{SpecialTransformations.Section5.IsDeformedRVPullback, SpecialTransformations.Section5.Paper.corollary_5_6, SpecialTransformations.Section5.Paper.corollary_5_6_gamma}
+\lean{SpecializingHK.PaperI.fact_2_8, SpecialTransformations.Section5.IsDeformedRVPullback, SpecialTransformations.Section5.Paper.corollary_5_6, SpecialTransformations.Section5.Paper.corollary_5_6_gamma}
 \leanok
 For every definable $A\sub\VF^n\times\RVV^m$ there is a special bijection $T$ on $\can(A)$ with image an $\RV$-pullback.
 
-\emph{Formalization.} Yin, Special transformations, Corollary 5.6. Apply the real-base result to the regularized set.
+\emph{Formalization.} Yin, Special transformations, Corollary 5.6, applied to the regularized set.
 \end{fact}
 
 \setcounter{theorem}{8}
@@ -108,7 +125,10 @@ For every definable $A\sub\VF^n\times\RVV^m$ there is a special bijection $T$ on
 \label{nota:contr}
 \uses{defn:cats, defn:special:bijection, gam:present, input-finite-rv-fibres}
 \lean{SpecializingHK.PaperI.notation_2_9}
+\leanok
 For $\bm A=(A,\omega)\in\mgVF[k]$ and a presentation $(n,\tau)$, let $A^\tau$ be the graph of $\tau$ on $A$. A resolution is a special bijection on $\can(A^\tau)$ with pullback image $A^\flat$ and a final regularization. For $U=A^\flat_{\RV}$ the projection $f:U\fun\RVV^k$ to the last RV coordinates gives $A^\flat=\bigcup_{u\in U}f(u)^\sharp\times\{u\}$. The carried $\tau$ coordinate gives the descended form $\bar\omega$ and $f$ has finite fibres. The contraction is $\bm U_T=(U^\circ,f\rest U^\circ,\bar\omega\rest U^\circ)$ with $U^\circ=f^{-1}(\RV^k)$. The labels excluded are those of degenerate polydiscs.
+
+\emph{Formalization.} Section2.Resolution on special-transformations' definable sets; graphTau, omegaBar and Resolution.contraction give A\textasciicircum{}τ, ω̄ and the contraction U\_T.
 \end{notation}
 
 \setcounter{theorem}{9}
@@ -116,9 +136,10 @@ For $\bm A=(A,\omega)\in\mgVF[k]$ and a presentation $(n,\tau)$, let $A^\tau$ be
 \label{special:int}
 \uses{nota:contr, main:prop:HK, special:exists}
 \lean{SpecializingHK.PaperI.fact_2_10, SpecialTransformations.Section9.lemma_9_11_ae, SpecialTransformations.Section9.lemma_9_11_zero_arity, SpecialTransformations.Section10.exists_lift_preserving_rv_determined_map, SpecialTransformations.Section10.theorem_10_4_gamma_volume, IntegrationInACVF.Section7.HK.gamma_named_class_integration_lift}
+\leanok
 Every $\bm A\in\mgVF[k]$ admits a resolution. For any resolution $T$ its Jacobian is $1$ off a definable set of $\VF$-dimension less than $k$, and the preimage of the degenerate polydiscs also has dimension less than $k$. Thus $T$ induces an isomorphism $\bm A\fun\mgL\bm U_T$ and $\int_+^\mu[\bm A]=[\bm U_T]/\mgisp$.
 
-\emph{Formalization.} Retain the actual chain on the graph of the chosen RV presentation. Append the final regularization, show smallness of the degenerate preimage, and identify the resulting essential lift with the integral class.
+\emph{Formalization.} Proved in full from special-transformations, integration-in-ACVF and diamond-integral, through a comparison of their encodings of definable sets: every resolution has Jacobian 1 and a degenerate preimage of VF-dimension less than k, induces an isomorphism 𝐀 → 𝕃𝐔\_T, and ∫[𝐀] = [𝐔\_T]/μI\_sp. The isomorphism is stated to exist; T is not named as its map.
 \end{fact}
 
 \setcounter{theorem}{10}
@@ -126,9 +147,10 @@ Every $\bm A\in\mgVF[k]$ admits a resolution. For any resolution $T$ its Jacobia
 \label{red:D:iso}
 \uses{defn:cats}
 \lean{SpecializingHK.PaperI.proposition_2_11, DiamondIntegral.Section3.proposition_3_18_measured, DiamondIntegral.Section3.proposition_3_18_measured_kernel, DiamondIntegral.Section3.proposition_3_18_measured_graded, DiamondIntegral.Section3.gammaGroundMeasuredCoefficientPair}
+\leanok
 The graded homomorphism $\mu\Psi:\gsk\mgRES[*]\otimes_{\gsk\mG^{\fin}[*]}\gsk\mG[*]\fun\gsk\mgRV[*]$ sends $[(X,f,\omega)]\otimes[(I,\sigma)]$ to $[(X\times I^\sharp,f\times\id,\omega+\sigma\circ\vrv)]$ and is surjective. Its kernel congruence is generated by the pairs $[\bm X]\otimes[(I,\sigma)]$ and $[\bm X]\otimes[(I+\delta e_i,\sigma_\delta)]$, where $\bm X=(X,f,\omega)\in\mgRES[*]$, $(I,\sigma)\in\mG[m]$, $m\ge1$, $e_i$ is a standard vector, $\sigma_\delta(\eta)=\sigma(\eta-\delta e_i)-\delta$, and the definable $\delta$ admits a definable $X\fun\delta^\sharp$.
 
-\emph{Formalization.} Forey–Yin, Bounded integral and motivic Milnor fiber, Proposition 3.18. Translate the measured tensor context and coefficient shifts using the combined weight and named value group.
+\emph{Formalization.} Forey–Yin, Bounded integral and motivic Milnor fiber, Proposition 3.18, in the measured form of Fubini-theorems.
 \end{proposition}
 
 \setcounter{theorem}{11}
@@ -136,9 +158,13 @@ The graded homomorphism $\mu\Psi:\gsk\mgRES[*]\otimes_{\gsk\mG^{\fin}[*]}\gsk\mG
 \label{rem:1010}
 \uses{red:D:iso}
 \lean{SpecializingHK.PaperI.remark_2_12}
+\leanok
 The measured map is an isomorphism if every definable value has a definable RV representative, for example if $\Gamma(\bb S)$ is divisible. Over $\C(\!(t)\!)$ with $\vv(t)=1$, take $X=\set{s\in\RV\given s^3=\rv(t)}$ in degree zero. Then $[X]\otimes[((0,\infty),0)]$ and $[X]\otimes[((1/3,\infty),-1/3)]$ are distinct with equal images. They remain distinct after forgetting volume forms, so the unmeasured presentation also fails to be injective. In the categories without forms whose maps preserve $\sum_i\vrv\circ f_i$, the object $(\set{u\in\RV\given 0<\vrv(u)<\vv(t)},u\efun u^2)$ is outside the tensor image.
+
+\emph{Formalization.} Proved: the isomorphism criterion and the divisible case; non-injectivity of the measured map, through the forgetful map to the unmeasured one; non-surjectivity (Forey–Yin, Remark 8.7); and the example over 𝕊 = ℂ((t)) inside Fubini-theorems' saturated Puiseux model, for the measured and the unmeasured map. The counterexamples take diamond-integral's Reichstein–Youssin input as an explicit hypothesis. The non-surjectivity statement takes the description of the image of the weight-preserving tensor map as hypotheses; those categories are not defined in Lean.
 \end{remark}
 \begin{proof}[Proof outline]
+\leanok
 \uses{func:closed, gam:struc, input-divisible-hull, input-tensor-counterexamples}
 Definable representatives turn each coefficient shift into a morphism. For the cube-root example $(x,u)\efun(x,xu)$ identifies the images. On the unmeasured side the endpoint invariant distinguishes the tensor classes, since rational RV points over the Laurent-series base have integral values. Use the squared-weight obstruction for failure of surjectivity.
 \end{proof}
@@ -147,7 +173,7 @@ Definable representatives turn each coefficient shift into a morphism. For the c
 \begin{fact}[{Monomial decomposition}]
 \label{coh:decom}
 \uses{notation-2-1}
-\lean{DiamondIntegral.Section5.monomial_decomposition_5_12, DiamondIntegral.Section5.GroundMonomialPiece.matrix_image}
+\lean{SpecializingHK.PaperI.fact_2_13, DiamondIntegral.Section5.monomial_decomposition_5_12, DiamondIntegral.Section5.GroundMonomialPiece.matrix_image}
 \leanok
 For $M=(m_{ab})\in\GL_m(\Z)$ put $(h_M(u))_a=\prod_b u_b^{m_{ab}}$, so $h_M^{-1}=h_{M^{-1}}$ and $\vrv(h_M(u))=M\vrv(u)$. For definable $U\sub\RV^m$ there is a finite definable partition $(D_i)_i$ of $\vrv(U)$ with $h_{M_i}(U\cap\vrv^{-1}(D_i))=V_i\times I_i^\sharp$, where $M_i\in\GL_m(\Z)$, $0\le m_i\le m$, $V_i\sub\RV^{m_i}$ has singleton value image and $I_i\sub\Gamma^{m-m_i}$ is definable.
 
@@ -159,9 +185,10 @@ For $M=(m_{ab})\in\GL_m(\Z)$ put $(h_M(u))_a=\prod_b u_b^{m_{ab}}$, so $h_M^{-1}
 \label{gam:struc}
 \uses{notation-2-1}
 \lean{SpecializingHK.PaperI.fact_2_14, DiamondIntegral.Section3.residue_gamma_tuple_finite_columns, DiamondIntegral.Section8.Hm.values_finite_of_volume, DiamondIntegral.Section2.GammaStable.gamma_stably_embedded, DiamondIntegral.Section2.GammaStable.HalfspaceBoolean.codeSet_definable, DiamondIntegral.Section5.GammaQE.gamma_piecewise_rational_affine}
+\leanok
 If $U$ is definable in $\RV$ with $\vrv(U)$ finite, any definable $U\fun\Gamma$ has finite image. The value group is stably embedded with induced structure that of a divisible ordered abelian group. Over a definably closed $\bb M$, an $\bb M$-definable subset of $\Gamma^m$ is the $e$-slice of an ordered-group set $\Delta\sub\Gamma^{m+r}$ definable without parameters, for $e\in(\Q\otimes\Gamma(\bb M))^r$. Parameter-free sets are finite unions of loci each defined by finitely many homogeneous integer-linear equalities and strict inequalities, which also define sets in $\Q^m$ and $\R^m$. Parameter-free definable maps between them are piecewise rational-linear.
 
-\emph{Formalization.} Hrushovski–Kazhdan, Integration in valued fields, §§2.1, 3.1 and Lemma 3.10. Apply finite columns to function graphs, and derive the all-arity rational-linear presentation from half-space codes on graphs.
+\emph{Formalization.} Hrushovski–Kazhdan, Integration in valued fields, §§2.1, 3.1 and Lemma 3.10. Part (2) is proved for every small substructure N, with half-space constants in Γ(N). The paragraph after the fact is proved: the normal form by homogeneous equations and strict inequalities, and piecewise linearity of maps into Γ\textasciicircum{}l, over N and without parameters. Not formalized: the converse of (2) and the reading of the formulas in ℚ\textasciicircum{}m and ℝ\textasciicircum{}m.
 \end{fact}
 
 \setcounter{theorem}{14}
@@ -169,25 +196,27 @@ If $U$ is definable in $\RV$ with $\vrv(U)$ finite, any definable $U\fun\Gamma$ 
 \label{adapt:decom}
 \uses{coh:decom}
 \lean{SpecializingHK.PaperI.lemma_2_15}
+\leanok
 For definable $U\sub\RV^m$ and $h:U\fun\Gamma^l$ there is a finite definable partition $(U_i)_i$ and on each part data as in Fact~\ref{coh:decom}, with a definable $h_i:I_i\fun\Gamma^l$, such that $h_{M_i}(U_i)=V_i\times I_i^\sharp$ and $h(u)=h_i(\gamma)$ whenever $h_{M_i}(u)\in V_i\times\gamma^\sharp$.
 \end{lemma}
 \begin{proof}[Proof outline]
+\leanok
 \uses{gam:struc, input-compactness}
 The images of the value fibres under $h$ are finite and have uniformly bounded size by compactness. Partition using their lexicographic enumeration so that $h=c\circ\vrv$ on each part. Apply monomial decomposition and set $h_i(\gamma)=c(M_i^{-1}(\beta_i,\gamma))$ for $\vrv(V_i)=\{\beta_i\}$.
 \end{proof}
 
 \begin{blueprintentry}[{Quoted input. Quantifier elimination for ACVF}]
 \label{input-acvf-qe}
-\lean{SpecialTransformations.Milestone0.theorem_2_3_quantifier_elimination}
+\lean{SpecializingHK.PaperI.input_acvf_qe, SpecialTransformations.Milestone0.theorem_2_3_quantifier_elimination}
 \leanok
 Equicharacteristic-zero algebraically closed valued fields eliminate quantifiers in $\lan{}{RV}{}$.
 
-\emph{Formalization.} Yin, Special transformations, Theorem 2.3. Use canonical interpretations and the sorted interface on the tagged carrier.
+\emph{Formalization.} Yin, Special transformations, Theorem 2.3.
 \end{blueprintentry}
 
 \begin{blueprintentry}[{Quoted input. First-order compactness}]
 \label{input-compactness}
-\lean{FirstOrder.Language.Theory.isSatisfiable_iff_isFinitelySatisfiable, FirstOrder.Language.Theory.models_iff_finset_models}
+\lean{SpecializingHK.PaperI.input_compactness, FirstOrder.Language.Theory.isSatisfiable_iff_isFinitelySatisfiable, FirstOrder.Language.Theory.models_iff_finset_models}
 \leanok
 A first-order theory is satisfiable if every finite subtheory is satisfiable. A sentence entailed by a theory follows from a finite subtheory.
 \end{blueprintentry}
@@ -196,14 +225,15 @@ A first-order theory is satisfiable if every finite subtheory is satisfiable. A 
 \label{input-divisible-hull}
 \uses{gam:struc}
 \lean{SpecializingHK.PaperI.input_divisible_hull, DiamondIntegral.Section3.remark_3_14, DiamondIntegral.Section3.remark_3_14_converse}
+\leanok
 A $\Gamma$-value definable over a definably closed real substructure $\bb M$ lies in $\Q\otimes\Gamma(\bb M)$.
 
-\emph{Formalization.} Forey–Yin, Bounded integral and motivic Milnor fiber, Remark 3.14. Extend the field-generated hull result to the real dcl of a mixed tuple using stable embedding and the singleton case of the half-space description.
+\emph{Formalization.} Forey–Yin, Bounded integral and motivic Milnor fiber, Remark 3.14, extended to every small substructure, with parameters of both sorts.
 \end{blueprintentry}
 
 \begin{blueprintentry}[{Quoted input. VF-dimension and invariance}]
 \label{input-vf-dimension}
-\lean{DiamondIntegral.Section2.vfDimension, SpecialTransformations.Section4.vfDim_eq_of_bijective}
+\lean{SpecializingHK.PaperI.input_vf_dimension, DiamondIntegral.Section2.vfDimension, SpecialTransformations.Section4.vfDim_eq_of_bijective}
 \leanok
 $\VF$-dimension is defined on mixed definable sets and is invariant under definable bijections.
 
@@ -214,23 +244,25 @@ $\VF$-dimension is defined on mixed definable sets and is invariant under defina
 \label{input-zariski-dimension}
 \uses{input-vf-dimension}
 \lean{SpecializingHK.PaperI.input_zariski_dimension, SpecialTransformations.Section4.vfZariski_dimension_le, SpecialTransformations.Section4.vfDim_le_vfZariski_dimension}
+\leanok
 For nonempty definable $A\sub\VF^n$, $\dim_{\VF}(A)$ equals the dimension of its Zariski closure.
 
-\emph{Formalization.} Identify the dimension of the closure with the Krull dimension of the coordinate-ring quotient and combine the two inequalities. Treat the empty set directly in Lemma I.2.3.
+\emph{Formalization.} Stated for nonempty sets, mixed sets allowed; the empty set is treated in Lemma I.2.3.
 \end{blueprintentry}
 
 \begin{blueprintentry}[{Quoted input. Generic VF Jacobian}]
 \label{input-vf-jacobian}
 \uses{input-vf-dimension}
 \lean{SpecializingHK.PaperI.input_vf_jacobian, SpecialTransformations.Section9.continuouslyPartiallyDifferentiable_ae, SpecialTransformations.Section9.exists_mixedRVJacobian_good_locus, SpecialTransformations.Section9.exists_totalMixedJacobianMap}
+\leanok
 The $\VF$-Jacobian used for essential bijections of degree $k$ with finite $\RV$-fibres is defined off a definable locus of $\VF$-dimension less than $k$.
 
-\emph{Formalization.} Use the mixed-map generic good locus and restrict the total determinant graph to that locus. Include the empty VF tuple convention.
+\emph{Formalization.} Generic partial derivatives of definable maps VF\textasciicircum{}n → VF\textasciicircum{}m for every n, with dim\_VF(∅) = −∞. The Jacobian of a resolution on a mixed domain is part of Fact I.2.10; that of a general essential bijection is not stated separately.
 \end{blueprintentry}
 
 \begin{blueprintentry}[{Quoted input. Preservation of finite RV fibres}]
 \label{input-finite-rv-fibres}
-\lean{SpecialTransformations.Section4.Paper.lemma_4_13, SpecialTransformations.Section4.rvFibreDim_eq_zero_iff_finite_fibres}
+\lean{SpecializingHK.PaperI.input_finite_rv_fibres, SpecialTransformations.Section4.Paper.lemma_4_13, SpecialTransformations.Section4.rvFibreDim_eq_zero_iff_finite_fibres}
 \leanok
 A definable bijection preserves the property that every fibre over the $\VF$ projection is finite.
 
@@ -240,9 +272,10 @@ A definable bijection preserves the property that every fibre over the $\VF$ pro
 \begin{blueprintentry}[{Quoted input. Tensor-product counterexamples}]
 \label{input-tensor-counterexamples}
 \lean{SpecializingHK.PaperI.input_tensor_counterexamples, DiamondIntegral.Section4.Proposition318Witness.proposition_3_18_unmeasured_kernel_nontrivial, DiamondIntegral.Section4.Proposition318CubeRoots.proposition_3_18_kernel_nontrivial_of_noncube, DiamondIntegral.Section8.Remark87.remark_8_7}
+\leanok
 For $\bb S=\C(\!(t)\!)$, the residue cube-root witness gives two distinct unmeasured tensor classes with equal images. In the unmeasured weight-preserving categories, the object $(\set{u\in\RV\given 0<\vrv(u)<\vv(t)}, u\efun u^2)$ is outside the tensor image.
 
-\emph{Formalization.} Instantiate the noncube witness at the Laurent-series generator and identify the unmeasured presentations. For the squared structural map, extract the finite-weight part and the finite residue factors of a proposed tensor image.
+\emph{Formalization.} Unmeasured non-injectivity from diamond-integral, Section 4, with its Reichstein–Youssin input as an explicit hypothesis; used in Remark I.2.12.
 \end{blueprintentry}
 
 \setcounter{section}{2}
