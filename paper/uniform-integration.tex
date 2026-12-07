@@ -1,0 +1,804 @@
+\documentclass[12pt]{amsart}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{dsfont}
+\usepackage{mathrsfs}
+\usepackage{hyperref}
+\usepackage{bm}
+\usepackage{mathtools}
+\usepackage{enumerate}
+\usepackage[usenames,dvipsnames,svgnames,table]{xcolor}
+\usepackage[top=2.3cm, bottom=2.3cm, left=2cm, right=2cm]{geometry}
+\allowdisplaybreaks
+
+\newcommand{\memph}[1]{{\color{magenta}\emph{#1}}}
+
+% THEOREM Environments ---------------------------------------------------
+ \theoremstyle{plain}
+ \newtheorem{thm}{Theorem}[section]
+ \newtheorem{cor}[thm]{Corollary}
+ \newtheorem{lem}[thm]{Lemma}
+ \newtheorem{fact}[thm]{Fact}
+ \newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+ \newtheorem{defn}[thm]{Definition}
+ \theoremstyle{remark}
+ \newtheorem{rem}[thm]{Remark}
+ \newtheorem{ter}[thm]{Terminology}
+ \newtheorem{nota}[thm]{Notation}
+ \newtheorem{conv}[thm]{Convention}
+ \newtheorem{exam}[thm]{Example}
+
+ \numberwithin{equation}{section}
+ \renewcommand{\theequation}{\thesection.\arabic{equation}}
+
+\theoremstyle{plain}
+\newtheorem{thmA}{Theorem}
+\renewcommand{\thethmA}{\Alph{thmA}}
+
+% MATH objects ---------------------------------------------------
+\newcommand{\VF}{\textup{VF}}
+\newcommand{\ACVF}{\textup{ACVF}}
+\newcommand{\RV}{\textup{RV}}
+\newcommand{\MM}{\mdl M}
+\newcommand{\OO}{\mdl O}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\acl}{acl}
+\DeclareMathOperator{\dcl}{dcl}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\jcb}{Jcb}
+\DeclareMathOperator{\K}{\mathds{k}}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\Z}{\mathds{Z}}
+\newcommand{\C}{\mathds{C}}
+\newcommand{\F}{\mathds{F}}
+\newcommand{\Q}{\mathds{Q}}
+\newcommand{\N}{\mathds{N}}
+\newcommand{\R}{\mathds{R}}
+\newcommand{\dand}{\quad \text{and} \quad}
+
+\newcommand{\gL}{\mathfrak{L}}
+\newcommand{\gF}{\mathfrak{F}}
+\newcommand{\go}{\mathfrak{o}}
+\newcommand{\gc}{\mathfrak{c}}
+\newcommand{\gp}{\mathfrak{p}}
+
+ \DeclarePairedDelimiter\abs{\lvert}{\rvert}
+ \newcommand{\lan}[3]{\mathcal{L}_{#1 \textup{#2} #3}}
+\newcommand{\mdl}[1]{\mathcal{#1}}
+\newcommand{\bb}[1]{\mathbb{#1}}
+\newcommand{\rest}{\upharpoonright}
+\newcommand{\fun}{\longrightarrow}
+\newcommand{\efun}{\longmapsto}
+\newcommand{\sub}{\subseteq}
+\newcommand{\mi}{\smallsetminus}
+\newcommand{\limplies}{\rightarrow}
+\newcommand{\liff}{\leftrightarrow}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+
+\providecommand\given{}
+\newcommand\SetSymbol[1][]{%
+\nonscript \: #1 \vert
+\allowbreak
+\nonscript\:
+\mathopen{}}
+\DeclarePairedDelimiterX\set[1]\{\}{%
+\renewcommand\given{\SetSymbol[\delimsize]}
+#1
+}
+
+\newcommand{\mgVF}{{\mu} {\VF}}
+\newcommand{\mgRV}{{\mu}{\RV}}
+\newcommand{\mG}{{\mu}{\Gamma}}
+\newcommand{\RES}{\textup{RES}}
+\newcommand{\mgRES}{{\mu}{\RES}}
+\newcommand{\isp}{\textup{I}_{\textup{sp}}}
+\newcommand{\mgisp}{\mu \isp}
+\newcommand{\mgL}{{\mu}{\bb L}}
+
+\DeclareMathOperator{\rv}{rv}
+\DeclareMathOperator{\vv}{val}
+\DeclareMathOperator{\vrv}{vrv}
+\DeclareMathOperator{\gsk}{\mathbf{K}_+}
+\DeclareMathOperator{\ggk}{\mathbf{K}}
+\DeclareMathOperator{\fin}{fin}
+\newcommand{\vol}{\textup{vol}}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\hen}{HEN}
+\DeclareMathOperator{\RVH}{RVH}
+\DeclareMathOperator{\can}{\mathbf{c}}
+\DeclareMathOperator{\pvf}{pr_{\VF}}
+\DeclareMathOperator{\prv}{pr_{\RV}}
+\newcommand{\RVV}{\RV_\infty}
+\newcommand{\ccirc}{\circ \circ}
+\newcommand{\bdd}{\textup{b}}
+\newcommand{\dbd}{\textup{db}}
+\DeclareMathOperator{\KRC}{\hat{\mathbf{K}} \mathds{R}}
+\DeclareMathOperator{\KCC}{\hat{\mathbf{K}} \mathds{C}}
+\DeclareMathOperator{\fn}{FN}
+\newcommand{\gP}{\mathfrak{P}}
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
+\newcommand{\df}{\textup{df}}
+\newcommand{\bone}{\bm 1}
+\newcommand{\bR}{\bm R}
+
+\begin{document}
+
+\title[Uniform integration via the Hrushovski-Kazhdan integral]{Uniform $p$-adic integration and Bernstein's theorem via the Hrushovski-Kazhdan integral}
+
+\author[Yimu Yin]{Yimu Yin}
+\address{Pasadena, California}
+\email{yimu.yin@hotmail.com}
+
+\begin{abstract}
+Using the specialization of the Hrushovski-Kazhdan integral with volume forms to nonarchimedean local fields of large residue characteristic, established in a companion paper, we give a new proof of the uniform formula of Hrushovski and Kazhdan for $p$-adic integrals, in which the tensor decomposition of the $\RV$-categories, which is not available in the form that is used there, is replaced by a monomial decomposition, and we deduce the rationality of Igusa integrals, uniformly for large residue characteristic. The formalism extends to integrals with an additive character: identities that hold by the cancellation rule of Hrushovski and Kazhdan specialize to identities between exponential integrals over local fields. We prove the statement about the motivic Fourier transform of the absolute value of a polynomial that corresponds to Bernstein's theorem, and deduce the analogue of Bernstein's theorem for local fields of large residue characteristic. We also treat sets that are definable with quantifiers in henselian fields.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\section{Introduction}
+
+In \cite{spec:I} we showed in detail how the integration theory of Hrushovski and Kazhdan \cite{hrushovski:kazhdan:integration:vf}, with volume forms, specializes to Haar integrals over nonarchimedean local fields of large residue characteristic. Local fields appear in \cite{hrushovski:kazhdan:integration:vf} in two places: in the uniform formula for $p$-adic integrals \cite[Theorem~1.3]{hrushovski:kazhdan:integration:vf} and in the analogue of Bernstein's theorem on the Fourier transform of $\abs{G}$, for $G$ a polynomial \cite[Corollary~11.10]{hrushovski:kazhdan:integration:vf}. In this paper we treat both with the formalism of \cite{spec:I}.
+
+The proof of \cite[Theorem~1.3]{hrushovski:kazhdan:integration:vf} rests on a decomposition of the Grothendieck semirings of the $\RV$-categories into tensor products of the semirings of a residue part and of a value group part \cite[Proposition~10.10]{hrushovski:kazhdan:integration:vf}. In the form that is used in that proof, for the categories in which there is no volume form and the morphisms preserve the sum of the valuations of the structural maps, the comparison map is not surjective \cite[Remark~8.7]{FY:bounded}. For the categories with $\Gamma$-volume forms it is surjective, with a kernel that is generated by explicit relations \cite[Proposition~3.18]{FY:bounded}; it is injective if the value group of the base is divisible, but not in general (Remark~I.2.12), and the value groups of the bases that are relevant for local fields are not divisible. Consequently, the computation of $p$-adic integrals in \cite[\S~10.2]{hrushovski:kazhdan:integration:vf} has to be redone. We do this in \S~\ref{sec:unif}, using the monomial decomposition of \cite{FY:Fubini}.
+
+We use the notation and the results of \cite{spec:I}, which we recall in \S~\ref{sec:setting}; a statement of \cite{spec:I} is cited by its number preceded by I, for instance Lemma~I.4.4. In particular $\gL$ is the class of pairs $(L, \varpi_L)$ of a nonarchimedean local field $L$, of any characteristic, and a nonzero element $\varpi_L$ of its maximal ideal; $q_L$ and $p_L$ are the cardinality and the characteristic of the residue field of $L$, and $\mu_L$ is the Haar measure on $L$ that gives measure $1$ to the maximal ideal.
+
+In \S~\ref{sec:def} we treat sets and bijections that are definable in a henselian field, with quantifiers, following \cite[\S\S~12.1, 12.5]{hrushovski:kazhdan:integration:vf}. The elimination of field quantifiers is taken from \cite{Yin:special:trans}. Every definable set is a union, indexed by a subset of a power of $\RV$, of traces of quantifier-free definable sets, and every definable bijection is piecewise the trace of a quantifier-free definable bijection over parameters in $\RV$ (Proposition~\ref{bij:decom}). The proof of the latter in \cite[Lemma~12.10]{hrushovski:kazhdan:integration:vf} needs an adjustment for tuples; see Lemma~\ref{dcl:plus}.
+
+As an application we treat the integrals of \cite[Theorem~1.3]{hrushovski:kazhdan:integration:vf}.
+
+\begin{thmA}[Theorem~\ref{unif:int}]\label{intro:B}
+Let $B \sub \VF^{n_0}$ be a definable set, $(A_b, \omega_b)$ a definable family of objects of $\mgVF[k]$ over $B$ and $G_1, \ldots, G_l$ definable functions on it with values in $\VF^\times$. Then there are an $N$ and finitely many data, each consisting of a quantifier-free formula $\beta_i$, a definable family $V_{i}$ of sets in $\RV$ whose valuations are constant in each fiber, an integer $\ell_i \geq 0$, a definable function $c_i$ on $B$ into a power of $\VF^\times$, a set $\Delta_i$ definable without parameters in the ordered group $\Gamma$, and $\Q$-linear forms $h_i$ and $g_{i,1}, \ldots, g_{i,l}$, such that, with $e_i = \vv(c_i(b))$,
+\[
+\int_{A_b(L)} q_L^{-\omega(x)} \prod_{j} \abs{G_j(x)}_L^{s_j} \, d\mu_L(x) = \sum_{i \,:\, L \models \beta_i(b)} \abs{V_{i,b}(L)}\, (q_L - 1)^{\ell_i} \sum_{\gamma} q_L^{- h_i(\gamma, e_i) - \sum_j s_j g_{i,j}(\gamma, e_i)}
+\]
+for all $L \in \gL$ with $p_L > N$, all $b \in B(L)$ and all $s \in \R_{\geq 0}^l$, where $\gamma$ ranges over the integral points with $(\gamma, e_i) \in \Delta_i$.
+\end{thmA}
+
+This is the form that \cite[Theorem~1.3]{hrushovski:kazhdan:integration:vf} takes here. The parameters are in the field sort and the formulas $\beta_i$ are quantifier-free; so if $b$ is a tuple in a local field $F$ then the same terms occur for all the finite extensions of $F$ (Remark~\ref{rem:HK13}). For polynomials with integer coefficients the inner sums are over fixed polyhedra. Summing them we obtain the rationality of these integrals for large residue characteristic, uniformly in the local field; compare \cite{denef:1984, pas:1989}.
+
+\begin{thmA}[Corollary~\ref{denef}]\label{intro:C}
+Let $F_1, \ldots, F_l \in \Z[x_1, \ldots, x_k]$ be nonzero polynomials. There are an integer $N$, finitely many sets $V_i$ in $\RV$ that are definable over $\varpi$ and on each of which the valuation is constant, integers $\ell_i \geq 0$, and rational functions $R_i \in \Q(X, T_1, \ldots, T_l)$ whose denominators are products of factors $1 - X^{-a} T^{\beta}$ with integers $a \geq 1$ and $\beta \in \N^l$, such that
+\[
+\int_{\OO_L^k} \prod_{j \leq l} \abs{F_j(x)}_L^{s_j} \, d\mu_L(x) = \sum_i \abs{V_i(L)} \, (q_L - 1)^{\ell_i} \, R_i(q_L, q_L^{-s_1}, \ldots, q_L^{-s_l})
+\]
+for every nonarchimedean local field $L$ with $p_L > N$, every uniformizer $\varpi_L$ of $L$ and every $s \in \R^l_{> 0}$.
+\end{thmA}
+
+In \S~\ref{sec:add} we extend the formalism to integrals with an additive character. An exponential datum is a bounded object $(A, \omega)$ with a definable function $\xi$ into the field, and a combination of exponential data is stably negligible if the corresponding combination of integrals vanishes by the cancellation rule of \cite[\S~11]{hrushovski:kazhdan:integration:vf} (Definition~\ref{defn:exp}).
+
+\begin{thmA}[Theorem~\ref{exp:spec}]\label{intro:D}
+Let $\bm E_i = (A_i, \omega_i, \xi_i)$ be definable families of exponential data over a definable set $B$ and $n_i$ integers. Suppose that the combination $\sum_i n_i \bm E_{i,b}$ is stably negligible over $\bb M$, for every henselian valued field $\bb M$ of residue characteristic zero with a nonzero element $\varpi$ of its maximal ideal and every $b \in B(\bb M)$. Then there is an $N$ such that
+\[
+\sum_i n_i \int_{A_{i,b}(L)} q_L^{-\omega_i(x)} \psi(\xi_i(x)) \, d\mu_L(x) = 0
+\]
+for all $L \in \gL$ with $p_L > N$, all $b \in B(L)$ and all additive characters $\psi$ of $L$ that are trivial on the maximal ideal and nontrivial on the valuation ring.
+\end{thmA}
+
+As an illustration we consider the Fourier transform of $\abs{G}$ for a polynomial $G$. The statement of \cite[Corollary~11.10]{hrushovski:kazhdan:integration:vf}, the analogue for local fields of a theorem of Bernstein \cite{bernstein:joseph:1972}, is that this distribution is given by a locally constant function away from a proper Zariski closed set, for large residue characteristic and uniformly in $G$ of bounded degree. We prove the corresponding statement about the motivic Fourier transform (Theorem~\ref{HK:bern}), by a direct argument that replaces the definable distributions of \cite[\S~11]{hrushovski:kazhdan:integration:vf}, and deduce the statement for local fields by specialization (Theorem~\ref{bern:local}).
+
+\subsection*{What is quoted and what is proved}
+
+Besides the results proved in \cite{spec:I}, the following statements are quoted from the literature and are not proved here. They are stated in the text or in \cite{spec:I} as a theorem, a proposition or a fact with a reference; we list them with the places where they are used.
+\begin{itemize}
+ \item Facts~I.2.8 and I.2.10, on special bijections \cite{Yin:special:trans, Yin:int:acvf}: used in Theorem~\ref{unif:int} and in Lemma~\ref{rv:dep}.
+ \item Fact~I.3.2, that henselian substructures are definably closed \cite{Yin:special:trans}: used throughout.
+ \item Fact~\ref{vfqe}, the elimination of field quantifiers \cite{Yin:special:trans}, and two results on $\ACVF$ from the same paper ($C$-minimality, and the coding of finite sets in $\RV$): used only in \S~\ref{sec:def}.
+ \item Facts~I.2.13 and I.2.14, on definable sets in $\RV$ and in $\Gamma$ \cite{FY:Fubini, hrushovski:kazhdan:integration:vf}: used in Theorem~\ref{unif:int}. Proposition~I.2.11 \cite{FY:bounded} is used only for the comparison with the tensor product in \S~\ref{sec:unif}.
+ \item Fact~\ref{semilin}, on the integral points of rational polyhedra \cite{ginsburg:spanier:1966, eilenberg:schutzenberger:1969}: used only in Corollary~\ref{denef}.
+ \item Standard facts on $\ACVF$, quoted with a reference at the place where they are used, such as the $\VF$-dimension of definable sets \cite{hrushovski:kazhdan:integration:vf} in \S~\ref{sec:bern:proof}.
+\end{itemize}
+Everything else is proved here. Over a local field we use only elementary measure theory: the Tonelli and Fubini theorems, the behavior of the Haar measure under translations and homotheties, the summation of geometric series, and the orthogonality of characters of a finite group.
+
+\subsection*{How the proofs are organized}
+
+The uniformity in the local field is obtained by compactness, with the certificates of \cite[\S~4.2]{spec:I}, and the proofs of uniform statements follow the four steps described in the introduction of \cite{spec:I}: the motivic hypothesis over a henselian field $\bb M$ of residue characteristic zero is witnessed by finitely many definable sets and bijections; a first-order formula, the certificate, says that they have the relevant properties; in every local field the certificate implies the numerical statement; and by compactness (Lemmas~I.4.4 and I.4.6) the numerical statement holds in all local fields of large residue characteristic, uniformly in the parameters. In the proof of Theorem~\ref{intro:B} the first step is carried out for a tuple $b$ in the field sort of an algebraically closed valued field, over the base generated by $b$, and the fourth step then gives conditions on $b$ that are quantifier-free (Lemma~I.4.8).
+
+\section{Setting}\label{sec:setting}
+
+We work in the setting of \cite{spec:I}, whose notation we use without further comment. We recall where the main notions are found.
+\begin{itemize}
+ \item The saturated model $\bb U$ of $\ACVF$ in the language $\lan{}{RV}{}$, bases, traces and the value group $\Gamma(\bb S)$ of a base: \cite[\S~2.1]{spec:I}. The categories $\mgVF[k]$ and $\mgRV[k]$, the lift $\mgL$, the congruence $\mgisp$ and the integral $\int_+^\mu$: Definition~I.2.4, Notation~I.2.5 and Theorem~I.2.6. Special bijections, resolutions and contractions: \cite[\S~2.3]{spec:I}. Decompositions in $\RV$ and the tensor presentation: \cite[\S~2.4]{spec:I}.
+ \item Henselian substructures, which are definably closed bases (Fact~I.3.2), and their rational points: \cite[\S~3]{spec:I}.
+ \item Local fields as $\lan{}{RV}{}$-structures, the Haar measure $\mu_L$ with $\mu_L(\MM_L) = 1$, the base $\bb S_\varpi = \dcl(\varpi)$, the language $\lan{}{RV}{}(\varpi)$, the theory $\hen_0$ and the class $\gL$: \cite[\S~4.1]{spec:I}, Lemma~I.4.1 and Convention~I.4.2, by which definable sets over $\bb S_\varpi$ are given by quantifier-free formulas and are interpreted in the members of $\gL$.
+ \item Certificates: Definition~I.4.5 and Lemmas~I.4.4, I.4.6 and I.4.8.
+ \item The specialization maps $\ev_L$ and $\vol_L$ (Definition~I.4.10) and their properties: Theorems~I.4.11 and I.4.13, Corollaries~I.4.15, I.4.16 and I.4.17, and Lemma~I.4.9.
+ \item The absolute value $\abs{c}_L = q_L^{-\vv(c)}$ on $L$: after Corollary~I.4.15. The filter $\gF$ on $\gL$ generated by the sets $\set{L \given p_L > N}$ and the semirings $R^{\gL}/\gF$: before Corollary~I.4.17.
+ \item Bounded objects and their certificates: Definition~I.5.1, Lemma~I.5.3 and Corollary~I.5.4.
+\end{itemize}
+
+\section{Definable sets over henselian fields}\label{sec:def}
+
+In \cite{spec:I} we considered traces of quantifier-free definable sets. In this section we treat sets and bijections that are definable, with quantifiers, in a henselian field, possibly with additional structure on $\RV$, following \cite[\S\S~12.1, 12.4, 12.5]{hrushovski:kazhdan:integration:vf}.
+
+\subsection{Elimination of field quantifiers}
+
+Let $\lan{}{RV}{}^+$ be an expansion of $\lan{}{RV}{}$ by relation symbols on the sort $\RV$. Let $\bb M^+$ be an $\lan{}{RV}{}^+$-structure whose reduct $\bb M$ to $\lan{}{RV}{}$ is a henselian substructure of $\bb U$, and let $\bb S \sub \bb M$ be a substructure. We may assume that $\bb U$ contains the algebraic closure of $\VF(\bb M)$, so that $\Gamma(\bb M)$ is cofinal in the value group of an elementary submodel of $\bb U$ that contains $\bb M$. We write $\dcl^+$ for the definable closure in $\bb M^+$, and $\dcl$, as in \cite{spec:I}, for the definable closure in $\bb U$. Let $T^+_{\bb S}$ be the $\lan{}{RV}{}^+(\bb S)$-theory whose models are the expansions of the henselian valued fields of residue characteristic zero that contain $\bb S$ as a substructure.
+
+\begin{fact}[{\cite[Proposition~6.4]{Yin:special:trans}}]\label{vfqe}
+Every $\lan{}{RV}{}^+(\bb S)$-formula is equivalent modulo $T^+_{\bb S}$ to a formula without quantifiers of the sort $\VF$.
+\end{fact}
+
+\begin{prop}[{cf.\ \cite[Corollary~12.2(1)]{hrushovski:kazhdan:integration:vf}}]\label{def:sets}
+Let $\chi(x, t)$ be an $\lan{}{RV}{}^+(\bb S)$-formula, where $x$ is a tuple of variables of the sort $\VF$ and $t$ a tuple of variables of the sort $\RV$. Then there are polynomials $P_1, \ldots, P_r$ in $x$ with coefficients in $\VF(\bb S)$ and an $\lan{}{RV}{}^+(\bb S)$-formula $\psi(s, t)$, all of whose variables, free or bound, are of the sort $\RV$, such that
+\[
+T^+_{\bb S} \models \chi(x, t) \liff \psi(\rv(P_1(x)), \ldots, \rv(P_r(x)), t).
+\]
+Thus every set that is definable in a model of $T^+_{\bb S}$ over $\bb S$ is the pullback, along a function that is quantifier-free definable in $\lan{}{RV}{}$, of a set that is definable in the sort $\RV$ with its induced structure.
+\end{prop}
+\begin{proof}
+By Fact~\ref{vfqe} we may assume that $\chi$ has no quantifiers of the sort $\VF$. Since the new symbols are relations on $\RV$, every term of the sort $\VF$ in $\chi$ is a polynomial in $x$ over $\VF(\bb S)$. An equation $P(x) = P'(x)$ between such terms is equivalent to $\rv(P(x) - P'(x)) = \infty$. So we may assume that $x$ occurs in $\chi$ only in terms of the form $\rv(P_i(x))$, and we obtain $\psi$ by replacing these terms by new variables $s_i$.
+\end{proof}
+
+\subsection{Definable bijections}
+
+\begin{lem}[{cf.\ \cite[Lemma~12.10]{hrushovski:kazhdan:integration:vf}}]\label{dcl:plus}
+Let $a$, $b$ be tuples in $\bb M$ with $b \in \dcl^+(\bb S, a)$. Then there is a tuple $e$ in $\RV(\bb M) \cap \dcl^+(\bb S, a)$ such that $b \in \dcl(\bb S, a, e)$.
+\end{lem}
+\begin{proof}
+The coordinates of $b$ in $\RV$ may be put into $e$, so we assume that $b$ is a tuple in $\VF$. We first show that every coordinate $b_j$ of $b$ is algebraic in $\bb U$ over $(\bb S, a, e_j)$ for some tuple $e_j$ in $\RV(\bb M) \cap \dcl^+(\bb S, a)$. Let $\chi(y, a)$ be an $\lan{}{RV}{}^+(\bb S)$-formula that defines $b_j$ in $\bb M^+$. By Proposition~\ref{def:sets} there are polynomials $P_1, \ldots, P_r$ over $\VF(\bb S)$ and a formula $\psi$ in the sort $\RV$ such that $\chi(y, a)$ is equivalent in $\bb M^+$ to $\psi(\rv(P_1(a, y)), \ldots, \rv(P_r(a, y)), a')$, where $a'$ consists of the coordinates of $a$ in $\RV$ and the polynomials are evaluated at the coordinates of $a$ in $\VF$. Let $e_{j} = (\rv(P_i(a, b_j)))_{i \leq r}$. This is a tuple in $\RV(\bb M)$ that lies in $\dcl^+(\bb S, a)$. Let
+\[
+D = \set{y \in \VF \given \rv(P_i(a, y)) = e_{j,i} \text{ for all } i \leq r},
+\]
+which is a subset of $\VF$ definable in $\bb U$ over $(\bb S, a, e_j)$. If $y \in D(\bb M)$ then $\psi$ holds of $y$, so $\chi(y, a)$ holds and $y = b_j$; thus $D(\bb M) = \{b_j\}$. By $C$-minimality \cite[Theorem~2.8]{Yin:special:trans}, $D$ is a finite boolean combination of discs. For every disc that does not contain $b_j$, and for every disc that is the point $b_j$, all the points of a sufficiently small punctured open disc around $b_j$ lie outside it, and every other disc that contains $b_j$ contains a small open disc around $b_j$. Hence there is a $\gamma$, which may be taken in the value group of the algebraic closure of $\VF(\bb M)$, such that $\go(b_j, \gamma) \mi b_j$ is either contained in $D$ or disjoint from $D$. Since $\Gamma(\bb M)$ is cofinal in this group, there is a $d \in \VF(\bb M)$ with $d \neq 0$ and $\vv(d) > \gamma$. If $\go(b_j, \gamma) \mi b_j \sub D$ then $b_j + d \in D(\bb M)$, which is not the case. So $b_j$ is an isolated point of $D$. The set of the isolated points of $D$ is definable over $(\bb S, a, e_j)$ and, by $C$-minimality again, it is finite. This proves the claim.
+
+Let $e'$ be the concatenation of the tuples $e_j$. Then $b$ belongs to a finite subset $D'$ of a power of $\VF$ that is definable over $(\bb S, a, e')$. By \cite[Lemma~3.9]{Yin:special:trans}, applied over the base $\dcl(\bb S, a, e')$, there is an injection $g$ of $D'$ into a power of $\RV$ that is definable over $(\bb S, a, e')$. By Fact~I.3.2, $g(b)$ is a tuple in $\RV(\bb M)$, and it lies in $\dcl^+(\bb S, a)$, since $g$ is defined by a quantifier-free formula, which may be evaluated in $\bb M$. Let $e = (e', g(b))$. Then $b = g^{-1}(g(b)) \in \dcl(\bb S, a, e)$.
+\end{proof}
+
+\begin{rem}
+In \cite[Lemma~12.10]{hrushovski:kazhdan:integration:vf} the argument with the ball around the point is applied to a tuple. For tuples it shows only that the point is not in the interior of $D$; for example, the origin is the only rational point of the curve $y_1^2 = 2 y_2^2$ over $\Q(\!(t)\!)$, and it is not isolated. This is why we argue one coordinate at a time.
+\end{rem}
+
+\begin{prop}[{cf.\ \cite[Corollaries~12.2(2), 12.11]{hrushovski:kazhdan:integration:vf}}]\label{bij:decom}
+Let $X \sub \VF(\bb M)^n \times \RV(\bb M)^m$ and $Y \sub \VF(\bb M)^{n'} \times \RV(\bb M)^{m'}$ be sets definable in $\bb M^+$ over $\bb S$ and $F : X \fun Y$ a bijection definable in $\bb M^+$ over $\bb S$. Then there are a finite partition of $X$ into sets $X_i$ definable in $\bb M^+$ over $\bb S$ and, for each $i$, a function $\epsilon_i : X_i \fun \RV(\bb M)^{l_i}$ definable in $\bb M^+$ over $\bb S$ and a bijection $H_i : D_i \fun D'_i$ definable in $\bb U$ over $\bb S$, where $D_i \sub \VF^n \times \RVV^{m} \times \RVV^{l_i}$ and $D'_i \sub \VF^{n'} \times \RVV^{m'} \times \RVV^{l_i}$, such that $H_i$ commutes with the projections to the last $l_i$ coordinates and, for all $x \in X_i$,
+\[
+(x, \epsilon_i(x)) \in D_i \dand H_i(x, \epsilon_i(x)) = (F(x), \epsilon_i(x)).
+\]
+\end{prop}
+\begin{proof}
+Let $\kappa$ be the cardinality of $\lan{}{RV}{}^+(\bb S)$ and let $\bb M^*$ be a $\kappa^+$-saturated elementary extension of $\bb M^+$. Its reduct to $\lan{}{RV}{}$ is again a henselian valued field of residue characteristic zero, and we may consider it as a henselian substructure of a model of $\ACVF$, to which Lemma~\ref{dcl:plus} applies. Let $X^*$, $Y^*$, $F^*$ be the sets and the function defined in $\bb M^*$ by the formulas for $X$, $Y$, $F$. Let $a \in X^*$ and $b = F^*(a)$. Each of $a$, $b$ is definable in $\bb M^*$ over $\bb S$ and the other, so by Lemma~\ref{dcl:plus} there is a tuple $e$ in the $\RV$-sort of $\bb M^*$, definable in $\bb M^*$ over $(\bb S, a)$, such that $b \in \dcl(\bb S, a, e)$ and $a \in \dcl(\bb S, b, e)$. Hence there are functions $G$, $G'$, definable over $\bb S$ in the sense of $\ACVF$ by quantifier-free formulas, with $G(a, e) = b$ and $G'(b, e) = a$. Let $D$ be the set of the pairs $(x, z)$ such that $G(x, z)$ is defined and $G'(G(x, z), z) = x$, let $H(x, z) = (G(x, z), z)$ and $D' = H(D)$. Then $H : D \fun D'$ is a bijection that commutes with the projection to $z$. Let $\epsilon$ be a function definable in $\bb M^*$ over $\bb S$ with $\epsilon(a) = e$. The formula $\Xi_{H, \epsilon}(x)$ which says that $\epsilon(x)$ is defined, $(x, \epsilon(x)) \in D$ and $H(x, \epsilon(x)) = (F(x), \epsilon(x))$ holds at $a$. So $X^*$ is covered by the sets defined by the formulas $\Xi_{H, \epsilon}$, of which there are at most $\kappa$. By saturation, finitely many of them cover $X^*$. This is expressed by a sentence over $\bb S$, which therefore holds in $\bb M^+$ as well. Making the pieces disjoint we obtain the partition.
+\end{proof}
+
+\subsection{Local fields}
+
+We now take $\lan{}{RV}{}^+ = \lan{}{RV}{}(\varpi)$ and consider sets definable in the structures $L \in \gL$.
+
+Let $H$ be a definable bijection between subsets of $\VF^k$. Its Jacobian is defined outside a definable set of $\VF$-dimension less than $k$ \cite[\S~2]{FY:bounded}, and it is nonzero outside such a set: at a point $x$ such that $H$ is differentiable at $x$ and $H^{-1}$ is differentiable at $H(x)$, the two Jacobians are inverse to each other. Let $J_H(x) = \vv(\jcb_{\VF} H(x))$ if the Jacobian is defined and nonzero at $x$, and $J_H(x) = 0$ otherwise. Then, for every definable function $\sigma$ from the range of $H$ into $\Gamma$, $H$ is a morphism from $(\dom(H), \sigma \circ H + J_H)$ to $(\ran(H), \sigma)$ in $\mgVF[k]$.
+
+\begin{thm}\label{def:local}
+Let $\chi_X(x)$, $\chi_Y(y)$ and $\chi_F(x, y)$ be $\lan{}{RV}{}(\varpi)$-formulas, where $x$ and $y$ are $k$-tuples of variables of the sort $\VF$. For $L \in \gL$ let $X_L = \chi_X(L)$ and $Y_L = \chi_Y(L)$. There is an integer $N$ with the following properties.
+\begin{enumerate}
+ \item There are polynomials $P_1, \ldots, P_r \in \Z[\varpi][x]$ and a formula $\psi(s)$ in the sort $\RV$ such that, for all $L \in \gL$ with $p_L > N$,
+ \[
+ X_L = \set{x \in L^k \given L \models \psi(\rv(P_1(x)), \ldots, \rv(P_r(x)))}.
+ \]
+ In particular $X_L$ is a Borel set, and it is the disjoint union, over the tuples $s$ in $\RVV(L)$ that satisfy $\psi$, of the sets $A_s(L)$, where $A_s = \set{x \given \rv(P_i(x)) = s_i \text{ for all } i}$ is a definable family of sets, to which the results of \S~I.4 apply.
+ \item There are finitely many triples $(\xi_i, \epsilon_i, H_i)$, where $\xi_i(x)$ and $\epsilon_i(x, z)$ are $\lan{}{RV}{}(\varpi)$-formulas, with $z$ a tuple of variables of the sort $\RV$, and $H_i : D_i \fun D'_i$ is a bijection definable in $\bb U$ over $\bb S_\varpi$ as in Proposition~\ref{bij:decom}, with the following property. For every $L \in \gL$ with $p_L > N$ such that $\chi_F(L)$ is the graph of a bijection $F_L : X_L \fun Y_L$, the sets $X_{L,i} = \xi_i(L)$ form a partition of $X_L$, the formula $\epsilon_i$ defines a function $\epsilon_{L,i}$ from $X_{L,i}$ into a power of $\RV(L)$, and $H_i(x, \epsilon_{L,i}(x)) = (F_L(x), \epsilon_{L,i}(x))$ for all $x \in X_{L,i}$.
+ \item In the situation of (2), let $J_L : X_L \fun \Q$ be the function given by $J_L(x) = J_{H_{i,e}}(x)$ for $x \in X_{L,i}$ and $e = \epsilon_{L,i}(x)$, where $H_{i,e}$ is the bijection induced by $H_i$ between the fibers of $D_i$ and $D'_i$ over $e$. Then for every definable function $\sigma : \VF^k \fun \Gamma$ there is an $N_\sigma$ such that, for all such $L$ with $p_L > N_\sigma$,
+ \[
+ \int_{Y_L} q_L^{-\sigma(y)} \, d\mu_L(y) = \int_{X_L} q_L^{-\sigma(F_L(x)) - J_L(x)} \, d\mu_L(x).
+ \]
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(1) Let $\bb S$ be the substructure generated by $\varpi$. By the proof of Lemma~I.4.1, the theory $T^+_{\bb S}$ is equivalent to $\hen_0$. So by Proposition~\ref{def:sets} the displayed equivalence is a consequence of $\hen_0$, hence of $\hen$ and finitely many of the sentences $\chi_p$, and it holds in all $L \in \gL$ with $p_L$ large. The set $X_L$ is then Borel by Lemma~I.4.9, since $\RVV(L)$ is countable.
+
+(2) For a finite family $\mdl T = (\xi_i, \epsilon_i, H_i)_i$ of triples as in the statement let $\Xi_{\mdl T}$ be the $\lan{}{RV}{}(\varpi)$-sentence which says that the sets defined by the $\xi_i$ form a partition of the set defined by $\chi_X$, that each $\epsilon_i$ defines a function on the set defined by $\xi_i$ into a power of $\RV$, and that $H_i(x, \epsilon_i(x)) = (F(x), \epsilon_i(x))$ for all $x$ in this set and all $i$, where $F$ is the function whose graph is defined by $\chi_F$. By Proposition~\ref{bij:decom}, in every model of $\hen_0$ in which $\chi_F$ defines a bijection between the sets defined by $\chi_X$ and $\chi_Y$ some $\Xi_{\mdl T}$ holds. By compactness there are finitely many families $\mdl T_1, \ldots, \mdl T_e$ such that in every such model one of $\Xi_{\mdl T_1}, \ldots, \Xi_{\mdl T_e}$ holds, and this is then true in all $L \in \gL$ with $p_L$ large in which $\chi_F$ defines such a bijection. A family that is valid in one model need not be valid in another, so we select one: let the final family consist of all the triples of all the $\mdl T_j$, with every formula $\xi_i$ of $\mdl T_j$ replaced by $\xi_i \wedge \Xi_{\mdl T_j} \wedge \neg \Xi_{\mdl T_1} \wedge \ldots \wedge \neg \Xi_{\mdl T_{j-1}}$. In each $L$ as above exactly one $j$ is selected, the pieces of the other families are empty, and the selected family has the stated property.
+
+(3) Fix $i$. By Proposition~\ref{def:sets}, as in (1), there are polynomials $P^i$ and a formula $\psi_i(s, z)$ in the sort $\RV$ such that, for $p_L$ large and every tuple $e$ in $\RV(L)$, the set of the $x \in X_{L,i}$ with $\epsilon_{L,i}(x) = e$ is the disjoint union of the sets $A^i_s(L)$ over the $s$ with $L \models \psi_i(s, e)$, where $A^i_s = \set{x \given \rv(P^i(x)) = s}$. Consider the definable families, over the definable set of the pairs $(e, s)$, of the objects
+\[
+\bm A_{e,s} = (A^i_s \cap D_{i,e}, \, \sigma \circ H_{i,e} + J_{H_{i,e}}) \dand \bm B_{e,s} = (H_{i,e}(A^i_s \cap D_{i,e}), \, \sigma)
+\]
+of $\mgVF[k]$. Over any base that contains $(e, s)$ they are isomorphic, by $H_{i,e}$. By Corollary~I.4.15, $\vol_L(\bm A_{e,s}) = \vol_L(\bm B_{e,s})$ for all $(e, s)$ in $L$, when $p_L$ is large. If $L \models \psi_i(s, e)$ then $A^i_s(L) \sub D_{i,e}(L)$, the trace of $H_{i,e}(A^i_s \cap D_{i,e})$ in $L$ is $F_L(A^i_s(L))$ when $p_L$ is large, and on $A^i_s(L)$ the form of $\bm A_{e,s}$ is $\sigma \circ F_L + J_L$. So
+\[
+\int_{F_L(A^i_s(L))} q_L^{-\sigma(y)} \, d\mu_L(y) = \int_{A^i_s(L)} q_L^{-\sigma(F_L(x)) - J_L(x)} \, d\mu_L(x).
+\]
+The sets $A^i_s(L)$, for all $i$ and all $(e, s)$ with $L \models \psi_i(s, e)$, form a countable partition of $X_L$ into Borel sets, and their images under $F_L$ form a partition of $Y_L$. Summing up, we get the formula.
+\end{proof}
+
+\begin{rem}\label{rem:jac}
+(1) The function $q_L^{-J_L}$ plays the role of the absolute value of the Jacobian of $F_L$; it is the absolute value of the Jacobians of the maps $H_{i,e}$, computed in $\bb U$. Outside a set of measure zero the pieces $A^i_s(L)$ are open in $L^k$ and $F_L$ agrees on them with the traces of the maps $H_{i,e}$, so one expects $q_L^{-J_L}$ to be the absolute value of the Jacobian of $F_L$ in the sense of analysis over $L$. We have not used this and do not prove it.
+
+(2) The same proof works for expansions of the structures $L$ by relations on $\RV$ that are interpreted in each $L$, for example for the language of Denef and Pas, in which $\RV$ is split by an angular component map \cite{pas:1989}; see \cite[\S~12.1]{hrushovski:kazhdan:integration:vf}. In \cite[Proposition~12.3]{hrushovski:kazhdan:integration:vf} the integral is extended to such expansions at the level of Grothendieck semirings. We do not pursue this, since for local fields the numerical invariants suffice.
+\end{rem}
+
+\section{Uniform integration and rationality}\label{sec:unif}
+
+In this section we apply the results of \S~I.4 to the integrals of \cite[Theorem~1.3]{hrushovski:kazhdan:integration:vf}. We first look at the tensor presentation of \S~I.2.4 from the point of view of local fields; this subsection is not used in the proofs that follow.
+
+\subsection{Products and the tensor presentation}
+
+For an object $(I, \sigma)$ of $\mG[m]$ and $L \in \gL$ let $I(L) = \vrv(I^\sharp(L)) \sub \Z^m$. If $I$ is a disjoint union of sets $I_1, \ldots, I_e \sub \Gamma^m$ (Definition~I.2.4(4)), then $I(L)$ stands for the disjoint union of the sets $I_j(L)$, that is, for the set of the pairs $(j, \gamma)$ with $\gamma \in I_j(L)$, and sums over $I(L)$ are taken accordingly. For $\gamma \in I(L)$ let $\sigma(\gamma)$ be the value at any $u \in I^\sharp(L)$ with $\vrv(u) = \gamma$ of the function $\sigma \circ \vrv$ on $I^\sharp$, which is given with a presentation as in Convention~I.4.2. This does not depend on $u$ when $p_L$ is large. Let
+\[
+\ev^\Gamma_L(I, \sigma) = \sum_{\gamma \in I(L)} q_L^{-\sigma_I(\gamma)}, \qquad \sigma_I(\gamma) = \sigma(\gamma) + \textstyle\sum_i \gamma_i.
+\]
+For $\bm X = (X, f, \omega) \in \mgRES[r]$ write $\bm X \otimes (I, \sigma)$ for the object on the right-hand side of (I.2.2).
+
+\begin{prop}\label{ev:tensor}
+Work over the base $\bb S_\varpi$. Let $\bm X \in \mgRES[r]$ and $(I, \sigma) \in \mG[m]$.
+\begin{enumerate}
+ \item There is an $N$ such that, for all $L \in \gL$ with $p_L > N$,
+ \[
+ \ev_L(\bm X \otimes (I, \sigma)) = \ev_L(\bm X) \cdot (q_L - 1)^m \ev^\Gamma_L(I, \sigma).
+ \]
+ \item If $(I, \sigma)$ and $(J, \rho)$ are isomorphic in $\mG[m]$ then there is an $N$ such that $\ev^\Gamma_L(I, \sigma) = \ev^\Gamma_L(J, \rho)$ for all $L \in \gL$ with $p_L > N$.
+ \item Let $\delta \in \Gamma$ be a definable element such that there is a definable function $X \fun \delta^\sharp$. Then there is an $N$ such that, for all $L \in \gL$ with $p_L > N$, either $X(L) = \emptyset$, or $\delta^\sharp(L) \neq \emptyset$ and $\ev^\Gamma_L(I + \delta e_i, \sigma_\delta) = \ev^\Gamma_L(I, \sigma)$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(1) Consider the sentences which say that the set of points of $X \times I^\sharp$ is the product of the sets of points of $X$ and of $I^\sharp$, that the set of points of $I^\sharp$ is a union of fibers of $\vrv$ on which $\sigma \circ \vrv$ is constant, and that the combined weight of $(x, u)$ is $\omega_f(x) + \sigma_I(\vrv(u))$. They hold in every model of $\hen_0$, hence in every $L \in \gL$ with $p_L$ large (Lemma~I.4.4). For such $L$ every $\gamma \in I(L)$ has $(q_L - 1)^m$ preimages in $I^\sharp(L)$, and the identity follows. The restriction on $p_L$ is needed: a formula that defines $I^\sharp$ in $\bb U$ need not define a union of fibers of $\vrv$ in every $L$.
+
+(2) A morphism $F : (I, \sigma) \fun (J, \rho)$ is the $\vrv$-contraction of a definable bijection $I^\sharp \fun J^\sharp$, which is an isomorphism between the objects $(I^\sharp, \id, \sigma \circ \vrv)$ and $(J^\sharp, \id, \rho \circ \vrv)$ of $\mgRV[m]$. Apply Theorem~I.4.11 and (1).
+
+(3) Let $c : X \fun \delta^\sharp$ be a definable function. For $p_L$ large its formula defines a function $X(L) \fun \delta^\sharp(L)$. So if $X(L) \neq \emptyset$ then $\delta^\sharp(L) \neq \emptyset$, that is, $\delta$ is the valuation of an element of $L$, and then $\gamma \efun \gamma + \delta e_i$ is a bijection $I(L) \fun (I + \delta e_i)(L)$ under which $\sigma_I$ corresponds to the combined weight of $\sigma_\delta$.
+\end{proof}
+
+Thus, by (1), the homomorphism $\ev \circ \mu\Psi$ on the tensor product is given on the elements $[\bm X] \otimes [(I, \sigma)]$ by the product $\ev_L(\bm X) (q_L - 1)^m \ev^\Gamma_L(I, \sigma)$, for $p_L$ large, and (3) shows directly that it identifies the pairs that generate the congruence $\mdl C_\mu$ of Proposition~I.2.11. The factor $\ev^\Gamma_L$ alone is not invariant under the translations by $\delta$: if $\delta$ is not the valuation of an element of $L$ then $(I + \delta e_i)(L)$ and $I(L)$ are unrelated. This is the arithmetic meaning of the failure of injectivity in Remark~I.2.12: a point of $X$ in $L$ forces $\delta$ into the value group of $L$.
+
+\subsection{The uniform formula}
+
+A subset $\Delta$ of $\Gamma^{m}$ that is definable without parameters in $(\Gamma, +, <)$ defines a subset of $\Q^m$, and we write $(\gamma, e) \in \Delta$ for rational tuples accordingly.
+
+\begin{thm}\label{unif:int}
+Let $B \sub \VF^{n_0}$ be a definable set, $\bm A = (A, \omega)$ a definable family of objects of $\mgVF[k]$ over $B$, and $G = (G_1, \ldots, G_l) : A \fun (\VF^\times)^l$ a definable function. Then there are an integer $N$ and finitely many tuples
+\[
+(\beta_i, V_i, \ell_i, c_i, \Delta_i, h_i, g_i), \qquad 1 \leq i \leq r,
+\]
+where
+\begin{itemize}
+ \item $\beta_i(y)$ is a quantifier-free $\lan{}{RV}{}(\varpi)$-formula,
+ \item $V_i \sub B \times \RV^{m_i}$ is a definable set such that $\vrv$ is constant on $V_{i,b}$ for every $b \in B$,
+ \item $\ell_i \geq 0$ is an integer and $c_i : B \fun (\VF^\times)^{r_i}$ is a definable function,
+ \item $\Delta_i \sub \Gamma^{\ell_i} \times \Gamma^{r_i}$ is definable without parameters in $(\Gamma, +, <)$, $h_i$ is a linear form on $\Q^{\ell_i + r_i}$ with rational coefficients and $g_i = (g_{i,1}, \ldots, g_{i,l})$ is a tuple of $l$ such forms,
+\end{itemize}
+such that for all $L \in \gL$ with $p_L > N$, all $b \in B(L)$ and all $s \in \R^l_{\geq 0}$,
+\begin{equation}\label{unif:formula}
+\int_{A_b(L)} q_L^{-\omega(x)} \prod_{j \leq l} \abs{G_j(x)}_L^{s_j} \, d\mu_L(x) = \sum_{i \,:\, L \models \beta_i(b)} \abs{V_{i,b}(L)}\, (q_L - 1)^{\ell_i} \sum_{\gamma \in \Delta_i(L, b)} q_L^{- h_i(\gamma, e_i) - s \cdot g_i(\gamma, e_i)},
+\end{equation}
+where $e_i = \vv(c_i(b)) \in \Z^{r_i}$ and $\Delta_i(L, b) = \set{\gamma \in \Z^{\ell_i} \given (\gamma, e_i) \in \Delta_i}$. Both sides are elements of $[0, \infty]$, and $0 \cdot \infty = 0$.
+\end{thm}
+\begin{proof}
+For a finite set $\mdl D$ of tuples $(V_i, \ell_i, c_i, \Delta_i, h_i, g_i)$ as in the statement, without the formulas $\beta_i$, let $\mdl P_{\mdl D}(L, b)$ be the property that the formulas for the functions $c_i$ define tuples of nonzero elements of $L$ at $b$ and that (\ref{unif:formula}) holds for all $s$, with the sum on the right-hand side taken over all the tuples of $\mdl D$.
+
+\emph{Claim.} For every $b \in B$ there are a set $\mdl D$ as above and a certificate $\Theta(y)$ for $\mdl P_{\mdl D}$ such that $\bb M \models \Theta(b')$ for every $\bb M \models \hen_0$ and every tuple $b'$ in $\bb M$ that satisfies the same quantifier-free $\lan{}{RV}{}(\varpi)$-formulas as $b$.
+
+The theorem follows from the claim. For $b \in B$ let $\mdl D_b$ and $\Theta_b$ be as in the claim. By Lemma~I.4.8(1) there is a quantifier-free formula $\phi_b$ that holds at $b$ such that $\hen_0 \models \forall y\,(\phi_b(y) \limplies \Theta_b(y))$. By Lemma~I.4.8(2) there are an $N$ and points $b_1, \ldots, b_e \in B$ such that, writing $\phi_j$, $\Theta_j$, $\mdl D_j$ for $\phi_{b_j}$, $\Theta_{b_j}$, $\mdl D_{b_j}$, the following holds for all $L \in \gL$ with $p_L > N$: every $b \in B(L)$ satisfies some $\phi_j$, and if it satisfies $\phi_j$ then it satisfies $\Theta_j$, so that $\mdl P_{\mdl D_j}(L, b)$ holds. Let $\beta^j = \phi_j \wedge \neg \phi_1 \wedge \ldots \wedge \neg \phi_{j-1}$, which is quantifier-free. For every such $L$ and $b$ exactly one of the $\beta^j(b)$ holds in $L$. So the tuples of all the sets $\mdl D_j$, each tuple of $\mdl D_j$ being equipped with the formula $\beta^j$, are as required.
+
+To prove the claim, fix $b \in B$. We work over the base $\bb S_\varpi \la b \ra$; it is a base since $b$ is a tuple in $\VF$. Everything that is constructed below is definable over it, hence given by quantifier-free formulas with the parameter $b$. If $b'$ is a tuple in a model of $\ACVF \cup \{\varpi \in \MM \mi 0\}$ that satisfies the same quantifier-free formulas as $b$ then, by quantifier elimination, $b'$ and $b$ satisfy the same formulas; so the same formulas with the parameter $b'$ define sets and functions with the same properties. We refer to this as the invariance of the construction.
+
+\emph{Step 1: resolution.} Let $(n, \tau)$ be the presentation of $\omega$. Let $T$ be a resolution of the object $\bm A_b$ in which, in addition, the coordinates $\rv(G_j(x))$, $j \leq l$, are added to $A_b$ at the beginning, as is done for $\tau(x)$ in Notation~I.2.9; it exists by Fact~I.2.8. Let $U$, $f$ and $U^\circ$ be as in Notation~I.2.9, let $w : U^\circ \fun \Gamma$ be the combined weight of the contraction and $\bar g : U^\circ \fun \Gamma^l$ the function given by the valuations of the $l$ coordinates that come from $G$.
+
+\emph{Step 2: decomposition.} Partition $U^\circ$ according to the set of coordinates that are equal to $\infty$ and delete these coordinates. To each piece, which is now a subset of some $\RV^{m}$, apply Lemma~I.2.15 with $h = (w, \bar g)$. This yields a finite definable partition of $U^\circ$ into sets $U_i$, with matrices $M_i$, sets $V_i \sub \RV^{m_i}$ on which $\vrv$ is constant, sets $I_i \sub \Gamma^{\ell_i}$ and functions $(\sigma_i, g'_i) : I_i \fun \Gamma \times \Gamma^l$ such that $h_{M_i}(U_i) = V_i \times I_i^\sharp$ (after the deletion of the coordinates $\infty$) and $(w, \bar g)(u) = (\sigma_i, g'_i)(\gamma)$ if $h_{M_i}(u) \in V_i \times \gamma^\sharp$.
+
+\emph{Step 3: linear forms.} By Fact~I.2.14, the graph of $(\sigma_i, g'_i)$ is of the form $\set{(\gamma, \zeta) \given (\gamma, \zeta, e) \in \Delta'}$, where $\Delta'$ is definable without parameters in $(\Gamma, +, <)$ and $e$ is a tuple in $\Q \otimes \Gamma(\bb S_\varpi \la b \ra)$. Since the base is $\VF$-generated, after multiplying $e$ by a common denominator and changing $\Delta'$ accordingly we may assume that $e = \vv(c)$ for a tuple $c$ of nonzero elements of $\VF(\bb S_\varpi\la b \ra)$. The set of the $(\gamma, e')$ over which the fiber of $\Delta'$ is a single point $\zeta$, and the function $(\gamma, e') \efun \zeta$ on this set, are definable without parameters in $(\Gamma, +, <)$, and such a function is piecewise given by linear forms with rational coefficients. So, after replacing each $U_i$ by finitely many pieces, there are a set $\Delta_i \sub \Gamma^{\ell_i} \times \Gamma^{r_i}$ that is definable without parameters in $(\Gamma, +, <)$, a linear form $h_i$ and a tuple $g_i$ of $l$ linear forms with rational coefficients such that
+\begin{equation}\label{unif:lin}
+I_i = \set{\gamma \given (\gamma, \vv(c)) \in \Delta_i} \dand (\sigma_i, g'_i)(\gamma) = (h_i, g_i)(\gamma, \vv(c)) \quad \text{for } \gamma \in I_i.
+\end{equation}
+
+\emph{Step 4: the data.} The sets $V_i$ and the tuple $c$ are definable over $\bb S_\varpi \la b \ra$. So $V_i$ is the fiber over $b$ of a definable subset of $B \times \RV^{m_i}$, which we denote by $V_i$ again, and $c = c_i(b)$ for a definable function $c_i$ with values in a power of $\VF^\times$ that is defined on a definable subset of $B$ that contains $b$. Shrinking $V_i$ and extending $c_i$ by a constant, we may assume that $\vrv$ is constant on every fiber of $V_i$ and that $c_i$ is defined on $B$. Let $\mdl D$ be the set of the tuples $(V_i, \ell_i, c_i, \Delta_i, h_i, g_i)$.
+
+\emph{Step 5: the certificate.} For each $i$ fix a quantifier-free formula $\delta_i(t, z)$, in tuples of variables of the sort $\RV$, which says that $(\vrv(t), \vrv(z)) \in \Delta_i$. There is one: a condition $\sum_j a_j \vrv(t_j) + \sum_j a'_j \vrv(z_j) > 0$ with integer coefficients is the condition $\vrv(\prod_j t_j^{a_j} \prod_j z_j^{a'_j}) > 0$, and similarly for equations. Let $d \geq 1$ be an integer such that $d/n$ and all the coefficients of the forms $d h_i$ and $d g_i$ are integers. Let $\Theta(y)$ be the formula which says the following of a structure $K$ and a tuple $b'$ in it:
+\begin{enumerate}[(a)]
+ \item the formulas for $G_1, \ldots, G_l$ define functions from $A_{b'}(K)$ into $\VF(K) \mi \{0\}$; the formula for $\tau$ defines a function from $A_{b'}(K)$ into $\RV(K)$; the set $A_0(K)$ of the first stage of $T$ is the set of the tuples
+ \[
+ \bigl(x, \rv(x), t, \tau(x, t), \rv(G_1(x, t)), \ldots, \rv(G_l(x, t))\bigr) \quad \text{with } (x, t) \in A_{b'}(K);
+ \]
+ the clauses (2)--(4) of the proof of Lemma~I.4.12 hold for $T$ with the parameter $b'$; and for $u \in U^\circ(K)$ the tuple $\bar g(u)$ is the tuple of the valuations of the coordinates of $u$ that come from $G_1, \ldots, G_l$;
+ \item the formulas for the functions $c_i$ define tuples $c_i(b')$ of nonzero elements of $K$;
+ \item $U^\circ(K)$ is the disjoint union of the sets $U_i(K)$, and $h_{M_i}$ maps $U_i(K)$ onto the set of the pairs $(v, t)$ with $v \in V_{i, b'}(K)$ and $t \in \RV(K)^{\ell_i}$ such that $\delta_i(t, \rv(c_i(b')))$ holds;
+ \item if $u \in U_i(K)$ and $h_{M_i}(u) = (v, t)$ then, with $e = \vv(c_i(b'))$,
+ \[
+ d\, w(u) = d\, h_i(\vrv(t), e) \dand d\, \bar g(u) = d\, g_i(\vrv(t), e).
+ \]
+\end{enumerate}
+In (d) both sides are linear combinations with integer coefficients of valuations of coordinates of $u$, of $t$ and of $\rv(c_i(b'))$, so (d) is a quantifier-free condition on these elements of $\RV$.
+
+Let $\bb M \models \hen_0$ and let $b'$ be a tuple in $\bb M$ that satisfies the same quantifier-free formulas as $b$. By the invariance of the construction, Steps 1--4 hold with $b'$ in place of $b$, in a model of $\ACVF$ that contains $\bb M$. The clauses (a)--(d) say that certain definable functions and bijections restrict to the points in $K$ and that certain definable sets have the expected points in $K$; for (c) and (d) this is by Step 2 and (\ref{unif:lin}), since $\delta_i(t, \rv(c))$ says that $\vrv(t) \in I_i$. So $\bb M \models \Theta(b')$, by Fact~I.3.2 and Lemma~I.3.3.
+
+It remains to show that $\Theta$ is a certificate for $\mdl P_{\mdl D}$. Let $L \in \gL$ and $L \models \Theta(b')$. By (a), the point of $A_0(L)$ that comes from $(x, t) \in A_{b'}(L)$ carries the coordinates $\tau(x, t)$ and $r_j = \rv(G_j(x, t))$, and $\abs{G_j(x, t)}_L = q_L^{-\vrv(r_j)}$. So the weight $q_L^{-\omega} \prod_j \abs{G_j}_L^{s_j}$ is a function of coordinates in $\RV$ that the resolution does not change, and the proof of Lemma~I.4.12, applied with this weight and with the clauses in (a), shows that
+\begin{equation}\label{unif:1}
+\int_{A_{b'}(L)} q_L^{-\omega(x)} \prod_{j \leq l} \abs{G_j(x)}_L^{s_j} \, d\mu_L(x) = \sum_{u \in U^\circ(L)} q_L^{-w(u) - s \cdot \bar g(u)} \quad \text{for all } s \in \R^l_{\geq 0}.
+\end{equation}
+Write $e_i = \vv(c_i(b'))$, which is a tuple of integers by (b). By (c) and (d),
+\begin{equation}\label{unif:2}
+\sum_{u \in U_i(L)} q_L^{-w(u) - s \cdot \bar g(u)} = \sum_{v \in V_{i,b'}(L)} \,\, \sum_{t} q_L^{- h_i(\vrv(t), e_i) - s \cdot g_i(\vrv(t), e_i)},
+\end{equation}
+where $t$ ranges over the tuples in $\RV(L)^{\ell_i}$ that satisfy $\delta_i(t, \rv(c_i(b')))$. This condition depends only on $\gamma = \vrv(t) \in \Z^{\ell_i}$, and it holds if and only if $(\gamma, e_i) \in \Delta_i$, that is, if and only if $\gamma \in \Delta_i(L, b')$. Every $\gamma \in \Z^{\ell_i}$ is the valuation of exactly $(q_L - 1)^{\ell_i}$ tuples $t$ in $\RV(L)$. So the right-hand side of (\ref{unif:2}) is the term of the right-hand side of (\ref{unif:formula}) that belongs to $i$. Summing over $i$, by (c), and combining with (\ref{unif:1}) we get $\mdl P_{\mdl D}(L, b')$.
+\end{proof}
+
+\begin{cor}\label{igusa}
+Let $F_1, \ldots, F_l \in \Z[y_1, \ldots, y_{n_0}, x_1, \ldots, x_k]$. There are an integer $N$ and finitely many tuples $(\beta_i, V_i, \ell_i, c_i, \Delta_i, h_i, g_i)$ as in Theorem~\ref{unif:int}, with $B = \VF^{n_0}$, such that for every $L \in \gL$ with $p_L > N$, every $b \in L^{n_0}$ and every $s \in \R^l_{\geq 0}$, the integral
+\[
+\int_{\set{x \in \OO_L^k \given F_j(b, x) \neq 0 \text{ for all } j}} \,\, \prod_{j \leq l} \abs{F_j(b, x)}_L^{s_j} \, d\mu_L(x)
+\]
+is equal to the right-hand side of (\ref{unif:formula}).
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{unif:int} to $A = \set{(b, x) \given x \in \OO^k \text{ and } F_j(b, x) \neq 0 \text{ for all } j}$, $\omega = 0$ and $G_j = F_j$. The integral does not depend on $\varpi_L$. The terms on the right-hand side may, and the identity holds for every choice of $\varpi_L$, for instance a uniformizer.
+\end{proof}
+
+\begin{rem}\label{rem:HK13}
+(1) Let $F$ be a local field with $p_F > N$, let $b$ be a tuple in $F$, and let $L$ range over the finite extensions of $F$, with $\varpi_L = \varpi_F$. The inclusion of $F$ in $L$ is an embedding of $\lan{}{RV}{}(\varpi)$-structures. So the quantifier-free formulas $\beta_i$ have the same truth values at $b$ in $L$ as in $F$, and the same indices $i$ occur in (\ref{unif:formula}) for all $L$. For the same reason the tuple $c_i(b)$ is the same in $L$ as in $F$, so $\vv_L(c_i(b))$ is the product of $\vv_F(c_i(b))$ with the ramification index of $L$ over $F$, and the sets $\Delta_i(L, b)$ depend only on this index. The sets $V_{i,b}$ are definable sets in $\RV$ over $b$ on which $\vrv$ is constant. Such a set is constructible, not necessarily closed, in the corresponding product of fibers of $\vrv$; for example $\set{u \given \vrv(u) = 0, \, u \neq 1}$. Decompose it into finitely many disjoint locally closed pieces, defined over $b$, and replace each condition $H \neq 0$ in a piece by the equation $H z = 1$ in a new variable $z$, which lies in the fiber of $\vrv$ of the opposite valuation if $H$ takes values in a nonzero valuation fiber. This gives generalized algebraic varieties over the residue field in the sense of \cite[\S~1.4]{hrushovski:kazhdan:integration:vf}, defined by equations, whose numbers of rational points add up to $\abs{V_{i,b}(L)}$ for every finite extension $L$ of $F$, with the same pieces for all $L$. With these remarks, Corollary~\ref{igusa} is a version of \cite[Theorem~1.3]{hrushovski:kazhdan:integration:vf}, with the same normalization of the Haar measure, uniform in the coefficients, and including local fields of positive characteristic.
+
+(2) The forms $h_i$ and $g_i$ have rational coefficients, and exponents that are not integers do occur. For example, if $B$ is a point, $A = 1 + \MM$, $l = 0$, $\omega$ is the constant function with value $\vv(\varpi)/2$, which is allowed by Lemma~I.2.2, and $\varpi_L$ is a uniformizer, then the integral is $q_L^{-1/2}$. If $\omega = 0$ then the exponents in the terms with $V_{i,b}(L) \neq \emptyset$ are integers; see the proof of Corollary~\ref{denef}.
+
+(3) In the proof of \cite[Theorem~1.3]{hrushovski:kazhdan:integration:vf} the set to be measured is decomposed into products of a residue part and a value group part by \cite[Proposition~10.10]{hrushovski:kazhdan:integration:vf}, and the contribution of the value group part at a point $\gamma$ is $q_L$ raised to the sum of the coordinates of $\gamma$. This is the decomposition in the categories without volume forms, which is not available (Remark~I.2.12). For example, the integral of $\abs{x}_L$ over $\MM_L$ is the specialization of $(\MM \mi 0, \vv)$, whose contraction is $(\RV^{\ccirc}, \id, \vrv)$; without the volume form this is the object $(\RV^{\ccirc}, u \efun u^2)$, which is of the kind that is not in the image of the map of \cite[Proposition~10.10(2)]{hrushovski:kazhdan:integration:vf}. In (\ref{unif:formula}) the weight on the value group part is an arbitrary linear form $h_i$, in the example $2\gamma$. The statement of \cite[Theorem~1.3]{hrushovski:kazhdan:integration:vf} allows such forms; it is the argument that had to be changed. Note also that the proof above does not use Theorem~I.2.6, but only the existence of special bijections, as is pointed out in \cite[\S~1.12]{hrushovski:kazhdan:integration:vf} for the original argument.
+\end{rem}
+
+\subsection{Rationality}
+
+The inner sums in (\ref{unif:formula}) are sums of exponentials of linear forms over the integral points of rational polyhedra. They are evaluated with the help of the following classical fact.
+
+\begin{fact}[{\cite{ginsburg:spanier:1966, eilenberg:schutzenberger:1969}}]\label{semilin}
+Let $P \sub \Z^\ell$ be the set of the integral solutions of a finite system of linear equations and inequalities with integer coefficients and integer constant terms. Then $P$ is a finite disjoint union of sets of the form
+\[
+v + \N w_1 + \cdots + \N w_d = \set{v + \textstyle\sum_{\nu \leq d} k_\nu w_\nu \given k_1, \ldots, k_d \in \N},
+\]
+where $v, w_1, \ldots, w_d \in \Z^\ell$ and $w_1, \ldots, w_d$ are linearly independent; here $d = 0$ is allowed.
+\end{fact}
+
+In \cite{ginsburg:spanier:1966} it is shown that the subsets of $\N^\ell$ that are definable in Presburger arithmetic are the semilinear sets, and in \cite{eilenberg:schutzenberger:1969} that every semilinear subset of $\N^\ell$ is a finite disjoint union of sets of the displayed form. For a subset of $\Z^\ell$ one applies this to each of the $2^\ell$ pieces on which the signs of the coordinates are prescribed, after changing the signs of the negative coordinates.
+
+\begin{cor}\label{denef}
+Let $F_1, \ldots, F_l \in \Z[x_1, \ldots, x_k]$ be nonzero polynomials. There are an integer $N$, finitely many sets $V_i \sub \RV^{m_i}$ that are definable over $\bb S_\varpi$ and on each of which $\vrv$ is constant, integers $\ell_i \geq 0$, and rational functions $R_i \in \Q(X, T_1, \ldots, T_l)$, each of which is a finite sum of terms
+\begin{equation}\label{denef:term}
+X^{a_0} \, T^{\beta_0} \prod_{\nu \leq d} \bigl(1 - X^{-a_\nu} T^{\beta_\nu}\bigr)^{-1} \quad \text{with } a_0 \in \Z, \,\,\, a_1, \ldots, a_d \in \Z_{\geq 1}, \,\,\, \beta_0, \ldots, \beta_d \in \N^l,
+\end{equation}
+where $T^\beta = \prod_j T_j^{\beta_j}$, such that
+\[
+\int_{\OO_L^k} \prod_{j \leq l} \abs{F_j(x)}_L^{s_j} \, d\mu_L(x) = \sum_i \abs{V_i(L)} \, (q_L - 1)^{\ell_i} \, R_i(q_L, q_L^{-s_1}, \ldots, q_L^{-s_l})
+\]
+for every $L \in \gL$ such that $p_L > N$ and $\varpi_L$ is a uniformizer, and for every $s \in \R^l_{>0}$. In particular, for each such $L$ the integral is a rational function of $q_L^{-s_1}, \ldots, q_L^{-s_l}$ with rational coefficients.
+\end{cor}
+\begin{proof}
+Let $Z_L(s)$ be the integral in the statement. For $s \in \R^l_{>0}$ the integrand vanishes where some $F_j$ vanishes, so $Z_L(s)$ is the integral of Corollary~\ref{igusa} with $n_0 = 0$. Let $(\beta_i, V_i, \ell_i, c_i, \Delta_i, h_i, g_i)$, $i \leq r$, be the tuples and $N$ the integer given by that corollary. We simplify the data in three steps, increasing $N$ when necessary.
+
+First, the $\beta_i$ are quantifier-free sentences. By the proof of Lemma~I.4.1 each of them has the same truth value in all the models of $\hen_0$, hence in all $L \in \gL$ with $p_L$ large (Lemma~I.4.4). We discard the tuples for which it is false.
+
+Secondly, $c_i$ is a tuple of nonzero elements of $\VF(\bb S_\varpi)$, and the value group of $\bb S_\varpi$ is $\Z \vv(\varpi)$. So $\vv(c_i) = n_i \vv(\varpi)$ for a tuple $n_i$ of integers. The sentence which says this of the tuple defined by the formula for $c_i$ holds in all the models of $\hen_0$, hence in all $L \in \gL$ with $p_L$ large. From now on let $\varpi_L$ be a uniformizer. Then $\vv(c_i) = n_i$ in $L$, the set $\Delta_i(L)$ is the set
+\[
+P_i = \set{\gamma \in \Z^{\ell_i} \given (\gamma, n_i) \in \Delta_i},
+\]
+which does not depend on $L$, and with $\lambda_i(\gamma) = h_i(\gamma, n_i)$ and $\mu_i(\gamma) = g_i(\gamma, n_i)$ the formula (\ref{unif:formula}) reads
+\begin{equation}\label{denef:1}
+\int_{\set{x \in \OO_L^k \given F_j(x) \neq 0 \text{ for all } j}} \,\, \prod_{j \leq l} \abs{F_j(x)}_L^{s_j} \, d\mu_L(x) = \sum_{i \leq r} \abs{V_i(L)} \, (q_L - 1)^{\ell_i} \sum_{\gamma \in P_i} q_L^{-\lambda_i(\gamma) - s \cdot \mu_i(\gamma)}
+\end{equation}
+for all $s \in \R^l_{\geq 0}$.
+
+Thirdly, we discard the indices $i$ such that $V_i(L) = \emptyset$ for all the $L$ in question. For each remaining $i$ fix an $L_0$ with $V_i(L_0) \neq \emptyset$. We claim:
+\begin{enumerate}[(i)]
+ \item $\lambda_i(\gamma) \in \Z$ and $\mu_i(\gamma) \in \N^l$ for all $\gamma \in P_i$;
+ \item $\sum_{\gamma \in P_i} q_{L_0}^{-\lambda_i(\gamma)} < \infty$.
+\end{enumerate}
+For (i), let $\gamma \in P_i$ and $v \in V_i(L_0)$. By the clauses (c) and (d) in the proof of Theorem~\ref{unif:int} there is a $u \in U_i(L_0)$ with $w(u) = \lambda_i(\gamma)$ and $\bar g(u) = \mu_i(\gamma)$. Since $\omega = 0$, the combined weight $w(u)$ is a sum of valuations of elements of $\RV(L_0)$, hence an integer. By the clauses (a), $u$ is the tuple of the coordinates in $\RV$ of the image under the resolution of a point $x$ of $A(L_0)$, and special bijections do not change the existing coordinates in $\RV$; so $\bar g(u)$ is the tuple of the valuations of the $F_j(x)$, which are nonnegative integers since $x \in \OO_{L_0}^k$. For (ii), take $s = 0$ in (\ref{denef:1}): all the terms are nonnegative and the left-hand side is at most $\mu_{L_0}(\OO_{L_0}^k)$.
+
+The set $\Delta_i$ is a finite union of sets defined by finitely many homogeneous linear equations and strict inequalities with integer coefficients, and the union may be taken to be disjoint, by prescribing the signs of all the linear forms that occur. A strict inequality $a > 0$ between integers is the inequality $a \geq 1$. So $P_i$ is a finite disjoint union of sets as in Fact~\ref{semilin}, and hence a finite disjoint union of sets of the form $v + \N w_1 + \cdots + \N w_d$ with $w_1, \ldots, w_d$ linearly independent. Fix one of them. Let $\lambda_i^0$ and $\mu_i^0$ be the linear parts of the affine maps $\lambda_i$ and $\mu_i$. Applying (i) to the points $v + k w_\nu$, $k \in \N$, we get $\lambda_i(v) \in \Z$, $\lambda_i^0(w_\nu) \in \Z$, $\mu_i(v) \in \N^l$ and $\mu_i^0(w_\nu) \in \N^l$. Applying (ii) to the same points, which are distinct, we get $\lambda_i^0(w_\nu) \geq 1$. Every point of the set is of the form $v + \sum_\nu k_\nu w_\nu$ for a unique $k \in \N^d$. So for every $L$ and every $s \in \R^l_{\geq 0}$ the sum of $q_L^{-\lambda_i(\gamma) - s \cdot \mu_i(\gamma)}$ over the points $\gamma$ of this set is
+\[
+q_L^{-\lambda_i(v) - s \cdot \mu_i(v)} \prod_{\nu \leq d} \, \sum_{k \geq 0} \bigl(q_L^{-\lambda_i^0(w_\nu) - s \cdot \mu_i^0(w_\nu)}\bigr)^{k},
+\]
+where the geometric series converge. This is the value at $(q_L, q_L^{-s_1}, \ldots, q_L^{-s_l})$ of the term (\ref{denef:term}) with $a_0 = -\lambda_i(v)$, $\beta_0 = \mu_i(v)$, $a_\nu = \lambda_i^0(w_\nu)$ and $\beta_\nu = \mu_i^0(w_\nu)$. Let $R_i$ be the sum of these terms over the sets that make up $P_i$. Then (\ref{denef:1}) is the asserted identity.
+\end{proof}
+
+\begin{rem}\label{rem:denef}
+(1) For $l = 1$ the integrals in Corollary~\ref{denef} are the local zeta functions of Igusa. Their rationality over $\Q_p$ was proved by the method of cell decomposition in \cite{denef:1984}, and uniformly in $p$ for large $p$ in \cite{pas:1989}. Here the same statement, for all local fields of large residue characteristic including those of positive characteristic, is a consequence of Theorem~\ref{unif:int} and Fact~\ref{semilin}.
+
+(2) The Haar measure is normalized so that $\mu_L(\MM_L) = 1$. For the normalization in which $\OO_L$ has measure $1$ the integral is to be divided by $q_L^k$.
+
+(3) The exponents $a_\nu$, $\beta_\nu$ in the denominators do not depend on $L$. So for $l = 1$ the integral extends to a meromorphic function of the complex variable $s$, and the real parts of its poles lie in the finite set of the rational numbers $-a_\nu/\beta_\nu$ with $\beta_\nu > 0$, taken over all the terms (\ref{denef:term}), which does not depend on $L$. A factor with $\beta_\nu = 0$ is the nonzero constant $1 - q_L^{-a_\nu}$ and gives no pole, and cancellations may make the set of poles smaller; for example, for $F_1 = 1$ the integral is the constant $q_L^k$.
+\end{rem}
+
+
+\section{Integration with an additive character}\label{sec:add}
+
+In \cite[\S~11]{hrushovski:kazhdan:integration:vf} integrals with an additive character are obtained from integrals of bounded objects by imposing one rule: the integral of a function that is invariant under the translations by $\OO$ vanishes. In this section we show that an identity which holds by this rule specializes to an identity between integrals with additive characters over local fields (Theorem~\ref{exp:spec}). As an illustration we then prove the motivic form of Bernstein's theorem on the Fourier transform of the absolute value of a polynomial (Theorem~\ref{HK:bern}) and deduce the analogue of Bernstein's theorem for local fields (Theorem~\ref{bern:local}).
+
+\subsection{Exponential data}
+
+\begin{defn}\label{defn:exp}
+Let $\bb S$ be a base. An \memph{exponential datum} of dimension $k$ over $\bb S$ is a definable triple $\bm E = (A, \omega, \xi)$, where $(A, \omega)$ is a bounded object of $\mgVF[k]$ and $\xi : A \fun \VF$ is a function. For $c \in \VF$ let
+\[
+\bm E[c] = (\set{x \in A \given \xi(x) - c \in \MM}, \, \omega),
+\]
+which is a bounded object of $\mgVF[k]$ over $\bb S \la c \ra$. If $\bm E$ is given by formulas then $\bm E[c]$ is given by the evident formulas, as in Convention~I.4.2. We write $\MM^j$ for the object $(\MM^j, 0)$ of $\mgVF[j]$.
+
+Let $\bm E_1, \ldots, \bm E_r$ be exponential data of dimension $k$ over $\bb S$ and $n_1, \ldots, n_r$ integers. For $c \in \VF$, $t \in \OO$ and an integer $j \geq 0$ consider the condition
+\begin{equation}\label{negl}
+\sum_i n_i \, [\MM^j \times \bm E_i[c]] = \sum_i n_i \, [\MM^j \times \bm E_i[c + t]] \quad \text{in } \ggk^{\bdd} \mgVF[k + j]_{\bb S \la c, t \ra}.
+\end{equation}
+The formal combination $\sum_i n_i \bm E_i$ is \memph{negligible} (over $\bb S$) if (\ref{negl}) holds with $j = 0$ for all $c \in \VF$ and all $t \in \OO$. It is \memph{stably negligible} (over $\bb S$) if for all $c \in \VF$ and all $t \in \OO$ there is a $j \geq 0$, which may depend on $c$ and $t$, such that (\ref{negl}) holds.
+\end{defn}
+
+If a combination is stably negligible over $\bb S$ then it is stably negligible over every base that contains $\bb S$, since an isomorphism over a base is an isomorphism over every larger base.
+
+\begin{rem}\label{rem:HK11}
+In \cite[\S~11]{hrushovski:kazhdan:integration:vf} the integral $\int_A f(x) \psi(\xi(x))$ of a function against the generic additive character $\psi : \VF \fun \VF / \MM$ is defined as the class of the function $c \efun \int_{\xi^{-1}(c + \MM)} f$ in the quotient of the group of $\MM$-invariant functions on $\VF$ by the subgroup of $\OO$-invariant functions, where a function is invariant under a subgroup $W$ if its values at $c$ and at $c + t$ are equal over the base generated by $c$ and $t$, for all $c$ and all $t \in W$ \cite[Definition~11.1]{hrushovski:kazhdan:integration:vf}. Thus $\sum_i n_i \bm E_i$ is negligible if and only if the corresponding combination of integrals vanishes there. It is stably negligible if and only if this combination vanishes when the values of the functions are taken in the dimension-free version of the ring, in which the class of $\MM$ is inverted: an element of a localization is zero if and only if it is annihilated by a power of the element that is inverted, and this is why the exponent $j$ is allowed to depend on $c$ and $t$.
+\end{rem}
+
+\begin{exam}\label{exam:negl}
+(1) Let $\bm E = (A, \omega, \xi)$ and $\bm E' = (A', \omega', \xi')$ be exponential data and $F : (A, \omega) \fun (A', \omega')$ a morphism of $\mgVF[k]$ such that $\xi'(F(x)) - \xi(x) \in \MM$ for all $x$ outside a definable set of $\VF$-dimension less than $k$. Then $F$ restricts to an isomorphism between $\bm E[c]$ and $\bm E'[c]$ for every $c$, so $\bm E - \bm E'$ is negligible.
+
+(2) Let $\bm E = (A, \omega, \xi)$ be an exponential datum and $\bm E^+ = (A \times \OO, \omega, \xi + z)$, where $z$ is the coordinate in $\OO$. For $c \in \VF$ and $t \in \OO$ the translation $z \efun z + t$ induces an isomorphism between $\bm E^+[c]$ and $\bm E^+[c + t]$. So $\bm E^+$ is negligible. This is the cancellation rule: the integral of a nontrivial character over a subgroup vanishes.
+\end{exam}
+
+For $L \in \gL$ let $\Psi_L$ be the set of the additive characters $\psi : L \fun \C^\times$ that are trivial on $\MM_L$ and nontrivial on $\OO_L$. For an exponential datum $\bm E = (A, \omega, \xi)$, given by formulas, with $A \sub \VF^k \times \RVV^m$, and $\psi \in \Psi_L$ let
+\[
+\bm E_L(\psi) = \sum_{t \in \RVV(L)^m} \int_{A_t(L)} q_L^{-\omega(x, t)} \psi(\xi(x, t)) \, d\mu_L(x),
+\]
+whenever the integrand is measurable and $\vol_L(A, \omega) < \infty$; this is the case for $p_L$ large, by the proof of the following theorem.
+
+\begin{thm}\label{exp:spec}
+Let $B$ be a definable set and let $\bm E_1, \ldots, \bm E_r$ be definable families of exponential data of dimension $k$ over $B$, and $n_1, \ldots, n_r$ integers. Suppose that, for every $\bb M \models \hen_0$ and every $b \in B(\bb M)$, the combination $\sum_i n_i \bm E_{i,b}$ is stably negligible over $\bb M$. Then there is an $N$ such that
+\[
+\sum_i n_i \, (\bm E_{i,b})_L(\psi) = 0
+\]
+for all $L \in \gL$ with $p_L > N$, all $b \in B(L)$ and all $\psi \in \Psi_L$.
+\end{thm}
+\begin{proof}
+Write $\bm E_i = (A_i, \omega_i, \xi_i)$. For $L \in \gL$, a tuple $b$ in $L$ and $c \in L$ let $\phi_i(c) = \vol_L(\bm E_{i,b}[c])$, where $\bm E_{i,b}[c]$ is the object defined in $L$ by the formulas for it. Consider the following properties of $(L, b)$.
+\begin{enumerate}[(P1)]
+ \item $\vol_L(A_{i,b}, \omega_i) < \infty$ for all $i$.
+ \item For all $i$, the formula for $\xi_i$ defines a function from $A_{i,b}(L)$ into $L$, and for every $c \in L$ the set of points of $\bm E_{i,b}[c]$ in $L$ is the set of the $x \in A_{i,b}(L)$ with $\xi_i(x) - c \in \MM_L$.
+ \item For all $c \in L$ and all $t \in \OO_L$,
+ \[
+ \sum_{n_i > 0} n_i \phi_i(c) + \sum_{n_i < 0} \abs{n_i} \phi_i(c + t) = \sum_{n_i > 0} n_i \phi_i(c + t) + \sum_{n_i < 0} \abs{n_i} \phi_i(c).
+ \]
+\end{enumerate}
+We show that each of them is certified at $(\bb M, b)$ for every $\aleph_1$-saturated $\bb M \models \hen_0$ and every $b \in B(\bb M)$, and then that together they imply the displayed equality for all $\psi \in \Psi_L$. By Lemma~I.4.6 this proves the theorem.
+
+\emph{Certificates.} Fix $\bb M$ and $b$. Property (P1) is certified as in the proof of Lemma~I.5.3. Property (P2) is expressed by a sentence about $(L, b)$, and this sentence holds in $\bb M$ by Fact~I.3.2; so it is its own certificate. For (P3), let $c \in \VF(\bb M)$ and $t \in \OO(\bb M)$. By assumption there is a $j$ such that (\ref{negl}) holds over $\bb M$. Consider the bounded objects
+\[
+\bm A_{c,t} = \biguplus_{n_i > 0} n_i \, (\MM^j \times \bm E_{i,b}[c]) \uplus \biguplus_{n_i < 0} \abs{n_i} \, (\MM^j \times \bm E_{i,b}[c + t])
+\]
+and $\bm B_{c,t}$, which is defined in the same way with $c$ and $c + t$ exchanged; here $n \bm X$ stands for the disjoint union of $n$ copies of $\bm X$. They are objects over $\bb M$ with the same class in $\ggk^{\bdd} \mgVF[k + j]_{\bb M}$. By Lemma~I.5.3, the property $\vol_L(\bm A_{c,t}) = \vol_L(\bm B_{c,t}) < \infty$ of $(L, b, c, t)$ is certified at $(\bb M, (b, c, t))$. Since $\mu_L(\MM_L) = 1$, we have $\vol_L(\MM^j \times \bm X) = \vol_L(\bm X)$ for every $L$ and every object $\bm X$. So this property is the equation in (P3) for the given $c$ and $t$, with all its terms finite; in particular it does not involve $j$. By Lemma~I.4.6(4), (P3) is certified at $(\bb M, b)$.
+
+\emph{The computation.} Let $(L, b)$ satisfy (P1)--(P3) and let $\psi \in \Psi_L$. By (P2), $\phi_i(c)$ depends only on the class of $c$ modulo $\MM_L$; the sets of points of the objects $\bm E_{i,b}[c]$, for $c$ in a set of representatives of $L / \MM_L$, form a countable partition of the set of points of $A_{i,b}$; these sets are Borel in each fiber over the coordinates in $\RV$ (Lemma~I.4.9); and $\psi \circ \xi_i$ is constant on each of them, with value $\psi(c)$, since $\psi$ is trivial on $\MM_L$. Hence the integrand of $(\bm E_{i,b})_L(\psi)$ is measurable,
+\[
+\sum_{c \in L / \MM_L} \phi_i(c) = \vol_L(A_{i,b}, \omega_i) < \infty
+\]
+by (P1), and $(\bm E_{i,b})_L(\psi) = \sum_{c \in L / \MM_L} \psi(c) \phi_i(c)$, the sum being absolutely convergent. Let $\phi = \sum_i n_i \phi_i$. By (P3), $\phi(c) = \phi(c + t)$ for all $c \in L$ and $t \in \OO_L$. Therefore
+\[
+\sum_i n_i \, (\bm E_{i,b})_L(\psi) = \sum_{c \in L / \MM_L} \psi(c) \phi(c) = \sum_{c' \in L / \OO_L} \phi(c') \psi(c') \sum_{t \in \OO_L / \MM_L} \psi(t) = 0,
+\]
+because $\psi$ induces a nontrivial character of the finite group $\OO_L / \MM_L$.
+\end{proof}
+
+\subsection{An application: the Fourier transform of \texorpdfstring{$\abs{G}$}{|G|}}
+
+Let $L$ be a nonarchimedean local field and $\psi \in \Psi_L$. Let $\mdl S(L^n)$ be the space of the locally constant functions $\varphi : L^n \fun \C$ with compact support. The Fourier transform of $\varphi \in \mdl S(L^n)$ is the function
+\[
+\hat \varphi(y) = \int_{L^n} \varphi(x) \psi(x \cdot y) \, d\mu_L(x), \qquad x \cdot y = \textstyle\sum_i x_i y_i,
+\]
+which is again in $\mdl S(L^n)$. Let $G \in L[y_1, \ldots, y_n]$ be a nonzero polynomial. The function $\abs{G}_L$ is locally bounded, so it defines a distribution $\varphi \efun \int \varphi \abs{G}_L \, d\mu_L$ on $L^n$, whose Fourier transform is the distribution
+\[
+\mdl F(\abs{G}_L)(\varphi) = \int_{L^n} \hat \varphi(y) \abs{G(y)}_L \, d\mu_L(y).
+\]
+Let $W \sub L^n$ be an open set and $g : W \fun \C$ a locally constant function. We say that $\mdl F(\abs{G}_L)$ \memph{agrees with $g$ on $W$} if $\mdl F(\abs{G}_L)(\varphi) = \int_W g \varphi \, d\mu_L$ for all $\varphi \in \mdl S(L^n)$ whose support is contained in $W$.
+
+For $a \in L^n$ and $\gamma \in \Z$ the cube $\go(a, \gamma)(L)$ is a translate of $(\MM_L^{\gamma + 1})^n$ and has measure $q_L^{-n \gamma}$.
+
+\begin{lem}\label{cube}
+Let $a \in L^n$ and $\gamma \in \Z$, and let $\varphi$ be the characteristic function of $\go(a, \gamma)(L)$. Then $\hat \varphi(y) = q_L^{-n \gamma} \psi(a \cdot y)$ if $\vv(y_i) \geq - \gamma$ for all $i$, and $\hat \varphi(y) = 0$ otherwise.
+\end{lem}
+\begin{proof}
+We have $\hat\varphi(y) = \psi(a \cdot y) \prod_i \int_{\MM_L^{\gamma + 1}} \psi(x_i y_i) \, d\mu_L(x_i)$. The character $x_i \efun \psi(x_i y_i)$ of the compact group $\MM_L^{\gamma + 1}$ is trivial if $y_i \MM_L^{\gamma + 1} \sub \MM_L$, that is, if $\vv(y_i) \geq -\gamma$. Otherwise $y_i \MM_L^{\gamma+1}$ contains $\OO_L$, the character is nontrivial and its integral vanishes.
+\end{proof}
+
+Now let $\bb S$ be a base, $G \in \VF(\bb S)[y_1, \ldots, y_n]$ a nonzero polynomial, $a \in \VF^n$ and $\gamma \in \Gamma$. Let
+\[
+\bm D_{a, \gamma} = (Y_\gamma, \, \vv \circ G, \, \xi_a), \qquad \xi_a(y) = a \cdot y,
+\]
+where $Y_\gamma = \set{y \in \VF^n \given G(y) \neq 0 \text{ and } \vv(y_i) \geq - \gamma \text{ for all } i}$.
+This is an exponential datum of dimension $n$ over any base that contains $\bb S$, $a$ and an element of valuation $\gamma$, or, if $\gamma$ is of the form $\rho(a)$ for a definable function $\rho$, over $\bb S \la a \ra$; it is bounded since $\vv \circ G$ is bounded from below on a bounded set. The object $\bm D_{a,\gamma}[c]$ is given by the formula which says that $y \in Y_\gamma$ and $\vv(a \cdot y - c) > 0$. If $L \in \gL$, $G$ is a polynomial over $L$, $a \in L^n$ and $\gamma \in \Z$ then, by Lemma~\ref{cube} and since the zero set of $G$ has measure zero,
+\begin{equation}\label{fourier:cube}
+\mdl F(\abs{G}_L)(\varphi) = q_L^{-n \gamma} \, (\bm D_{a, \gamma})_L(\psi) \quad \text{for the characteristic function $\varphi$ of } \go(a, \gamma)(L).
+\end{equation}
+
+\subsection{The motivic statement}\label{sec:bern:mot}
+
+By (\ref{fourier:cube}), the integral of $\bm D_{a, \gamma}$, multiplied by $\vol(\go(0, \gamma))$, plays the role of the value of the Fourier transform of $\abs{G}$ at the cube $\go(a, \gamma)$. The following theorem is therefore the motivic form of the statement that the Fourier transform of $\abs{G}$ is given by a locally constant function away from a proper Zariski closed set.
+
+\begin{thm}\label{HK:bern}
+Let $\bb S$ be a base and $G \in \VF(\bb S)[y_1, \ldots, y_n]$ a nonzero polynomial. There are a nonzero polynomial $P_G \in \VF(\bb S)[x_1, \ldots, x_n]$ and a definable function $e : V \fun \VF^\times$ on the open set $V = \set{a \in \VF^n \given P_G(a) \neq 0}$ such that, with $\rho(a) = \vv(e(a))$, for all $a \in V$:
+\begin{enumerate}
+ \item $\go(a, \rho(a)) \sub V$;
+ \item for all $a' \in \go(a, \rho(a))$, all $r' \in \VF^\times$ with $\vv(r') \geq \rho(a)$, all $c \in \VF$ and all $t \in \OO$, the condition (\ref{negl}) holds with $j = n$ for the combination $\bm D_{a', \vv(r')} - \bm D_{a, \rho(a)}$ over the base $\bb S \la a, a', r' \ra$. In particular this combination is stably negligible over $\bb S \la a, a', r' \ra$.
+\end{enumerate}
+\end{thm}
+
+We prove it in \S~\ref{sec:bern:proof}, after deducing from it the statement for local fields.
+
+\subsection{The analogue of Bernstein's theorem for local fields}
+
+\begin{thm}\label{bern:local}
+Let $n, d \geq 1$ be integers. Then there is an integer $N$ such that, for every nonarchimedean local field $L$ with $p_L > N$, every $\psi \in \Psi_L$ and every nonzero polynomial $G \in L[y_1, \ldots, y_n]$ of degree at most $d$, there are a nonzero polynomial $P \in L[x_1, \ldots, x_n]$ and a locally constant function $g$ on $W = \set{x \in L^n \given P(x) \neq 0}$ such that $\mdl F(\abs{G}_L)$ agrees with $g$ on $W$.
+\end{thm}
+\begin{proof}
+Let $B$ be the set of the nonzero tuples $b = (b_\nu)_\nu$ in $\VF$ indexed by the multi-indices $\nu$ of degree at most $d$ in $n$ variables, and let $G_b = \sum_\nu b_\nu y^\nu$. Let $\mdl P(L, b)$ be the property that the conclusion of the theorem holds for $G = G_b$ and all $\psi \in \Psi_L$. By Lemma~I.4.6 it is enough to show that $\mdl P$ is certified at $(\bb M, b)$ for every $\aleph_1$-saturated $\bb M \models \hen_0$ and every $b \in B(\bb M)$; the choice of $\varpi_L$ is immaterial for $\mdl P$.
+
+Fix such $\bb M$ and $b$. Let $P = P_{G_b}$, $V$ and $\rho$ be as in Theorem~\ref{HK:bern}, applied to $G_b$ over the base $\bb M$, which is a base by Fact~I.3.2. Let $m$ be a tuple in $\bb M$ over which $V$, $\rho$ and $P$ are defined. Let $\Theta_0(y, z)$ be the formula which says, of a structure $K$ and tuples $b'$, $m'$ in it, that the polynomial $P$ with the parameters $m'$ is not zero, that every point of $K^n$ at which it does not vanish lies in $V(K)$, that the formula for $\rho$ defines a function on $V(K)$, and that for all $a \in V(K)$ and all $a' \in K^n$ with $\vv(a'_i - a_i) > \rho(a)$ for all $i$ we have $a' \in V(K)$. Then $\bb M \models \Theta_0(b, m)$.
+
+Let $\delta$ be the formula that defines the set of the tuples $(a, a', r', c, t)$ with $a \in V$, $a' \in \go(a, \rho(a))$, $r' \neq 0$, $\vv(r') \geq \rho(a)$ and $t \in \OO$. Let $(a, a', r', c, t)$ be such a tuple in $\bb M$. By Theorem~\ref{HK:bern}, (\ref{negl}) holds over $\bb M$ with $j = n$ for the combination $\bm D_{a', \vv(r')} - \bm D_{a, \rho(a)}$. As in the proof of Theorem~\ref{exp:spec}, it follows from Lemma~I.5.3 that the following property of $(L, b, m, a, a', r', c, t)$ is certified at this tuple: the four numbers
+\[
+\vol_L(\bm D_{a', \vv(r')}[c]), \quad \vol_L(\bm D_{a', \vv(r')}[c + t]), \quad \vol_L(\bm D_{a, \rho(a)}[c]), \quad \vol_L(\bm D_{a, \rho(a)}[c+t])
+\]
+are finite and the difference of the first and the third equals the difference of the second and the fourth; and so is the finiteness of $\vol_L(Y_{\vv(r')}, \vv \circ G_b)$ and of $\vol_L(Y_{\rho(a)}, \vv \circ G_b)$. By Lemma~I.4.6(4), the property $\mdl P'(L, b, m)$ that this holds for all the tuples $(a, a', r', c, t)$ in $L$ that satisfy $\delta$ is certified at $(\bb M, (b, m))$. By Lemma~I.4.6(2) and (3), it remains to show that $\mdl P'(L, b, m)$ and $L \models \Theta_0(b, m)$ together imply $\mdl P(L, b)$.
+
+So let $L$, $b$, $m$ be such that they hold, and let $\psi \in \Psi_L$. Write $G = G_b$, $V_L = V(L)$ and let $W$ be the set where $P$ does not vanish, so $W \sub V_L$. The phases $\xi_a$ are given by terms, so property (P2) of the proof of Theorem~\ref{exp:spec} holds for the data $\bm D_{a, \gamma}$ in every $L$. By the computation in that proof, $\mdl P'$ implies that
+\begin{equation}\label{bern:stab}
+(\bm D_{a', \gamma'})_L(\psi) = (\bm D_{a, \rho(a)})_L(\psi)
+\end{equation}
+for all $a \in V_L$, all $a' \in L^n$ with $\vv(a'_i - a_i) > \rho(a)$ for all $i$, and all $\gamma' \in \Z$ with $\gamma' \geq \rho(a)$. Let $g(a)$ be the right-hand side of (\ref{bern:stab}), for $a \in V_L$. Let $a \in V_L$ and let $a''$ be a point of the cube $\go(a, \rho(a))(L)$, which is contained in $V_L$ by $\Theta_0$. Choose an integer $\gamma \geq \max \{\rho(a), \rho(a'')\}$. Applying (\ref{bern:stab}) to the pairs $(a, a'')$ and $(a'', a'')$ we get $g(a) = (\bm D_{a'', \gamma})_L(\psi) = g(a'')$. So $g$ is constant on $\go(a, \rho(a))(L)$, and in particular locally constant on $V_L$. Next, if $a \in V_L$ and $\gamma \in \Z$ with $\gamma \geq \rho(a)$ then, by (\ref{fourier:cube}) and (\ref{bern:stab}) with $a' = a$, for the characteristic function $\varphi$ of the cube $\go(a, \gamma)(L)$ we have
+\[
+\mdl F(\abs{G}_L)(\varphi) = q_L^{-n\gamma} g(a) = \int_{\go(a, \gamma)(L)} g \, d\mu_L,
+\]
+since this cube has measure $q_L^{-n \gamma}$ and $g$ is constant on it. Finally, let $\varphi \in \mdl S(L^n)$ have support in $W$. For each point $a$ of the support choose an integer $\gamma_a \geq \rho(a)$ such that $\varphi$ is constant on $\go(a, \gamma_a)(L)$. Finitely many of these cubes cover the support, which is compact, and since two cubes are either disjoint or comparable, the maximal ones among them form a partition of the support into cubes $C_1, \ldots, C_e$, each of the form $\go(a, \gamma_a)(L)$. Then $\varphi$ is a linear combination of the characteristic functions of the $C_j$, and by the above $\mdl F(\abs{G}_L)(\varphi) = \int_W g \varphi \, d\mu_L$.
+\end{proof}
+
+\begin{rem}
+(1) The conclusion of Theorem~\ref{bern:local} is the statement of \cite[Corollary~11.10]{hrushovski:kazhdan:integration:vf}. The real and complex case is due to Bernstein \cite{bernstein:joseph:1972}. For a fixed local field of characteristic zero, without a bound on the residue characteristic, the conclusion is proved by Aizenbud and Drinfeld with a resolution of singularities \cite[Theorem~A]{aizenbud:drinfeld}. For constructible exponential functions and distributions, which behave uniformly in the local field, see \cite{cluckers:loeser:2010, CHLR, aizenbud:cluckers}. Theorem~\ref{bern:local} is obtained here by specialization from the motivic statement, Theorem~\ref{HK:bern}, which uses neither resolution nor wave front sets.
+
+(2) The restriction to characters in $\Psi_L$ is harmless: every nontrivial additive character of $L$ is of the form $x \efun \psi(ex)$ with $\psi \in \Psi_L$ and $e \in L^\times$, and the substitution $y \efun ey$ preserves the class of polynomials of degree at most $d$. The theorem asserts the existence of $P$ and $g$ for each $G$; we do not claim that they depend definably on the coefficients of $G$.
+
+(3) Theorem~\ref{exp:spec} and the proof above apply in the same way to any other identity between motivic exponential integrals of bounded objects, once it is expressed as the stable negligibility of a combination of exponential data.
+\end{rem}
+
+
+\subsection{Proof of Theorem~\ref{HK:bern}}\label{sec:bern:proof}
+
+The proof rests on three lemmas. The first says that the class of a member of a definable family of objects is controlled by finitely many values of $\rv$ at the parameter.
+
+\begin{lem}\label{rv:dep}
+Let $\bb S$ be a base, $W \sub \VF^l$ a definable set, and $X \sub W \times \VF^k \times \RVV^m$ and $\omega : X \fun \Gamma$ definable sets and functions such that, for every $p \in W$, $\bm X(p) = (X_p, \omega(p, \cdot))$ is an object of $\mgVF[k]$. Then there are finitely many polynomials $R_1, \ldots, R_N \in \VF(\bb S)[z_1, \ldots, z_l]$ and a definable family of isomorphisms $F_{p, p'} : \bm X(p) \fun \bm X(p')$ in $\mgVF[k]$, indexed by the pairs $(p, p') \in W^2$ such that $\rv(R_i(p)) = \rv(R_i(p'))$ for all $i$. In particular $F_{p, p'}$ is defined over $\bb S \la p, p' \ra$.
+\end{lem}
+\begin{proof}
+Let $(n_0, \tau)$ be a presentation of $\omega$ (Lemma~I.2.2). For $p \in W$, $\tau(p, \cdot)$ is a presentation of the form of $\bm X(p)$, and by Fact~I.2.10 over the base $\bb S \la p \ra$ there is a resolution $T_p$ of $\bm X(p)$ with respect to it. The loci and foci of the centripetal transformations that make up $T_p$ are defined with parameters in $\bb S \la p \ra$, and every element of $\bb S \la p \ra$ is the value at $p$ of an $\bb S$-definable function. So $T_p$ is obtained by substituting $p$ for the variables $z$ in a finite list $\theta$ of formulas over $\bb S$; we call $\theta$ a recipe. For a fixed recipe $\theta$, the set of the $p \in W$ for which $\theta(p)$ describes a resolution of $\bm X(p)$ with respect to $\tau(p, \cdot)$ is definable: the conditions are that the loci are $\RV$-pullbacks, that the foci are functions with the domains and values required in Definition~I.2.7, that the image is an $\RV$-pullback and that the last step is a regularization. By compactness finitely many recipes $\theta_1, \ldots, \theta_r$ suffice. Let $W_\nu$ be the set of the $p$ for which $\theta_\nu$ describes a resolution and no $\theta_\mu$ with $\mu < \nu$ does, and for $p \in W_\nu$ let $T_p$ be the resolution described by $\theta_\nu(p)$.
+
+For $p \in W_\nu$ the contraction $\bm U_{T_p} = (U_p, f_p, \bar \omega_p)$ of Notation~I.2.9 is given by formulas in $p$ and in variables of the sort $\RV$: the set $U_p$ and the graph of $f_p$ are defined by such formulas, and $\bar \omega_p(u) = n_0^{-1} \vrv(u_\tau)$, where $u_\tau$ is the coordinate of $u$ that comes from $\tau$. Since $\ACVF$ eliminates quantifiers, we may take these formulas, and the formulas that define the sets $W_\nu$, to be quantifier-free. In a quantifier-free formula of $\lan{}{RV}{}$ with parameters in $\bb S$, the variables $z$ of the sort $\VF$ occur only in terms $\rv(R(z))$, where $R$ is a polynomial over $\VF(\bb S)$, as in the proof of Lemma~I.4.9; an equation $R(z) = 0$ is the condition $\rv(R(z)) = \infty$. Let $R_1, \ldots, R_N$ be the polynomials that occur in all these formulas. If $\rv(R_i(p)) = \rv(R_i(p'))$ for all $i$, then $p$ and $p'$ lie in the same set $W_\nu$, and $\bm U_{T_p} = \bm U_{T_{p'}}$. By Fact~I.2.10, $T_p$ and $T_{p'}$ induce isomorphisms of $\bm X(p)$ and of $\bm X(p')$ onto the object $\mgL \bm U_{T_p}$, and $F_{p, p'} = T_{p'}^{-1} \circ T_p$, composed on these lifts, is as required. It is given by one formula in $(p, p')$ on each set $W_\nu \times W_\nu$, so the family is definable.
+\end{proof}
+
+The second lemma makes finitely many such values constant in the frequency variable on a cube around a point outside a hypersurface, uniformly in the phase variable after a shift that does not change the phase modulo $\MM$.
+
+\begin{lem}\label{unif:const}
+Let $K = \VF(\bb S)$ and $\pi \in K^\times$ with $\vv(\pi) > 0$. Let $Q_1, \ldots, Q_m \in K[x_1, \ldots, x_n, z]$ be nonzero polynomials, $d_j = \deg_z Q_j$, $D = \sum_j d_j$, let $L_j \in K[x]$ be the coefficient of $z^{d_j}$ in $Q_j$, and let $V = \set{a \given \prod_j L_j(a) \neq 0}$. There is a definable function $e : V \fun \VF^\times$ such that, with $\rho(a) = \vv(e(a))$, for every $a \in V$:
+\begin{enumerate}
+ \item $\go(a, \rho(a)) \sub V$;
+ \item for every $z_0 \in \VF$ there is an integer $i$ with $0 \leq i \leq D$ such that, with $z^* = z_0 + i \pi$,
+ \[
+ \rv(Q_j(u, z^*)) = \rv(Q_j(a, z^*)) \neq \infty \quad \text{for all } u \in \go(a, \rho(a)) \text{ and all } j.
+ \]
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For $a \in V$ write $Q_j(a + H, z) = \sum_{\alpha, k} c_{j \alpha k}(a) H^\alpha z^k$, where $H = (H_1, \ldots, H_n)$, $\alpha$ ranges over multi-indices, $k \leq d_j$ and $c_{j \alpha k} \in K[x]$. Let $\beta(a)$ be the largest of $\vv(\pi)$ and of the numbers $\abs{\vv(c_{j \alpha k}(a))}$ for the triples $(j, \alpha, k)$ with $c_{j \alpha k}(a) \neq 0$. It is the valuation of the first element of largest valuation, in a fixed order, in the list formed by $\pi$ and the elements $c_{j \alpha k}(a)^{\pm 1}$ that are defined; so $\beta(a) = \vv(g(a))$ for a definable function $g : V \fun \VF^\times$, and $\beta(a) > 0$. Let $e(a) = g(a)^{5D + 2m + 3}$, so that $\rho(a) = (5D + 2m + 3) \beta(a)$.
+
+Fix $a \in V$, write $\beta = \beta(a)$, and for $u \in \go(a, \rho(a))$ let $h = \min_i \vv(u_i - a_i)$, so that $h > \rho(a)$. The terms of $Q_j(u, w) - Q_j(a, w)$ are the elements $c_{j \alpha k}(a) (u - a)^\alpha w^k$ with $\alpha \neq 0$; since $h > 0$ and $k \leq d_j$,
+\begin{equation}\label{unif:diff}
+\vv\bigl(Q_j(u, w) - Q_j(a, w)\bigr) \geq h - \beta + d_j \min(0, \vv(w)) \quad \text{for all } w \in \VF.
+\end{equation}
+
+(1) We have $L_j(a) = c_{j 0 d_j}(a) \neq 0$, so $\vv(L_j(a)) \leq \beta$, and the same expansion gives $\vv(L_j(u) - L_j(a)) \geq h - \beta > \beta$. Hence $L_j(u) \neq 0$.
+
+(2) Suppose first that $\vv(z_0) < -2\beta$, and take $i = 0$. For $k < d_j$ we have $\vv(c_{j 0 k}(a) z_0^k) \geq -\beta + k \vv(z_0) > \beta + d_j \vv(z_0)$, since $(d_j - k)(-\vv(z_0)) > 2 \beta$. So the leading term dominates: $\vv(Q_j(a, z_0)) = \vv(L_j(a)) + d_j \vv(z_0) \leq \beta + d_j \vv(z_0)$. By (\ref{unif:diff}) and $h > 2\beta$, $\vv(Q_j(u, z_0) - Q_j(a, z_0)) > \vv(Q_j(a, z_0))$, which is the assertion.
+
+Suppose now that $\vv(z_0) \geq -2\beta$. The polynomial $Q(z) = \prod_j Q_j(a, z)$ has degree $D$ and leading coefficient $\prod_j L_j(a)$, so its $D$th difference with step $\pi$ is
+\[
+\sum_{i = 0}^{D} (-1)^{D - i} \binom{D}{i} Q(z_0 + i \pi) = D! \, \pi^D \prod_j L_j(a),
+\]
+whose valuation is at most $(D + m) \beta$, since the residue characteristic is $0$. Hence $\vv(Q(z^*)) \leq (D + m) \beta$ for $z^* = z_0 + i \pi$ with a suitable $i$. Since $\vv(z^*) \geq -2 \beta$, each factor satisfies $\vv(Q_j(a, z^*)) \geq -(1 + 2 d_j) \beta$, and therefore
+\[
+\vv(Q_j(a, z^*)) \leq (D + m) \beta + \sum_{l \neq j} (1 + 2 d_l) \beta \leq (3D + 2m) \beta;
+\]
+in particular $Q_j(a, z^*) \neq 0$. By (\ref{unif:diff}), $\vv(Q_j(u, z^*) - Q_j(a, z^*)) \geq h - (1 + 2D) \beta > (3D + 2m) \beta$, since $h > (5D + 2m + 3) \beta$. This proves the assertion.
+\end{proof}
+
+The third lemma expresses the compatibility of the Fourier transform with the subdivision of cubes. The factor $\MM^n$, whose volume is $1$ at every local field, is the domain of an averaging variable.
+
+\begin{lem}\label{avg}
+Let $b \in \VF^n$ and $r, s \in \VF^\times$ with $\gamma = \vv(r) \leq \vv(s)$. For $\zeta \in \VF$ let
+\[
+\bm A_\zeta = \bigl( \set{(h, y) \in \MM^n \times Y_{\vv(s)} \given (b + r h) \cdot y - \zeta \in \MM}, \ \vv \circ G \bigr),
+\]
+where the form depends only on $y$. Then $\bm A_\zeta$ is a bounded object of $\mgVF[2n]$ over $\bb S \la b, r, s, \zeta \ra$, and for all $c \in \VF$ and $t \in \OO$,
+\[
+[\bm A_c] - [\bm A_{c + t}] = [\MM^n \times \bm D_{b, \gamma}[c]] - [\MM^n \times \bm D_{b, \gamma}[c + t]] \quad \text{in } \ggk^{\bdd} \mgVF[2n]_{\bb S \la b, r, s, c, t \ra}.
+\]
+\end{lem}
+\begin{proof}
+The coordinates of the points of $\bm A_\zeta$ are bounded below by $\min(0, -\vv(s))$, and $\vv \circ G$ is bounded below on $Y_{\vv(s)}$; so $\bm A_\zeta$ is bounded. Since $\gamma \leq \vv(s)$, $Y_\gamma \sub Y_{\vv(s)}$. If $y \in Y_\gamma$ and $h \in \MM^n$ then $\vv(r h_i y_i) > \gamma - \gamma = 0$ for all $i$, so $(b + r h) \cdot y - \zeta \in \MM$ if and only if $b \cdot y - \zeta \in \MM$. Hence the part of $\bm A_\zeta$ with $y \in Y_\gamma$ is $\MM^n \times \bm D_{b, \gamma}[\zeta]$. Let $\bm R_\zeta$ be the part with $y \in Y_{\vv(s)} \mi Y_\gamma$, and for such $y$ let $i(y)$ be the least $i$ with $\vv(y_i) < -\gamma$. The map
+\[
+(h, y) \efun \bigl(h + \tfrac{t}{r y_{i(y)}} e_{i(y)}, \, y\bigr),
+\]
+where $e_i$ is the $i$th standard vector, sends $\bm R_c$ onto $\bm R_{c + t}$: the added coordinate has valuation $\vv(t) - \gamma - \vv(y_{i(y)}) > 0$, so the first component stays in $\MM^n$, and the phase $(b + r h) \cdot y$ increases by exactly $t$. Its inverse subtracts the same vector, its Jacobian is $1$ and it does not change $y$, so it is an isomorphism $\bm R_c \fun \bm R_{c + t}$ over $\bb S \la b, r, s, c, t \ra$. Therefore $[\bm A_c] - [\bm A_{c+t}] = [\MM^n \times \bm D_{b, \gamma}[c]] + [\bm R_c] - [\MM^n \times \bm D_{b, \gamma}[c+t]] - [\bm R_{c+t}]$, which is the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{HK:bern}]
+Let $K = \VF(\bb S)$. The objects
+\[
+\bm X(u, z, s) = \bm D_{u, \vv(s)}[z] = \bigl( \set{y \in Y_{\vv(s)} \given u \cdot y - z \in \MM}, \ \vv \circ G \bigr),
+\]
+with $(u, z, s) \in W = \VF^n \times \VF \times \VF^\times$, form a definable family as in Lemma~\ref{rv:dep}, with $k = n$. Let $R_1, \ldots, R_N \in K[x, z, s]$ be the polynomials given by that lemma, where $x = (x_1, \ldots, x_n)$ are the variables of $u$. Write $R_i = \sum_k Q_{ik}(x, z) s^k$, let $Q_1, \ldots, Q_m$ be the nonzero polynomials among the $Q_{ik}$ together with the constant $1$, and choose $\pi \in K^\times$ with $\vv(\pi) > 0$, which is possible since $\Gamma(\bb S)$ is nontrivial and $\bb S$ is $\VF$-generated. Let $P_G = \prod_j L_j$, $V$ and $e$ be as in Lemma~\ref{unif:const}. Then $P_G \neq 0$, and (1) is Lemma~\ref{unif:const}(1).
+
+For (2), fix $a \in V$, $a' \in \go(a, \rho(a))$, $r' \in \VF^\times$ with $\vv(r') \geq \rho(a)$, $c \in \VF$ and $t \in \OO$, and let $\bb T = \bb S \la a, a', r', c, t \ra$, a base. For $\zeta \in \{c, c + t\}$ let $\zeta^* = \zeta + i_\zeta \pi$ be as in Lemma~\ref{unif:const}(2), with $z_0 = \zeta$. Then $\zeta^* \in \VF(\bb T)$ and $\zeta^* - \zeta \in \MM$, so $\bm X(u, \zeta^*, s) = \bm X(u, \zeta, s)$ for all $u$ and $s$. By Lemma~\ref{unif:const}(2), for every $i$ and every $k$ with $Q_{ik} \neq 0$, the element $Q_{ik}(u, \zeta^*)$ is nonzero and its valuation does not depend on $u \in \go(a, \rho(a))$. For each $i$ with $R_i \neq 0$ let $k_i$ be the least $k$ with $Q_{ik} \neq 0$. Choose $s \in \VF(\bb T)^\times$ with $\vv(s) \geq \vv(r')$ and
+\[
+\vv(Q_{i k_i}(a, \zeta^*)) + k_i \vv(s) < \vv(Q_{ik}(a, \zeta^*)) + k \vv(s)
+\]
+for both values of $\zeta$, all $i$ with $R_i \neq 0$ and all $k > k_i$ with $Q_{ik} \neq 0$. These are finitely many conditions of the form $\vv(s) > \delta$ with $\delta \in \Q \otimes \Gamma(\bb T)$, so such an $s$ exists in the $\VF$-generated structure $\bb T$. Then, for $u \in \go(a, \rho(a))$, the lowest power of $s$ dominates in $R_i(u, \zeta^*, s)$, and by Lemma~\ref{unif:const}(2)
+\[
+\rv(R_i(u, \zeta^*, s)) = \rv(Q_{i k_i}(u, \zeta^*)) \rv(s)^{k_i} = \rv(R_i(a, \zeta^*, s)).
+\]
+By Lemma~\ref{rv:dep} the isomorphisms $F_u = F_{(u, \zeta^*, s), (a, \zeta^*, s)}$ form a $\bb T$-definable family of isomorphisms $\bm D_{u, \vv(s)}[\zeta] \fun \bm D_{a, \vv(s)}[\zeta]$, $u \in \go(a, \rho(a))$.
+
+Now let $(b, r)$ be one of the pairs $(a, e(a))$ and $(a', r')$, and $\gamma = \vv(r)$. In both cases $\rho(a) \leq \gamma \leq \vv(s)$, and $b + r h \in \go(a, \rho(a))$ for $h \in \MM^n$. With the notation of Lemma~\ref{avg}, consider the map $\Phi(h, y) = (h, F_{b + r h}(y))$ from $\bm A_\zeta$ to $\MM^n \times \bm D_{a, \vv(s)}[\zeta]$. A definable set $E \sub \VF^{2n}$ whose fibers $E_h$ all have $\VF$-dimension less than $n$ has $\VF$-dimension less than $2n$: otherwise it contains an open polydisc \cite[Lemma~5.13(1)]{hrushovski:kazhdan:integration:vf}, and the fibers of a polydisc are polydiscs in $\VF^n$. Apply this to the set of the points of $\bm A_\zeta$ at which $F_{b + rh}$ is not defined or (I.2.1) fails for it, and to the complement of the image in $\MM^n \times \bm D_{a, \vv(s)}[\zeta]$: each of them has fibers of $\VF$-dimension less than $n$, since each $F_u$ is a morphism of $\mgVF[n]$. So $\Phi$ is a definable bijection outside definable sets of $\VF$-dimension less than $2n$. Where $\Phi$ is differentiable, its Jacobian matrix is block triangular, with the identity in the $h$-block and the Jacobian matrix of $F_{b + rh}$ at $y$ in the $y$-block, so its Jacobian is that of $F_{b + rh}$, and $\Phi$ satisfies (I.2.1) outside a set of $\VF$-dimension less than $2n$. So $[\bm A_\zeta] = [\MM^n \times \bm D_{a, \vv(s)}[\zeta]]$ over $\bb T$, and by Lemma~\ref{avg},
+\[
+[\MM^n \times \bm D_{b, \gamma}[c]] - [\MM^n \times \bm D_{b, \gamma}[c + t]] = [\MM^n \times \bm D_{a, \vv(s)}[c]] - [\MM^n \times \bm D_{a, \vv(s)}[c + t]]
+\]
+in $\ggk^{\bdd} \mgVF[2n]_{\bb T}$. The right-hand side is the same for both pairs. Equating the left-hand sides for $(b, \gamma) = (a', \vv(r'))$ and $(b, \gamma) = (a, \rho(a))$ and rearranging gives (\ref{negl}) with $j = n$ for $\bm D_{a', \vv(r')} - \bm D_{a, \rho(a)}$.
+\end{proof}
+
+\begin{rem}\label{rem:bern:HK}
+(1) In \cite[\S~11.2]{hrushovski:kazhdan:integration:vf} the corresponding statement is derived from Lemma~11.9 there, by which the Fourier transform of $\abs{G}$ is a definable distribution, and Proposition~11.8, by which a definable distribution agrees with a function away from a set of smaller dimension. The proof of Proposition~11.8 first reduces to distributions with values in the dimension-free ring $R_{\mathrm{df}}$, and then attaches to each point $a$ a code in $\RV \cup \Gamma$ of the function $\rho \efun d(\go(a, \rho))$, which is constant on a polydisc around a generic point. The values of the Fourier transform are integrals with an additive character, that is, classes in the quotient of Remark~\ref{rem:HK11}, to which neither the reduction nor the coding applies as it stands. The proof above does not use distributions. Lemma~\ref{rv:dep} replaces the coding: it controls the classes of the phase fibers $\bm D_{u, \gamma}[z]$, which are ordinary bounded objects, by finitely many values of $\rv$. Lemma~\ref{unif:const} gives a cube around a point of $V$, which does not depend on $z$, such that for every $z$ some representative $z^*$ of $z + \MM$ makes these values constant in $u$ on the cube; the cutoff $\vv(s)$ is chosen afterwards. Lemma~\ref{avg} is the defining property of a distribution \cite[Definition~11.5]{hrushovski:kazhdan:integration:vf}, written out for the objects $\bm D_{b, \gamma}$.
+
+(2) The argument of this subsection was found in an independent attempt on the problem made with the Codex model gpt-6.2-astra; we have checked it and arranged it into the lemmas above.
+\end{rem}
+
+\begin{thebibliography}{99}
+
+\bibitem{aizenbud:cluckers}
+Avraham Aizenbud and Raf Cluckers, {WF-holonomicity of $\mathscr{C}^{\exp}$-class distributions on non-archimedean local fields}, arXiv:1909.09048.
+
+\bibitem{aizenbud:drinfeld}
+Avraham Aizenbud and Vladimir Drinfeld, {The wave front set of the Fourier transform of algebraic measures}, arXiv:1212.3630.
+
+\bibitem{bernstein:joseph:1972}
+I.~N. Bern\v{s}te\u{\i}n, {Analytic continuation of generalized functions with respect to a parameter}, {\em Funkcional. Anal. i Prilo\v{z}en.} \textbf{6} (1972), no.~4, 26--40.
+
+\bibitem{CHLR}
+Raf Cluckers, Immanuel Halupczok, Fran\c{c}ois Loeser and Michel Raibaut, {Distributions and wave front sets in the uniform non-archimedean setting}, {\em Transactions of the London Mathematical Society} \textbf{5} (2018), no.~1, 97--131.
+
+\bibitem{cluckers:loeser:2010}
+Raf Cluckers and Fran\c{c}ois Loeser, {Constructible exponential functions, motivic {F}ourier transform and transfer principle}, {\em Annals of Mathematics} \textbf{171} (2010), no.~2, 1011--1065.
+
+\bibitem{denef:1984}
+Jan Denef, {The rationality of the {P}oincar\'e series associated to the $p$-adic points on a variety}, {\em Inventiones Mathematicae} \textbf{77} (1984), no.~1, 1--23.
+
+\bibitem{eilenberg:schutzenberger:1969}
+Samuel Eilenberg and Marcel-Paul Sch\"utzenberger, {Rational sets in commutative monoids}, {\em Journal of Algebra} \textbf{13} (1969), no.~2, 173--191.
+
+\bibitem{FY:bounded}
+Arthur Forey and Yimu Yin, {Bounded integral and motivic {M}ilnor fiber}, arXiv:1910.12764. Formalized in Lean in the repository \url{https://github.com/daviddhilbert/diamond-integral}, revision \texttt{3924de2}; the references are to the revised version of the paper in that repository, file \texttt{paper/bounded-integral-motivic-milnor-fiber.tex}.
+
+\bibitem{FY:Fubini}
+\bysame, {Fubini theorems for motivic volume}, manuscript. Formalized in Lean in the repository \url{https://github.com/daviddhilbert/Fubini-theorems}, revision \texttt{3b46071}; the references are to the paper in that repository, file \texttt{paper/fubini-theorems.tex}.
+
+\bibitem{ginsburg:spanier:1966}
+Seymour Ginsburg and Edwin~H. Spanier, {Semigroups, {P}resburger formulas, and languages}, {\em Pacific Journal of Mathematics} \textbf{16} (1966), no.~2, 285--296.
+
+\bibitem{hrushovski:kazhdan:integration:vf}
+Ehud Hrushovski and David Kazhdan, {Integration in valued fields}, in
+  {\em Algebraic geometry and number theory}, Progr. Math., vol. 253, Birkh\"{a}user,
+  Boston, MA, 2006, pp.~261--405.
+
+\bibitem{pas:1989}
+Johan Pas, {Uniform $p$-adic cell decomposition and local zeta functions}, {\em Journal f\"ur die reine und angewandte Mathematik} \textbf{399} (1989), 137--172.
+
+\bibitem{Yin:special:trans}
+Yimu Yin, {Special transformations in algebraically closed valued fields},
+  {\em Annals of Pure and Applied Logic} \textbf{161} (2010), no.~12, 1541--1564; arXiv:1006.2467. Formalized in Lean in the repository \url{https://github.com/daviddhilbert/special-transformations}, revision \texttt{9a6d4fa}, which takes the quantifier elimination of Theorem~2.3 from the repository \url{https://github.com/daviddhilbert/ACVF-QE}. The numbering of the cited statements is that of the formalization.
+
+\bibitem{Yin:int:acvf}
+\bysame, {Integration in algebraically closed valued fields}, {\em Annals of
+  Pure and Applied Logic} \textbf{162} (2011), no.~5, 384--408; arXiv:0809.0473. Formalized in Lean in the repository \url{https://github.com/daviddhilbert/integration-in-ACVF}, revision \texttt{7238c38}.
+
+\bibitem{spec:I}
+Yimu Yin, {Specialization of the Hrushovski-Kazhdan integral to local fields}, manuscript, \url{https://github.com/daviddhilbert/specializing-HK}, file \texttt{paper/specializing-hk.tex}.
+
+\end{thebibliography}
+
+\end{document}

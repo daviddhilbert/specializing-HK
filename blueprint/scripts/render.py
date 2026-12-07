@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Validate the stage-1 registries and render the TeX, Markdown, and DOT views."""
+"""Validate the stage-1 registries and render the TeX, Markdown, and DOT views.
+
+A section of the registry belongs to one of the papers (field "paper", e.g. "I" or "III") and has
+its number in that paper ("paper_section"); its "number" is an internal identifier.
+"""
 
 from collections import Counter
 import json
@@ -56,11 +60,14 @@ def validate(nodes, sections):
         require(type(number) is int and number > 0 and number not in section_ids,
                 f"Invalid or duplicate section number {number!r}")
         section_ids.add(number)
+        require(isinstance(section.get("paper"), str) and type(section.get("paper_section")) is int,
+                f"Section {number} needs paper and paper_section")
         for field in ("title", "label", "intro"):
             require(nonempty(section.get(field)), f"Section {number} needs {field}")
         require(section["label"] not in labels, f"Duplicate label {section['label']}")
         labels.add(section["label"])
 
+    section_by_id = {section["number"]: section for section in sections}
     by_id = {}
     paper_numbers = set()
     targets = set()
@@ -96,8 +103,9 @@ def validate(nodes, sections):
         number = NUMBERED.fullmatch(node["number"])
         if number:
             kind, section, item = number.groups()
-            key = int(section), int(item)
-            require(kind.lower() == node["kind"] and key[0] == node["section"] and key[1] > 0
+            home = section_by_id[node["section"]]
+            key = home["paper"], int(section), int(item)
+            require(kind.lower() == node["kind"] and key[1] == home["paper_section"] and key[2] > 0
                     and key not in paper_numbers, f"{identifier} has an invalid paper number")
             paper_numbers.add(key)
 
@@ -138,6 +146,18 @@ def validate(nodes, sections):
     return by_id
 
 
+def section_heading(section):
+    prefix = f"{section['paper']}." if section["paper"] else ""
+    return f"{prefix}{section['paper_section']}. {section['title']}"
+
+
+def display_number(node, section):
+    number = NUMBERED.fullmatch(node["number"])
+    if number and section["paper"]:
+        return f"{number[1]} {section['paper']}.{number[2]}.{number[3]}"
+    return node["number"]
+
+
 def tex_text(value):
     return "".join(TEX_ESCAPES.get(char, char) for char in value)
 
@@ -157,9 +177,10 @@ def render_tex(nodes, sections, by_id):
         "",
     ]
     for section in sections:
+        heading = section["title"] + (f" (paper {section['paper']})" if section["paper"] else "")
         lines.extend([
-            rf"\setcounter{{section}}{{{section['number'] - 1}}}",
-            rf"\section{{{tex_text(section['title'])}}}",
+            rf"\setcounter{{section}}{{{section['paper_section'] - 1}}}",
+            rf"\section{{{tex_text(heading)}}}",
             rf"\label{{{section['label']}}}",
             section["intro"],
             "",
@@ -214,7 +235,7 @@ def render_markdown(nodes, sections):
         "",
     ]
     for section in sections:
-        lines.extend([f"## {section['number']}. {section['title']}", ""])
+        lines.extend([f"## {section_heading(section)}", ""])
         entries = [node for node in nodes if node["section"] == section["number"]]
         if not entries:
             lines.extend([section["intro"].replace(r"\emph{", "{").replace("{", "").replace("}", "")
@@ -230,7 +251,7 @@ def render_markdown(nodes, sections):
             else:
                 names = [anchor["name"] for anchor in node["declarations"]]
             lean = ", ".join(f"`{name}`" for name in names) or "—"
-            row = [node["number"], node["title"], node["lean_status"], lean, node["scope_note"] or "—"]
+            row = [display_number(node, section), node["title"], node["lean_status"], lean, node["scope_note"] or "—"]
             lines.append("| " + " | ".join(map(markdown_cell, row)) + " |")
         lines.append("")
     lines.extend(["## Cited inputs", ""])
@@ -260,11 +281,11 @@ def render_dot(nodes, sections):
         if not entries:
             continue
         lines.append(f"  subgraph cluster_{section['number']} {{")
-        caption = dot_string(f"{section['number']}. {section['title']}")
+        caption = dot_string(section_heading(section))
         lines.append(f"    label={caption};")
         for node in entries:
             identifier = dot_string(node["id"])
-            label = dot_string(f"{node['number']}\n{node['title']}")
+            label = dot_string(f"{display_number(node, section)}\n{node['title']}")
             color = dot_string(STATUS_COLORS[node["lean_status"]])
             status = dot_string(node["lean_status"])
             lines.append(f"    {identifier} [label={label}, fillcolor={color}, tooltip={status}];")

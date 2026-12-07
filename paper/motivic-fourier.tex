@@ -1,0 +1,688 @@
+\documentclass[12pt]{amsart}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{dsfont}
+\usepackage{mathrsfs}
+\usepackage{hyperref}
+\usepackage{bm}
+\usepackage{mathtools}
+\usepackage{enumerate}
+\usepackage[usenames,dvipsnames,svgnames,table]{xcolor}
+\usepackage[top=2.3cm, bottom=2.3cm, left=2cm, right=2cm]{geometry}
+\allowdisplaybreaks
+
+\newcommand{\memph}[1]{{\color{magenta}\emph{#1}}}
+
+% THEOREM Environments ---------------------------------------------------
+ \theoremstyle{plain}
+ \newtheorem{thm}{Theorem}[section]
+ \newtheorem{cor}[thm]{Corollary}
+ \newtheorem{lem}[thm]{Lemma}
+ \newtheorem{fact}[thm]{Fact}
+ \newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+ \newtheorem{defn}[thm]{Definition}
+ \theoremstyle{remark}
+ \newtheorem{rem}[thm]{Remark}
+ \newtheorem{ter}[thm]{Terminology}
+ \newtheorem{nota}[thm]{Notation}
+ \newtheorem{conv}[thm]{Convention}
+ \newtheorem{exam}[thm]{Example}
+
+ \numberwithin{equation}{section}
+ \renewcommand{\theequation}{\thesection.\arabic{equation}}
+
+\theoremstyle{plain}
+\newtheorem{thmA}{Theorem}
+\renewcommand{\thethmA}{\Alph{thmA}}
+
+% MATH objects ---------------------------------------------------
+\newcommand{\VF}{\textup{VF}}
+\newcommand{\ACVF}{\textup{ACVF}}
+\newcommand{\RV}{\textup{RV}}
+\newcommand{\MM}{\mdl M}
+\newcommand{\OO}{\mdl O}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\acl}{acl}
+\DeclareMathOperator{\dcl}{dcl}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\jcb}{Jcb}
+\DeclareMathOperator{\K}{\mathds{k}}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\Z}{\mathds{Z}}
+\newcommand{\C}{\mathds{C}}
+\newcommand{\F}{\mathds{F}}
+\newcommand{\Q}{\mathds{Q}}
+\newcommand{\N}{\mathds{N}}
+\newcommand{\R}{\mathds{R}}
+\newcommand{\dand}{\quad \text{and} \quad}
+
+\newcommand{\gL}{\mathfrak{L}}
+\newcommand{\gF}{\mathfrak{F}}
+\newcommand{\go}{\mathfrak{o}}
+\newcommand{\gc}{\mathfrak{c}}
+\newcommand{\gp}{\mathfrak{p}}
+
+ \DeclarePairedDelimiter\abs{\lvert}{\rvert}
+ \newcommand{\lan}[3]{\mathcal{L}_{#1 \textup{#2} #3}}
+\newcommand{\mdl}[1]{\mathcal{#1}}
+\newcommand{\bb}[1]{\mathbb{#1}}
+\newcommand{\rest}{\upharpoonright}
+\newcommand{\fun}{\longrightarrow}
+\newcommand{\efun}{\longmapsto}
+\newcommand{\sub}{\subseteq}
+\newcommand{\mi}{\smallsetminus}
+\newcommand{\limplies}{\rightarrow}
+\newcommand{\liff}{\leftrightarrow}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+
+\providecommand\given{}
+\newcommand\SetSymbol[1][]{%
+\nonscript \: #1 \vert
+\allowbreak
+\nonscript\:
+\mathopen{}}
+\DeclarePairedDelimiterX\set[1]\{\}{%
+\renewcommand\given{\SetSymbol[\delimsize]}
+#1
+}
+
+\newcommand{\mgVF}{{\mu} {\VF}}
+\newcommand{\mgRV}{{\mu}{\RV}}
+\newcommand{\mG}{{\mu}{\Gamma}}
+\newcommand{\RES}{\textup{RES}}
+\newcommand{\mgRES}{{\mu}{\RES}}
+\newcommand{\isp}{\textup{I}_{\textup{sp}}}
+\newcommand{\mgisp}{\mu \isp}
+\newcommand{\mgL}{{\mu}{\bb L}}
+
+\DeclareMathOperator{\rv}{rv}
+\DeclareMathOperator{\vv}{val}
+\DeclareMathOperator{\vrv}{vrv}
+\DeclareMathOperator{\gsk}{\mathbf{K}_+}
+\DeclareMathOperator{\ggk}{\mathbf{K}}
+\DeclareMathOperator{\fin}{fin}
+\newcommand{\vol}{\textup{vol}}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\hen}{HEN}
+\DeclareMathOperator{\RVH}{RVH}
+\DeclareMathOperator{\can}{\mathbf{c}}
+\DeclareMathOperator{\pvf}{pr_{\VF}}
+\DeclareMathOperator{\prv}{pr_{\RV}}
+\newcommand{\RVV}{\RV_\infty}
+\newcommand{\ccirc}{\circ \circ}
+\newcommand{\bdd}{\textup{b}}
+\newcommand{\dbd}{\textup{db}}
+\DeclareMathOperator{\KRC}{\hat{\mathbf{K}} \mathds{R}}
+\DeclareMathOperator{\KCC}{\hat{\mathbf{K}} \mathds{C}}
+\DeclareMathOperator{\fn}{FN}
+\newcommand{\gP}{\mathfrak{P}}
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
+\newcommand{\df}{\textup{df}}
+\newcommand{\bone}{\bm 1}
+\newcommand{\bR}{\bm R}
+
+\begin{document}
+
+\title[The motivic Fourier transform over local and Laurent series fields]{The motivic Fourier transform over local fields and over fields of Laurent series}
+
+\author[Yimu Yin]{Yimu Yin}
+\address{Pasadena, California}
+\email{yimu.yin@hotmail.com}
+
+\begin{abstract}
+The motivic Fourier transform in algebraically closed valued fields of equicharacteristic zero, in its bounded form, has coefficients in rings that are built from the bounded integral of Forey and Yin. Using the specialization of the Hrushovski-Kazhdan integral to local fields established in a companion paper, we specialize these rings, the functions with values in them, their integrals, the Fourier transform and distributions to nonarchimedean local fields of large residue characteristic with additive characters, and to ultraproducts of such fields. We then replace the local fields by a field of Laurent series $k(\!(t)\!)$ over a field $k$ of characteristic zero, and numbers by classes of varieties over $k$: the bounded integral has a realization in the Grothendieck ring of varieties over $k$, localized at the class of the affine line and with its roots adjoined. We describe it by jets, prove a Fubini theorem for families, extend it to integrals with an additive character, with values in the Grothendieck ring of varieties with exponentials, and compare the realizations over $k(\!(t)\!)$ and over its ramified extensions. Finally we show that a quantifier-free condition, with a constant for a nonzero element of the maximal ideal, that is satisfiable in an algebraically closed valued field of equicharacteristic zero is satisfiable in local fields of arbitrarily large residue characteristic.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\section{Introduction}
+
+In \cite{F} the integral with an additive character, the Fourier transform and definable distributions in algebraically closed valued fields of equicharacteristic zero are constructed with coefficients in rings $\KRC$ and $\KCC$. In the bounded form of \cite{F} these rings are built from the category of the bounded integral of \cite{FY:bounded}. In \cite{spec:I} we showed how the Hrushovski-Kazhdan integral with volume forms, and the bounded integral, specialize to Haar integrals over nonarchimedean local fields of large residue characteristic. In this paper we use this to specialize the rings of \cite{F} and the objects built on them, and we construct their realization over fields of Laurent series.
+
+We use the notation and the results of \cite{spec:I}, recalled in \S~\ref{sec:setting}; a statement of \cite{spec:I} is cited by its number preceded by I, for instance Lemma~I.4.4, and a statement of the companion paper \cite{spec:II} by its number preceded by II. In particular $\gL$ is the class of pairs $(L, \varpi_L)$ of a nonarchimedean local field $L$ and a nonzero element $\varpi_L$ of its maximal ideal; $q_L$ and $p_L$ are the cardinality and the characteristic of the residue field of $L$, and $\mu_L$ is the Haar measure on $L$ that gives measure $1$ to the maximal ideal.
+
+In \S~\ref{sec:F} we specialize the coefficient rings $\KRC$ and $\KCC$: there are ring homomorphisms from $\KRC$ and $\KCC$ to the rings of real and complex functions on the local fields, with characters, modulo equality for large residue characteristic, which send the integral of a function to the Haar integral of its specialization and the Fourier transform to the Fourier transform (Propositions~\ref{sp:KRC}--\ref{sp:dist}). They factor through ultraproducts of local fields (Proposition~\ref{sp:ultra}). In \S~\ref{sec:laurent} the local fields are replaced by a field of Laurent series $k(\!(t)\!)$ over a field of characteristic zero, and numbers by classes of varieties: Theorem~\ref{laurent:real} constructs a ring homomorphism from the ring of the bounded integral over $k(\!(t)\!)$, and from $\KRC$, to the Grothendieck ring of varieties over $k$, localized; it is a motivic integral over jets of points (Proposition~\ref{jet:formula}), it has a version for families with a Fubini theorem (Proposition~\ref{laurent:fubini}), and it extends to $\KCC$ with values in the Grothendieck ring of varieties with exponentials (Theorem~\ref{laurent:exp}). For a ramified extension of $k(\!(t)\!)$ the realization is expressed through a restriction of scalars (Proposition~\ref{laurent:ramified}).
+
+Finally, Proposition~\ref{density} shows that every quantifier-free formula over $\varpi$ that is satisfiable in an algebraically closed valued field is satisfiable in local fields of arbitrarily large residue characteristic, so that relations over bases generated by finitely many points, such as the bases $\bb S_\varpi \la b \ra$ of \S~\ref{sec:F}, can be tested on local fields; under an additional assumption one can also require that $\vv_L(\varpi_L)$ is odd and that a given unit has a non-square residue.
+
+\subsection*{What is quoted and what is proved}
+
+Besides the results proved in \cite{spec:I}, and Proposition~II.3.2, Theorem~II.5.4 and Remark~II.3.7 of \cite{spec:II}, which are used in Proposition~\ref{density}, in \S~\ref{sec:F} and in \S~\ref{sec:laurent} respectively, the following statements are quoted from the literature and are not proved here; we list them with the places where they are used.
+\begin{itemize}
+ \item Theorem~I.5.6, the bounded integral \cite{FY:bounded}: used in \S~\ref{sec:F}, in Lemma~\ref{evZ:Jvar} and in Theorem~\ref{laurent:real}, only through its statement. Further results of \cite{FY:bounded}: Corollary~6.23, by which the objects of $\mgVF^\diamond[k]$ are bounded, in \S~\ref{sec:F:rings}, in \S~\ref{sec:laurent:open} together with its proof, and in Proposition~\ref{laurent:ramified}; Definitions~6.2 and 6.34 in \S~\ref{sec:F:rings}, and Definition~6.2 and Lemma~2.41 in \S~\ref{sec:laurent:open}; Notation~4.17, the generators of $J_{\mathrm{var}}$, in Lemma~\ref{evZ:Jvar}; the proof of Corollary~6.37 in Proposition~\ref{jet:formula}; Lemma~6.5 and the definition before Lemma~6.21 in Proposition~\ref{laurent:ramified}; and the henselianity of definably closed $\VF$-generated substructures \cite[\S~2]{FY:bounded} in Proposition~\ref{density}.
+ \item The definitions and the elementary properties of the rings $\KRC$, $\KCC$, of the functions with values in them, of their integrals and of the Fourier transform, from \cite{F}: used throughout \S\S~\ref{sec:F} and \ref{sec:laurent}.
+ \item Fact~I.3.2, that henselian substructures are definably closed \cite{Yin:special:trans}: used in \S~\ref{sec:laurent} and in Proposition~\ref{density}. Fact~I.2.14(1), on definable sets in $\Gamma$ \cite{hrushovski:kazhdan:integration:vf}: used after Definition~\ref{defn:evZ} and in Lemma~\ref{evZ:hom}.
+ \item The $\aleph_1$-saturation of ultraproducts in a countable language over a countably incomplete ultrafilter \cite{chang:keisler}: used in Propositions~\ref{sp:ultra} and \ref{density}.
+ \item Standard results of valuation theory, algebraic geometry and number theory, used only in Proposition~\ref{density} and the remarks after it: valuations on finite extensions \cite{bourbaki:ac}, henselizations and extensions of valuations \cite{engler:prestel}, geometric integrality in families \cite{ega:iv:3}, the Lang--Weil estimates \cite{lang:weil} and the Chebotarev density theorem \cite{neukirch}.
+ \item The stable embeddedness of the residue field in $\ACVF$ \cite[Lemma~3.30, Corollary~2.9]{hrushovski:kazhdan:integration:vf}: used only in Lemma~\ref{res:sets}.
+\end{itemize}
+Everything else is proved here. Over a local field we use only elementary measure theory and the orthogonality of characters of a finite group.
+
+\section{Setting}\label{sec:setting}
+
+We work in the setting of \cite{spec:I}, whose notation we use without further comment. We recall where the main notions are found.
+\begin{itemize}
+ \item The saturated model $\bb U$ of $\ACVF$ in the language $\lan{}{RV}{}$, bases and the value group $\Gamma(\bb S)$ of a base: \cite[\S~2.1]{spec:I}. The categories $\mgVF[k]$ and $\mgRV[k]$ and the integral: \cite[\S~2.2]{spec:I}. Henselian substructures: \cite[\S~3]{spec:I}.
+ \item Local fields as $\lan{}{RV}{}$-structures, the base $\bb S_\varpi = \dcl(\varpi)$, the language $\lan{}{RV}{}(\varpi)$, the theory $\hen_0$ and the class $\gL$: \cite[\S~4.1]{spec:I}, Lemma~I.4.1 and Convention~I.4.2. The specialization of the elements of $\VF(\bb S_\varpi)$ and of $\bb S_\varpi$-definable maps: Lemma~I.4.7.
+ \item Certificates: Definition~I.4.5 and Lemmas~I.4.4 and I.4.6. The specialization maps $\ev_L$ and $\vol_L$: Definition~I.4.10. The absolute value $\abs{c}_L = q_L^{-\vv(c)}$ on $L$: after Corollary~I.4.15. The filter $\gF$ on $\gL$ generated by the sets $\set{L \given p_L > N}$ and the rings $R^{\gL}/\gF$: before Corollary~I.4.17.
+ \item Bounded objects: Definition~I.5.1 and Lemma~I.5.3. The bounded integral of \cite{FY:bounded}, with the categories $\mgRV^{\dbd}[k]$ and $\mgVF^\diamond[k]$: Theorem~I.5.6; its specialization: Corollary~I.5.7.
+\end{itemize}
+For $L \in \gL$ let $\Psi_L$ be the set of the additive characters $\psi : L \fun \C^\times$ that are trivial on $\MM_L$ and nontrivial on $\OO_L$.
+
+\section{The coefficient rings of the Fourier transform}\label{sec:F}
+
+In \cite{F} the integral with an additive character, the Fourier transform and definable distributions are constructed with coefficients in rings $\KRC$ and $\KCC$ that are built from the category $\mgVF^\diamond[*]$ of Theorem~I.5.6. In this section we specialize these rings, the functions with values in them, their integrals and the Fourier transform to local fields. The numbering of statements of \cite{F} refers to its release v1.0.0. The work consists in combining the results of \cite[\S\S~4--5]{spec:I} with the computation in the proof of Theorem~II.5.4; the one new point is that the relations in these rings hold after inverting $\sqrt{\bm c_0 \bm o_0}$ and adding a stabilizing object, and Lemma~I.5.3 applies to such relations.
+
+\subsection{The rings}\label{sec:F:rings}
+
+We recall the definitions of \cite[\S~2]{F}. Let $\bb S$ be a base. Write $\ggk^\diamond_{\bb S} = \ggk \mgVF^\diamond[*]_{\bb S}$, a graded ring. For $\gamma \in \Gamma(\bb S)$ let $\bm o_\gamma$, $\bm c_\gamma$, $\bm a_\gamma \in \ggk^\diamond_{\bb S}$ be the classes, in degree $1$, of $\go(0, \gamma)$, $\gc(0, \gamma)$ and $\vv^{-1}(\gamma)$ with the form $0$, and let $[\gamma]_0$ be the class, in degree $0$, of a point with the form $\gamma$. Let $u = \bm c_0 \bm o_0$, of degree $2$, and let $\ggk^\diamond_{\bb S}[\sqrt u] = \ggk^\diamond_{\bb S}[X]/(X^2 - u)$, graded with $X = \sqrt u$ in degree $1$. Then $\KRC_{\bb S}$ is the zeroth graded piece of $\ggk^\diamond_{\bb S}[\sqrt u][\sqrt u^{-1}]$; its elements are the sums of elements $x \sqrt u^{-k}$ with $x \in \ggk^\diamond_{\bb S}$ homogeneous of degree $k$. One writes $\bm q = \bm c_0 \sqrt u^{-1}$ and $\bm q^{-1} = \bm o_0 \sqrt u^{-1}$. The ring $\KCC_{\bb S}$ is the quotient $\fn^b(\Omega)/\fn^b(\VF/\OO)$ of \cite[Theorem~3.5]{F}, with the normalized convolution $(\Phi * \Psi)(a) = \bm q \int_{x \in \VF} \Phi(x) \Psi(a - x)$ as product. Here $\fn^b(\Omega)$ is the ring of functions on $\VF$ with values in $\KRC$ that are invariant under translation by $\MM$ and have bounded support, and $\fn^b(\VF/\OO)$ is the ideal of those that are invariant under translation by $\OO$. For a definable $A \sub \VF^n$, $\fn(A, \KRC)$ and $\fn(A, \KCC)$ are the rings of functions of \cite[\S\S~2, 3]{F}; they need not have a unit (for instance, for $A = \VF$ every function $f$ has bounded support, and the characteristic function $g$ of a ball disjoint from the support of $f$ satisfies $f g = 0 \neq g$), and homomorphisms between such rings are not required to preserve a unit: an element of $\fn(A, \KRC)$ is given by a \memph{representative}, a finite sum $\sum_i \epsilon_i \bm X_i$ with signs $\epsilon_i = \pm 1$ of objects $\bm X_i$ of $\mgVF^\diamond[n + k_i]$ lying over $A$, whose value at $a \in A$ is $\sum_i \epsilon_i [\bm X_{i, a}] \sqrt u^{-k_i} \in \KRC_{\bb S \la a \ra}$; two representatives define the same function if they have the same value at every $a \in A$.
+
+By Corollary~6.23 of \cite{FY:bounded}, the form of an object of $\mgVF^\diamond[k]$ takes values in a bounded interval of $\Gamma$, and the coordinates in $\VF$ of its points are bounded. So every object of $\mgVF^\diamond[k]$ is a bounded object of $\mgVF[k]$ in the sense of Definition~I.5.1, and since $\mgVF^\diamond[k]$ is a subcategory of $\mgVF[k]$, two objects that have the same class in $\ggk^\diamond_{\bb S}$ have the same class in $\ggk^{\bdd} \mgVF[k]_{\bb S}$.
+
+In \cite{F} the symbol $\Gamma(\bb S)$ denotes the group of the elements of $\Gamma$ that are definable over $\bb S$, the divisible hull of the group $\Gamma(\bb S) = \vrv(\RV(\bb S) \mi \infty)$ of \S~I.2.1; we keep the notation of \S~I.2.1, and treat the discs of radius in the divisible hull separately where they occur.
+
+\memph{Base change.} Let $\bb S \sub \bb S'$ be bases; no finiteness condition on $\bb S'$ over $\bb S$ is needed. An object or a morphism of $\mgVF^\diamond[k]$ over $\bb S$ is one over $\bb S'$: the conditions of \cite[Definitions~6.2 and 6.34]{FY:bounded} are conditions on the set or the map, and the radii in them that are definable over a point and $\bb S$ are definable over that point and $\bb S'$. Disjoint unions and products are the same over both bases. So the same objects give a homomorphism of graded rings $\ggk^\diamond_{\bb S} \fun \ggk^\diamond_{\bb S'}$, which sends $u$ to $u$ and hence induces a ring homomorphism $\KRC_{\bb S} \fun \KRC_{\bb S'}$. A representative over $\bb S$ of an element of $\fn(A, \KRC)$ is a representative over $\bb S'$, and its value at $a \in A$ over $\bb S'$ is the image of its value over $\bb S$ under $\KRC_{\bb S \la a \ra} \fun \KRC_{\bb S' \la a \ra}$. So two representatives that define the same function over $\bb S$ define the same function over $\bb S'$, and the same representatives give a homomorphism of rings $\fn(A, \KRC)_{\bb S} \fun \fn(A, \KRC)_{\bb S'}$. It commutes with integrals and fibre integrals, which are computed from the representatives. It preserves bounded support, witnessed by the same ball, since the values outside it remain $0$; and it preserves invariance under translation by $H = \MM$ or $H = \OO$, since for $d \in \VF$ and $e \in H$ an equality between the values at $d$ and $d + e$ in $\KRC_{\bb S \la d, e \ra}$ remains true in $\KRC_{\bb S' \la d, e \ra}$. Hence it commutes with the normalized convolution, maps $\fn^b(\Omega)$ into $\fn^b(\Omega)$ and $\fn^b(\VF/\OO)$ into $\fn^b(\VF/\OO)$, and induces a ring homomorphism $\KCC_{\bb S} \fun \KCC_{\bb S'}$ that extends the one on $\KRC$ and sends $\exp(a)$ to $\exp(a)$ for $a \in \VF(\bb S)$. In the same way, the same representatives in $\fn(A \times \VF, \KRC)$ give a homomorphism of rings $\fn(A, \KCC)_{\bb S} \fun \fn(A, \KCC)_{\bb S'}$ that commutes with integrals. We call all these maps \memph{base change}.
+
+From now on the base is $\bb S_\varpi$ or a base $\bb S_\varpi \la b \ra$. For the ring $\KCC$ we use the set $\gP$ of the pairs $(L, \psi)$ with $L \in \gL$ and $\psi \in \Psi_L$ (\S~\ref{sec:setting}), and the filter on $\gP$ generated by the sets $\set{(L, \psi) \given p_L > N}$, also denoted by $\gF$. On $L$ we use, besides $\mu_L$, the measure
+\[
+dx = q_L^{-1/2} \mu_L,
+\]
+and the product measures on $L^n$. It is self-dual for the pairing $(x, y) \efun \psi(x y)$: the annihilator of $\OO_L$ is $\MM_L$, and $dx(\OO_L) \, dx(\MM_L) = 1$.
+
+\begin{prop}\label{sp:KRC}
+There is a unique ring homomorphism $\mathrm{sp} : \KRC_{\bb S_\varpi} \fun \R^{\gL} / \gF$ such that
+\[
+\mathrm{sp}\bigl([\bm X] \sqrt u^{-k}\bigr) = \bigl(q_L^{-k/2} \vol_L(\bm X)\bigr)_L = \Bigl( \int_{X(L)} q_L^{-\omega} \, dx \Bigr)_L
+\]
+for every object $\bm X = (X, \omega)$ of $\mgVF^\diamond[k]$.
+\end{prop}
+\begin{proof}
+By Corollary~I.5.7, $\vol^\diamond : \ggk^\diamond_{\bb S_\varpi} \fun \R^{\gL}/\gF$ is a ring homomorphism, and $\vol^\diamond(u)$ is the class of $(\mu_L(\OO_L) \mu_L(\MM_L))_L = (q_L)_L$. Since $\ggk^\diamond[\sqrt u]$ is the quotient of the polynomial ring by $X^2 - u$, $\vol^\diamond$ extends to it by $X \efun (q_L^{1/2})_L$, and since $(q_L^{1/2})_L$ is a unit it extends to the localization at $X$. Its restriction to the zeroth graded piece is the required homomorphism. The second expression is the first written with $dx$, since $\bm X$ has $k$ coordinates in $\VF$. Uniqueness is clear, since $\KRC$ is generated by the elements $[\bm X] \sqrt u^{-k}$.
+\end{proof}
+
+The other square root, $\sqrt u \efun -q_L^{1/2}$, gives the composition of $\mathrm{sp}$ with the involution $x \sqrt u^{-k} \efun (-1)^k x \sqrt u^{-k}$ of $\KRC$.
+
+\begin{prop}\label{sp:values}
+Let $p_L$ be large and $e = \vv_L(\varpi_L)$. Values in $\Gamma(\bb S_\varpi) = \Z \vv(\varpi)$ and in $\Q \vv(\varpi)$ are read in $L$ by $\vv(\varpi) \efun e$.
+\begin{enumerate}
+ \item For $\gamma = m \vv(\varpi)$: $\mathrm{sp}(\bm o_\gamma \sqrt u^{-1}) = q_L^{-1/2 - me}$, $\mathrm{sp}(\bm c_\gamma \sqrt u^{-1}) = q_L^{1/2 - me}$, $\mathrm{sp}(\bm a_\gamma \sqrt u^{-1}) = (q_L - 1) q_L^{-1/2 - me}$ and $\mathrm{sp}([\gamma]_0) = q_L^{-me}$. In particular $\mathrm{sp}(\bm q) = q_L^{1/2}$ and $\mathrm{sp}(\bm c_0 \bm o_0^{-1}) = q_L$.
+ \item For $\delta = (r/s) \vv(\varpi)$ with $r, s \in \Z$, $s \geq 1$, let $\bm o_\delta$ and $\bm c_\delta$ be the classes of $\set{x \given \vv(x) > \delta}$ and $\set{x \given \vv(x) \geq \delta}$ with the form $0$, which are objects of $\mgVF^\diamond[1]$ over $\bb S_\varpi$. Then $\mathrm{sp}(\bm o_\delta \sqrt u^{-1}) = q_L^{-1/2 - \lfloor re/s \rfloor}$ and $\mathrm{sp}(\bm c_\delta \sqrt u^{-1}) = q_L^{1/2 - \lceil re/s \rceil}$. The elements $\bm o_\delta \sqrt u^{-1}$ and $\bm c_\delta \sqrt u^{-1}$ are units of $\KRC$, since $\bm o_\delta \bm c_{-\delta} = \bm o_0 \bm c_0$ \cite[Corollary~6.8(1)]{F}, and $\mathrm{sp}(\bm c_\delta \bm o_\delta^{-1})$ is $q_L$ if $s \mid re$ and $1$ otherwise. For $\delta = - \vv(\varpi)/2$ it is $1$ if $e$ is odd and $q_L$ if $e$ is even.
+ \item Let $\bar Y \sub \K^n$ be a definable set in the residue field and $\llbracket \bar Y \rrbracket = \bm o_0^{-n} [\mathrm{red}^{-1}(\bar Y)]$, where $\mathrm{red}^{-1}(\bar Y) \sub \OO^n$ is its preimage under the residue map. Then $\mathrm{sp}(\llbracket \bar Y \rrbracket) = \abs{\bar Y(\K_L)}$, where $\K_L$ is the residue field of $L$ and $\bar Y(\K_L)$ is the set defined in it by the quantifier-free formula for $\bar Y$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+All the sets involved are given by quantifier-free formulas; for instance $\vv(x) > \delta$ by $\vrv(\rv(x)^s \rv(\varpi)^{-r}) > 0$, which defines $\set{x \given \vv_L(x) \geq \lfloor re/s \rfloor + 1}$ in $L$. The values follow from $\mu_L(\set{x \given \vv_L(x) \geq j}) = q_L^{1 - j}$ and Proposition~\ref{sp:KRC}. For (3), $\mathrm{red}^{-1}(\bar Y)(L)$ is the union of the cosets of $\MM_L^n$ that correspond to the points of $\bar Y(\K_L)$, each of measure $\mu_L(\MM_L^n) = 1$; and $\llbracket \bar Y \rrbracket = (\bm o_0 \sqrt u^{-1})^{-n} \cdot [\mathrm{red}^{-1}(\bar Y)] \sqrt u^{-n}$, where $\mathrm{sp}(\bm o_0 \sqrt u^{-1}) = q_L^{-1/2}$ and $\mathrm{sp}([\mathrm{red}^{-1}(\bar Y)] \sqrt u^{-n}) = q_L^{-n/2} \abs{\bar Y(\K_L)}$.
+\end{proof}
+
+\subsection{Functions and integrals}
+
+\begin{prop}[Bridge lemma]\label{bridge}
+Let $B$ be a definable set and let $\bm X_1, \ldots, \bm X_r$ be definable families over $B$ of objects of $\mgVF^\diamond[k_1], \ldots, \mgVF^\diamond[k_r]$, and $\epsilon_1, \ldots, \epsilon_r \in \{\pm 1\}$. Suppose that, for every $\bb M \models \hen_0$ and every $b \in B(\bb M)$,
+\[
+\sum_i \epsilon_i [\bm X_{i, b}] \sqrt u^{-k_i} = 0 \quad \text{in } \KRC_{\bb M}.
+\]
+Then there is an $N$ such that, for all $L \in \gL$ with $p_L > N$ and all $b \in B(L)$, the volumes $\vol_L(\bm X_{i,b})$ are finite and
+\[
+\sum_i \epsilon_i \, q_L^{-k_i/2} \vol_L(\bm X_{i, b}) = 0.
+\]
+\end{prop}
+\begin{proof}
+By Lemma~I.4.6(1) it is enough to show that the property in question is certified at $(\bb M, b)$ for every $\aleph_1$-saturated $\bb M \models \hen_0$ and every $b \in B(\bb M)$. Fix them. The ring $\ggk^\diamond_{\bb M}[\sqrt u]$ is a free module over $\ggk^\diamond_{\bb M}$ with basis $1, \sqrt u$, and the decomposition respects the grading. So the sum of the terms with $k_i$ even and the sum of the terms with $k_i$ odd vanish separately, and we treat one of them; say all $k_i$ have the parity of $k = \max_i k_i$. Let $x_i = [\bm X_{i,b}] u^{(k - k_i)/2} \in \ggk^\diamond_{\bb M}$, which has degree $k$. Then $\sqrt u^{-k} \sum_i \epsilon_i x_i = 0$ in the localization, so $u^{N'} \sum_i \epsilon_i x_i = 0$ in $\ggk^\diamond_{\bb M}$ for some $N'$. Let $\bm P$ be the disjoint union of the objects $\bm X_{i,b} \times (\gc(0,0) \times \go(0,0))^{N' + (k - k_i)/2}$ with $\epsilon_i = 1$, and $\bm Q$ the same for $\epsilon_i = -1$. Then $[\bm P] = [\bm Q]$ in $\ggk^\diamond_{\bb M}$, hence in $\ggk^{\bdd} \mgVF[k + 2N']_{\bb M}$, and by Lemma~I.5.3 the property $\vol_L(\bm P) = \vol_L(\bm Q) < \infty$ is certified at $(\bb M, (b, m))$, for a tuple $m$ over which the objects are defined; by Lemma~I.4.6(3) it is certified at $(\bb M, b)$. Since $\vol_L(\OO_L \times \MM_L) = q_L$, this property is the displayed equality multiplied by $q_L^{N' + k/2}$.
+\end{proof}
+
+For a definable $A \sub \VF^n$ let $\gP_A$ be the set of the pairs $(L, a)$ with $L \in \gL$ and $a \in A(L)$, and $\R^{\gP_A}/\gF$ the ring of the real functions on $\gP_A$ modulo agreement on all the pairs with $p_L$ larger than some $N$. For $f \in \fn(A, \KRC)$ with representative $\sum_i \epsilon_i \bm X_i$ let
+\[
+f_L(a) = \sum_i \epsilon_i \, q_L^{-k_i/2} \vol_L(\bm X_{i, a}) \qquad (L \in \gL, \ a \in A(L)).
+\]
+
+\begin{cor}\label{sp:fn}
+Let $A \sub \VF^n$ be definable over $\bb S_\varpi$.
+\begin{enumerate}
+ \item The class of $(f_L(a))_{(L,a)}$ in $\R^{\gP_A}/\gF$ depends only on $f \in \fn(A, \KRC)$, and $f \efun (f_L)$ is a homomorphism of rings $\fn(A, \KRC) \fun \R^{\gP_A}/\gF$ for the pointwise product.
+ \item For $p_L$ large, $\mathrm{sp}(\int_A f) = \int_{A(L)} f_L \, dx$. More generally, for $E \sub [n]$ the function $\pr_E(f) : a \efun \int_{A_a} f$ of \cite[\S~2]{F} specializes to $a \efun \int_{A_a(L)} f_L \, dx$.
+ \item If $\phi$ is a bijection $x \efun M x + w$ with $M \in \GL_n(\VF(\bb S_\varpi))$ and $w \in \VF(\bb S_\varpi)^n$, then $(f \circ \phi)_L = f_L \circ \phi_L$ for $p_L$ large, where $\phi_L$ is given by Lemma~I.4.7, and $\mathrm{sp}([\vv(\det M)]_0) = \abs{\det M_L}_L$.
+\end{enumerate}
+The same holds over a base $\bb S_\varpi \la c \ra$, for definable families over a set $C$ of parameters, uniformly in $c \in C(L)$.
+\end{cor}
+\begin{proof}
+(1) If two representatives define the same function then their difference satisfies the hypothesis of Proposition~\ref{bridge} with $B = A$, since an equality over $\bb S_\varpi \la a \ra$ holds over every base that contains it. The product of two functions is represented by the fibre products of the representatives over $A$, whose fibres are products, and $\vol_L$ is multiplicative.
+
+(2) We have $\int_A f = \sum_i \epsilon_i [\bm X_i] \sqrt u^{-(n + k_i)}$ by definition \cite[\S~2]{F}. By Proposition~\ref{sp:KRC} and the Tonelli theorem, since $X_i(L)$ is the union of the sets $\{a\} \times X_{i,a}(L)$ by Convention~I.4.2,
+\[
+\mathrm{sp}\Bigl(\int_A f\Bigr) = \sum_i \epsilon_i \, q_L^{-(n + k_i)/2} \int_{A(L)} \vol_L(\bm X_{i,a}) \, d\mu_L(a) = \int_{A(L)} f_L \, dx.
+\]
+For $\pr_E(f)$ apply the same argument fibrewise, with the coordinates in $E$ as parameters and the integral over the remaining coordinates, and (1).
+
+(3) The function $f \circ \phi$ is represented by the transported representative, whose fibre at $x$ is the fibre of the given one at $\phi(x)$. By Lemma~I.4.7 the entries of $M$ and $w$, and $\det M$, specialize, and $\vv_L(\det M_L) = m \vv_L(\varpi_L)$ if $\vv(\det M) = m \vv(\varpi)$; this gives the value of $[\vv(\det M)]_0$ by Proposition~\ref{sp:values}(1).
+\end{proof}
+
+\begin{prop}\label{sp:KCC}
+\begin{enumerate}
+ \item Let $\Phi \in \fn^b(\Omega)$ over $\bb S_\varpi$. For $p_L$ large, $\Phi_L$ is invariant under translation by $\MM_L$ and vanishes outside a ball $\go(0, \gamma)(L)$ with $\gamma \in \Gamma(\bb S_\varpi)$, so that
+ \[
+ \mathrm{sp}_\psi(\Phi) = \sum_{d \in L / \MM_L} \Phi_L(d) \, \psi(d)
+ \]
+ is a finite sum for every $\psi \in \Psi_L$.
+ \item If $\Phi \in \fn^b(\VF/\OO)$ then $\mathrm{sp}_\psi(\Phi) = 0$ for $p_L$ large and all $\psi \in \Psi_L$.
+ \item For $\Phi, \Psi \in \fn^b(\Omega)$ and $p_L$ large, $(\Phi * \Psi)_L(a) = \sum_{x \in L/\MM_L} \Phi_L(x) \Psi_L(a - x)$, and $\mathrm{sp}_\psi(\Phi * \Psi) = \mathrm{sp}_\psi(\Phi) \, \mathrm{sp}_\psi(\Psi)$.
+ \item Consequently $[\Phi] \efun (\mathrm{sp}_\psi(\Phi))_{(L, \psi)}$ is a ring homomorphism $\mathrm{sp} : \KCC_{\bb S_\varpi} \fun \C^{\gP}/\gF$. On $\KRC \sub \KCC$ it is the homomorphism of Proposition~\ref{sp:KRC}, and $\mathrm{sp}(\exp(a)) = (\psi(a_L))_{(L, \psi)}$ for $a \in \VF(\bb S_\varpi)$.
+ \item Let $A \sub \VF^n$ be definable over $\bb S_\varpi$ and $f \in \fn(A, \KCC)$ with representative $\tilde f \in \fn(A \times \VF, \KRC)$. Then
+ \[
+ f_{L, \psi}(a) = \sum_{d \in L/\MM_L} \tilde f_L(a, d) \, \psi(d)
+ \]
+ defines an element of the ring of complex functions on the triples $(L, \psi, a)$ with $a \in A(L)$, modulo agreement for $p_L$ large, that depends only on $f$; the map $f \efun (f_{L, \psi})$ is a homomorphism of rings for the products of values, and $\mathrm{sp}(\int_A f) = \int_{A(L)} f_{L, \psi} \, dx$ for $p_L$ large. For finitely many given functions and identities between them, the corresponding numerical identities hold for all $L$ with $p_L$ larger than a bound that depends on them, uniformly in $a$ and $\psi$.
+\end{enumerate}
+The same holds for definable families over a set $C$ of parameters, given by definable families of representatives over $C$, uniformly in $c \in C(L)$.
+\end{prop}
+\begin{proof}
+(1) Invariance under $\MM$ means that $\Phi(d) = \Phi(d + e)$ in $\KRC_{\bb S_\varpi \la d, e \ra}$ for all $d \in \VF$ and $e \in \MM$. Proposition~\ref{bridge}, applied to a representative of $\Phi$ over the parameter set $\VF \times \MM$, gives $\Phi_L(d) = \Phi_L(d + e)$ for all $d \in L$ and $e \in \MM_L$ when $p_L$ is large. In the same way the vanishing of $\Phi$ outside $\go(0, \gamma)$ \cite[\S~2]{F} specializes.
+
+(2) As in (1), $\Phi_L$ is invariant under translation by $\OO_L$. Since the sum is finite and $\psi$ is trivial on $\MM_L$,
+\[
+\sum_{d \in L/\MM_L} \Phi_L(d) \psi(d) = \sum_{d' \in L/\OO_L} \Phi_L(d') \psi(d') \sum_{t \in \OO_L/\MM_L} \psi(t) = 0,
+\]
+because $\psi$ induces a nontrivial character of the finite group $\OO_L/\MM_L$.
+
+(3) The function $(a, x) \efun \Phi(x) \Psi(a - x)$ on $\VF^2$ is the pull-back of the external product $(x, y) \efun \Phi(x) \Psi(y)$, which has bounded support, along the affine bijection $(a, x) \efun (x, a - x)$; by Corollary~\ref{sp:fn}(1) and (3) it specializes to $(a, x) \efun \Phi_L(x) \Psi_L(a - x)$. By Corollary~\ref{sp:fn}(2), with $a$ as a parameter, and Proposition~\ref{sp:values}(1),
+\[
+(\Phi * \Psi)_L(a) = q_L^{1/2} \int_L \Phi_L(x) \Psi_L(a - x) \, dx = q_L^{1/2} \, dx(\MM_L) \sum_{x \in L/\MM_L} \Phi_L(x) \Psi_L(a - x),
+\]
+since the integrand is invariant under translation of $x$ by $\MM_L$; and $q_L^{1/2} dx(\MM_L) = 1$. The second assertion follows by substituting $a = x + y$ in the finite sum and using $\psi(x + y) = \psi(x)\psi(y)$.
+
+(4) By (2) and (3) the map is well defined on the quotient and multiplicative; it is additive, and $\mathrm{sp}_\psi(\bm 1_{\MM}) = 1$. The element $x \in \KRC$ corresponds to the function $e_x$ that equals $x$ on $\MM$ and $0$ elsewhere, so $\mathrm{sp}_\psi(e_x) = \mathrm{sp}(x)$; and $\exp(a)$ is the function $\bm 1_{a + \MM}$, whose specialization is $\bm 1_{a_L + \MM_L}$ by Lemma~I.4.7.
+
+(5) Two representatives of $f$ differ by a function that is invariant under translation by $\OO$ in the last variable, for every $a$; by (2), with $a$ as a parameter, the two sums agree for $p_L$ large, uniformly in $a$. The product of values in $\KCC$ is the normalized convolution of the representatives in the last variable, so multiplicativity follows from (3) with parameters. Finally, $\int_A f$ is the class of $d \efun \int_A \tilde f(-, d)$ \cite[Proposition~3.9]{F}. The objects of the representative $\tilde f$ are bounded (\S~\ref{sec:F:rings}), so there is $\gamma \in \Gamma(\bb S_\varpi)$ with $\gamma < 0$ such that their fibres over the points $(a, d)$ with $d \notin \go(0, \gamma)$ are empty; by Lemma~I.4.4, for $p_L$ large the same holds in $L$, so that $\tilde f_L(a, d) = 0$ for all $a \in A(L)$ and $d \notin \go(0, \gamma)(L)$. Hence the sums over $d$ below run over the finite set $\go(0, \gamma)(L)/\MM_L$, independently of $a$, and may be interchanged with the integral; in the version with parameters the ball may depend on the parameter. By Corollary~\ref{sp:fn}(2) with $d$ as a parameter,
+\[
+\mathrm{sp}_\psi\Bigl(\int_A f\Bigr) = \sum_{d \in L/\MM_L} \psi(d) \int_{A(L)} \tilde f_L(a, d) \, dx(a) = \int_{A(L)} f_{L, \psi} \, dx. \qedhere
+\]
+\end{proof}
+
+Theorem~II.5.4 does not apply to $\KCC$ as stated, since the relations there are taken after inverting the class of $\MM$ in the ring of bounded objects and here after inverting $\sqrt u$; only the computation in its proof is used. The homomorphism $\mathrm{sp}$ need not be injective, also when it is restricted to the points with $\vv_L(\varpi_L)$ of a given parity.
+
+\subsection{Schwartz--Bruhat functions and the Fourier transform}
+
+In the bounded setting of \cite{F} the Schwartz space $\mathscr S_n$ is $\fn(\VF^n, \KCC)$: every $f \in \mathscr S_n$ has a representative that vanishes outside $\go(0, \alpha)$ and is constant on the polydiscs of radius $\beta$, for some $\alpha, \beta \in \Gamma(\bb S)$ \cite[\S~4]{F}. The Fourier transform is $\widehat f(y) = \int_{x \in \VF^n} f(x) \exp(\theta(x \cdot y))$, where $\theta : \VF \fun \VF/\MM$ is the quotient map \cite{F}, and the convolution of $f, g \in \mathscr S_n$ is $(f * g)(a) = \int_{x} f(x) g(a - x)$ \cite[Proposition~3.16]{F}. On $L^n$ we use $\mathcal F_\psi(h)(y) = \int_{L^n} h(x) \psi(x \cdot y) \, dx$ and the convolution with respect to $dx$.
+
+\begin{prop}\label{sp:SB}
+Let $f, g \in \mathscr S_n$ over $\bb S_\varpi$, with $\alpha, \beta$ as above. For $p_L$ large and every $\psi \in \Psi_L$:
+\begin{enumerate}
+ \item $f_{L, \psi}$ vanishes outside $\go(0, \alpha)(L)$ and is constant on the cosets of $\go(0, \beta)(L)$; in particular it is a Schwartz--Bruhat function on $L^n$;
+ \item $(\widehat f)_{L, \psi} = \mathcal F_\psi(f_{L, \psi})$;
+ \item $(f * g)_{L, \psi} = f_{L, \psi} * g_{L, \psi}$, and similarly for Fourier transforms and convolutions in a subset of the variables.
+\end{enumerate}
+The same holds for definable families over a base $\bb S_\varpi \la c \ra$, uniformly in $c$ and $\psi$. For example, $\widehat{\bm 1}_{\MM} = \bm q^{-1} \bm 1_{\OO}$ \cite[Lemma~3.14]{F} specializes to $\mathcal F_\psi(\bm 1_{\MM_L}) = q_L^{-1/2} \bm 1_{\OO_L}$.
+\end{prop}
+\begin{proof}
+(1) The vanishing and the invariance of the representative are equalities between values at the points of definable families, so they specialize by Proposition~\ref{bridge}, with radii read as in Proposition~\ref{sp:values}.
+
+(2) Choose $\epsilon \in \Gamma(\bb S_\varpi)$ with $\epsilon < -\beta$. By \cite[Remark~4.3]{F}, $\widehat f(y) = 0$ for $y \notin \go(0, \epsilon)$, and on $\go(0, \epsilon)$ the function $(y, x) \efun f(x) \exp(\theta(x \cdot y))$ has the bounded representative $(y, x, d) \efun \tilde f(x, d - x \cdot y)$. For $y \notin \go(0, \epsilon)(L)$ we have $\mathcal F_\psi(f_{L, \psi})(y) = 0$, since $f_{L, \psi}$ is constant on the cosets of $\go(0, \beta)(L)$ by (1) and the character $x \efun \psi(x \cdot y)$ is nontrivial on $\go(0, \beta)(L)$. For $y \in \go(0, \epsilon)(L)$, by Proposition~\ref{sp:KCC}(5) the representative specializes to
+\[
+\sum_{d \in L/\MM_L} \tilde f_L(x, d - x \cdot y) \, \psi(d) = \psi(x \cdot y) \sum_{d' \in L/\MM_L} \tilde f_L(x, d') \, \psi(d') = \psi(x \cdot y) \, f_{L, \psi}(x),
+\]
+and Proposition~\ref{sp:KCC}(5), applied with $y$ as a parameter, gives the claim.
+
+(3) The integrand $(a, x) \efun f(x) g(a - x)$ is a product of values composed with an affine map, so it specializes to $f_{L,\psi}(x) g_{L, \psi}(a - x)$ by Proposition~\ref{sp:KCC}(5) and Corollary~\ref{sp:fn}(3); integrate over $x$ with $a$ as a parameter. Partial transforms and convolutions are treated in the same way.
+\end{proof}
+
+\subsection{Almost integrable functions and distributions}
+
+In \cite[\S~5]{F} an almost integrable function $\bm h$ on $\VF^n$ is given by its restrictions $\bm h_e \in \mathscr S_n$ to the boxes $\gc(0, \vv(e))$, $e \in \VF^\times$, each defined over $\bb S \la e \ra$, and a distribution $\mathfrak D$ by functions $\mathfrak D_{c, e} \in \mathscr S_n$, $c, e \in \VF^\times$, subject to compatibility, invariance and coherence conditions. These families are not required to be definable as a whole. We call $\bm h$ \memph{uniform} if there is a definable family, over $e \in \VF^\times$, of representatives of the functions $\bm h_e$, that is, a single definable family whose fibre over $e$ is a representative of $\bm h_e$ in the sense of \S~\ref{sec:F:rings}; similarly for $\mathfrak D$, with a definable family over $(c, e) \in (\VF^\times)^2$. (A single function of the bounded setting on $\VF^\times \times \VF^n$ would vanish for $\vv(e)$ small, and so would only describe the zero function.)
+
+\begin{prop}\label{sp:dist}
+Let $\bm h$ and $\mathfrak D$ be uniform over $\bb S_\varpi$, and write $H(e, x) = \bm h_e(x)$ and $D(c, e, a) = \mathfrak D_{c, e}(a)$ for the families of functions. For $p_L$ large and every $\psi \in \Psi_L$:
+\begin{enumerate}
+ \item the function $\bm h_{L, \psi} : L^n \fun \C$ with $\bm h_{L, \psi}(x) = H_{L, \psi}(e, x)$ for every $e \in L^\times$ such that $x \in \gc(0, \vv_L(e))(L)$ is well defined and locally constant;
+ \item $\mathfrak D_{L, \psi}(\go(a, \vv_L(c))) = D_{L, \psi}(c, e, a)$, for $e$ with $a \in \gc(0, \vv_L(e))(L)$, is a well-defined finitely additive function on the open cubes of $L^n$, and hence defines a distribution on $L^n$;
+ \item the regular distribution of $\bm h$ specializes to the regular distribution of $\bm h_{L, \psi}$ with respect to $dx$, and the Fourier transform of $\mathfrak D$ specializes to the Fourier transform of $\mathfrak D_{L, \psi}$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Each defining property of $\bm h$ and $\mathfrak D$, and each of the formulas for regular distributions and for $\widehat{\mathfrak D}$ in \cite[\S~5]{F}, is an equality between values of definable families of functions with values in $\KCC$, built from $H$ and $D$ by products, affine substitutions and integrals. By Propositions~\ref{sp:KCC} and \ref{sp:SB}, in their versions for definable families of representatives, each of them specializes, for $p_L$ large and uniformly in the parameters $c$, $e$, to the corresponding equality in $L$, since only finitely many definable families are involved. For (2), coherence specializes to the statement that the value on a cube is the sum of the values on the subcubes of any smaller radius, since $\mathrm{sp}(\bm o_{\gamma'}^{-n} \sqrt u^{n})$ is the inverse of the $dx$-measure of a cube of radius $\gamma'$ and the integrand is constant on such cubes. A finitely additive function on the compact open cubes of $L^n$ extends uniquely to a linear functional on the Schwartz--Bruhat functions.
+\end{proof}
+
+For an almost integrable function or a distribution that is not uniform, the argument applies to the restriction to each bounded range of boxes and radii, but the bound $N$ may depend on the range. The objects used in applications, such as the characters $\exp_b$ restricted to boxes and the distributions built from them, are uniform.
+
+\subsection{Ultraproducts}
+
+\begin{prop}\label{sp:ultra}
+Let $\mdl U$ be an ultrafilter on $\gL$ that contains $\gF$, and choose $\psi_L \in \Psi_L$ for every $L$. Let $L^* = \prod_{\mdl U} L$, with $\varpi^* = (\varpi_L)_L$; it is a model of $\hen_0$, and by Lemma~I.4.1 we regard it as a henselian substructure of a model of $\ACVF$. There are ring homomorphisms
+\[
+\mathrm{sp}^* : \KRC_{L^*} \fun \prod_{\mdl U} \R \dand \mathrm{sp}^* : \KCC_{L^*} \fun \prod_{\mdl U} \C
+\]
+such that $\mathrm{sp}^*([\bm X] \sqrt u^{-k}) = (q_L^{-k/2} \vol_L(\bm X_{m_L}))_{\mdl U}$ for an object $\bm X$ defined by formulas with the parameter $m^* = (m_L)_{\mdl U}$, and similarly for $\KCC$ with the characters $\psi_L$. Their composition with $\KRC_{\bb S_\varpi} \fun \KRC_{L^*}$ and $\KCC_{\bb S_\varpi} \fun \KCC_{L^*}$ is the image of $\mathrm{sp}$ in the ultraproduct.
+\end{prop}
+\begin{proof}
+If two such expressions have the same value in $\KRC_{L^*}$, then, as in the proof of Proposition~\ref{bridge}, Lemma~I.5.3 applied at $(L^*, m^*)$ gives a certificate $\Theta$ with $L^* \models \Theta(m^*)$. By \L{}o\'s's theorem $L \models \Theta(m_L)$ for $\mdl U$-many $L$, and there the specialized values agree. So $\mathrm{sp}^*$ is well defined; it is a ring homomorphism since the specializations are. For $\KCC$, invariance under $\MM$ or $\OO$ of a function over $L^*$ is an equality at every pair $(d, t)$ of points of $L^*$; since $\mdl U$ is countably incomplete, $L^*$ is $\aleph_1$-saturated \cite[Theorem~6.1.1]{chang:keisler}, and Lemma~I.4.6(4) gives a single certificate for all such pairs, which holds in $\mdl U$-many $L$. Then the computations of Proposition~\ref{sp:KCC} apply in those $L$, since $\mdl U$ contains the sets $\set{L \given p_L > N}$. In the analogues of Propositions~\ref{sp:fn}--\ref{sp:dist} over $L^*$, the phrase ``for $p_L$ large'' is replaced by ``for $\mdl U$-many $L$'', and the integrals are the ultraproducts of the integrals over the $L$.
+\end{proof}
+
+\section{Realization over a field of Laurent series}\label{sec:laurent}
+
+In this section the local fields are replaced by a field of Laurent series over a field of characteristic zero, and numbers by classes of varieties. Let $k$ be a field of characteristic zero, $k^a$ an algebraic closure of $k$, $K = k(\!(t)\!)$ and $K' = k^a(\!(t)\!)$, with the $t$-adic valuations. We embed $K'$, and hence $K$, as valued fields into the saturated model $\bb U$. Both are henselian substructures, hence bases (Fact~I.3.2). We normalize the value group so that $\vv(t) = 1$; then $\Gamma(K) = \Gamma(K') = \Z$, and every element of $\Gamma$ that is definable over $K$ lies in $\Q$ (Lemma~I.2.2). The residue field $\K$ of $\bb U$ is an algebraically closed field that contains $k^a$, and the residue field of $K$ is $k$.
+
+Let $\mathbf{K}_k$ be the ring obtained from $K_0(\mathrm{Var}_k)[\bb L^{-1}]$, where $\bb L$ is the class of the affine line, by adjoining a compatible system of roots $\bb L^{1/N}$, $N \geq 1$.
+
+\subsection{Residue sets}
+
+\begin{lem}\label{res:sets}
+\begin{enumerate}
+ \item Let $Y \sub \K^m$ be a set that is definable over $K$. Then $Y$ is defined in the field $\K$ by a quantifier-free formula of the language of rings with parameters in $k$. So $Y = Z(\K)$ for a unique constructible subset $Z$ of $\bb A^m_k$, and we write $[Y] \in K_0(\mathrm{Var}_k)$ for the class of $Z$.
+ \item If $Y \sub \K^m$ and $Y' \sub \K^{m'}$ are definable over $K$ and $h : Y \fun Y'$ is a bijection that is definable over $K$, then $[Y] = [Y']$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(1) The residue field is stably embedded in $\ACVF$, and every set in it that is definable with parameters is definable in the pure field $\K$ \cite[Lemma~3.30, and the proof of Lemma~3.33 for $\ACVF$]{hrushovski:kazhdan:integration:vf}. Since the theory of algebraically closed fields eliminates imaginaries, $Y$ is definable in $\K$ over $\dcl(K) \cap \K$ \cite[Corollary~2.9]{hrushovski:kazhdan:integration:vf}, which is the residue field $k$ of $K$, since $K$ is definably closed. By quantifier elimination for algebraically closed fields, $Y$ is defined by a quantifier-free formula with parameters in $k$.
+
+(2) By (1) the graph of $h$ is constructible over $k$. We show by Noetherian induction on $Z$ that $[Z] = [h(Z)]$ for every constructible $Z \sub Y$ over $k$. Let $W$ be an irreducible component, over $k$, of the Zariski closure of $Z$ with $\dim W = \dim Z$, and let $\xi \in Z \cap W$ be a generic point of $W$ over $k$ in $\K$. Then $h(\xi)$ is definable over $k(\xi)$ in the field $\K$, hence lies in $k(\xi)$, since the characteristic is zero. So $h$ agrees with a rational map defined over $k$ at $\xi$, hence on a dense open subset $W_0$ of $W$ contained in $Z$. On $W_0$, $h$ is an injective morphism onto a constructible set; shrinking $W_0$ we may assume that $h(W_0)$ is a variety and $h : W_0 \fun h(W_0)$ is a bijective morphism of irreducible varieties, which is birational since the characteristic is zero, and hence an isomorphism after a further shrinking. Then $[W_0] = [h(W_0)]$, and the induction hypothesis applies to $Z \mi W_0$.
+\end{proof}
+
+For $u \in \RV^m$ and $\gamma \in \Z^m$ write $u \, \rv(t)^{-\gamma} = (u_i \rv(t)^{-\gamma_i})_i$. Points of $\RV$ with valuation $0$ are identified with the nonzero elements of $\K$.
+
+\begin{defn}\label{defn:evZ}
+Let $\bm U = (U, f, \omega)$ be an object of $\mgRV^{\dbd}[n]$ over $K$, with $U \sub \RV^m$. For $\gamma \in \Z^m$ and $w \in \Q$ let
+\[
+U_{\gamma, w} = \set{u \, \rv(t)^{-\gamma} \given u \in U, \ \vrv(u) = \gamma, \ \omega_f(u) = w} \sub (\K^\times)^m,
+\]
+a set that is definable over $K$, and let
+\[
+\mathrm{ev}^{\Z}(\bm U) = \sum_{\gamma \in \Z^m} \, \sum_{w \in \Q} \, [U_{\gamma, w}] \, \bb L^{-w} \in \mathbf{K}_k.
+\]
+\end{defn}
+
+The sum is finite: since $U$ is doubly bounded, only finitely many $\gamma \in \Z^m$ occur, and on $U \cap \gamma^\sharp$ the function $\omega_f$ takes finitely many values, by Fact~I.2.14(1), each of them definable over $K$ and hence rational. The points of $U_{\gamma, w}$ over $k^a$ correspond to the points $u \in U(K')$ with $\vrv(u) = \gamma$ and $\omega_f(u) = w$; so $\mathrm{ev}^{\Z}(\bm U)$ is the motivic analogue of $\ev_L(\bm U)$, in which the points of nonintegral valuation do not count.
+
+\begin{lem}\label{evZ:hom}
+$\mathrm{ev}^{\Z}$ is invariant under isomorphisms in $\mgRV^{\dbd}[n]$ over $K$, additive on disjoint unions and multiplicative on products. So it induces a ring homomorphism $\mathrm{ev}^{\Z} : \ggk \mgRV^{\dbd}[*]_K \fun \mathbf{K}_k$.
+\end{lem}
+\begin{proof}
+Let $F : \bm U \fun \bm V$ be an isomorphism, with $U \sub \RV^m$ and $V \sub \RV^{m'}$. Fix $\gamma \in \Z^m$. By Fact~I.2.14(1), $\vrv \circ F$ takes finitely many values on $U \cap \gamma^\sharp$, each definable over $K$; let $P_{\gamma, \delta} = \set{u \in U \cap \gamma^\sharp \given \vrv(F(u)) = \delta}$. Suppose that the set $(P_{\gamma, \delta}) \rv(t)^{-\gamma} \sub \K^m$ is not empty. Being constructible over $k$, it has a point $\xi$ with coordinates in $k^a$. Then $u = \xi \rv(t)^\gamma$ belongs to $U(K')$, so $F(u) \in V(K')$ by Fact~I.3.2, and $\delta = \vrv(F(u)) \in \Z^{m'}$. Hence $F$ maps the union of the sets $U \cap \gamma^\sharp$ with $\gamma \in \Z^m$, up to pieces whose residue sets are empty, into the union of the sets $V \cap \delta^\sharp$ with $\delta \in \Z^{m'}$; by symmetry it induces a bijection between the two unions, again up to pieces with empty residue sets. On $P_{\gamma, \delta}$ it induces the bijection $\xi \efun F(\xi \rv(t)^\gamma) \rv(t)^{-\delta}$ between residue sets, which is definable over $K$ and preserves the combined weights, since $\omega_f = \sigma_g \circ F$. By Lemma~\ref{res:sets}(2), applied to finitely many pieces, $\mathrm{ev}^{\Z}(\bm U) = \mathrm{ev}^{\Z}(\bm V)$.
+
+Disjoint unions are formed with additional coordinates whose values are definable points of $\RV$, which lie in $\RV(K)$ and have integral valuations; so $\mathrm{ev}^{\Z}$ is additive. For products, $(U \times V)_{(\gamma, \delta), w + w'}$ is the union of the products $U_{\gamma, w} \times V_{\delta, w'}$, since combined weights add.
+\end{proof}
+
+\begin{lem}\label{evZ:Jvar}
+$\mathrm{ev}^{\Z}$ vanishes on the ideal $J_{\mathrm{var}}$ of Theorem~I.5.6.
+\end{lem}
+\begin{proof}
+By \cite[Notation~4.17]{FY:bounded}, $J_{\mathrm{var}}$ is generated by the differences $[\bm U^{\tau, j}] - [\bm U]$, where $\bm U = (U, f, \omega)$ is an object of $\mgRV^{\dbd}[n]$ with $n > 0$ such that the projection of $f(U)$ that forgets the $j$th coordinate is finite-to-one, $\tau : U \fun \RV$ is a definable function with $0 \leq \vrv(\tau(u)) \leq \Delta$ for a fixed $\Delta$, and $\bm U^{\tau, j}$ is the disjoint union of
+\[
+\set{(u, s) \given u \in U, \ 0 < \vrv(s) \leq \vrv(\tau(u))} \dand \set{(u, \tau(u)) \given u \in U},
+\]
+with the structural coordinates of $\bm U$ except that the $j$th one is multiplied by $s$, respectively by $\tau(u)$, and with the form $\omega(u)$. Its combined weight at $(u, s)$ is $\omega_f(u) + \vrv(s)$. Fix $\gamma \in \Z^m$. As in the proof of Lemma~\ref{evZ:hom}, $\vrv \circ \tau$ takes finitely many values on $U \cap \gamma^\sharp$, and on the pieces whose residue sets are not empty these values are integers $n$ with $0 \leq n \leq \Delta$. Let $U^{(n)} = \set{u \given \vrv(\tau(u)) = n}$. Over the points of $U^{(n)} \cap \gamma^\sharp$ with $\omega_f = w$, the points of $\bm U^{\tau, j}$ of integral valuation are the pairs $(u, \eta \rv(t)^i)$ with $1 \leq i \leq n$ and $\eta \in \K^\times$, of combined weight $w + i$, and the pairs $(u, \tau(u))$, of combined weight $w + n$. So their contribution to $\mathrm{ev}^{\Z}(\bm U^{\tau, j})$ is
+\[
+[U^{(n)}_{\gamma, w}] \, \bb L^{-w} \Bigl( \sum_{i = 1}^n (\bb L - 1) \bb L^{-i} + \bb L^{-n} \Bigr) = [U^{(n)}_{\gamma, w}] \, \bb L^{-w},
+\]
+where the class of the graph of $\tau$ equals $[U^{(n)}_{\gamma, w}]$ by Lemma~\ref{res:sets}(2). Summing over $n$, $\gamma$ and $w$ gives $\mathrm{ev}^{\Z}(\bm U^{\tau, j}) = \mathrm{ev}^{\Z}(\bm U)$.
+\end{proof}
+
+\subsection{The realization}
+
+\begin{thm}\label{laurent:real}
+There is a unique ring homomorphism
+\[
+\mu_K : \ggk \mgVF^\diamond[*]_K \fun \mathbf{K}_k
+\]
+such that $\mu_K([\mgL \bm U]) = \bb L^{-n/2} \, \mathrm{ev}^{\Z}(\bm U)$ for every object $\bm U$ of $\mgRV^{\dbd}[n]$ over $K$. It satisfies $\mu_K(\bm c_0 \bm o_0) = 1$, and it extends uniquely to a ring homomorphism $\KRC_K \fun \mathbf{K}_k$ with $\sqrt{\bm c_0 \bm o_0} \efun 1$.
+\end{thm}
+\begin{proof}
+By Theorem~I.5.6 over the base $K$, $\mgL$ induces an isomorphism $\ggk \mgRV^{\dbd}[*]_K / J_{\mathrm{var}} \fun \ggk \mgVF^\diamond[*]_K$ of graded rings, whose inverse is $\int^\diamond$. By Lemmas~\ref{evZ:hom} and \ref{evZ:Jvar}, $\mathrm{ev}^{\Z}$ induces a ring homomorphism on the quotient. Multiplying the component of degree $n$ by $\bb L^{-n/2}$ is compatible with products, so $\mu_K = \bb L^{-n/2} \, \mathrm{ev}^{\Z} \circ \int^\diamond$ on degree $n$ is a ring homomorphism; it is unique since $\mgL$ is surjective. By Proposition~\ref{laurent:values}(1) below, $\mu_K(\bm c_0 \bm o_0) = \bb L^{1/2} \bb L^{-1/2} = 1$; so $\mu_K$ extends to the graded ring $\ggk^\diamond_K[\sqrt u]$ by $\sqrt u \efun 1$, then to its localization at $\sqrt u$; the homomorphism on $\KRC_K$ is the restriction to the zeroth graded piece.
+\end{proof}
+
+For $\bm X = \mgL \bm U$ the set of points of $X$ in $K'$ is the union of the sets $f(u)^\sharp(K') \times \{u\}$ with $u \in U(K')$, and with the normalization of the Haar measure by $\mu(\OO) = 1$ the motivic volume of $f(u)^\sharp(K')$ is $\bb L^{-n - \sum_i \vrv(f_i(u))}$. So $\mu_K(\bm X)$ is $\bb L^{n/2}$ times the motivic integral of $\bb L^{-\omega}$ over the points of $X$ in $K'$, in the sense of the point count of Definition~\ref{defn:evZ}. We do not compare $\mu_K$ with the motivic integrals of Denef--Loeser or Cluckers--Loeser on the points of an arbitrary object $\bm X$; this would need a change of variables formula at the points in $K$ for the morphisms of $\mgVF^\diamond$ (compare Remark~II.3.7(1)).
+
+\begin{prop}\label{laurent:values}
+Notation as in \S~\ref{sec:F:rings}, over the base $K$.
+\begin{enumerate}
+ \item $\mu_K(\bm o_0) = \bb L^{-1/2}$, $\mu_K(\bm a_0) = \bb L^{-1/2}(\bb L - 1)$ and $\mu_K(\bm c_0) = \bb L^{1/2}$. Hence $\mu_K(\bm q) = \bb L^{1/2}$ and $\mu_K(\bm c_0 \bm o_0^{-1}) = \bb L$.
+ \item For $\gamma \in \Z$: $\mu_K([\gamma]_0) = \bb L^{-\gamma}$, $\mu_K(\bm o_\gamma) = \bb L^{-1/2 - \gamma}$ and $\mu_K(\bm c_\gamma) = \bb L^{1/2 - \gamma}$.
+ \item For $\delta \in \Q \mi \Z$ let $\bm o_\delta$, $\bm c_\delta$ be the classes of $\set{x \given \vv(x) > \delta}$ and $\set{x \given \vv(x) \geq \delta}$ with the form $0$. Then $\mu_K(\bm o_\delta) = \mu_K(\bm c_\delta) = \bb L^{1/2 - \lceil \delta \rceil}$, so $\mu_K(\bm c_\delta \bm o_\delta^{-1}) = 1$; here $\bm o_\delta$ is a unit in $\KRC_K$ by \cite[Corollary~6.8(1)]{F}. In particular, for $\delta = -1/2 = - \vv(t)/2$ both are $\bb L^{1/2}$.
+ \item Let $\bar Y \sub \K^n$ be definable over $K$ and $\llbracket \bar Y \rrbracket = \bm o_0^{-n} [\mathrm{red}^{-1}(\bar Y)]$. Then $\mu_K(\llbracket \bar Y \rrbracket) = [\bar Y]$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(1) The translation $x \efun x + 1$ is a morphism of $\mgVF^\diamond[1]$ from $(\MM, 0)$ onto $(1 + \MM, 0) = \mgL(\{1\}, \id, 0)$, and $\mathrm{ev}^{\Z}(\{1\}, \id, 0) = 1$. The set $\OO \mi \MM$ is $\mgL(0^\sharp, \id, 0)$, and $\mathrm{ev}^{\Z}(0^\sharp, \id, 0) = [\K^\times] = \bb L - 1$. Since $\OO$ is the disjoint union of $\MM$ and $\OO \mi \MM$, $\mu_K(\bm c_0) = \bb L^{-1/2}(1 + \bb L - 1)$.
+
+(2) $[\gamma]_0$ is the class of a point with the form $\gamma$, an object of $\mgRV^{\dbd}[0]$ with $\mathrm{ev}^{\Z} = \bb L^{-\gamma}$. Multiplication by $t^\gamma$ gives $\bm o_\gamma = [\gamma]_0 \bm o_0$ and $\bm c_\gamma = [\gamma]_0 \bm c_0$ \cite[Notation~2.15]{F}.
+
+(3) The set $\set{x \given \vv(x) > \delta}$ is the disjoint union of $\gc(0, \lceil \delta \rceil)$ and of $\set{x \given \delta < \vv(x) < \lceil \delta \rceil} = \mgL(W, \id, 0)$ with $W = \set{r \in \RV \given \delta < \vrv(r) < \lceil \delta \rceil}$. Both are proper invariant: they are bounded and clopen, and the second is a union of open discs of radius $\lceil \delta \rceil$. Since there is no integer strictly between $\delta$ and $\lceil \delta \rceil$, $\mathrm{ev}^{\Z}(W, \id, 0) = 0$, and $\mu_K(\bm o_\delta) = \mu_K(\bm c_{\lceil \delta \rceil})$, which is given by (2). Similarly $\set{x \given \vv(x) \geq \delta}$ is the disjoint union of $\set{x \given \vv(x) > \delta}$ and $\mgL(\delta^\sharp, \id, 0)$, and $\mathrm{ev}^{\Z}(\delta^\sharp, \id, 0) = 0$.
+
+(4) Decompose $\mathrm{red}^{-1}(\bar Y)$ according to the set $I \sub [n]$ of the coordinates in which the residue vanishes. The piece for $I$ is the product of $\MM^I$ and of $\mgL(\bar Y_I, \id, 0)$, where $\bar Y_I \sub (\K^\times)^{[n] \mi I}$ is the set of the points of $\bar Y$ whose coordinates vanish exactly in $I$, viewed in $(0^\sharp)^{[n] \mi I}$. Its image under $\mu_K$ is $\bb L^{-\abs{I}/2} \bb L^{-(n - \abs{I})/2} [\bar Y_I]$. Summing over $I$ gives $\mu_K([\mathrm{red}^{-1}(\bar Y)]) = \bb L^{-n/2} [\bar Y]$, and $\mu_K(\bm o_0)^{-n} = \bb L^{n/2}$.
+\end{proof}
+
+In (3) the ratio of the closed and the open disc of radius $-\vv(t)/2$ is $1$ under $\mu_K$, whereas $\mu_K(\bm c_0 \bm o_0^{-1}) = \bb L$; compare Proposition~\ref{sp:values}(2) at the local fields with $\vv_L(\varpi_L)$ odd.
+
+\begin{prop}\label{laurent:base}
+\begin{enumerate}
+ \item If $\bb S \sub K$ is a base, for instance $\bb S = \dcl(t)$, then $\mu_K$ composed with the base change maps $\ggk \mgVF^\diamond[*]_{\bb S} \fun \ggk \mgVF^\diamond[*]_K$ and $\KRC_{\bb S} \fun \KRC_K$ of \S~\ref{sec:F:rings} is a ring homomorphism. For $\KCC$ see Theorem~\ref{laurent:exp}.
+ \item Let $k \sub k'$ be a field extension, $K_{k'} = k'(\!(t)\!)$, and embed $K_{k'}$ into $\bb U$ over $K$. Then $\mu_{K_{k'}}(x) = (\mu_K(x))_{k'}$ for $x \in \ggk \mgVF^\diamond[*]_K$, where $(-)_{k'} : \mathbf{K}_k \fun \mathbf{K}_{k'}$ is the base change.
+ \item Let $e \geq 2$ and $K_e = k(\!(t^{1/e})\!) \supseteq K$. Then $\mu_{K_e}$, computed with $\vv(t^{1/e})$ as the unit, differs in general from $\mu_K$ on $\ggk \mgVF^\diamond[*]_K$: for $e = 2$ and $\delta = -\vv(t)/2$, $\mu_K(\bm c_\delta) = \mu_K(\bm o_\delta)$, whereas $\mu_{K_2}(\bm c_\delta) = \bb L \, \mu_{K_2}(\bm o_\delta)$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(1) The base change maps are ring homomorphisms (\S~\ref{sec:F:rings}), and so is $\mu_K$. (2) An object over $K$ and its contraction are objects over $K_{k'}$, so $\int^\diamond$ commutes with the base change. The residue sets $U_{\gamma, w}$ are the same subsets of $\K^m$, defined by formulas with parameters in $k$, and their classes over $k'$ are the base changes of their classes over $k$; also $\vv(t) = 1$ in both. (3) Over $K_2$, with $\vv(t^{1/2}) = 1$, the element $\delta$ becomes the integer $-1$, and Proposition~\ref{laurent:values}(2) applies, while over $K$ part (3) of that proposition applies.
+\end{proof}
+
+\subsection{Jets, families and integrals with an additive character}\label{sec:laurent:open}
+
+The realization $\mu_K$ is defined through the bounded integral, on the $\RV$-side. To treat families and additive characters we compare it with an evaluation on jets of points. The approach of this subsection, with relative classes over jet spaces that are compared at all scheme points of the base, was suggested by an independent attempt on the problem made with the Codex model gpt-6.2-astra; the proofs below are ours.
+
+For a field $F \supseteq k$ write $E_F = F(\!(t)\!)$, embedded in $\bb U$ over $K$. Statements over $F$ are statements over the base $E_F$, which is again a field of Laurent series over a field of characteristic zero, so the results above apply to it, with $\mathbf K_F$ in place of $\mathbf K_k$. For a constructible set $D$ over $k$ let $\mathbf K_D$ be the localization of the Grothendieck ring $K_0(\mathrm{Var}_D)$ of varieties over $D$ obtained in the same way as $\mathbf K_k$. For a point $p$ of the scheme $D$ (not necessarily closed), with residue field $\kappa(p)$, the fibre over $p$ is a ring homomorphism $\mathbf K_D \fun \mathbf K_{\kappa(p)}$.
+
+\begin{lem}\label{rel:classes}
+\begin{enumerate}
+ \item Two elements of $\mathbf K_D$ whose fibres agree at every point $p$ of $D$ are equal.
+ \item (Coefficient loci) Let $\phi(x, r)$ be a quantifier-free formula over $K$, where $x$ is an $n$-tuple of variables of the sort $\VF$ and $r$ an $m$-tuple of variables of the sort $\RV$. Fix integers $l < N$ and $\gamma \in \Z^m$, and substitute $x_i = \sum_{l \leq j < N} z_{ij} t^j$ and $r_i = \xi_i \rv(t)^{\gamma_i}$ with new variables $z_{ij}$ and $\xi_i \neq 0$. The set of the tuples $(z, \xi)$ for which $\phi$ holds is constructible over $k$, and the same constructible set describes the corresponding points in $E_F$ for every field $F \supseteq k$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(1) Let $p$ be the generic point of an irreducible component of $D$. An equality in $\mathbf K_{\kappa(p)}$ is witnessed by finitely many varieties, isomorphisms and cut-and-paste relations over $\kappa(p)$, and finitely many roots of $\bb L$; these data spread out over a dense open subset $D_0$ of that component, so the two elements agree over $D_0$. Conclude by Noetherian induction, since the class of a variety over $D$ is the sum of the classes of its restrictions to $D_0$ and to $D \mi D_0$.
+
+(2) After the substitution, a polynomial $P(x)$ with coefficients in $K$ becomes a Laurent series $\sum_{j \geq j_0} p_j(z) t^j$ with $p_j \in k[z]$. The ideal generated by all the $p_j$ is generated by finitely many of them, so the vanishing of the series, and each of the finitely many possible values of its valuation, together with its leading coefficient, are given by polynomial conditions on $z$ over $k$. Every atomic formula of $\phi$ is a condition on such valuations and leading coefficients, and on $\xi$. The same computation holds over $E_F$.
+\end{proof}
+
+Let $\bm A = (A, \omega)$ be an object of $\mgVF^\diamond[n]$ over $K$, with $A \sub \VF^n \times \RV^m$. Since $A$ is bounded, its coordinates in $\VF$ have valuation at least some integer $l$, and only finitely many integral valuation tuples $\gamma$ occur in its coordinates in $\RV$; by Corollary~6.23 of \cite{FY:bounded} the form is doubly bounded, and if $(d, \tau)$ is a presentation of the form, then at the points over the fields $E_F$ its values lie in the finite set $d^{-1} \Z \cap [-\beta, \beta]$ for some $\beta$. Since $A$ and $\omega$ are proper invariant there is an integer $N > l$ such that, for fixed coordinates in $\RV$, membership in $A$ and the value of $\omega$ are unchanged by adding elements of $t^N \OO^n$ \cite[Definition~6.2 and Lemma~2.41; for the levels of $\omega$, the proof of Corollary~6.23]{FY:bounded}. We call such an $N$ a cutoff for $\bm A$. For $r \in \Q$ let $D_{N, r}(\bm A)$ be the coefficient locus, in the sense of Lemma~\ref{rel:classes}(2), of the points of $A$ whose coordinates in $\VF$ are $\sum_{l \leq j < N} z_{ij} t^j$, whose coordinates in $\RV$ have integral valuations, and at which $\omega = r$. Only finitely many $r$ occur, by the preceding remark. The cutoff is chosen so that it also works for the pieces, the branch domains and the levels of the form that occur in the steps of the proof below.
+
+\begin{prop}\label{jet:formula}
+For every object $\bm A$ of $\mgVF^\diamond[n]$ over $K$ and every cutoff $N$ for it,
+\[
+\mu_K([\bm A]) = \bb L^{n/2} \sum_{r} [D_{N, r}(\bm A)] \, \bb L^{-n N - r}.
+\]
+\end{prop}
+\begin{proof}
+Write $J(\bm A)$ for the right-hand side. Replacing $N$ by $N + 1$ multiplies each class $[D_{N,r}]$ by $\bb L^n$, since the new coefficients are free; so $J(\bm A)$ does not depend on the cutoff, nor on $l$, by the same argument.
+
+If $\bm A = \mgL \bm U$ with $\bm U = (U, f, \omega)$, then on a stratum of the coefficient locus where the coordinates of $f(u)$ have valuations $\alpha_1, \ldots, \alpha_n$, the coefficients of $x_i$ below $\alpha_i$ vanish, the coefficient of $t^{\alpha_i}$ is determined by $f_i(u)$, and the $N - \alpha_i - 1$ coefficients above it are free. So the contribution of $U_{\gamma, w}$ to $J(\bm A)$ is $\bb L^{n/2 - nN - w + \sum_i \alpha_i} \bb L^{\sum_i (N - \alpha_i - 1)} [U_{\gamma, w}] = \bb L^{-n/2} \bb L^{-w} [U_{\gamma, w}]$, where $w$ is the combined weight; this is $\mu_K([\mgL \bm U])$.
+
+In general, by the proof of the surjectivity of $\mgL$ in \cite[Corollary~6.37]{FY:bounded}, there are an object $\bm U$ and an isomorphism $T : \bm A \fun \mgL \bm U$ of $\mgVF^\diamond[n]$ that is a composition of regularizations, which add coordinates in $\RV$, of translations of single coordinates by definable points, and of maps of the form $(a, x, s) \efun (a + c(x, s), x, s)$ on pieces, where $a$ is one coordinate in $\VF$, $x$ are the others, $s$ are the coordinates in $\RV$ and $c$ is a definable function that is covariant; the form is carried along. Since $\mu_K([\bm A]) = \mu_K([\mgL \bm U])$, it suffices to show that $J$ is unchanged by each such step. For regularizations and translations by definable points this is clear, since they act on the coefficient loci by piecewise isomorphisms (a regularization records the leading coefficients, which separates the coefficient loci into strata). For a map of the third kind, choose a common cutoff for source, target and the levels of the form, and consider both coefficient loci as varieties over the space $D'$ of the coefficients of $x$ and the retained coordinates $s$. Let $p$ be a point of $D'$, let $F = \kappa(p)$, and let $x_p$ be the Laurent polynomial over $F$ with the coefficients given by $p$. On each branch, $c(x_p, s) \in E_F$ by Fact~I.3.2, and translation of the coefficient vector of $a$ by the truncation of $c(x_p, s)$ is an isomorphism between the fibres over $p$ of the two loci restricted to that branch, which preserves the form, by the choice of the cutoff. By Lemma~\ref{rel:classes}(1) the two loci have the same class over $D'$, hence the same class over $k$.
+\end{proof}
+
+So $\mu_K$ is the motivic integral, normalized by $\mu(\OO) = 1$ and multiplied by $\bb L^{n/2}$, over the points of the jet schemes of $A$ over $k$; the points over all extensions of $k$, and not only the points in $K$, enter through the classes. The jet formula gives a version of $\mu_K$ for families. For a function $f \in \fn(A, \KRC)$ over $K$, with $A \sub \VF^m$, choose a representative $\sum_i \epsilon_i \bm X_i$ (\S~\ref{sec:F:rings}); the $\bm X_i$ are objects of $\mgVF^\diamond[m + k_i]$, and we choose cutoffs $H$ in the variables of $A$ and $N$ in the others that work for all of them. The projections of the $X_i$ to $\VF^m$ are bounded; let $l$ be an integer such that they are contained in $\gc(0, l)^m$, let $D_A = \bb A^{m(H - l)}_k$ be the space of the coefficients of degrees $l, \ldots, H - 1$ of the points of $\gc(0, l)^m$, and, for a point $p$ of $D_A$, let $a_p$ be the Laurent polynomial with these coefficients and $f(a_p)$ the value of the representative at $a_p$, which is $0$ if $a_p \notin A$. Define
+\[
+I_{f / D_A} = \sum_i \epsilon_i \sum_r [D_{H, N, r}(\bm X_i) \fun D_A] \, \bb L^{k_i/2 - k_i N - r} \in \mathbf K_{D_A},
+\]
+where $D_{H, N, r}(\bm X_i)$ is the coefficient locus of $\bm X_i$ with the cutoffs $H$ and $N$ in the two groups of variables, mapped to $D_A$.
+
+\begin{prop}\label{laurent:fubini}
+\begin{enumerate}
+ \item The fibre of $I_{f / D_A}$ at a point $p$ of $D_A$ is $\mu_{E_{\kappa(p)}}(f(a_p))$. Consequently $I_{f / D_A}$ depends only on $f$, up to the pull-back along a change of $H$ or $l$.
+ \item (Fubini) $\mu_K(\int_A f) = \bb L^{m/2 - m H} \pi_!(I_{f / D_A})$, where $\pi_! : \mathbf K_{D_A} \fun \mathbf K_k$ forgets the map to $D_A$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(1) The fibre of $D_{H, N, r}(\bm X_i)$ over $p$ is the coefficient locus of the fibre $\bm X_{i, a_p}$ over $E_{\kappa(p)}$, by Lemma~\ref{rel:classes}(2) and the choice of $H$; so the first assertion is Proposition~\ref{jet:formula} over $E_{\kappa(p)}$. Two representatives of $f$ have the same value at $a_p$ in $\KRC_{E_{\kappa(p)}}$, both being $0$ if $a_p \notin A$, so the two relative classes have the same fibres, and they are equal by Lemma~\ref{rel:classes}(1).
+
+(2) By definition $\int_A f = \sum_i \epsilon_i [\bm X_i] \sqrt u^{-(m + k_i)}$, and $\mu_K(\sqrt u) = 1$. The proof of Proposition~\ref{jet:formula} works with separate cutoffs $H$ and $N$ in the two groups of variables and gives $\mu_K([\bm X_i]) = \bb L^{(m + k_i)/2} \sum_r [D_{H, N, r}(\bm X_i)] \bb L^{-mH - k_i N - r}$, which is the formula.
+\end{proof}
+
+Fubini fails for families whose total space is not proper invariant, even when all the fibres are. For instance, for $k = \C$ the sets $X_b = \set{x \given \vv(x) \geq 2 \vv(b)}$, $b \in \OO \mi 0$, are proper invariant, but $\bigcup_b \{b\} \times X_b$ is not, and its iterated volume would be $(1 - \bb L^{-1}) \sum_{j \geq 0} \bb L^{-3j} = \bb L^2/(\bb L^2 + \bb L + 1)$. This is not the image of an element of $\mathbf K_\C$: under the Hodge--Deligne realization, with both variables equal, elements of $\mathbf K_\C$ go to Laurent polynomials in fractional powers of one variable, whereas this rational function has a pole at a primitive cube root of unity. In \cite{F} the representatives of functions are objects, so this does not occur there.
+
+Let $\mathbf K_k^{\exp}$ be the Grothendieck ring of varieties with exponentials over $k$, generated by the classes $[Y, g]$ of varieties $Y$ over $k$ with a morphism $g : Y \fun \bb A^1_k$, subject to the cut-and-paste relations, isomorphisms over $\bb A^1$, and $[Y \times \bb A^1, g \circ \pr_1 + \pr_2] = 0$, with the product $[Y, g][Y', g'] = [Y \times Y', g \circ \pr_1 + g' \circ \pr_2]$, localized at $\bb L$ and with the roots of $\bb L$ adjoined; $\mathbf K_k$ maps to it by $[Y] \efun [Y, 0]$. For $a \in K$ let $\mathrm{ct}(a) \in k$ be the coefficient of $t^0$ in $a$. It is additive, vanishes on $\MM_K$ and is the residue map on $\OO_K$.
+
+Let $\Phi \in \fn^b(\Omega)$ over $K$, vanishing outside $t^{-h} \OO$ for an integer $h \geq 0$. By \cite[Lemma~3.3]{F} it has a representative whose fibres depend only on the coset modulo $\MM$, so $H = 1$ is a cutoff in its variable, and $D_\Phi = \bb A^{h+1}_k$, with the coordinates $(a_{-h}, \ldots, a_0)$, parametrizes $t^{-h} \OO / \MM$. Write $I_\Phi = I_{\Phi/D_\Phi}$, and let
+\[
+\mu^{\exp}_K(\Phi) = \sum [Y, a_0 \circ \rho] \quad \text{if } I_\Phi = \sum [Y \xrightarrow{\rho} D_\Phi],
+\]
+extended to the formal combinations with powers of $\bb L$ that occur in $I_\Phi$.
+
+\begin{thm}\label{laurent:exp}
+$\mu^{\exp}_K$ is well defined and induces a ring homomorphism $\mu^{\exp}_K : \KCC_K \fun \mathbf K^{\exp}_k$, which extends $\mu_K$ on $\KRC_K \sub \KCC_K$ and sends $\exp(a)$ to $[\mathrm{Spec}\, k, \mathrm{ct}(a)]$ for $a \in K$. If $\bb S \sub K$ is a base, then the composition of $\mu^{\exp}_K$ with the base change $\KCC_{\bb S} \fun \KCC_K$ of \S~\ref{sec:F:rings} is a ring homomorphism $\KCC_{\bb S} \fun \mathbf K^{\exp}_k$, which restricts on $\KRC_{\bb S}$ to the homomorphism of Proposition~\ref{laurent:base}(1) followed by $\mathbf K_k \fun \mathbf K^{\exp}_k$, and sends $\exp(a)$ to $[\mathrm{Spec}\, k, \mathrm{ct}(a)]$ for $a \in \VF(\bb S)$.
+\end{thm}
+\begin{proof}
+By Proposition~\ref{laurent:fubini}(1), $I_\Phi$ depends only on $\Phi$; enlarging $h$ extends it by zero along the inclusion that sets the new coordinates to $0$, which does not change $\mu^{\exp}_K(\Phi)$. Additivity is clear.
+
+If $\Phi$ is invariant under $\OO$, then at every point $p$ of $D_\Phi$ the value of $\Phi$ at $a_p$ equals its value at $a_p - a_0(p)$, since $a_0(p) \in \kappa(p) \sub \OO$. By Proposition~\ref{laurent:fubini}(1) and Lemma~\ref{rel:classes}(1), $I_\Phi$ is the pull-back of its restriction to $\set{a_0 = 0}$ along the projection that forgets $a_0$. So each term of $\mu^{\exp}_K(\Phi)$ has the form $[Y' \times \bb A^1, g \circ \pr_1 + \pr_2] = 0$. Hence $\mu^{\exp}_K$ is defined on $\KCC_K$.
+
+For $\Phi, \Psi \in \fn^b(\Omega)$ with a common $h$, the normalized convolution $(\Phi * \Psi)(a) = \bm q \int_x \Phi(x) \Psi(a - x)$ satisfies
+\[
+I_{\Phi * \Psi} = (+)_!(I_\Phi \boxtimes I_\Psi),
+\]
+where $+ : D_\Phi \times D_\Phi \fun D_\Phi$ is the addition of coefficient vectors, which is the addition in $t^{-h} \OO / \MM$. Indeed, at a point $p$ of $D_\Phi$ both sides have the fibre $\mu_{E_{\kappa(p)}}((\Phi * \Psi)(a_p))$: by Proposition~\ref{laurent:fubini} over $E_{\kappa(p)}$, applied to the function $x \efun \Phi(x) \Psi(a_p - x)$, which is invariant under $\MM$, the integral over $x$ is the sum over the coefficient vectors of $x$ modulo $\MM$, each weighted by $\bb L^{1/2 - H} = \bb L^{-1/2}$, and $\mu(\bm q) = \bb L^{1/2}$ (Proposition~\ref{laurent:values}). Since $a_0$ is additive, $\mu^{\exp}_K(\Phi * \Psi) = \mu^{\exp}_K(\Phi) \, \mu^{\exp}_K(\Psi)$.
+
+For $x \in \KRC_K$ the function $e_x$ is $x$ on $\MM$ and $0$ elsewhere, so $I_{e_x}$ is $\mu_K(x)$ placed at the origin of $D_\Phi$, with phase $0$; and $\exp(a) = \bm 1_{a + \MM}$ gives the point with coordinates the coefficients of $a$, with phase $\mathrm{ct}(a)$. The last assertion follows, since base change is a ring homomorphism that extends the one on $\KRC$ and sends $\exp(a)$ to $\exp(a)$ (\S~\ref{sec:F:rings}).
+\end{proof}
+
+\begin{exam}\label{laurent:weil}
+Let $u \in k[\![t]\!]^\times$ with residue $\bar u$. The integral of $\exp(u x^2/2)$ over $\OO$, an integral of the kind that defines the one-variable Weil index, has the representative $(x, d) \efun \bm 1_{u x^2 / 2 + \MM}(d)$ on $\OO$. Its relative class over the coefficient $z$ of $t^0$ in $x$ is the point $\bar u z^2 / 2$ with weight $\bb L^{-1/2}$, so its image is $\bb L^{-1/2} [\bb A^1_k, \bar u z^2/2]$. The integral of $\exp(t u x^2/2)$ over $\set{x \given \vv(x) \geq -1/2}$ has image $\bb L^{1/2}$: the annulus $\set{x \given -1/2 \leq \vv(x) < 0}$ has no points of integral valuation, and on $\OO$ the phase $t u x^2 / 2$ lies in $\MM$. The class $[\bb A^1_k, a z^2]$, $a \in k^\times$, is a unit, since $[\bb A^1, a z^2][\bb A^1, -a z^2] = [\bb A^2, a(z^2 - w^2)] = [\bb A^2, a z w] = \bb L$; the last equality holds because the fibres over $z \neq 0$ contribute $[\mathbb G_m \times \bb A^1, \pr_2] = 0$.
+\end{exam}
+
+For a residue field extension $k \sub k'$ the classes, relative classes and phases above are compatible with base change, as in Proposition~\ref{laurent:base}(2), since all the coefficient loci are defined over $k$. For a ramified extension the realization over the larger field is not determined by the one over $K$ (Proposition~\ref{laurent:base}(3)), but for objects without coordinates in $\RV$ it is, up to a power of $\bb L$, the realization over $K$ of a restriction of scalars. Let $s \in \bb U$ with $s^2 = t$ and $K_2 = k(\!(s)\!) \supseteq K$, and normalize $\mu_{K_2}$ by $\vv(s) = 1$. For an object $\bm A = (A, \omega)$ of $\mgVF^\diamond[n]$ over $K$ with $A \sub \VF^n$ let
+\[
+R(A) = \set{(x_0, x_1) \in \VF^{2n} \given x_0 + s' x_1 \in A \text{ for both } s' \text{ with } s'^2 = t}, \qquad \omega^R(x_0, x_1) = \sum_{s'^2 = t} \omega(x_0 + s' x_1),
+\]
+which are definable over $K$, since the set of the two roots $s'$ is; $\omega^R$ is measured with $\vv(t) = 1$.
+
+\begin{prop}\label{laurent:ramified}
+$R(\bm A) = (R(A), \omega^R)$ is an object of $\mgVF^\diamond[2n]$ over $K$, and
+\[
+\mu_{K_2}([\bm A]) = \bb L^{-n/2} \, \mu_K([R(\bm A)]),
+\]
+where on the left $[\bm A]$ is the class of $\bm A$ over $K_2$.
+\end{prop}
+\begin{proof}
+\emph{$R(\bm A)$ is an object.} Let $T(x_0, x_1) = (x_0 + s x_1, x_0 - s x_1)$. It is a linear automorphism of $\VF^{2n}$ with inverse $(y_+, y_-) \efun ((y_+ + y_-)/2, (y_+ - y_-)/(2s))$, and $R(A) = T^{-1}(A \times A)$. Since $A$ is clopen \cite[Lemma~6.5]{FY:bounded} and $\vv(2) = 0$, $R(A)$ is clopen and bounded. Let $H$ be a cutoff for $\bm A$ over $K$, and let $\beta$ be such that $\abs{\omega} \leq \beta$ on $A$ \cite[Corollary~6.23]{FY:bounded}. For $h_0, h_1 \in t^H \OO^n$,
+\[
+(x_0 + h_0) \pm s (x_1 + h_1) = (x_0 \pm s x_1) + (h_0 \pm s h_1), \qquad h_0 \pm s h_1 \in t^H \OO^n.
+\]
+So $R(A)$ and every level set of $\omega^R$ are invariant under translation by $t^H \OO^{2n}$; in particular they are clopen and bounded, hence proper invariant by \cite[Lemma~6.5]{FY:bounded}. Also $\abs{\omega^R} \leq 2 \beta$. So $R(\bm A)$ is proper invariant in the sense of \cite[the definition before Lemma~6.21]{FY:bounded}, and it is an object. (The level sets of $\omega^R$ need not be finite unions of preimages of products of level sets of $\omega$: for $A = \set{x \given 0 \leq \vv(x) \leq 1}$ and $\omega(x) = \vv(x)$, the level set $\omega^R = 1$ meets the preimages of $\{\omega = \gamma\} \times \{\omega = 1 - \gamma\}$ for all $\gamma \in [0, 1]$.)
+
+\emph{Points over the fields $E_F$.} Let $F \supseteq k$ be a field. The polynomial $X^2 - t$ is Eisenstein, hence irreducible, over $E_F$, and since $E_F$ is henselian the valuation of $E_F$ extends uniquely to $E_F(s)$. So the isomorphism $E_F(s) \fun E_F(-s)$ over $E_F$ with $s \efun -s$ preserves the valuation, and by quantifier elimination in $\ACVF$ and the homogeneity of $\bb U$ there is an automorphism $\sigma$ of $\bb U$ over $E_F$ with $\sigma(s) = -s$. It preserves $A$ and $\omega$, which are definable over $K$. For tuples $x_0, x_1$ in $E_F$ let $y = x_0 + s x_1$. Then $\sigma(y) = x_0 - s x_1$ and $\sigma(\sigma(y)) = y$, so $(x_0, x_1) \in R(A)$ if and only if $y \in A$. Moreover $\sigma$ exchanges $\omega(y)$ and $\omega(\sigma(y))$ and preserves the order of $\Gamma$, so these two values are equal. Hence $\omega^R(x_0, x_1) = 2 \omega(y)$, which is the value of $\omega$ at $y$ measured with $\vv(s) = 1$.
+
+\emph{Coefficient loci.} Every element of $F(\!(s)\!)$ is uniquely of the form $x_0 + s x_1$ with $x_0, x_1 \in E_F$, and the coefficient of $s^{2i}$, respectively $s^{2i+1}$, is the coefficient of $t^i$ in $x_0$, respectively in $x_1$. Choose an integer $l$ such that the coordinates of the points of $R(A)$ have valuation at least $l$, with $\vv(t) = 1$. Since $(y, 0) \in R(A)$ for every $y \in A$, the coordinates of the points of $A$ have valuation at least $2l$ with $\vv(s) = 1$. Choose $N$ such that $N$ is a cutoff for $R(\bm A)$ over $K$ and $2N$ is a cutoff for $\bm A$ over $K_2$; all large $N$ have both properties. The coefficients of degrees $l \leq i < N$ of $x_0$ and $x_1$ correspond to the coefficients of degrees $2l \leq j < 2N$ of $y$, through $j = 2i$ and $j = 2i + 1$. By the preceding step, after this reordering of the variables, the coefficient loci $D_{2N, r}(\bm A)$ over $K_2$, with the lower bound $2l$, and $D_{N, r}(R(\bm A))$ over $K$, with the lower bound $l$, have the same points over every field $F \supseteq k$ (Lemma~\ref{rel:classes}(2)). Since both are constructible over $k$, they are equal. Proposition~\ref{jet:formula} over $K_2$ and over $K$ gives
+\[
+\mu_{K_2}([\bm A]) = \bb L^{n/2} \sum_r [D_{2N, r}] \, \bb L^{-2nN - r} = \bb L^{-n/2} \cdot \bb L^{2n/2} \sum_r [D_{N, r}] \, \bb L^{-2nN - r} = \bb L^{-n/2} \mu_K([R(\bm A)]). \qedhere
+\]
+\end{proof}
+
+For example $R(\OO) = \OO \times \gc(0, -1/2)$ and $R(\MM) = \MM \times \go(0, -1/2)$, and Proposition~\ref{laurent:values} gives $\mu_{K_2}(\bm c_0) = \bb L^{-1/2} \bb L^{1/2} \bb L^{1/2} = \bb L^{1/2}$ and $\mu_{K_2}(\bm o_0) = \bb L^{-1/2} \bb L^{-1/2} \bb L^{1/2} = \bb L^{-1/2}$, as it should be.
+
+The same argument works for $K_e = k(\!(s)\!)$ with $s^e = t$, $e \geq 2$, normalized by $\vv(s) = 1$. For $x = (x_0, \ldots, x_{e-1}) \in (\VF^n)^e$ put $P_x(Z) = \sum_{j < e} x_j Z^j$, let $R_e(A)$ be the set of the $x$ with $P_x(\theta) \in A$ for every root $\theta$ of $Z^e = t$, and let $\omega^{R_e}(x) = \sum_\theta \omega(P_x(\theta))$. Evaluation at the $e$ roots is a linear automorphism given by a Vandermonde matrix, whose inverse is bounded since the residue characteristic is $0$. Since $Z^e - t$ is Eisenstein over $E_F$, the roots are conjugate over $E_F$, also when $F$ does not contain the $e$th roots of unity. An order-preserving permutation of a finite subset of $\Gamma$ is the identity, so $\omega^{R_e}(x) = e \, \omega(P_x(s))$ for tuples $x$ in $E_F$. The coefficient of $s^{ei + j}$ is the coefficient of $t^i$ in $x_j$. The same computation then gives
+\[
+\mu_{K_e}([\bm A]) = \bb L^{-(e-1)n/2} \, \mu_K([R_e(\bm A)]).
+\]
+
+For the exponential realization the phase over $K_2$ is the coefficient of $s^0$, that is, the coefficient of $t^0$ in $x_0$. We do not prove an analogue of Proposition~\ref{laurent:ramified} for $\mu^{\exp}$. The representatives of functions (\S~\ref{sec:F:rings}) may have coordinates in $\RV$, to which the construction of $R$ does not apply as it stands: for instance, the set $\set{\xi \in \RV \given \xi^2 = \rv(t)}$ has two points over $F(\!(s)\!)$ and none over $F(\!(t)\!)$.
+
+\section{Points with large residue characteristic}\label{sec:density}
+
+The specialization maps see a base $\bb S_\varpi \la b \ra$ only through the points of local fields that satisfy the same formulas as $b$. The following proposition shows that there are enough such points.
+
+\begin{prop}\label{density}
+Let $\phi(y)$ be a quantifier-free $\lan{}{RV}{}(\varpi)$-formula, where $y$ is a tuple of variables of the sort $\VF$, and let $b$ be a tuple in $\bb U$ with $\bb U \models \phi(b)$. Let $F = \VF(\bb S_\varpi \la b \ra)$, with residue field $k_F$ and value group $\Gamma_F$.
+\begin{enumerate}
+ \item For every $N$ there are $L \in \gL$ with $p_L > N$ and a tuple $b'$ in $L$ with $L \models \phi(b')$.
+ \item Suppose in addition that $\vv(\varpi) \notin 2 \Gamma_F$ and that the first coordinate $b_1$ of $b$ is a unit whose residue is not a square in $k_F$. Then in (1) one can moreover require that $\vv_L(\varpi_L)$ is odd and that $b'_1$ is a unit whose residue is not a square in the residue field of $L$.
+\end{enumerate}
+\end{prop}
+
+In (2) the condition on $\varpi$ cannot be dropped: if $b_2^2 = \varpi$ and $\phi$ contains the equation $y_2^2 = \varpi$, then $\vv_L(\varpi_L)$ is even at every such point. The proposition concerns a single formula; a complete quantifier-free type need not be realized in any local field, for instance if $0 < n \vv(\varpi) < \vv(b)$ for all $n$. A unit $u \in F$ may always be taken as the first coordinate, since $u = h(b)$ for a definable function $h$ and the graph of $h$ can be added to $\phi$. If $b$ is algebraic over $\Q(\varpi)$ then $k_F$ is a number field and $\Gamma_F$ is cyclic \cite[Chapitre~VI, \S~8]{bourbaki:ac}, but in general $k_F$ and $\Gamma_F$ need not be finitely generated. For instance, let $b$ be a pseudo-limit in $\bb U$ of the partial sums $a_n$ of $\sum_{j \geq 1} \varpi^{1 - 3^{-j}}$, where the roots $\varpi^{1/3^j}$ are chosen compatibly. The conjugates of $a_n$ over $\VF(\bb S_\varpi)$ are obtained by multiplying the root $\varpi^{1/3^n}$ by the roots of unity of order dividing $3^n$, and computing the values of their differences with $b$ shows that the minimal polynomial $f_n$ of $a_n$ satisfies $3^{n+1} \vv(f_n(b)) \in (3\Z - 1) \vv(\varpi)$; so $\Gamma_F$ contains $\Z[1/3] \vv(\varpi)$. The proof below therefore works with finitely generated pieces of $k_F$ and $\Gamma_F$.
+
+We use the following standard facts.
+\begin{enumerate}[(a)]
+ \item (Lang--Weil) If $V$ is a geometrically integral variety of dimension $d$ over a finite field $\F_q$ then $\abs{V(\F_q)} = q^d + O(q^{d - 1/2})$, where the constant depends only on the dimension and on the number and the degrees of the equations that define $V$ \cite[Theorem~1]{lang:weil}; an algebraic set of dimension less than $d$ has $O(q^{d-1})$ points, with a constant that depends in the same way on the equations that define it \cite{lang:weil}. (There the varieties are projective; for an affine variety one applies the estimate to its projective closure and the bound for algebraic sets to the boundary.)
+ \item If $c$ is an element of a number field $k_0$ that is not a square in $k_0$, then there are infinitely many primes of $k_0$ modulo which $c$ is not a square, by the Chebotarev density theorem applied to $k_0(\sqrt{c})$ \cite[Chapter~VII, \S~13]{neukirch}.
+ \item Let $K$ be a henselian valued field of residue characteristic zero, with value group $\Gamma_K$ and residue field $k_K$. Let $\gamma$ be an element of an ordered abelian group that contains $\Gamma_K$. If $\gamma \notin \Q \otimes \Gamma_K$ then $v(\sum_i a_i x^i) = \min_i (v(a_i) + i \gamma)$ defines a valuation on $K(x)$ with value group $\Gamma_K \oplus \Z \gamma$ and residue field $k_K$. The valuation $v(\sum_i a_i x^i) = \min_i v(a_i)$ on $K(x)$ has value group $\Gamma_K$ and residue field $k_K(\bar x)$ with $\bar x$ transcendental. If $n > 1$ is minimal with $n \gamma \in \Gamma_K$ and $v(c) = n \gamma$, then $x^n = c$ defines an extension of degree $n$ with value group $\Gamma_K + \Z \gamma$ and residue field $k_K$. If $\bar f \in k_K[X]$ is irreducible and $f$ is a monic lift of it, then $K[X]/(f)$ is a field with residue field $k_K[X]/(\bar f)$ and value group $\Gamma_K$. The henselization of a valued field is an immediate extension. See \cite[\S\S~2.2, 3.3, 5.2]{engler:prestel}.
+ \item An ultraproduct of structures in a countable language with respect to a nonprincipal ultrafilter on $\N$ is $\aleph_1$-saturated: a countable set of formulas in one variable, with parameters in the ultraproduct, is satisfiable in it if each of its finite subsets is \cite[Theorem~6.1.1]{chang:keisler}.
+\end{enumerate}
+
+\begin{proof}
+\emph{Step 0.} The field $F$ is the henselization $H$ of $F_0 = \Q(\varpi, b)$ in $\VF(\bb U)$, with the same residue field and value group. Indeed, $\bb S_\varpi \la b \ra$ is a definably closed and $\VF$-generated substructure, and such a substructure is henselian \cite[\S~2]{FY:bounded}, so $H \sub F$; conversely, the $\VF$-generated substructure with field sort $H$ is henselian, hence definably closed by Fact~I.3.2, and it contains $\varpi$ and $b$, so $F \sub H$. In particular $F$, $k_F$ and $\Gamma_F$ are countable. Under the assumption of (2) let $\bar u \in k_F$ be the residue of $b_1$. Fix a nonprincipal ultrafilter $\mdl U$ on $\N$.
+
+\emph{Step 1: residue fields.} We first show:
+\begin{itemize}
+ \item[$(*)$] Let $R \sub k_F$ be a finitely generated subring, which under the assumption of (2) contains $\bar u$ and $\bar u^{-1}$, and let $N$ be an integer. Then there are a finite field $\F_q$ of characteristic greater than $N$ and a ring homomorphism $\chi : R \fun \F_q$ such that, under the assumption of (2), $\chi(\bar u)$ is not a square in $\F_q$.
+\end{itemize}
+Let $E$ be the fraction field of $R$, a finitely generated extension of $\Q$, and $k_0$ the algebraic closure of $\Q$ in $E$, a number field. It suffices to prove $(*)$ for a finitely generated subring of $E$ that contains $R$, and restrict. Under the assumption of (2), if $\bar u = c' w^2$ with $c' \in k_0$ and $w \in E^\times$, we enlarge $R$ so that it contains $w$ and $w^{-1}$. Since $E$ is a regular extension of $k_0$, the $k_0$-algebra generated by $R$ is the coordinate ring of a geometrically integral affine variety $V$ over $k_0$, of dimension $d$, with function field $E$. Spread $V$ out over $\OO_{k_0}[1/M]$, as the spectrum of the ring generated by $\OO_{k_0}[1/M]$ and $R$, for a suitable integer $M$; for every prime $\gp$ of $k_0$ of large norm the reduction $V_\gp$ is geometrically integral \cite[Th\'eor\`eme~9.7.7]{ega:iv:3}; let $e$ be its dimension. It is defined by the reductions of fixed equations, so the constants in (a) are uniform in $\gp$. Let $\F_q$ be the residue field of $\gp$; its characteristic is large when the norm of $\gp$ is, since the residue degree is at most $[k_0 : \Q]$. A point $x \in V_\gp(\F_q)$ is a ring homomorphism from the ring generated by $\OO_{k_0}[1/M]$ and $R$ to $\F_q$, and we let $\chi$ be its restriction to $R$. By (a), $V_\gp(\F_q)$ is nonempty if the norm of $\gp$ is large, which proves $(*)$ without the condition on $\bar u$. Under the assumption of (2), if $\bar u = c' w^2$ as above then $c'$ is not a square in $k_0$; we choose $\gp$ prime to $c'$ such that $c'$ is not a square modulo $\gp$, by (b), and then $\chi(\bar u) = \chi(c') \chi(w)^2$ with $\chi(w) \neq 0$ is not a square. Otherwise $\bar u$ is not a square in $k_0^a E$, where $k_0^a$ is the algebraic closure of $k_0$: indeed, since $E$ is regular over $k_0$, the quadratic subextensions of $k_0^a E$ over $E$ are the fields $E(\sqrt{c'})$ with $c' \in k_0$. So the double cover $W$ of $V$ given by $z^2 = \bar u$ is geometrically integral, and so is its reduction $W_\gp$ for $\gp$ of large norm. The coordinate ring of $W_\gp$ is free of rank two over that of $V_\gp$, so $W_\gp$ also has dimension $e$. Since $\bar u$ is a unit in $R$, its value at every $x \in V_\gp(\F_q)$ is nonzero, and since $q$ is odd, the number of $x$ at which it is a square is $\frac{1}{2} \abs{W_\gp(\F_q)} = \frac{1}{2} q^e + O(q^{e - 1/2})$, by (a). Hence there are $\frac{1}{2} q^e + O(q^{e - 1/2})$ points $x$ at which $\bar u(x)$ is not a square, and we take $x$ among them. This proves $(*)$.
+
+Now enumerate $k_F = \{a_1, a_2, \ldots\}$, and let $R_i$ be the subring generated by $a_1, \ldots, a_i$, the inverses of those of them that are nonzero and, under the assumption of (2), $\bar u$ and $\bar u^{-1}$. By $(*)$ there are finite fields $\F_{q_i}$ of characteristic greater than $i$ and ring homomorphisms $\chi_i : R_i \fun \F_{q_i}$ such that, under the assumption of (2), $\chi_i(\bar u)$ is not a square. Since $R_1 \sub R_2 \sub \cdots$ and $\bigcup_i R_i = k_F$, the map that sends $a \in k_F$ to the class of a sequence whose $i$th term is $\chi_i(a)$ for $i \geq i(a)$, where $a \in R_{i(a)}$, is a ring homomorphism $\iota_k : k_F \fun k^* = \prod_{\mdl U} \F_{q_i}$. It is injective, since $k_F$ is a field. Under the assumption of (2), $\iota_k(\bar u)$ is not a square in $k^*$, by \L{}o\'s's theorem.
+
+\emph{Step 2: value groups.} Let $p_1 = \vv(\varpi), p_2, p_3, \ldots$ be the positive elements of $\Gamma_F$, and let $\Delta_i$ be the subgroup generated by $p_1, \ldots, p_i$. Then $\Delta_1 \sub \Delta_2 \sub \cdots$ are finitely generated and torsion free, hence free of finite rank, and $\bigcup_i \Delta_i = \Gamma_F$. Fix $i$. There is a homomorphism $h : \Delta_i \fun \R$ with $h(p_1), \ldots, h(p_i) > 0$: otherwise, by Gordan's alternative, a combination $\sum_{j \leq i} \lambda_j p_j$ with rational $\lambda_j \geq 0$, not all zero, would vanish in $\Q \otimes \Delta_i$, which is impossible since the $p_j$ are positive. The set of such $h$ is a nonempty open cone in $\mathrm{Hom}(\Delta_i, \R) \cong \R^{r}$, $r = \mathrm{rk}\, \Delta_i$, so it contains a homomorphism with values in $\Z$. Under the assumption of (2), $\vv(\varpi) \notin 2 \Delta_i$, since $\vv(\varpi) \notin 2 \Gamma_F$; as $\Delta_i$ is free, there is a homomorphism $h^0 : \Delta_i \fun \Z$ with $h^0(\vv(\varpi))$ odd, and replacing $h$ by $2 N h + h^0$ for a large integer $N$ we may assume that $h(\vv(\varpi))$ is odd. Let $h_i$ be such a homomorphism $\Delta_i \fun \Z$. Then the map that sends $\gamma \in \Gamma_F$ to the class of a sequence whose $i$th term is $h_i(\gamma)$ for $i \geq i(\gamma)$, where $\gamma \in \Delta_{i(\gamma)}$, is a homomorphism $\iota_\Gamma : \Gamma_F \fun \Gamma^* = \prod_{\mdl U} \Z$. It is an embedding of ordered groups, since $h_i(p_j) > 0$ for $i \geq j$. Note that $\iota_\Gamma(\vv(\varpi))$ is the class of $(h_i(\vv(\varpi)))_i$, whose coordinates are positive, and odd under the assumption of (2).
+
+\emph{Step 3: a henselian field with the residue field and value group of an ultraproduct.} Let $L_i \in \gL$ have residue field $\F_{q_i}$ and a uniformizer $\pi_i$; the elements $\varpi_{L_i}$ are chosen at the end of this step. Let $L^* = \prod_{\mdl U} L_i$. Its residue field is $k^*$, its value group is $\Gamma^*$, and $s^* : \Gamma^* \fun (L^*)^\times$, $(n_i)_i \efun (\pi_i^{n_i})_i$, is a cross-section.
+
+By (c), applied transfinitely to the elements of $k^*$, with a henselization after each step and a union at limit steps, there is a henselian valued field $K_1 \supseteq F$ of residue characteristic zero with value group $\Gamma_F$ and residue field $k^*$, the inclusion of $k_F$ being $\iota_k$. We now find a homomorphism $s_1 : \Gamma_F \fun \RV(K_1)$ with $\vrv \circ s_1 = \id$. Choose a map $r : \Gamma_F \fun \RV(F)$ with $\vrv \circ r = \id$, and for $\gamma, \delta \in \Gamma_F$ let $c(\gamma, \delta) = r(\gamma) r(\delta) r(\gamma + \delta)^{-1}$, an element of $\RV(F)$ of value $0$, that is, of $k_F^\times$. Every element of $\RV(K_1)$ is of the form $r(\gamma) x$ with $\gamma \in \Gamma_F$ and $x \in (k^*)^\times$. So the homomorphisms we seek are the maps $\gamma \efun r(\gamma) x_\gamma$, where $(x_\gamma)_{\gamma \in \Gamma_F}$ is a solution in $(k^*)^\times$ of the system of equations
+\[
+x_{\gamma + \delta} = \iota_k(c(\gamma, \delta)) \, x_\gamma x_\delta \qquad (\gamma, \delta \in \Gamma_F).
+\]
+Finitely many of these equations involve finitely many $\gamma$, which lie in a finitely generated, hence free, subgroup $\Delta$ of $\Gamma_F$. Choosing values on a basis gives a homomorphism $s_\Delta : \Delta \fun \RV(F)$ with $\vrv \circ s_\Delta = \id$, and $x_\gamma = \iota_k(r(\gamma)^{-1} s_\Delta(\gamma))$ is a solution of these equations. Now enumerate $\Gamma_F = \{\gamma_1, \gamma_2, \ldots\}$ and suppose that $x_{\gamma_1}, \ldots, x_{\gamma_m}$ have been chosen such that every finite part of the system, with these values substituted, has a solution in $(k^*)^\times$; this holds for $m = 0$. The conditions on $x_{\gamma_{m+1}}$ that a given finite part, with these values substituted, has a solution in the other unknowns, form a countable set of formulas in one variable with parameters in $k^*$, and finitely many of them follow from a single one, which is satisfiable. By (d), applied to $k^*$, they are satisfied by some $x_{\gamma_{m+1}} \in (k^*)^\times$. Continuing in this way we obtain a solution of the system, and hence $s_1$.
+
+By (c), applied transfinitely to the elements of $\Gamma^*$, with a henselization after each step and a union at limit steps, there is a henselian valued field $K \supseteq K_1$ with residue field $k^*$ and value group $\Gamma^*$, the inclusion of $\Gamma_F$ being $\iota_\Gamma$, together with a homomorphism $s_K : \Gamma^* \fun \RV(K)$ with $\vrv \circ s_K = \id$ that extends $s_1$. Indeed, if $K'$ is the field obtained at some stage, with a homomorphism $s' : \Gamma_{K'} \fun \RV(K')$ of this kind, and $\gamma \in \Gamma^* \mi \Gamma_{K'}$, then: if $\gamma \notin \Q \otimes \Gamma_{K'}$, we adjoin $x$ as in the first case of (c) and extend $s'$ to $\Gamma_{K'} \oplus \Z \gamma$ by $s'(\gamma) = \rv(x)$; if $n > 1$ is minimal with $n \gamma \in \Gamma_{K'}$, we take $c \in K'$ with $\rv(c) = s'(n \gamma)$ in the case $x^n = c$ of (c), and extend $s'$ to $\Gamma_{K'} + \Z \gamma$ by $s'(\gamma) = \rv(x)$, which is well defined since $\rv(x)^n = s'(n \gamma)$. These extensions and the henselizations do not change the residue field, and the henselizations do not change $\RV$.
+
+Let $a \in (k^*)^\times$ be such that $\rv(\varpi) = a \cdot s_K(\iota_\Gamma(\vv(\varpi)))$, let $a$ be the class of $(a_i)_i$ with $a_i \in \F_{q_i}^\times$, let $u_i \in \OO_{L_i}^\times$ be a lift of $a_i$, and put $\varpi_{L_i} = u_i \pi_i^{h_i(\vv(\varpi))}$, an element of $\MM_{L_i} \mi 0$. Then $\varpi^* = (\varpi_{L_i})_i$ satisfies $\rv(\varpi^*) = a \cdot \rv(s^*(\iota_\Gamma(\vv(\varpi))))$, and $\vv_{L_i}(\varpi_{L_i}) = h_i(\vv(\varpi))$ for every $i$. The map
+\[
+\RV(K) \fun \RV(L^*), \qquad x \cdot s_K(\gamma) \efun x \cdot \rv(s^*(\gamma)) \quad \bigl(x \in (k^*)^\times, \ \gamma \in \Gamma^*\bigr),
+\]
+extended by $\infty \efun \infty$, is an isomorphism of the sorts $\RV$ with their $\lan{}{RV}{}$-structure, since in both fields this structure is determined, in the coordinates $x \cdot s(\gamma)$, by the residue field, the value group and the splitting $s$. Indeed, the map preserves multiplication, $\infty$, the values and their order, and it is the identity on the residue field, so it preserves the residue field with its addition. The addition of leading terms is determined by these data: at unequal values the sum is the term of smaller value, and at equal value $\gamma$ the sum of $x \cdot s(\gamma)$ and $y \cdot s(\gamma)$ is $(x + y) \cdot s(\gamma)$ if $x + y \neq 0$, and otherwise any term of value greater than $\gamma$, or $\infty$. The map sends $\rv(\varpi)$ to $\rv(\varpi^*)$ and $\rv(n)$ to $\rv(n)$ for every integer $n \neq 0$.
+
+\emph{Step 4: transfer.} By Proposition~II.3.2, applied to the substructure generated by $\varpi$, every $\lan{}{RV}{}(\varpi)$-sentence is equivalent modulo $\hen_0$ to a sentence in the sort $\RV$ about elements $\rv(P(\varpi))$ with $P \in \Z[T]$. As in the proof of Lemma~I.4.1, in every model of $\hen_0$ we have $\rv(P(\varpi)) = \rv(c_j) \rv(\varpi)^j$ if $P = \sum_l c_l T^l \neq 0$ and $j$ is the least index with $c_j \neq 0$, so this is a sentence about the elements $\rv(\varpi)$ and $\rv(n)$, $n \in \Z \mi 0$. Both $K$ and $L^*$ are models of $\hen_0$, so by Step~3 they satisfy the same $\lan{}{RV}{}(\varpi)$-sentences. The sentence $\exists y \, \phi(y)$ holds in $K$, witnessed by $b$, since $\phi$ is quantifier-free and $F \sub K$. Under the assumption of (2), $K$ also satisfies $\exists y \, \bigl(\phi(y) \wedge \vrv(\rv(y_1)) = 0 \wedge \neg \exists z \, \rv(z)^2 = \rv(y_1)\bigr)$, witnessed by $b$, since the residue of $b_1$ is $\iota_k(\bar u)$, which is not a square in $k^*$. So these sentences hold in $L^*$, and by \L{}o\'s's theorem they hold in $L_i$ for $\mdl U$-many $i$. Since the residue characteristics of the $L_i$ tend to infinity and, in (2), $\vv_{L_i}(\varpi_{L_i}) = h_i(\vv(\varpi))$ is odd for every $i$, this proves the proposition.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{bourbaki:ac}
+Nicolas Bourbaki, {\em Alg\`ebre commutative, Chapitres~5 \`a~7}, Masson, Paris, 1985.
+
+\bibitem{chang:keisler}
+Chen~Chung Chang and H.~Jerome Keisler, {\em Model theory}, third edition, Studies in Logic and the Foundations of Mathematics~73, North-Holland, Amsterdam, 1990.
+
+\bibitem{ega:iv:3}
+Alexander Grothendieck, {\'El\'ements de g\'eom\'etrie alg\'ebrique~IV, troisi\`eme partie}, {\em Publications Math\'ematiques de l'IH\'ES} \textbf{28} (1966).
+
+\bibitem{engler:prestel}
+Antonio~J. Engler and Alexander Prestel, {\em Valued fields}, Springer Monographs in Mathematics, Springer, Berlin, 2005.
+
+\bibitem{F}
+Yimu Yin, {Fourier transform of the additive group in algebraically closed valued fields}, revised version, formalized in Lean in the repository \url{https://github.com/daviddhilbert/Fourier-ACVF}, release v1.0.0 (commit \texttt{b019595}), file \texttt{paper/fourier-acvf.tex}; the references are to the numbering of that version.
+
+\bibitem{FY:bounded}
+Arthur Forey and Yimu Yin, {Bounded integral and motivic {M}ilnor fiber}, arXiv:1910.12764. Formalized in Lean in the repository \url{https://github.com/daviddhilbert/diamond-integral}, revision \texttt{3924de2}; the references are to the revised version of the paper in that repository, file \texttt{paper/bounded-integral-motivic-milnor-fiber.tex}.
+
+\bibitem{hrushovski:kazhdan:integration:vf}
+Ehud Hrushovski and David Kazhdan, {Integration in valued fields}, in
+  {\em Algebraic geometry and number theory}, Progr. Math., vol. 253, Birkh\"{a}user,
+  Boston, MA, 2006, pp.~261--405.
+
+\bibitem{lang:weil}
+Serge Lang and Andr\'e Weil, {Number of points of varieties in finite fields}, {\em American Journal of Mathematics} \textbf{76} (1954), 819--827.
+
+\bibitem{neukirch}
+J\"urgen Neukirch, {\em Algebraic number theory}, Grundlehren der mathematischen Wissenschaften~322, Springer, Berlin, 1999.
+
+\bibitem{Yin:special:trans}
+Yimu Yin, {Special transformations in algebraically closed valued fields},
+  {\em Annals of Pure and Applied Logic} \textbf{161} (2010), no.~12, 1541--1564; arXiv:1006.2467. Formalized in Lean in the repository \url{https://github.com/daviddhilbert/special-transformations}, revision \texttt{9a6d4fa}, which takes the quantifier elimination of Theorem~2.3 from the repository \url{https://github.com/daviddhilbert/ACVF-QE}. The numbering of the cited statements is that of the formalization.
+
+\bibitem{spec:I}
+Yimu Yin, {Specialization of the Hrushovski-Kazhdan integral to local fields}, manuscript, \url{https://github.com/daviddhilbert/specializing-HK}, file \texttt{paper/specializing-hk.tex}.
+
+\bibitem{spec:II}
+Yimu Yin, {Uniform $p$-adic integration and Bernstein's theorem via the Hrushovski-Kazhdan integral}, manuscript, \url{https://github.com/daviddhilbert/specializing-HK}, file \texttt{paper/uniform-integration.tex}.
+
+\end{thebibliography}
+
+\end{document}

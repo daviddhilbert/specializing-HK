@@ -16,8 +16,8 @@
   "scope_note": "Use the paper’s actual value group of the real base and distinguish it from its divisible hull. Logic/Presentations.lean supplies trace and graph codes.",
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.notation_2_1",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.notation_2_1",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -41,8 +41,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.lemma_2_2",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.lemma_2_2",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -66,8 +66,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.lemma_2_3",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.lemma_2_3",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -90,8 +90,8 @@
   "scope_note": "Expose the Γ-ground measured category operations and the degree-zero convention.",
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.definition_2_4",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.definition_2_4",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -112,8 +112,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.notation_2_5",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.notation_2_5",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -165,8 +165,8 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.theorem_2_6",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.theorem_2_6",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -187,8 +187,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.definition_2_7",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.definition_2_7",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -250,8 +250,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.notation_2_9",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.notation_2_9",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -305,8 +305,8 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.fact_2_10",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.fact_2_10",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -352,8 +352,8 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.proposition_2_11",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.proposition_2_11",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -379,8 +379,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.remark_2_12",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.remark_2_12",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -464,8 +464,8 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.fact_2_14",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.fact_2_14",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -489,8 +489,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.lemma_2_15",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.lemma_2_15",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -578,8 +578,8 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.input_divisible_hull",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.input_divisible_hull",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -627,7 +627,7 @@
   ],
   "proof_uses": [],
   "lean_status": "adapter",
-  "scope_note": "Identify the dimension of the closure with the Krull dimension of the coordinate-ring quotient and combine the two inequalities. Treat the empty set directly in Lemma 2.3.",
+  "scope_note": "Identify the dimension of the closure with the Krull dimension of the coordinate-ring quotient and combine the two inequalities. Treat the empty set directly in Lemma I.2.3.",
   "declarations": [
    {
     "name": "SpecialTransformations.Section4.vfZariski_dimension_le",
@@ -643,8 +643,8 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.input_zariski_dimension",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.input_zariski_dimension",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -684,8 +684,8 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.input_vf_jacobian",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.input_vf_jacobian",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -753,8 +753,8 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.input_tensor_counterexamples",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.input_tensor_counterexamples",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -775,8 +775,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.definition_3_1",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.definition_3_1",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -794,7 +794,7 @@
   ],
   "proof_uses": [],
   "lean_status": "provided",
-  "scope_note": "Yin, Special transformations, Lemma 6.2. Apply the functional-closure equivalence to the real sorts. Read imaginary values using Lemma 2.2.",
+  "scope_note": "Yin, Special transformations, Lemma 6.2. Apply the functional-closure equivalence to the real sorts. Read imaginary values using Lemma I.2.2.",
   "declarations": [
    {
     "name": "SpecialTransformations.Section6.Paper.lemma_6_2",
@@ -834,8 +834,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.lemma_3_3",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.lemma_3_3",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -858,8 +858,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.definition_3_4",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.definition_3_4",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -883,8 +883,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.proposition_3_5",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.proposition_3_5",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -896,7 +896,7 @@
   "kind": "definition",
   "title": "Pointed local fields and normalized Haar measure",
   "statement": "A nonarchimedean local field $L$ is a finite extension of $\\Q_p$ or $\\F_p(\\!(t)\\!)$. Write $\\OO_L,\\MM_L,q_L,p_L$ for its valuation ring, maximal ideal, residue cardinality and residue characteristic. Its normalized valuation is $\\vv_L:L^\\times\\fun\\Z$. Use $L$ as the VF sort, $L^\\times/(1+\\MM_L)$ as the countable nonzero RV sort, adjoin $\\infty$, and identify its value group with $\\Z$. Put $q_L^{-\\infty}=0$. Normalize Haar measure by $\\mu_L(\\MM_L)=1$, use products on $L^k$ and mass one on $L^0$, and have $\\mu_L(aE)=q_L^{-\\vv_L(a)}\\mu_L(E)$ for measurable $E$ and $a\\ne0$. In particular,\n\\begin{equation}\\label{vol:rv:disc}\n\\mu_L(t^\\sharp(L))=q_L^{-\\sum_i\\vrv(t_i)}\\quad(t\\in\\RV(L)^k).\n\\end{equation}\nFix $\\varpi\\in\\MM\\mi\\{0\\}$ and $\\bb S_\\varpi=\\dcl(\\varpi)$, whose field sort is the $\\varpi$-adic henselization of $\\Q(\\varpi)$, so $\\bb S_\\varpi$ is a henselian base. In $\\lan{}{RV}{}(\\varpi)$, $\\hen$ is the theory of henselian valued fields with the named nonzero element in the maximal ideal. The theory $\\hen_0$ adds the sentences $\\chi_p$ excluding each positive residue characteristic $p$. The class $\\gL$ consists of all pairs $(L,\\varpi_L)$ with $\\varpi_L\\in\\MM_L\\mi\\{0\\}$. Each satisfies $\\hen$ and all $\\chi_p$ for $p\\ne p_L$.",
-  "proof": "Normalize additive Haar measure on the compact open maximal ideal. Count residue cosets to get $\\mu_L(\\OO_L)=q_L$ and compute scaling by a uniformizer and by units. A nonzero RV fibre is a multiplicative translate of $1+\\MM_L$; take products, including the empty product. For $\\bb S_\\varpi$: the valuation of $\\Q(\\varpi)$ is the $\\varpi$-adic one, since nonzero integers are units. The substructure generated by the henselization $F^h$ is henselian, hence definably closed by Fact~3.2, so $\\VF(\\bb S_\\varpi)\\sub F^h$. Conversely, an element $a'$ with the type of $a\\in F^h$ over $\\varpi$ gives a valuation-preserving isomorphism $F(a)\\fun F(a')$; by conjugacy of extensions it extends to an element of the decomposition group, so $a'=a$ and $a\\in\\dcl(\\varpi)$. Immediacy gives $\\Gamma(\\bb S_\\varpi)=\\Z\\vv(\\varpi)$ and residue field $\\Q$.",
+  "proof": "Normalize additive Haar measure on the compact open maximal ideal. Count residue cosets to get $\\mu_L(\\OO_L)=q_L$ and compute scaling by a uniformizer and by units. A nonzero RV fibre is a multiplicative translate of $1+\\MM_L$; take products, including the empty product. For $\\bb S_\\varpi$: the valuation of $\\Q(\\varpi)$ is the $\\varpi$-adic one, since nonzero integers are units. The substructure generated by the henselization $F^h$ is henselian, hence definably closed by Fact~I.3.2, so $\\VF(\\bb S_\\varpi)\\sub F^h$. Conversely, an element $a'$ with the type of $a\\in F^h$ over $\\varpi$ gives a valuation-preserving isomorphism $F(a)\\fun F(a')$; by conjugacy of extensions it extends to an element of the decomposition group, so $a'=a$ and $a\\in\\dcl(\\varpi)$. Immediacy gives $\\Gamma(\\bb S_\\varpi)=\\Z\\vv(\\varpi)$ and residue field $\\Q$.",
   "uses": [
    "notation-2-1",
    "definition-3-1",
@@ -913,8 +913,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.setup_local",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.setup_local",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -938,8 +938,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.lemma_4_1",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.lemma_4_1",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -963,8 +963,8 @@
   "scope_note": "Choose the ambient cardinal after the size of the given model is known.",
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.setup_replace_U",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.setup_replace_U",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -989,8 +989,8 @@
   "scope_note": "Use WithTop ℚ for forms. Specify a default for failure of a structural RV graph and distinguish unconditional constructed-code identities from certificate-guarded ones.",
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.convention_4_2",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.convention_4_2",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1012,8 +1012,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.definition_4_3",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.definition_4_3",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1037,8 +1037,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.lemma_4_4",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.lemma_4_4",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1059,8 +1059,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.definition_4_5",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.definition_4_5",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1083,8 +1083,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.lemma_4_6",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.lemma_4_6",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1113,8 +1113,8 @@
   "scope_note": "Use the dependent Filter.Product for the varying fields. Extend singleton evaluations arbitrarily where uniqueness fails and prove independence in the filter product.",
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.lemma_4_7",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.lemma_4_7",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1138,8 +1138,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.lemma_4_8",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.lemma_4_8",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1161,8 +1161,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.lemma_4_9",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.lemma_4_9",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1189,8 +1189,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.definition_4_10",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.definition_4_10",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1217,8 +1217,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.theorem_4_11",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.theorem_4_11",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1249,8 +1249,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.lemma_4_12",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.lemma_4_12",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1278,8 +1278,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.theorem_4_13",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.theorem_4_13",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1302,8 +1302,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.remark_4_14",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.remark_4_14",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1331,8 +1331,8 @@
   "scope_note": "For the integrand identity, interpret the ambient determinant-value graph in the local model. Comparison with an analytic derivative would require an additional theorem.",
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.corollary_4_15",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.corollary_4_15",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1358,8 +1358,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.corollary_4_16",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.corollary_4_16",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1387,16 +1387,16 @@
   "scope_note": "Use Filter.Germ largeP ℝ≥0∞ for the fixed target.",
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.corollary_4_17",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.corollary_4_17",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
  {
   "id": "proposition-4-18",
   "label": "density",
-  "section": 4,
-  "number": "Proposition 4.18",
+  "section": 105,
+  "number": "Proposition 5.1",
   "kind": "proposition",
   "title": "Local points at large residue characteristic",
   "statement": "If a quantifier-free pointed formula $\\phi(y)$ in VF variables holds at $b\\in\\bb U$, it holds at a local point $b'$ for arbitrarily large $p_L$. Put $F=\\VF(\\bb S_\\varpi\\la b\\ra)$. If $\\vv(\\varpi)\\notin 2\\Gamma_F$ and $b_1$ is a unit with nonsquare residue in $k_F$, one can in addition require $\\vv_L(\\varpi_L)$ odd and $b'_1$ a unit with nonsquare residue.",
@@ -1429,7 +1429,7 @@
   "lean_target": null,
   "cited": {
    "reference": "Antonio J. Engler and Alexander Prestel, Valued Fields, Springer Monographs in Mathematics, Springer, Berlin, 2005, Theorems 5.2.2 and 5.2.5 (the henselization and its immediacy) and §3.2 (conjugacy of extensions of valuations).",
-   "form": "Explicit hypotheses of the construction of the pointed base (setup-local). The identification of the field sort of dcl of the point with the henselization of the rational function field is then proved from them and Fact 3.2, as in the paper, and used in Lemma 4.7 and Proposition 9.2."
+   "form": "Explicit hypotheses of the construction of the pointed base (setup-local). The identification of the field sort of dcl of the point with the henselization of the rational function field is then proved from them and Fact I.3.2, as in paper I, and used in Lemma I.4.7 and Proposition III.3.2."
   }
  },
  {
@@ -1444,7 +1444,7 @@
   "uses": [],
   "proof_uses": [],
   "lean_status": "provided",
-  "scope_note": "Use the canonical native hypotheses on the reduct and transport the distinguished constant along the embedding in Lemma 4.1.",
+  "scope_note": "Use the canonical native hypotheses on the reduct and transport the distinguished constant along the embedding in Lemma I.4.1.",
   "declarations": [
    {
     "name": "SpecialTransformations.Section6.UniformNormalizedElimination.nativeEnvelope",
@@ -1551,8 +1551,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.definition_5_1",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.definition_5_1",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1578,8 +1578,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.remark_5_2",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.remark_5_2",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1608,8 +1608,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.lemma_5_3",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.lemma_5_3",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1636,8 +1636,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.corollary_5_4",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.corollary_5_4",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1659,8 +1659,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.remark_5_5",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.remark_5_5",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1713,8 +1713,8 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.theorem_5_6",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.theorem_5_6",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1745,8 +1745,8 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.corollary_5_7",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.corollary_5_7",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1798,8 +1798,8 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.input_diamond_forgetful",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.input_diamond_forgetful",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1835,8 +1835,8 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.input_diamond_boundedness",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.input_diamond_boundedness",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
@@ -1864,15 +1864,15 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.input_unbounded_retraction",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperI.input_unbounded_retraction",
+   "file": "SpecializingHK/PaperI.lean"
   },
   "cited": null
  },
  {
   "id": "defn-F-rings",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Fourier coefficient rings",
   "kind": "definition",
   "title": "Coefficient rings, functions and representatives",
@@ -2085,15 +2085,15 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.defn_F_rings",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperIII.defn_F_rings",
+   "file": "SpecializingHK/PaperIII.lean"
   },
   "cited": null
  },
  {
   "id": "base-change",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Base change",
   "kind": "definition",
   "title": "Enlarging the coefficient base",
@@ -2168,15 +2168,15 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.base_change",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperIII.base_change",
+   "file": "SpecializingHK/PaperIII.lean"
   },
   "cited": null
  },
  {
   "id": "defn-dx",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Local Fourier measure",
   "kind": "definition",
   "title": "Character pairs and self-dual measure",
@@ -2191,16 +2191,16 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.defn_dx",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperIII.defn_dx",
+   "file": "SpecializingHK/PaperIII.lean"
   },
   "cited": null
  },
  {
   "id": "proposition-9-1",
   "label": "sp:KRC",
-  "section": 9,
-  "number": "Proposition 9.1",
+  "section": 103,
+  "number": "Proposition 3.1",
   "kind": "proposition",
   "title": "Specialization of real coefficients",
   "statement": "There is a unique ring homomorphism $\\mathrm{sp}:\\KRC_{\\bb S_\\varpi}\\fun\\R^{\\gL}/\\gF$ with\n\\[\n\\mathrm{sp}([\\bm X]\\sqrt u^{-k})=(q_L^{-k/2}\\vol_L(\\bm X))_L\n=\\left(\\int_{X(L)}q_L^{-\\omega}\\,dx\\right)_L\n\\]\nfor each $\\bm X=(X,\\omega)\\in\\mgVF^\\diamond[k]$.",
@@ -2218,16 +2218,16 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.proposition_9_1",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperIII.proposition_3_1",
+   "file": "SpecializingHK/PaperIII.lean"
   },
   "cited": null
  },
  {
   "id": "proposition-9-2",
   "label": "sp:values",
-  "section": 9,
-  "number": "Proposition 9.2",
+  "section": 103,
+  "number": "Proposition 3.2",
   "kind": "proposition",
   "title": "Normalized discs, spheres and residue counts",
   "statement": "For large $p_L$ let $e=\\vv_L(\\varpi_L)$. Read $\\Gamma(\\bb S_\\varpi)=\\Z\\vv(\\varpi)$ and its divisible hull by $\\vv(\\varpi)\\efun e$.\n\\begin{enumerate}\n\\item For $\\gamma=m\\vv(\\varpi)$, the images under $\\mathrm{sp}$ of $\\bm o_\\gamma\\sqrt u^{-1}$, $\\bm c_\\gamma\\sqrt u^{-1}$, $\\bm a_\\gamma\\sqrt u^{-1}$ and $[\\gamma]_0$ are $q_L^{-1/2-me}$, $q_L^{1/2-me}$, $(q_L-1)q_L^{-1/2-me}$ and $q_L^{-me}$, respectively. In particular $\\bm q$ gives $q_L^{1/2}$ and $\\bm c_0\\bm o_0^{-1}$ gives $q_L$.\n\\item For $\\delta=(r/s)\\vv(\\varpi)$, $r,s\\in\\Z$, $s\\ge1$, the normalized open and closed classes give $q_L^{-1/2-\\lfloor re/s\\rfloor}$ and $q_L^{1/2-\\lceil re/s\\rceil}$. Both are units, using $\\bm o_\\delta\\bm c_{-\\delta}=\\bm o_0\\bm c_0$. The ratio $\\bm c_\\delta\\bm o_\\delta^{-1}$ gives $q_L$ if $s\\mid re$ and $1$ otherwise. For $\\delta=-\\vv(\\varpi)/2$ it gives $1$ for odd $e$ and $q_L$ for even $e$.\n\\item For definable $\\bar Y\\sub\\K^n$, the class $\\llbracket\\bar Y\\rrbracket=\\bm o_0^{-n}[\\mathrm{red}^{-1}(\\bar Y)]$ gives $\\abs{\\bar Y(\\K_L)}$, using the quantifier-free formula in the residue field.\n\\end{enumerate}",
@@ -2247,16 +2247,16 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.proposition_9_2",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperIII.proposition_3_2",
+   "file": "SpecializingHK/PaperIII.lean"
   },
   "cited": null
  },
  {
   "id": "proposition-9-3",
   "label": "bridge",
-  "section": 9,
-  "number": "Proposition 9.3",
+  "section": 103,
+  "number": "Proposition 3.3",
   "kind": "proposition",
   "title": "Bridge lemma for signed families",
   "statement": "Let $\\bm X_i$ be finitely many definable families in $\\mgVF^\\diamond[k_i]$ over $B$ and $\\epsilon_i\\in\\{\\pm1\\}$. Suppose $\\sum_i\\epsilon_i[\\bm X_{i,b}]\\sqrt u^{-k_i}=0$ in $\\KRC_{\\bb M}$ for every $\\bb M\\models\\hen_0$ and $b\\in B(\\bb M)$. Then for some $N$, all $p_L>N$ and all $b\\in B(L)$, the volumes $\\vol_L(\\bm X_{i,b})$ are finite and $\\sum_i\\epsilon_i q_L^{-k_i/2}\\vol_L(\\bm X_{i,b})=0$.",
@@ -2278,16 +2278,16 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.proposition_9_3",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperIII.proposition_3_3",
+   "file": "SpecializingHK/PaperIII.lean"
   },
   "cited": null
  },
  {
   "id": "corollary-9-4",
   "label": "sp:fn",
-  "section": 9,
-  "number": "Corollary 9.4",
+  "section": 103,
+  "number": "Corollary 3.4",
   "kind": "corollary",
   "title": "Real functions, integration and affine maps",
   "statement": "Let $A\\sub\\VF^n$ be definable over $\\bb S_\\varpi$ and let $f\\in\\fn(A,\\KRC)$ have representative $\\sum_i\\epsilon_i\\bm X_i$. Write $f_L(a)=\\sum_i\\epsilon_i q_L^{-k_i/2}\\vol_L(\\bm X_{i,a})$ for $a\\in A(L)$ and $\\gP_A=\\{(L,a):a\\in A(L)\\}$.\n\\begin{enumerate}\n\\item The class of $(f_L(a))_{(L,a)}$ in $\\R^{\\gP_A}/\\gF$ is independent of the representative and is a ring homomorphism in $f$ for pointwise operations.\n\\item For large $p_L$, $\\mathrm{sp}(\\int_A f)=\\int_{A(L)}f_L\\,dx$. For $E\\sub[n]$, $\\pr_E(f)$ specializes to $a\\efun\\int_{A_a(L)}f_L\\,dx$ over the complementary coordinates.\n\\item For the affine bijection $\\phi(x)=Mx+w$, with $M\\in\\GL_n(\\VF(\\bb S_\\varpi))$ and $w\\in\\VF(\\bb S_\\varpi)^n$, $(f\\circ\\phi)_L=f_L\\circ\\phi_L$ eventually, and $\\mathrm{sp}([\\vv(\\det M)]_0)=\\abs{\\det M_L}_L$.\n\\end{enumerate}\nThe assertions hold for definable families over $\\bb S_\\varpi\\la c\\ra$ uniformly in $c\\in C(L)$.",
@@ -2312,16 +2312,16 @@
   "scope_note": "Use a nonunital homomorphism on arbitrary function domains and total real-valued codes at exceptional primes.",
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.corollary_9_4",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperIII.corollary_3_4",
+   "file": "SpecializingHK/PaperIII.lean"
   },
   "cited": null
  },
  {
   "id": "proposition-9-5",
   "label": "sp:KCC",
-  "section": 9,
-  "number": "Proposition 9.5",
+  "section": 103,
+  "number": "Proposition 3.5",
   "kind": "proposition",
   "title": "Complex coefficients, functions and character sums",
   "statement": "Over $\\bb S_\\varpi$ and for large $p_L$ the following hold.\n\\begin{enumerate}\n\\item If $\\Phi\\in\\fn^b(\\Omega)$ then $\\Phi_L$ is $\\MM_L$-invariant and vanishes outside $\\go(0,\\gamma)(L)$ for a base radius $\\gamma$. Thus $\\mathrm{sp}_\\psi(\\Phi)=\\sum_{d\\in L/\\MM_L}\\Phi_L(d)\\psi(d)$ is finite for every $\\psi\\in\\Psi_L$.\n\\item If $\\Phi\\in\\fn^b(\\VF/\\OO)$ then $\\mathrm{sp}_\\psi(\\Phi)=0$ for all such $\\psi$.\n\\item Normalized convolution specializes to $(\\Phi*\\Psi)_L(a)=\\sum_{x\\in L/\\MM_L}\\Phi_L(x)\\Psi_L(a-x)$ and $\\mathrm{sp}_\\psi(\\Phi*\\Psi)=\\mathrm{sp}_\\psi(\\Phi)\\mathrm{sp}_\\psi(\\Psi)$.\n\\item The character sums give a ring map $\\mathrm{sp}:\\KCC_{\\bb S_\\varpi}\\fun\\C^{\\gP}/\\gF$ extending real specialization, with $\\mathrm{sp}(\\exp(a))=(\\psi(a_L))_{(L,\\psi)}$ for $a\\in\\VF(\\bb S_\\varpi)$.\n\\item For $f\\in\\fn(A,\\KCC)$ with representative $\\tilde f$, the sum $f_{L,\\psi}(a)=\\sum_{d\\in L/\\MM_L}\\tilde f_L(a,d)\\psi(d)$ gives a germ on triples $(L,\\psi,a)$ with $a\\in A(L)$, independent of the representative. It is a ring homomorphism for pointwise products and satisfies $\\mathrm{sp}(\\int_A f)=\\int_{A(L)} f_{L,\\psi}\\,dx$ for large $p_L$. A finite list of functions and identities admits one cutoff, uniform in $a$ and $\\psi$.\n\\end{enumerate}\nThe same holds for definable families of representatives over $C$, uniformly in $c\\in C(L)$.",
@@ -2347,16 +2347,16 @@
   "scope_note": "For functions on arbitrary A use a nonunital ring homomorphism. Retain the character support witness uniformly over integration variables.",
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.proposition_9_5",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperIII.proposition_3_5",
+   "file": "SpecializingHK/PaperIII.lean"
   },
   "cited": null
  },
  {
   "id": "proposition-9-6",
   "label": "sp:SB",
-  "section": 9,
-  "number": "Proposition 9.6",
+  "section": 103,
+  "number": "Proposition 3.6",
   "kind": "proposition",
   "title": "Schwartz functions, Fourier transform and convolution",
   "statement": "Let $f,g\\in\\mathscr S_n$ over $\\bb S_\\varpi$, with a representative of $f$ supported in $\\go(0,\\alpha)$ and constant on the polydiscs of radius $\\beta$, for radii $\\alpha,\\beta\\in\\Gamma(\\bb S_\\varpi)$. For $p_L$ large and all $\\psi\\in\\Psi_L$:\n\\begin{enumerate}\n\\item $f_{L,\\psi}$ vanishes outside $\\go(0,\\alpha)(L)$ and is constant on cosets of $\\go(0,\\beta)(L)$, so it is Schwartz--Bruhat.\n\\item $(\\widehat f)_{L,\\psi}=\\mathcal F_\\psi(f_{L,\\psi})$, with $\\mathcal F_\\psi(h)(y)=\\int h(x)\\psi(x\\cdot y)\\,dx$.\n\\item $(f*g)_{L,\\psi}=f_{L,\\psi}*g_{L,\\psi}$ for convolution with respect to $dx$, also for convolution and Fourier transform in any selected variables.\n\\end{enumerate}\nThese hold for definable families over $\\bb S_\\varpi\\la c\\ra$, uniformly in $c$ and $\\psi$. In particular $\\widehat{\\bm 1}_{\\MM}=\\bm q^{-1}\\bm 1_{\\OO}$ gives $\\mathcal F_\\psi(\\bm 1_{\\MM_L})=q_L^{-1/2}\\bm 1_{\\OO_L}$.",
@@ -2380,15 +2380,15 @@
   "scope_note": "Choose bounds in the actual value group by enlarging a support ball and shrinking a constancy ball when starting with a definable radius in its divisible hull.",
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.proposition_9_6",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperIII.proposition_3_6",
+   "file": "SpecializingHK/PaperIII.lean"
   },
   "cited": null
  },
  {
   "id": "defn-uniform",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Uniformity",
   "kind": "definition",
   "title": "Uniform almost integrable functions and distributions",
@@ -2403,16 +2403,16 @@
   "scope_note": "Each fibre has an admissible bounded representative. The total family may have unbounded support as the box and cube radii vary.",
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.defn_uniform",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperIII.defn_uniform",
+   "file": "SpecializingHK/PaperIII.lean"
   },
   "cited": null
  },
  {
   "id": "proposition-9-7",
   "label": "sp:dist",
-  "section": 9,
-  "number": "Proposition 9.7",
+  "section": 103,
+  "number": "Proposition 3.7",
   "kind": "proposition",
   "title": "Uniform functions and distributions",
   "statement": "Let $\\bm h,\\mathfrak D$ be uniform over $\\bb S_\\varpi$, in degree $n$, with $H(e,x)=\\bm h_e(x)$ and $D(c,e,a)=\\mathfrak D_{c,e}(a)$. For large $p_L$ and all $\\psi\\in\\Psi_L$:\n\\begin{enumerate}\n\\item $\\bm h_{L,\\psi}(x)=H_{L,\\psi}(e,x)$ for any $e\\in L^\\times$ with $x\\in\\gc(0,\\vv_L(e))(L)$ is well defined and locally constant.\n\\item $\\mathfrak D_{L,\\psi}(\\go(a,\\vv_L(c)))=D_{L,\\psi}(c,e,a)$ for any $e\\in L^\\times$ with $a\\in\\gc(0,\\vv_L(e))(L)$ is well defined for $c\\in L^\\times$, $a\\in L^n$, and is finitely additive on open cubes, and defines a distribution on $L^n$.\n\\item Taking the regular distribution of $\\bm h$ with respect to $dx$ and the Fourier transform of $\\mathfrak D$ commutes with specialization.\n\\end{enumerate}",
@@ -2432,16 +2432,16 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.proposition_9_7",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperIII.proposition_3_7",
+   "file": "SpecializingHK/PaperIII.lean"
   },
   "cited": null
  },
  {
   "id": "proposition-9-8",
   "label": "sp:ultra",
-  "section": 9,
-  "number": "Proposition 9.8",
+  "section": 103,
+  "number": "Proposition 3.8",
   "kind": "proposition",
   "title": "Specialization over a local-field ultraproduct",
   "statement": "Let $\\mdl U$ be an ultrafilter on $\\gL$ containing $\\gF$, and choose $\\psi_L\\in\\Psi_L$ for each $L$. Then $L^*=\\prod_{\\mdl U}L$ with $\\varpi^*=(\\varpi_L)_L$ models $\\hen_0$ and is viewed as a henselian substructure of an $\\ACVF$ model. There are ring homomorphisms\n\\[\n\\mathrm{sp}^*:\\KRC_{L^*}\\fun\\prod_{\\mdl U}\\R,\\qquad\n\\mathrm{sp}^*:\\KCC_{L^*}\\fun\\prod_{\\mdl U}\\C.\n\\]\nFor a degree-$k$ object $\\bm X$ with a code at $m^*=(m_L)_{\\mdl U}$, the first sends $[\\bm X]\\sqrt u^{-k}$ to $(q_L^{-k/2}\\vol_L(\\bm X_{m_L}))_{\\mdl U}$; the second uses the corresponding sums with $\\psi_L$. Composing with base change from $\\bb S_\\varpi$ gives the image of $\\mathrm{sp}$ in the indicated ultraproduct. The analogues of Corollary~\\ref{sp:fn} through Proposition~\\ref{sp:dist} hold with ultrafilter-large agreement and ultraproducts of the factor integrals.",
@@ -2471,15 +2471,15 @@
   "scope_note": null,
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.Paper.proposition_9_8",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperIII.proposition_3_8",
+   "file": "SpecializingHK/PaperIII.lean"
   },
   "cited": null
  },
  {
   "id": "input-krc-normalization",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Input",
   "kind": "fact",
   "title": "Bounded real coefficient ring and standard classes",
@@ -2560,15 +2560,15 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.input_krc_normalization",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperIII.input_krc_normalization",
+   "file": "SpecializingHK/PaperIII.lean"
   },
   "cited": null
  },
  {
   "id": "input-opposite-radius-units",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Input",
   "kind": "fact",
   "title": "Products of opposite-radius disc classes",
@@ -2601,15 +2601,15 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.input_opposite_radius_units",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperIII.input_opposite_radius_units",
+   "file": "SpecializingHK/PaperIII.lean"
   },
   "cited": null
  },
  {
   "id": "input-real-representatives",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Input",
   "kind": "fact",
   "title": "Real function representatives and pointwise products",
@@ -2660,15 +2660,15 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.input_real_representatives",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperIII.input_real_representatives",
+   "file": "SpecializingHK/PaperIII.lean"
   },
   "cited": null
  },
  {
   "id": "input-real-integration",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Input",
   "kind": "fact",
   "title": "Integration of real representatives and fibres",
@@ -2713,15 +2713,15 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.input_real_integration",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperIII.input_real_integration",
+   "file": "SpecializingHK/PaperIII.lean"
   },
   "cited": null
  },
  {
   "id": "input-affine-substitution",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Input",
   "kind": "fact",
   "title": "Motivic affine substitution",
@@ -2759,7 +2759,7 @@
  {
   "id": "input-kcc-quotient",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Input",
   "kind": "fact",
   "title": "Complex coefficients and normalized convolution",
@@ -2827,7 +2827,7 @@
  {
   "id": "input-invariant-representatives",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Input",
   "kind": "fact",
   "title": "Invariant representatives for coset functions",
@@ -2865,7 +2865,7 @@
  {
   "id": "input-coefficient-exponential",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Input",
   "kind": "fact",
   "title": "Coefficient inclusion and exponential",
@@ -2909,7 +2909,7 @@
  {
   "id": "input-complex-representatives",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Input",
   "kind": "fact",
   "title": "Representatives and products for complex functions",
@@ -2966,15 +2966,15 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.input_complex_representatives",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperIII.input_complex_representatives",
+   "file": "SpecializingHK/PaperIII.lean"
   },
   "cited": null
  },
  {
   "id": "input-complex-integration",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Input",
   "kind": "fact",
   "title": "Integration of complex representatives",
@@ -3019,7 +3019,7 @@
  {
   "id": "input-fourier-base-change",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Input",
   "kind": "fact",
   "title": "Base change for Fourier coefficients and functions",
@@ -3095,15 +3095,15 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.input_fourier_base_change",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperIII.input_fourier_base_change",
+   "file": "SpecializingHK/PaperIII.lean"
   },
   "cited": null
  },
  {
   "id": "input-character-orthogonality",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Input",
   "kind": "fact",
   "title": "Finite character orthogonality",
@@ -3127,7 +3127,7 @@
  {
   "id": "input-schwartz-space",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Input",
   "kind": "fact",
   "title": "Schwartz space and uniform radii",
@@ -3171,7 +3171,7 @@
  {
   "id": "input-fourier-transform",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Input",
   "kind": "fact",
   "title": "Motivic Fourier transform and dual support",
@@ -3229,7 +3229,7 @@
  {
   "id": "input-fourier-ball",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Input",
   "kind": "fact",
   "title": "Motivic transform of the maximal-ideal indicator",
@@ -3262,15 +3262,15 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.input_fourier_ball",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperIII.input_fourier_ball",
+   "file": "SpecializingHK/PaperIII.lean"
   },
   "cited": null
  },
  {
   "id": "input-convolution",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Input",
   "kind": "fact",
   "title": "Full motivic convolution",
@@ -3303,7 +3303,7 @@
  {
   "id": "input-selected-coordinates",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Input",
   "kind": "fact",
   "title": "Fourier operations in selected coordinates",
@@ -3338,15 +3338,15 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.Paper.input_selected_coordinates",
-   "file": "SpecializingHK/Paper.lean"
+   "name": "SpecializingHK.PaperIII.input_selected_coordinates",
+   "file": "SpecializingHK/PaperIII.lean"
   },
   "cited": null
  },
  {
   "id": "input-distribution-formulas",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Input",
   "kind": "fact",
   "title": "Motivic almost integrable functions and distributions",
@@ -3420,7 +3420,7 @@
  {
   "id": "input-los",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Input",
   "kind": "fact",
   "title": "Łoś’s theorem",
@@ -3450,7 +3450,7 @@
  {
   "id": "input-ultraproduct-saturation",
   "label": null,
-  "section": 9,
+  "section": 103,
   "number": "Input",
   "kind": "fact",
   "title": "Saturation of a countably incomplete ultraproduct",
@@ -3464,7 +3464,7 @@
   "lean_target": null,
   "cited": {
    "reference": "Chen Chung Chang and H. Jerome Keisler, Model Theory, 3rd ed., Studies in Logic and the Foundations of Mathematics 73, North-Holland, Amsterdam, 1990, Theorem 6.1.1.",
-   "form": "Pass saturation of the actual varying local-field ultraproduct, via the countably incomplete ultraproduct theorem, as an explicit hypothesis of Proposition 9.8."
+   "form": "Pass saturation of the actual varying local-field ultraproduct, via the countably incomplete ultraproduct theorem, as an explicit hypothesis of Proposition III.3.8."
   }
  }
 ]

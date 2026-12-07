@@ -2,22 +2,22 @@ digraph specializing_hk_stage_1 {
   graph [rankdir=LR, label="Arrows point to dependencies. Solid = statement, dashed = proof.", labelloc=t];
   node [shape=box, style="rounded,filled"];
   subgraph cluster_2 {
-    label="2. Preliminaries";
-    "notation-2-1" [label="Notation 2.1\nSetting, fibres, hulls and cubes", fillcolor="#d8e8fc", tooltip="planned"];
-    "lemma-2-2" [label="Lemma 2.2\nPresenting a value-group function", fillcolor="#d8e8fc", tooltip="planned"];
-    "lemma-2-3" [label="Lemma 2.3\nPolynomial vanishing on a small set", fillcolor="#d8e8fc", tooltip="planned"];
-    "definition-2-4" [label="Definition 2.4\nMeasured categories and positive classes", fillcolor="#d8e8fc", tooltip="planned"];
-    "notation-2-5" [label="Notation 2.5\nLift and the point/cone congruence", fillcolor="#d8e8fc", tooltip="planned"];
-    "theorem-2-6" [label="Theorem 2.6\nThe positive HK integral", fillcolor="#fce3a9", tooltip="adapter"];
-    "definition-2-7" [label="Definition 2.7\nSpecial bijections", fillcolor="#d8e8fc", tooltip="planned"];
-    "fact-2-8" [label="Fact 2.8\nSpecial deformation to a pullback", fillcolor="#ccebd8", tooltip="provided"];
-    "notation-2-9" [label="Notation 2.9\nResolution and contraction", fillcolor="#d8e8fc", tooltip="planned"];
-    "fact-2-10" [label="Fact 2.10\nComputing the integral by resolution", fillcolor="#fce3a9", tooltip="adapter"];
-    "proposition-2-11" [label="Proposition 2.11\nMeasured tensor presentation", fillcolor="#fce3a9", tooltip="adapter"];
-    "remark-2-12" [label="Remark 2.12\nWhen the tensor presentation fails", fillcolor="#d8e8fc", tooltip="planned"];
-    "fact-2-13" [label="Fact 2.13\nMonomial decomposition", fillcolor="#ccebd8", tooltip="provided"];
-    "fact-2-14" [label="Fact 2.14\nResidue orthogonality and value-group structure", fillcolor="#fce3a9", tooltip="adapter"];
-    "lemma-2-15" [label="Lemma 2.15\nMonomial decomposition adapted to a map", fillcolor="#d8e8fc", tooltip="planned"];
+    label="I.2. Preliminaries";
+    "notation-2-1" [label="Notation I.2.1\nSetting, fibres, hulls and cubes", fillcolor="#d8e8fc", tooltip="planned"];
+    "lemma-2-2" [label="Lemma I.2.2\nPresenting a value-group function", fillcolor="#d8e8fc", tooltip="planned"];
+    "lemma-2-3" [label="Lemma I.2.3\nPolynomial vanishing on a small set", fillcolor="#d8e8fc", tooltip="planned"];
+    "definition-2-4" [label="Definition I.2.4\nMeasured categories and positive classes", fillcolor="#d8e8fc", tooltip="planned"];
+    "notation-2-5" [label="Notation I.2.5\nLift and the point/cone congruence", fillcolor="#d8e8fc", tooltip="planned"];
+    "theorem-2-6" [label="Theorem I.2.6\nThe positive HK integral", fillcolor="#fce3a9", tooltip="adapter"];
+    "definition-2-7" [label="Definition I.2.7\nSpecial bijections", fillcolor="#d8e8fc", tooltip="planned"];
+    "fact-2-8" [label="Fact I.2.8\nSpecial deformation to a pullback", fillcolor="#ccebd8", tooltip="provided"];
+    "notation-2-9" [label="Notation I.2.9\nResolution and contraction", fillcolor="#d8e8fc", tooltip="planned"];
+    "fact-2-10" [label="Fact I.2.10\nComputing the integral by resolution", fillcolor="#fce3a9", tooltip="adapter"];
+    "proposition-2-11" [label="Proposition I.2.11\nMeasured tensor presentation", fillcolor="#fce3a9", tooltip="adapter"];
+    "remark-2-12" [label="Remark I.2.12\nWhen the tensor presentation fails", fillcolor="#d8e8fc", tooltip="planned"];
+    "fact-2-13" [label="Fact I.2.13\nMonomial decomposition", fillcolor="#ccebd8", tooltip="provided"];
+    "fact-2-14" [label="Fact I.2.14\nResidue orthogonality and value-group structure", fillcolor="#fce3a9", tooltip="adapter"];
+    "lemma-2-15" [label="Lemma I.2.15\nMonomial decomposition adapted to a map", fillcolor="#d8e8fc", tooltip="planned"];
     "input-acvf-qe" [label="Input\nQuantifier elimination for ACVF", fillcolor="#ccebd8", tooltip="provided"];
     "input-compactness" [label="Input\nFirst-order compactness", fillcolor="#ccebd8", tooltip="provided"];
     "input-divisible-hull" [label="Input\nPointwise divisible-hull bound", fillcolor="#fce3a9", tooltip="adapter"];
@@ -28,35 +28,34 @@ digraph specializing_hk_stage_1 {
     "input-tensor-counterexamples" [label="Input\nTensor-product counterexamples", fillcolor="#fce3a9", tooltip="adapter"];
   }
   subgraph cluster_3 {
-    label="3. Henselian substructures and rational points";
-    "definition-3-1" [label="Definition 3.1\nHenselian substructures", fillcolor="#d8e8fc", tooltip="planned"];
-    "fact-3-2" [label="Fact 3.2\nHenselian definable and functional closure", fillcolor="#ccebd8", tooltip="provided"];
-    "lemma-3-3" [label="Lemma 3.3\nBijections and polydiscs on rational points", fillcolor="#d8e8fc", tooltip="planned"];
-    "definition-3-4" [label="Definition 3.4\nRational-trace congruences", fillcolor="#d8e8fc", tooltip="planned"];
-    "proposition-3-5" [label="Proposition 3.5\nThe integral on rational-trace quotients", fillcolor="#d8e8fc", tooltip="planned"];
+    label="I.3. Henselian substructures and rational points";
+    "definition-3-1" [label="Definition I.3.1\nHenselian substructures", fillcolor="#d8e8fc", tooltip="planned"];
+    "fact-3-2" [label="Fact I.3.2\nHenselian definable and functional closure", fillcolor="#ccebd8", tooltip="provided"];
+    "lemma-3-3" [label="Lemma I.3.3\nBijections and polydiscs on rational points", fillcolor="#d8e8fc", tooltip="planned"];
+    "definition-3-4" [label="Definition I.3.4\nRational-trace congruences", fillcolor="#d8e8fc", tooltip="planned"];
+    "proposition-3-5" [label="Proposition I.3.5\nThe integral on rational-trace quotients", fillcolor="#d8e8fc", tooltip="planned"];
   }
   subgraph cluster_4 {
-    label="4. Local fields";
+    label="I.4. Local fields";
     "setup-local" [label="Local field setup\nPointed local fields and normalized Haar measure", fillcolor="#d8e8fc", tooltip="planned"];
-    "lemma-4-1" [label="Lemma 4.1\nPointed completeness and henselian embedding", fillcolor="#d8e8fc", tooltip="planned"];
+    "lemma-4-1" [label="Lemma I.4.1\nPointed completeness and henselian embedding", fillcolor="#d8e8fc", tooltip="planned"];
     "setup-replace-U" [label="Ambient replacement\nTransport into a common saturated ambient", fillcolor="#d8e8fc", tooltip="planned"];
-    "convention-4-2" [label="Convention 4.2\nQuantifier-free codes and local interpretation", fillcolor="#d8e8fc", tooltip="planned"];
-    "definition-4-3" [label="Definition 4.3\nDefinable families of measured objects", fillcolor="#d8e8fc", tooltip="planned"];
-    "lemma-4-4" [label="Lemma 4.4\nFinite certificate cover at large primes", fillcolor="#d8e8fc", tooltip="planned"];
-    "definition-4-5" [label="Definition 4.5\nCertificates", fillcolor="#d8e8fc", tooltip="planned"];
-    "lemma-4-6" [label="Lemma 4.6\nCertificate calculus", fillcolor="#d8e8fc", tooltip="planned"];
-    "lemma-4-7" [label="Lemma 4.7\nSpecializing the pointed base and coded functions", fillcolor="#d8e8fc", tooltip="planned"];
-    "lemma-4-8" [label="Lemma 4.8\nQuantifier-free guards for certificates", fillcolor="#d8e8fc", tooltip="planned"];
-    "lemma-4-9" [label="Lemma 4.9\nBorel quantifier-free VF fibres", fillcolor="#d8e8fc", tooltip="planned"];
-    "definition-4-10" [label="Definition 4.10\nLocal RV evaluation and VF volume", fillcolor="#d8e8fc", tooltip="planned"];
-    "theorem-4-11" [label="Theorem 4.11\nSpecializing the positive RV congruence", fillcolor="#d8e8fc", tooltip="planned"];
-    "lemma-4-12" [label="Lemma 4.12\nCertifying the volume of a resolution", fillcolor="#d8e8fc", tooltip="planned"];
-    "theorem-4-13" [label="Theorem 4.13\nSpecializing the positive HK integral", fillcolor="#d8e8fc", tooltip="planned"];
-    "remark-4-14" [label="Remark 4.14\nRelations proved over smaller bases", fillcolor="#d8e8fc", tooltip="planned"];
-    "corollary-4-15" [label="Corollary 4.15\nChange of variables", fillcolor="#d8e8fc", tooltip="planned"];
-    "corollary-4-16" [label="Corollary 4.16\nLower-dimensional fibres have measure zero", fillcolor="#d8e8fc", tooltip="planned"];
-    "corollary-4-17" [label="Corollary 4.17\nSemiring specialization to germs", fillcolor="#d8e8fc", tooltip="planned"];
-    "proposition-4-18" [label="Proposition 4.18\nLocal points at large residue characteristic", fillcolor="#e7e7e7", tooltip="later"];
+    "convention-4-2" [label="Convention I.4.2\nQuantifier-free codes and local interpretation", fillcolor="#d8e8fc", tooltip="planned"];
+    "definition-4-3" [label="Definition I.4.3\nDefinable families of measured objects", fillcolor="#d8e8fc", tooltip="planned"];
+    "lemma-4-4" [label="Lemma I.4.4\nFinite certificate cover at large primes", fillcolor="#d8e8fc", tooltip="planned"];
+    "definition-4-5" [label="Definition I.4.5\nCertificates", fillcolor="#d8e8fc", tooltip="planned"];
+    "lemma-4-6" [label="Lemma I.4.6\nCertificate calculus", fillcolor="#d8e8fc", tooltip="planned"];
+    "lemma-4-7" [label="Lemma I.4.7\nSpecializing the pointed base and coded functions", fillcolor="#d8e8fc", tooltip="planned"];
+    "lemma-4-8" [label="Lemma I.4.8\nQuantifier-free guards for certificates", fillcolor="#d8e8fc", tooltip="planned"];
+    "lemma-4-9" [label="Lemma I.4.9\nBorel quantifier-free VF fibres", fillcolor="#d8e8fc", tooltip="planned"];
+    "definition-4-10" [label="Definition I.4.10\nLocal RV evaluation and VF volume", fillcolor="#d8e8fc", tooltip="planned"];
+    "theorem-4-11" [label="Theorem I.4.11\nSpecializing the positive RV congruence", fillcolor="#d8e8fc", tooltip="planned"];
+    "lemma-4-12" [label="Lemma I.4.12\nCertifying the volume of a resolution", fillcolor="#d8e8fc", tooltip="planned"];
+    "theorem-4-13" [label="Theorem I.4.13\nSpecializing the positive HK integral", fillcolor="#d8e8fc", tooltip="planned"];
+    "remark-4-14" [label="Remark I.4.14\nRelations proved over smaller bases", fillcolor="#d8e8fc", tooltip="planned"];
+    "corollary-4-15" [label="Corollary I.4.15\nChange of variables", fillcolor="#d8e8fc", tooltip="planned"];
+    "corollary-4-16" [label="Corollary I.4.16\nLower-dimensional fibres have measure zero", fillcolor="#d8e8fc", tooltip="planned"];
+    "corollary-4-17" [label="Corollary I.4.17\nSemiring specialization to germs", fillcolor="#d8e8fc", tooltip="planned"];
     "input-henselization" [label="Input\nHenselization of the pointed base", fillcolor="#e7dcf7", tooltip="cited"];
     "input-henselian-envelope" [label="Input\nAlgebraically closed envelope of a henselian field", fillcolor="#ccebd8", tooltip="provided"];
     "input-saturated-extension" [label="Input\nSaturated elementary extension", fillcolor="#ccebd8", tooltip="provided"];
@@ -64,32 +63,32 @@ digraph specializing_hk_stage_1 {
     "input-haar-translation" [label="Input\nTranslation invariance of additive Haar measure", fillcolor="#ccebd8", tooltip="provided"];
   }
   subgraph cluster_5 {
-    label="5. Rings of bounded objects";
-    "definition-5-1" [label="Definition 5.1\nBounded measured VF objects", fillcolor="#d8e8fc", tooltip="planned"];
-    "remark-5-2" [label="Remark 5.2\nCollapse after unbounded groupification", fillcolor="#d8e8fc", tooltip="planned"];
-    "lemma-5-3" [label="Lemma 5.3\nCertifying equality of finite bounded volumes", fillcolor="#d8e8fc", tooltip="planned"];
-    "corollary-5-4" [label="Corollary 5.4\nReal-valued specialization on bounded classes", fillcolor="#d8e8fc", tooltip="planned"];
-    "remark-5-5" [label="Remark 5.5\nForgetting RV volume forms", fillcolor="#d8e8fc", tooltip="planned"];
-    "theorem-5-6" [label="Theorem 5.6\nThe bounded motivic integral", fillcolor="#fce3a9", tooltip="adapter"];
-    "corollary-5-7" [label="Corollary 5.7\nSpecialization of the bounded motivic integral", fillcolor="#d8e8fc", tooltip="planned"];
+    label="I.5. Rings of bounded objects";
+    "definition-5-1" [label="Definition I.5.1\nBounded measured VF objects", fillcolor="#d8e8fc", tooltip="planned"];
+    "remark-5-2" [label="Remark I.5.2\nCollapse after unbounded groupification", fillcolor="#d8e8fc", tooltip="planned"];
+    "lemma-5-3" [label="Lemma I.5.3\nCertifying equality of finite bounded volumes", fillcolor="#d8e8fc", tooltip="planned"];
+    "corollary-5-4" [label="Corollary I.5.4\nReal-valued specialization on bounded classes", fillcolor="#d8e8fc", tooltip="planned"];
+    "remark-5-5" [label="Remark I.5.5\nForgetting RV volume forms", fillcolor="#d8e8fc", tooltip="planned"];
+    "theorem-5-6" [label="Theorem I.5.6\nThe bounded motivic integral", fillcolor="#fce3a9", tooltip="adapter"];
+    "corollary-5-7" [label="Corollary I.5.7\nSpecialization of the bounded motivic integral", fillcolor="#d8e8fc", tooltip="planned"];
     "input-diamond-forgetful" [label="Input\nForgetful maps from bounded measured categories", fillcolor="#fce3a9", tooltip="adapter"];
     "input-diamond-boundedness" [label="Input\nDiamond objects have a base-valued bound", fillcolor="#fce3a9", tooltip="adapter"];
     "input-unbounded-retraction" [label="Input\nRetractions in the unbounded RV ring", fillcolor="#fce3a9", tooltip="adapter"];
   }
-  subgraph cluster_9 {
-    label="9. The coefficient rings of the Fourier transform";
+  subgraph cluster_103 {
+    label="III.3. The coefficient rings of the Fourier transform";
     "defn-F-rings" [label="Fourier coefficient rings\nCoefficient rings, functions and representatives", fillcolor="#fce3a9", tooltip="adapter"];
     "base-change" [label="Base change\nEnlarging the coefficient base", fillcolor="#fce3a9", tooltip="adapter"];
     "defn-dx" [label="Local Fourier measure\nCharacter pairs and self-dual measure", fillcolor="#d8e8fc", tooltip="planned"];
-    "proposition-9-1" [label="Proposition 9.1\nSpecialization of real coefficients", fillcolor="#d8e8fc", tooltip="planned"];
-    "proposition-9-2" [label="Proposition 9.2\nNormalized discs, spheres and residue counts", fillcolor="#d8e8fc", tooltip="planned"];
-    "proposition-9-3" [label="Proposition 9.3\nBridge lemma for signed families", fillcolor="#d8e8fc", tooltip="planned"];
-    "corollary-9-4" [label="Corollary 9.4\nReal functions, integration and affine maps", fillcolor="#d8e8fc", tooltip="planned"];
-    "proposition-9-5" [label="Proposition 9.5\nComplex coefficients, functions and character sums", fillcolor="#d8e8fc", tooltip="planned"];
-    "proposition-9-6" [label="Proposition 9.6\nSchwartz functions, Fourier transform and convolution", fillcolor="#d8e8fc", tooltip="planned"];
+    "proposition-9-1" [label="Proposition III.3.1\nSpecialization of real coefficients", fillcolor="#d8e8fc", tooltip="planned"];
+    "proposition-9-2" [label="Proposition III.3.2\nNormalized discs, spheres and residue counts", fillcolor="#d8e8fc", tooltip="planned"];
+    "proposition-9-3" [label="Proposition III.3.3\nBridge lemma for signed families", fillcolor="#d8e8fc", tooltip="planned"];
+    "corollary-9-4" [label="Corollary III.3.4\nReal functions, integration and affine maps", fillcolor="#d8e8fc", tooltip="planned"];
+    "proposition-9-5" [label="Proposition III.3.5\nComplex coefficients, functions and character sums", fillcolor="#d8e8fc", tooltip="planned"];
+    "proposition-9-6" [label="Proposition III.3.6\nSchwartz functions, Fourier transform and convolution", fillcolor="#d8e8fc", tooltip="planned"];
     "defn-uniform" [label="Uniformity\nUniform almost integrable functions and distributions", fillcolor="#d8e8fc", tooltip="planned"];
-    "proposition-9-7" [label="Proposition 9.7\nUniform functions and distributions", fillcolor="#d8e8fc", tooltip="planned"];
-    "proposition-9-8" [label="Proposition 9.8\nSpecialization over a local-field ultraproduct", fillcolor="#d8e8fc", tooltip="planned"];
+    "proposition-9-7" [label="Proposition III.3.7\nUniform functions and distributions", fillcolor="#d8e8fc", tooltip="planned"];
+    "proposition-9-8" [label="Proposition III.3.8\nSpecialization over a local-field ultraproduct", fillcolor="#d8e8fc", tooltip="planned"];
     "input-krc-normalization" [label="Input\nBounded real coefficient ring and standard classes", fillcolor="#fce3a9", tooltip="adapter"];
     "input-opposite-radius-units" [label="Input\nProducts of opposite-radius disc classes", fillcolor="#fce3a9", tooltip="adapter"];
     "input-real-representatives" [label="Input\nReal function representatives and pointwise products", fillcolor="#fce3a9", tooltip="adapter"];
@@ -110,6 +109,10 @@ digraph specializing_hk_stage_1 {
     "input-distribution-formulas" [label="Input\nMotivic almost integrable functions and distributions", fillcolor="#ccebd8", tooltip="provided"];
     "input-los" [label="Input\nŁoś’s theorem", fillcolor="#ccebd8", tooltip="provided"];
     "input-ultraproduct-saturation" [label="Input\nSaturation of a countably incomplete ultraproduct", fillcolor="#e7dcf7", tooltip="cited"];
+  }
+  subgraph cluster_105 {
+    label="III.5. Points with large residue characteristic";
+    "proposition-4-18" [label="Proposition III.5.1\nLocal points at large residue characteristic", fillcolor="#e7e7e7", tooltip="later"];
   }
   "notation-2-1" -> "input-acvf-qe" [style=solid];
   "lemma-2-2" -> "notation-2-1" [style=solid];

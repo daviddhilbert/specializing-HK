@@ -1,8 +1,8 @@
 name: Paper
 
-# Compiles the paper from a clean checkout and checks that it has no undefined reference or
+# Compiles the papers from a clean checkout and checks that they have no undefined reference or
 # citation and no label defined twice. Only GitHub's own checkout action is used, and nothing is
-# uploaded: the PDF and the log stay on the runner.
+# uploaded: the PDFs and the logs stay on the runner.
 
 on:
   push:
@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   compile:
-    name: Compile the paper
+    name: Compile the papers
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -42,5 +42,5 @@ jobs:
           sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended \
             texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra
 
-      - name: Compile the paper
+      - name: Compile the papers
         run: bash ci/compile-paper.sh
