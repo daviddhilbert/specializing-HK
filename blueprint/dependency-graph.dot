@@ -37,28 +37,29 @@ digraph specializing_hk_stage_1 {
   }
   subgraph cluster_4 {
     label="I.4. Local fields";
-    "setup-local" [label="Local field setup\nPointed local fields and normalized Haar measure", fillcolor="#d8e8fc", tooltip="planned"];
-    "lemma-4-1" [label="Lemma I.4.1\nPointed completeness and henselian embedding", fillcolor="#d8e8fc", tooltip="planned"];
-    "setup-replace-U" [label="Ambient replacement\nTransport into a common saturated ambient", fillcolor="#d8e8fc", tooltip="planned"];
-    "convention-4-2" [label="Convention I.4.2\nQuantifier-free codes and local interpretation", fillcolor="#d8e8fc", tooltip="planned"];
-    "definition-4-3" [label="Definition I.4.3\nDefinable families of measured objects", fillcolor="#d8e8fc", tooltip="planned"];
-    "lemma-4-4" [label="Lemma I.4.4\nFinite certificate cover at large primes", fillcolor="#d8e8fc", tooltip="planned"];
-    "definition-4-5" [label="Definition I.4.5\nCertificates", fillcolor="#d8e8fc", tooltip="planned"];
-    "lemma-4-6" [label="Lemma I.4.6\nCertificate calculus", fillcolor="#d8e8fc", tooltip="planned"];
-    "lemma-4-7" [label="Lemma I.4.7\nSpecializing the pointed base and coded functions", fillcolor="#d8e8fc", tooltip="planned"];
-    "lemma-4-8" [label="Lemma I.4.8\nQuantifier-free guards for certificates", fillcolor="#d8e8fc", tooltip="planned"];
-    "lemma-4-9" [label="Lemma I.4.9\nBorel quantifier-free VF fibres", fillcolor="#d8e8fc", tooltip="planned"];
-    "definition-4-10" [label="Definition I.4.10\nLocal RV evaluation and VF volume", fillcolor="#d8e8fc", tooltip="planned"];
-    "theorem-4-11" [label="Theorem I.4.11\nSpecializing the positive RV congruence", fillcolor="#d8e8fc", tooltip="planned"];
-    "lemma-4-12" [label="Lemma I.4.12\nCertifying the volume of a resolution", fillcolor="#d8e8fc", tooltip="planned"];
-    "theorem-4-13" [label="Theorem I.4.13\nSpecializing the positive HK integral", fillcolor="#d8e8fc", tooltip="planned"];
-    "remark-4-14" [label="Remark I.4.14\nRelations proved over smaller bases", fillcolor="#d8e8fc", tooltip="planned"];
-    "corollary-4-15" [label="Corollary I.4.15\nChange of variables", fillcolor="#d8e8fc", tooltip="planned"];
-    "corollary-4-16" [label="Corollary I.4.16\nLower-dimensional fibres have measure zero", fillcolor="#d8e8fc", tooltip="planned"];
-    "corollary-4-17" [label="Corollary I.4.17\nSemiring specialization to germs", fillcolor="#d8e8fc", tooltip="planned"];
+    "setup-local" [label="Local field setup\nPointed local fields and normalized Haar measure", fillcolor="#8fd19e", tooltip="formalized"];
+    "lemma-4-1" [label="Lemma I.4.1\nPointed completeness and henselian embedding", fillcolor="#8fd19e", tooltip="formalized"];
+    "setup-replace-U" [label="Ambient replacement\nTransport into a common saturated ambient", fillcolor="#8fd19e", tooltip="formalized"];
+    "convention-4-2" [label="Convention I.4.2\nQuantifier-free codes and local interpretation", fillcolor="#8fd19e", tooltip="formalized"];
+    "definition-4-3" [label="Definition I.4.3\nDefinable families of measured objects", fillcolor="#8fd19e", tooltip="formalized"];
+    "lemma-4-4" [label="Lemma I.4.4\nFinite certificate cover at large primes", fillcolor="#8fd19e", tooltip="formalized"];
+    "definition-4-5" [label="Definition I.4.5\nCertificates", fillcolor="#8fd19e", tooltip="formalized"];
+    "lemma-4-6" [label="Lemma I.4.6\nCertificate calculus", fillcolor="#8fd19e", tooltip="formalized"];
+    "lemma-4-7" [label="Lemma I.4.7\nSpecializing the pointed base and coded functions", fillcolor="#8fd19e", tooltip="formalized"];
+    "lemma-4-8" [label="Lemma I.4.8\nQuantifier-free guards for certificates", fillcolor="#8fd19e", tooltip="formalized"];
+    "lemma-4-9" [label="Lemma I.4.9\nBorel quantifier-free VF fibres", fillcolor="#8fd19e", tooltip="formalized"];
+    "definition-4-10" [label="Definition I.4.10\nLocal RV evaluation and VF volume", fillcolor="#8fd19e", tooltip="formalized"];
+    "theorem-4-11" [label="Theorem I.4.11\nSpecializing the positive RV congruence", fillcolor="#8fd19e", tooltip="formalized"];
+    "lemma-4-12" [label="Lemma I.4.12\nCertifying the volume of a resolution", fillcolor="#8fd19e", tooltip="formalized"];
+    "theorem-4-13" [label="Theorem I.4.13\nSpecializing the positive HK integral", fillcolor="#8fd19e", tooltip="formalized"];
+    "remark-4-14" [label="Remark I.4.14\nRelations proved over smaller bases", fillcolor="#8fd19e", tooltip="formalized"];
+    "corollary-4-15" [label="Corollary I.4.15\nChange of variables", fillcolor="#8fd19e", tooltip="formalized"];
+    "corollary-4-16" [label="Corollary I.4.16\nLower-dimensional fibres have measure zero", fillcolor="#8fd19e", tooltip="formalized"];
+    "corollary-4-17" [label="Corollary I.4.17\nSemiring specialization to germs", fillcolor="#8fd19e", tooltip="formalized"];
     "input-henselization" [label="Input\nHenselization of the pointed base", fillcolor="#e7dcf7", tooltip="cited"];
     "input-henselian-envelope" [label="Input\nAlgebraically closed envelope of a henselian field", fillcolor="#ccebd8", tooltip="provided"];
     "input-saturated-extension" [label="Input\nSaturated elementary extension", fillcolor="#ccebd8", tooltip="provided"];
+    "input-monster-models" [label="Input\nSaturated, strongly homogeneous elementary extensions", fillcolor="#ccebd8", tooltip="provided"];
     "input-tonelli" [label="Input\nTonelli and Fubini for product measures", fillcolor="#ccebd8", tooltip="provided"];
     "input-haar-translation" [label="Input\nTranslation invariance of additive Haar measure", fillcolor="#ccebd8", tooltip="provided"];
   }
@@ -176,6 +177,7 @@ digraph specializing_hk_stage_1 {
   "setup-replace-U" -> "lemma-4-1" [style=solid];
   "setup-replace-U" -> "setup-local" [style=solid];
   "setup-replace-U" -> "fact-3-2" [style=dashed];
+  "setup-replace-U" -> "input-monster-models" [style=dashed];
   "convention-4-2" -> "setup-replace-U" [style=solid];
   "convention-4-2" -> "lemma-2-2" [style=solid];
   "convention-4-2" -> "notation-2-5" [style=solid];

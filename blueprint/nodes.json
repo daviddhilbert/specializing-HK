@@ -912,12 +912,12 @@
    "input-henselization",
    "fact-3-2"
   ],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "The statements about 𝕊_ϖ (its field sort is the henselization, it is a henselian base, Γ(𝕊_ϖ) = ℤ vv(ϖ), residue field ℚ) take the henselization input as an explicit hypothesis.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.setup_local",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 4/SpecializingHK/PaperI/Section4/Paper.lean"
   },
   "cited": null
  },
@@ -937,12 +937,12 @@
    "input-acvf-qe",
    "input-henselian-envelope"
   ],
-  "lean_status": "planned",
+  "lean_status": "formalized",
   "scope_note": null,
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.lemma_4_1",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 4/SpecializingHK/PaperI/Section4/Paper.lean"
   },
   "cited": null
  },
@@ -960,14 +960,15 @@
    "setup-local"
   ],
   "proof_uses": [
-   "fact-3-2"
+   "fact-3-2",
+   "input-monster-models"
   ],
-  "lean_status": "planned",
-  "scope_note": "Choose the ambient cardinal after the size of the given model is known.",
+  "lean_status": "formalized",
+  "scope_note": "Every model of HEN₀ is isomorphic to the base of a henselian realization (exists_henRealization). The saturated, strongly homogeneous ambient comes from the monster-model input, which is proved; no hypothesis.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.setup_replace_U",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 4/SpecializingHK/PaperI/Section4/Paper.lean"
   },
   "cited": null
  },
@@ -988,12 +989,12 @@
   "proof_uses": [
    "lemma-4-4"
   ],
-  "lean_status": "planned",
-  "scope_note": "Use WithTop ℚ for forms. Specify a default for failure of a structural RV graph and distinguish unconditional constructed-code identities from certificate-guarded ones.",
+  "lean_status": "formalized",
+  "scope_note": "Quantifier-free codes with parameter variables. The semantics in L is total: the value of a function is the unique solution of its graph in RV(L) \\ {∞}, and ∞ otherwise; a form is a finite sum of presentations.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.convention_4_2",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 4/SpecializingHK/PaperI/Section4/Paper.lean"
   },
   "cited": null
  },
@@ -1011,12 +1012,12 @@
    "convention-4-2"
   ],
   "proof_uses": [],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "Families of codes in a model with ϖ named. At b ∈ B(𝕄) a quantifier-free family defines an object over 𝕄, unique up to isomorphism.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.definition_4_3",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 4/SpecializingHK/PaperI/Section4/Paper.lean"
   },
   "cited": null
  },
@@ -1036,12 +1037,12 @@
    "input-compactness",
    "input-saturated-extension"
   ],
-  "lean_status": "planned",
+  "lean_status": "formalized",
   "scope_note": null,
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.lemma_4_4",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 4/SpecializingHK/PaperI/Section4/Paper.lean"
   },
   "cited": null
  },
@@ -1058,12 +1059,12 @@
    "setup-local"
   ],
   "proof_uses": [],
-  "lean_status": "planned",
+  "lean_status": "formalized",
   "scope_note": null,
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.definition_4_5",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 4/SpecializingHK/PaperI/Section4/Paper.lean"
   },
   "cited": null
  },
@@ -1082,12 +1083,12 @@
   "proof_uses": [
    "lemma-4-4"
   ],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "In (3) the eliminated tuple m is of a fixed sort.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.lemma_4_6",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 4/SpecializingHK/PaperI/Section4/Paper.lean"
   },
   "cited": null
  },
@@ -1112,12 +1113,12 @@
    "input-acvf-qe",
    "input-compactness"
   ],
-  "lean_status": "planned",
-  "scope_note": "Use the dependent Filter.Product for the varying fields. Extend singleton evaluations arbitrarily where uniqueness fails and prove independence in the filter product.",
+  "lean_status": "formalized",
+  "scope_note": "(∏_L L)/𝔉 is LocalGerm. (3) is stated for a model of ACVF ∪ {ϖ ∈ 𝔪 \\ 0}.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.lemma_4_7",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 4/SpecializingHK/PaperI/Section4/Paper.lean"
   },
   "cited": null
  },
@@ -1137,12 +1138,12 @@
    "lemma-4-1",
    "input-compactness"
   ],
-  "lean_status": "planned",
+  "lean_status": "formalized",
   "scope_note": null,
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.lemma_4_8",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 4/SpecializingHK/PaperI/Section4/Paper.lean"
   },
   "cited": null
  },
@@ -1160,12 +1161,12 @@
    "convention-4-2"
   ],
   "proof_uses": [],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "The normal form from the proof is stated for every valued field with a point.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.lemma_4_9",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 4/SpecializingHK/PaperI/Section4/Paper.lean"
   },
   "cited": null
  },
@@ -1188,12 +1189,12 @@
    "lemma-4-9",
    "input-tonelli"
   ],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "ev_L and vol_L take values in [0, ∞]; additivity and multiplicativity are proved for the codes of disjoint unions and products.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.definition_4_10",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 4/SpecializingHK/PaperI/Section4/Paper.lean"
   },
   "cited": null
  },
@@ -1216,12 +1217,12 @@
    "definition-4-5",
    "lemma-4-6"
   ],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "\"For every 𝕄 ⊨ HEN₀ and b ∈ B(𝕄)\" is read over the henselian realizations (a henselian 𝕄 ∋ ϖ inside a saturated, strongly homogeneous canonical model of ACVF(0,0)), with the objects that the codes define over 𝕄.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.theorem_4_11",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 4/SpecializingHK/PaperI/Section4/Paper.lean"
   },
   "cited": null
  },
@@ -1248,12 +1249,12 @@
    "input-haar-translation",
    "setup-local"
   ],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "The certificate is a definition (ResolutionCode.cert), with the volume computation for a general weight of the RV coordinates.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.lemma_4_12",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 4/SpecializingHK/PaperI/Section4/Paper.lean"
   },
   "cited": null
  },
@@ -1277,12 +1278,12 @@
    "theorem-4-11",
    "lemma-4-6"
   ],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "\"For every 𝕄 ⊨ HEN₀ and b ∈ B(𝕄)\" is read over the henselian realizations (a henselian 𝕄 ∋ ϖ inside a saturated, strongly homogeneous canonical model of ACVF(0,0)), with the objects that the codes define over 𝕄.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.theorem_4_13",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 4/SpecializingHK/PaperI/Section4/Paper.lean"
   },
   "cited": null
  },
@@ -1301,12 +1302,12 @@
    "notation-2-1"
   ],
   "proof_uses": [],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "Stated for any base 𝕊' ⊆ 𝕄 of the same ambient.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.remark_4_14",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 4/SpecializingHK/PaperI/Section4/Paper.lean"
   },
   "cited": null
  },
@@ -1330,12 +1331,12 @@
    "theorem-4-13",
    "lemma-4-6"
   ],
-  "lean_status": "planned",
-  "scope_note": "For the integrand identity, interpret the ambient determinant-value graph in the local model. Comparison with an analytic derivative would require an additional theorem.",
+  "lean_status": "formalized",
+  "scope_note": "\"For every 𝕄 ⊨ HEN₀ and b ∈ B(𝕄)\" is read over the henselian realizations (a henselian 𝕄 ∋ ϖ inside a saturated, strongly homogeneous canonical model of ACVF(0,0)), with the objects that the codes define over 𝕄. The sentence on Jacobian weights after the corollary is not formalized.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.corollary_4_15",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 4/SpecializingHK/PaperI/Section4/Paper.lean"
   },
   "cited": null
  },
@@ -1357,12 +1358,12 @@
    "definition-2-4",
    "corollary-4-15"
   ],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "The dimension hypothesis is quantified over the henselian realizations and b ∈ B(𝕄).",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.corollary_4_16",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 4/SpecializingHK/PaperI/Section4/Paper.lean"
   },
   "cited": null
  },
@@ -1386,12 +1387,12 @@
    "theorem-4-11",
    "theorem-4-13"
   ],
-  "lean_status": "planned",
-  "scope_note": "Use Filter.Germ largeP ℝ≥0∞ for the fixed target.",
+  "lean_status": "formalized",
+  "scope_note": "Target Filter.Germ largeP ℝ≥0∞. Every object over 𝕊_ϖ has a parameter-free quantifier-free code, so ev and vol are induced by the maps ev_L and vol_L.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.corollary_4_17",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 4/SpecializingHK/PaperI/Section4/Paper.lean"
   },
   "cited": null
  },
@@ -1478,6 +1479,30 @@
     "provider": "hilbert_mathlib",
     "file": "HilbertMathlib/Foundation/ModelTheory/CountableSaturatedExtension.lean",
     "line": 256
+   }
+  ],
+  "lean_target": null,
+  "cited": null
+ },
+ {
+  "id": "input-monster-models",
+  "label": null,
+  "section": 4,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Saturated, strongly homogeneous elementary extensions",
+  "statement": "Every nonempty structure in a language in $\\mathrm{Type}$ has, for every regular cardinal $\\kappa$, a $\\kappa$-saturated, strongly $\\kappa$-homogeneous elementary extension.",
+  "proof": null,
+  "uses": [],
+  "proof_uses": [],
+  "lean_status": "provided",
+  "scope_note": "Proved from Mathlib alone, with no set-theoretic hypothesis.",
+  "declarations": [
+   {
+    "name": "DiamondIntegral.Section5.MonsterModels.exists_saturated_homogeneous_extension",
+    "provider": "fubini_theorems",
+    "file": "FubiniTheorems/Comparison/PuiseuxModels/PuiseuxMonsterAmbient.lean",
+    "line": 819
    }
   ],
   "lean_target": null,

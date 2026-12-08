@@ -6,7 +6,7 @@ Lean 4 formalization of paper I, [`paper/specializing-hk.tex`](../../paper/speci
 | --- | --- | --- |
 | [`section 2`](<section 2>) | Preliminaries | formalized: every item 2.1–2.15 and every input; three small parts not formalized are listed in its README |
 | [`section 3`](<section 3>) | Henselian substructures and rational points | formalized: every item 3.1–3.5; readings listed in its README |
-| [`section 4`](<section 4>) | Local fields | not started |
+| [`section 4`](<section 4>) | Local fields | formalized: every item 4.1–4.17, the setup of §4.1 and the replacement of `𝕌`; one cited hypothesis (Engler–Prestel); readings listed in its README |
 | [`section 5`](<section 5>) | Rings of bounded objects | not started |
 
 ## Packages and names
@@ -84,7 +84,8 @@ by an independent review, and the blueprint statuses are updated. Heavy results 
    special-transformations (Lemma 6.2). Done: about 1,150 lines in 8 modules, with no literature hypothesis.
 3. **Section 4, Local fields** (the setup of 4.1, Lemmas 4.1–4.9, the specialization maps, Theorems 4.11 and 4.13,
    Corollaries 4.15–4.17). The cited input is the henselization of the pointed base (Engler–Prestel), as an explicit
-   hypothesis. This is the largest section (9,000–18,000 lines).
+   hypothesis. The saturated, strongly homogeneous ambient after Lemma 4.1 is not a cited input: fubini-theorems proves
+   its existence from Mathlib. Done: about 13,000 lines in 22 modules.
 4. **Section 5, Rings of bounded objects** (Definition 5.1 – Corollary 5.7), with the bounded integral of Forey–Yin
    (Theorem 5.6) from diamond-integral. Estimate: 2,000–5,000 lines.
 

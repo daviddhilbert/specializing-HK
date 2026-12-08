@@ -1,0 +1,18 @@
+name = "specializing_hk_paper_i_section4"
+version = "0.1.0"
+description = "Paper I, Section 4 (Local fields) of specializing-HK"
+defaultTargets = ["SpecializingHKPaperISection4"]
+
+# Section 4 builds on Section 3 (and, through it, on Section 2) and inherits their pins (those of
+# Fourier-ACVF release v1.1.1, commit c3afe73). `.lake/packages` must be a clone of Section 3's
+# (itself a clone of Section 2's): two builds of the same revisions give different .olean files,
+# and Lake rejects a mix.
+
+[[require]]
+name = "specializing_hk_paper_i_section3"
+path = "../section 3"
+
+[[lean_lib]]
+name = "SpecializingHKPaperISection4"
+roots = ["SpecializingHK.PaperI.Section4"]
+globs = ["SpecializingHK.PaperI.Section4.*"]

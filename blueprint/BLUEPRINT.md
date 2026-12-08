@@ -48,28 +48,29 @@ This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovsk
 
 | Number | Title | Status | Lean target or provider declaration | Note |
 | --- | --- | --- | --- | --- |
-| Local field setup | Pointed local fields and normalized Haar measure | planned | `SpecializingHK.PaperI.setup_local` | — |
-| Lemma I.4.1 | Pointed completeness and henselian embedding | planned | `SpecializingHK.PaperI.lemma_4_1` | — |
-| Ambient replacement | Transport into a common saturated ambient | planned | `SpecializingHK.PaperI.setup_replace_U` | Choose the ambient cardinal after the size of the given model is known. |
-| Convention I.4.2 | Quantifier-free codes and local interpretation | planned | `SpecializingHK.PaperI.convention_4_2` | Use WithTop ℚ for forms. Specify a default for failure of a structural RV graph and distinguish unconditional constructed-code identities from certificate-guarded ones. |
-| Definition I.4.3 | Definable families of measured objects | planned | `SpecializingHK.PaperI.definition_4_3` | — |
-| Lemma I.4.4 | Finite certificate cover at large primes | planned | `SpecializingHK.PaperI.lemma_4_4` | — |
-| Definition I.4.5 | Certificates | planned | `SpecializingHK.PaperI.definition_4_5` | — |
-| Lemma I.4.6 | Certificate calculus | planned | `SpecializingHK.PaperI.lemma_4_6` | — |
-| Lemma I.4.7 | Specializing the pointed base and coded functions | planned | `SpecializingHK.PaperI.lemma_4_7` | Use the dependent Filter.Product for the varying fields. Extend singleton evaluations arbitrarily where uniqueness fails and prove independence in the filter product. |
-| Lemma I.4.8 | Quantifier-free guards for certificates | planned | `SpecializingHK.PaperI.lemma_4_8` | — |
-| Lemma I.4.9 | Borel quantifier-free VF fibres | planned | `SpecializingHK.PaperI.lemma_4_9` | — |
-| Definition I.4.10 | Local RV evaluation and VF volume | planned | `SpecializingHK.PaperI.definition_4_10` | — |
-| Theorem I.4.11 | Specializing the positive RV congruence | planned | `SpecializingHK.PaperI.theorem_4_11` | — |
-| Lemma I.4.12 | Certifying the volume of a resolution | planned | `SpecializingHK.PaperI.lemma_4_12` | — |
-| Theorem I.4.13 | Specializing the positive HK integral | planned | `SpecializingHK.PaperI.theorem_4_13` | — |
-| Remark I.4.14 | Relations proved over smaller bases | planned | `SpecializingHK.PaperI.remark_4_14` | — |
-| Corollary I.4.15 | Change of variables | planned | `SpecializingHK.PaperI.corollary_4_15` | For the integrand identity, interpret the ambient determinant-value graph in the local model. Comparison with an analytic derivative would require an additional theorem. |
-| Corollary I.4.16 | Lower-dimensional fibres have measure zero | planned | `SpecializingHK.PaperI.corollary_4_16` | — |
-| Corollary I.4.17 | Semiring specialization to germs | planned | `SpecializingHK.PaperI.corollary_4_17` | Use Filter.Germ largeP ℝ≥0∞ for the fixed target. |
+| Local field setup | Pointed local fields and normalized Haar measure | formalized | `SpecializingHK.PaperI.setup_local` | The statements about 𝕊_ϖ (its field sort is the henselization, it is a henselian base, Γ(𝕊_ϖ) = ℤ vv(ϖ), residue field ℚ) take the henselization input as an explicit hypothesis. |
+| Lemma I.4.1 | Pointed completeness and henselian embedding | formalized | `SpecializingHK.PaperI.lemma_4_1` | — |
+| Ambient replacement | Transport into a common saturated ambient | formalized | `SpecializingHK.PaperI.setup_replace_U` | Every model of HEN₀ is isomorphic to the base of a henselian realization (exists_henRealization). The saturated, strongly homogeneous ambient comes from the monster-model input, which is proved; no hypothesis. |
+| Convention I.4.2 | Quantifier-free codes and local interpretation | formalized | `SpecializingHK.PaperI.convention_4_2` | Quantifier-free codes with parameter variables. The semantics in L is total: the value of a function is the unique solution of its graph in RV(L) \ {∞}, and ∞ otherwise; a form is a finite sum of presentations. |
+| Definition I.4.3 | Definable families of measured objects | formalized | `SpecializingHK.PaperI.definition_4_3` | Families of codes in a model with ϖ named. At b ∈ B(𝕄) a quantifier-free family defines an object over 𝕄, unique up to isomorphism. |
+| Lemma I.4.4 | Finite certificate cover at large primes | formalized | `SpecializingHK.PaperI.lemma_4_4` | — |
+| Definition I.4.5 | Certificates | formalized | `SpecializingHK.PaperI.definition_4_5` | — |
+| Lemma I.4.6 | Certificate calculus | formalized | `SpecializingHK.PaperI.lemma_4_6` | In (3) the eliminated tuple m is of a fixed sort. |
+| Lemma I.4.7 | Specializing the pointed base and coded functions | formalized | `SpecializingHK.PaperI.lemma_4_7` | (∏_L L)/𝔉 is LocalGerm. (3) is stated for a model of ACVF ∪ {ϖ ∈ 𝔪 \ 0}. |
+| Lemma I.4.8 | Quantifier-free guards for certificates | formalized | `SpecializingHK.PaperI.lemma_4_8` | — |
+| Lemma I.4.9 | Borel quantifier-free VF fibres | formalized | `SpecializingHK.PaperI.lemma_4_9` | The normal form from the proof is stated for every valued field with a point. |
+| Definition I.4.10 | Local RV evaluation and VF volume | formalized | `SpecializingHK.PaperI.definition_4_10` | ev_L and vol_L take values in [0, ∞]; additivity and multiplicativity are proved for the codes of disjoint unions and products. |
+| Theorem I.4.11 | Specializing the positive RV congruence | formalized | `SpecializingHK.PaperI.theorem_4_11` | "For every 𝕄 ⊨ HEN₀ and b ∈ B(𝕄)" is read over the henselian realizations (a henselian 𝕄 ∋ ϖ inside a saturated, strongly homogeneous canonical model of ACVF(0,0)), with the objects that the codes define over 𝕄. |
+| Lemma I.4.12 | Certifying the volume of a resolution | formalized | `SpecializingHK.PaperI.lemma_4_12` | The certificate is a definition (ResolutionCode.cert), with the volume computation for a general weight of the RV coordinates. |
+| Theorem I.4.13 | Specializing the positive HK integral | formalized | `SpecializingHK.PaperI.theorem_4_13` | "For every 𝕄 ⊨ HEN₀ and b ∈ B(𝕄)" is read over the henselian realizations (a henselian 𝕄 ∋ ϖ inside a saturated, strongly homogeneous canonical model of ACVF(0,0)), with the objects that the codes define over 𝕄. |
+| Remark I.4.14 | Relations proved over smaller bases | formalized | `SpecializingHK.PaperI.remark_4_14` | Stated for any base 𝕊' ⊆ 𝕄 of the same ambient. |
+| Corollary I.4.15 | Change of variables | formalized | `SpecializingHK.PaperI.corollary_4_15` | "For every 𝕄 ⊨ HEN₀ and b ∈ B(𝕄)" is read over the henselian realizations (a henselian 𝕄 ∋ ϖ inside a saturated, strongly homogeneous canonical model of ACVF(0,0)), with the objects that the codes define over 𝕄. The sentence on Jacobian weights after the corollary is not formalized. |
+| Corollary I.4.16 | Lower-dimensional fibres have measure zero | formalized | `SpecializingHK.PaperI.corollary_4_16` | The dimension hypothesis is quantified over the henselian realizations and b ∈ B(𝕄). |
+| Corollary I.4.17 | Semiring specialization to germs | formalized | `SpecializingHK.PaperI.corollary_4_17` | Target Filter.Germ largeP ℝ≥0∞. Every object over 𝕊_ϖ has a parameter-free quantifier-free code, so ev and vol are induced by the maps ev_L and vol_L. |
 | Input | Henselization of the pointed base | cited | — | special_transformations carries the same premise as its assumption 'Immediate henselization' (Engler–Prestel, Theorems 4.1.3, 5.2.2 and 5.2.5); reuse that hypothesis package where possible, and check whether its Section9 henselization constructions discharge it. |
 | Input | Algebraically closed envelope of a henselian field | provided | `SpecialTransformations.Section6.UniformNormalizedElimination.nativeEnvelope` | Use the canonical native hypotheses on the reduct and transport the distinguished constant along the embedding in Lemma I.4.1. |
 | Input | Saturated elementary extension | provided | `CountableSaturatedExtension.exists_saturated_elementary_extension` | — |
+| Input | Saturated, strongly homogeneous elementary extensions | provided | `DiamondIntegral.Section5.MonsterModels.exists_saturated_homogeneous_extension` | Proved from Mathlib alone, with no set-theoretic hypothesis. |
 | Input | Tonelli and Fubini for product measures | provided | `MeasureTheory.lintegral_prod`, `MeasureTheory.integral_prod` | — |
 | Input | Translation invariance of additive Haar measure | provided | `MeasureTheory.measure_preimage_add` | The additive declaration is generated from measure_preimage_mul by to_additive. |
 
@@ -140,10 +141,10 @@ This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovsk
 
 | Status | Nodes |
 | --- | ---: |
-| formalized | 28 |
-| provided | 15 |
+| formalized | 47 |
+| provided | 16 |
 | adapter | 14 |
 | cited | 2 |
-| planned | 35 |
+| planned | 16 |
 | later | 1 |
-| **Total** | **95** |
+| **Total** | **96** |
