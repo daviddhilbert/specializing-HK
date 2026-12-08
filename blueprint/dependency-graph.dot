@@ -65,16 +65,16 @@ digraph specializing_hk_stage_1 {
   }
   subgraph cluster_5 {
     label="I.5. Rings of bounded objects";
-    "definition-5-1" [label="Definition I.5.1\nBounded measured VF objects", fillcolor="#d8e8fc", tooltip="planned"];
-    "remark-5-2" [label="Remark I.5.2\nCollapse after unbounded groupification", fillcolor="#d8e8fc", tooltip="planned"];
-    "lemma-5-3" [label="Lemma I.5.3\nCertifying equality of finite bounded volumes", fillcolor="#d8e8fc", tooltip="planned"];
-    "corollary-5-4" [label="Corollary I.5.4\nReal-valued specialization on bounded classes", fillcolor="#d8e8fc", tooltip="planned"];
-    "remark-5-5" [label="Remark I.5.5\nForgetting RV volume forms", fillcolor="#d8e8fc", tooltip="planned"];
-    "theorem-5-6" [label="Theorem I.5.6\nThe bounded motivic integral", fillcolor="#fce3a9", tooltip="adapter"];
-    "corollary-5-7" [label="Corollary I.5.7\nSpecialization of the bounded motivic integral", fillcolor="#d8e8fc", tooltip="planned"];
-    "input-diamond-forgetful" [label="Input\nForgetful maps from bounded measured categories", fillcolor="#fce3a9", tooltip="adapter"];
-    "input-diamond-boundedness" [label="Input\nDiamond objects have a base-valued bound", fillcolor="#fce3a9", tooltip="adapter"];
-    "input-unbounded-retraction" [label="Input\nRetractions in the unbounded RV ring", fillcolor="#fce3a9", tooltip="adapter"];
+    "definition-5-1" [label="Definition I.5.1\nBounded measured VF objects", fillcolor="#8fd19e", tooltip="formalized"];
+    "remark-5-2" [label="Remark I.5.2\nCollapse after unbounded groupification", fillcolor="#8fd19e", tooltip="formalized"];
+    "lemma-5-3" [label="Lemma I.5.3\nCertifying equality of finite bounded volumes", fillcolor="#8fd19e", tooltip="formalized"];
+    "corollary-5-4" [label="Corollary I.5.4\nReal-valued specialization on bounded classes", fillcolor="#8fd19e", tooltip="formalized"];
+    "remark-5-5" [label="Remark I.5.5\nForgetting RV volume forms", fillcolor="#8fd19e", tooltip="formalized"];
+    "theorem-5-6" [label="Theorem I.5.6\nThe bounded motivic integral", fillcolor="#8fd19e", tooltip="formalized"];
+    "corollary-5-7" [label="Corollary I.5.7\nSpecialization of the bounded motivic integral", fillcolor="#8fd19e", tooltip="formalized"];
+    "input-diamond-forgetful" [label="Input\nForgetful maps from bounded measured categories", fillcolor="#8fd19e", tooltip="formalized"];
+    "input-diamond-boundedness" [label="Input\nDiamond objects have a base-valued bound", fillcolor="#8fd19e", tooltip="formalized"];
+    "input-unbounded-retraction" [label="Input\nRetractions in the unbounded RV ring", fillcolor="#8fd19e", tooltip="formalized"];
   }
   subgraph cluster_103 {
     label="III.3. The coefficient rings of the Fourier transform";

@@ -7,7 +7,7 @@ Lean 4 formalization of paper I, [`paper/specializing-hk.tex`](../../paper/speci
 | [`section 2`](<section 2>) | Preliminaries | formalized: every item 2.1–2.15 and every input; three small parts not formalized are listed in its README |
 | [`section 3`](<section 3>) | Henselian substructures and rational points | formalized: every item 3.1–3.5; readings listed in its README |
 | [`section 4`](<section 4>) | Local fields | formalized: every item 4.1–4.17, the setup of §4.1 and the replacement of `𝕌`; one cited hypothesis (Engler–Prestel); readings listed in its README |
-| [`section 5`](<section 5>) | Rings of bounded objects | not started |
+| [`section 5`](<section 5>) | Rings of bounded objects | formalized: every item 5.1–5.7 and every input, with no cited hypothesis; readings listed in its README |
 
 ## Packages and names
 
@@ -54,9 +54,10 @@ run `lake update` or `lake exe cache get` in these folders.
 All dependencies of a package must come from one build: two builds of the same revisions produce different `.olean`
 files (only Mathlib's, which come from its cache, agree), so Lake rejects a mixture. Since Sections 3–5 require the
 previous section by path, all four sections share one dependency build; the later sections clone Section 2's
-`.lake/packages`. Locally this is Fourier-ACVF's dependency build. Of the modules paper I cites, it lacked only
-diamond-integral's `«section 8».Remark87` (needed in Section 2, and built there) and 157 diamond-integral modules of
-its sections 4–7 (needed in Section 5); Lake builds them on first use. CI seeds Section 2 instead from
+`.lake/packages`. Locally this is Fourier-ACVF's dependency build. Of the modules paper I uses, it lacked only
+diamond-integral's `«section 8».Remark87`, which is needed in Section 2 and was built there. (It also lacks 157
+modules of diamond-integral's section 6, which paper I does not need: Section 5 applies Corollary 6.23 to the
+proved Γ-linearity input itself.) CI seeds Section 2 instead from
 diamond-integral's own build, which covers everything Section 2 imports (the first CI run built and audited Section 2
 in under three minutes); the later sections reuse Section 2's dependency build, and modules they need beyond it are
 built on first use and kept by the runner.
@@ -87,7 +88,7 @@ by an independent review, and the blueprint statuses are updated. Heavy results 
    hypothesis. The saturated, strongly homogeneous ambient after Lemma 4.1 is not a cited input: fubini-theorems proves
    its existence from Mathlib. Done: about 13,000 lines in 22 modules.
 4. **Section 5, Rings of bounded objects** (Definition 5.1 – Corollary 5.7), with the bounded integral of Forey–Yin
-   (Theorem 5.6) from diamond-integral. Estimate: 2,000–5,000 lines.
+   (Theorem 5.6) from diamond-integral. Done: about 5,200 lines in 14 modules, with no cited hypothesis.
 
 Before a section is reported done, its package is rebuilt, the axiom audit is run, and the paper-facing statements
 are compared with the paper, once directly and once in an independent review.

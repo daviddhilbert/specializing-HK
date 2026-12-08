@@ -721,7 +721,10 @@ Base-valued bounds yield finite volume certificates and permit cancellation in g
 \label{defn:bdd}
 \uses{defn:cats}
 \lean{SpecializingHK.PaperI.definition_5_1}
+\leanok
 An object $(A,\omega)\in\mgVF[k]_{\bb S}$ is bounded if some $\gamma\in\Gamma(\bb S)$ satisfies $\vv(a_i)\ge\gamma$ for all VF coordinates and $\omega(a,t)\ge\gamma$ for all $(a,t)\in A$. Write $\mgVF^{\bdd}[k]$ for the full subcategory. Its Grothendieck semigroup groupifies to $\ggk^{\bdd}\mgVF[k]$, and the direct sum is a graded commutative ring.
+
+\emph{Formalization.} Grothendieck semigroups are presentations, as in the providers; K\textasciicircum{}bdd μVF[*] is the ring completion of the graded bounded presentation, its degree pieces are the images of K\textasciicircum{}bdd μVF[k], and injectivity of these maps is not proved.
 \end{definition}
 
 \setcounter{theorem}{1}
@@ -729,13 +732,17 @@ An object $(A,\omega)\in\mgVF[k]_{\bb S}$ is bounded if some $\gamma\in\Gamma(\b
 \label{rem:unbdd}
 \uses{defn:bdd, defn:ev}
 \lean{SpecializingHK.PaperI.remark_5_2}
+\leanok
 Put $\bm M=(\MM,0)$, $\bm O=(\OO,0)$, $\bm O^\times=(\OO\mi\MM,0)$ and $\bm T=(\MM\mi\{0\},-\vv)$. The first three are bounded and $\bm T$ is unbounded. In the positive semigroup of degree two,
 \[
 [\bm T][\bm M]=[\bm O][\bm M]+[\bm T][\bm M].
 \]
 Thus $[\bm O\times\bm M]$ vanishes after unbounded groupification although $\vol_L(\bm O\times\bm M)=q_L$ for every $L$. The numerical positive equality is $\infty=q_L+\infty$, since $\vol_L(\bm T)=\infty$. On the RV side the unbounded retractions land in a quotient killing the affine line.
+
+\emph{Formalization.} The collapse identity in K₊ μVF[2] and K₊ μVF[*], the vanishing of [𝐎 × 𝐌] in the groupifications, the local volumes, and the absence of a volume homomorphism on the groupification of K₊ μVF[2] and on the Grothendieck ring of all objects.
 \end{remark}
 \begin{proof}[Proof outline]
+\leanok
 \uses{input-unbounded-retraction, germ:hom, setup-local}
 Omit $d=0$ and split $\bm T\times\bm M$ into $0<\vv(a)<\vv(d)$ and $0<\vv(d)\le\vv(a)$. The map $(a,b)\efun(a,ab)$ identifies the first with $\bm M^2$ up to lower-dimensional sets, using Jacobian $a$. The map $(a,d)\efun(a/d,d)$ on the second has Jacobian $1/d$ and gives $(\bm O^\times\uplus\bm T)\times\bm M$ up to such sets. Add and use $[\bm O]=[\bm O^\times]+[\bm M]$. For $\bm T$ each positive valuation shell contributes $q_L-1$.
 \end{proof}
@@ -745,9 +752,13 @@ Omit $d=0$ and split $\bm T\times\bm M$ into $0<\vv(a)<\vv(d)$ and $0<\vv(d)\le\
 \label{bdd:cert}
 \uses{defn:bdd, defn:cert, defn:ev}
 \lean{SpecializingHK.PaperI.lemma_5_3}
+\leanok
 Let $\bb M\models\hen_0$ and let $\bm A,\bm B\in\mgVF[k]_{\bb M}$ be bounded with equal classes in $\ggk^{\bdd}\mgVF[k]_{\bb M}$. If $m$ defines them, the property $\vol_L(\bm A)=\vol_L(\bm B)<\infty$ for their codes at $m'$ is certified at $(\bb M,m)$.
+
+\emph{Formalization.} Equality of classes in the presentation replaces 𝐀 ⊎ 𝐙 ≅ 𝐁 ⊎ 𝐙; the finite-volume certificate is also stated on its own (lemma\_5\_3\_finite).
 \end{lemma}
 \begin{proof}[Proof outline]
+\leanok
 \uses{cert:ops, change:var, input-compactness, conv:formulas, setup-local}
 Choose a bounded stabilizer $\bm Z$ so $\bm A\uplus\bm Z\cong\bm B\uplus\bm Z$. Certify equality of the sums by change of variables. Certify also a common lower bound $\vv(c)$ on coordinates and forms from a nonzero base element $c$ and a common finite upper bound on RV multiplicities by compactness. The resulting upper bound is a finite constant times the mass of the bounding box. Cancel the finite stabilizer and existentially bind the extra parameters.
 \end{proof}
@@ -757,9 +768,13 @@ Choose a bounded stabilizer $\bm Z$ so $\bm A\uplus\bm Z\cong\bm B\uplus\bm Z$. 
 \label{bdd:ring}
 \uses{defn:bdd, defn:ev, germ:hom}
 \lean{SpecializingHK.PaperI.corollary_5_4}
+\leanok
 Over $\bb S_\varpi$, $\vol_L$ induces a ring homomorphism $\vol:\ggk^{\bdd}\mgVF[*]\fun\R^{\gL}/\gF$ sending $[(\MM,0)]$ to $1$. It extends at this class to the localization and to its degree-zero component, which is nonzero.
+
+\emph{Formalization.} Target Filter.Germ largeP ℝ; vol is characterized on objects with parameter-free quantifier-free codes, which every bounded object over 𝕊\_ϖ has. The ultrafilter sentence after the corollary is not formalized.
 \end{corollary}
 \begin{proof}[Proof outline]
+\leanok
 \uses{bdd:cert, cert:ops, setup-local}
 Certified finite equality gives well-defined real germs. The local sum and product laws give the ring homomorphism and the Haar normalization gives the image of the class. Apply localization.
 \end{proof}
@@ -769,9 +784,13 @@ Certified finite equality gives well-defined real germs. The local sum and produ
 \label{rem:rv:forms}
 \uses{defn:bdd, defn:cats}
 \lean{SpecializingHK.PaperI.remark_5_5}
+\leanok
 Composing an RV-valued form with $\vrv$ gives a $\Gamma$-form, and preservation with the RV Jacobian implies preservation with the $\Gamma$-Jacobian. Boundedness of the valuations of all coordinates and of the original form implies the bound in Definition~\ref{defn:bdd}. This gives a forgetful homomorphism from the Grothendieck ring of bounded RV-form VF objects to $\ggk^{\bdd}\mgVF[*]$. The bound in Definition~\ref{defn:bdd} imposes no bound on RV coordinates; a converse would involve a change of presentation and is unused.
+
+\emph{Formalization.} Isomorphisms of RV-form objects preserve forms up to rv(jac) exactly, so the source is the commutative quotient of the oriented RV-form Grothendieck ring; the parenthetical on the converse is not formalized.
 \end{remark}
 \begin{proof}[Proof outline]
+\leanok
 Apply $\vrv$ to the multiplicative balance law and use the common lower bound on the VF coordinates and on the valued form. Forgetting commutes with disjoint unions and products.
 \end{proof}
 
@@ -780,12 +799,13 @@ Apply $\vrv$ to the multiplicative balance law and use the common lower bound on
 \label{FY:main}
 \uses{nota:isp, input-diamond-forgetful}
 \lean{SpecializingHK.PaperI.theorem_5_6, DiamondIntegral.Section7.Theorem726.exists_chart_lift, DiamondIntegral.Section7.Theorem726.theorem_7_26, DiamondIntegral.Section7.Theorem726.theorem_7_26_graded, DiamondIntegral.Section7.Theorem726.theorem_7_26_graded_mem, DiamondIntegral.Section7.Theorem726.remark_7_25_kernel}
+\leanok
 In $\mgRV^{\dbd}[k]$ the RV domain is doubly bounded, with valuations bounded above and below. The category $\mgVF^\diamond[k]$ uses proper-invariant objects and the everywhere-defined morphisms of Forey--Yin, with the same disjoint unions and products. The measured lift lands in the latter category and induces a surjection $\gsk\mgRV^{\dbd}[k]\fun\gsk\mgVF^\diamond[k]$. Its graded ring map is surjective with homogeneous kernel ideal $J_{\mathrm{var}}$. The inverse on the quotient is the bounded integral
 \[
 \int^\diamond:\ggk\mgVF^\diamond[*]\fun\ggk\mgRV^{\dbd}[*]/J_{\mathrm{var}}.
 \]
 
-\emph{Formalization.} Forey–Yin, Bounded integral and motivic Milnor fiber, Theorem 7.26 and Remark 7.25. Identify the presentations by object generators and relations, their degree pieces, lift and homogeneous kernel with the paper’s measured categories.
+\emph{Formalization.} Forey–Yin, Bounded integral and motivic Milnor fiber, Theorem 7.26 and Remark 7.25, proved in diamond-integral; no hypothesis.
 \end{theorem}
 
 \setcounter{theorem}{6}
@@ -793,14 +813,18 @@ In $\mgRV^{\dbd}[k]$ the RV domain is doubly bounded, with valuations bounded ab
 \label{diamond:spec}
 \uses{FY:main, defn:ev, germ:hom}
 \lean{SpecializingHK.PaperI.corollary_5_7}
+\leanok
 Over $\bb S_\varpi$, the local maps induce ring homomorphisms
 \[
 \vol^\diamond:\ggk\mgVF^\diamond[*]\fun\R^{\gL}/\gF,\qquad
 \ev^{\dbd}:\ggk\mgRV^{\dbd}[*]/J_{\mathrm{var}}\fun\R^{\gL}/\gF,
 \]
 with $\vol^\diamond=\ev^{\dbd}\circ\int^\diamond$.
+
+\emph{Formalization.} vol\textasciicircum{}◇ and ev\textasciicircum{}db are characterized on objects with parameter-free codes; the paper's Step 1 is replaced by the boundedness input.
 \end{corollary}
 \begin{proof}[Proof outline]
+\leanok
 \uses{input-diamond-forgetful, main:prop:HK, gam:struc, input-henselization, conv:formulas, compact, setup-local}
 First use the forgetful maps and the positive specialization. A definable interval of bounds on the RV domain yields a bound by a multiple of $\vv(\varpi)$, using the description of the pointed value group and of definable endpoints. Transfer the bound to large primes; finitely many values and finitely many RV elements per value give finite evaluations. The positive lift computes the same finite volume and is surjective on positive diamond classes. Groupify into real germs; equality on lifts kills $J_{\mathrm{var}}$ and gives the desired factorization.
 \end{proof}
@@ -809,27 +833,30 @@ First use the forgetful maps and the positive specialization. A definable interv
 \label{input-diamond-forgetful}
 \uses{nota:isp}
 \lean{SpecializingHK.PaperI.input_diamond_forgetful, DiamondIntegral.Section6.DiamondCategory.VFObject, DiamondIntegral.Section6.DiamondLift.liftObject, DiamondIntegral.Section7.Corollary727.forgetMVF, DiamondIntegral.Section7.Corollary727.forgetMRV, DiamondIntegral.Section7.Corollary727.forgetMVF_class_iso}
+\leanok
 The doubly bounded RV category and the proper-invariant VF category map into the full measured categories, with the same disjoint unions and products and compatible lifts.
 
-\emph{Formalization.} Compare the measured Section 3 targets and named-base HK classes. Reconcile the provider bound on the structural image with the paper's bound on the domain, including extended RV coordinates.
+\emph{Formalization.} The VF side in full; the RV side through forgetMRV and lift compatibility.
 \end{blueprintentry}
 
 \begin{blueprintentry}[{Quoted input. Diamond objects have a base-valued bound}]
 \label{input-diamond-boundedness}
 \uses{defn:bdd, input-diamond-forgetful, gam:struc}
-\lean{SpecializingHK.PaperI.input_diamond_boundedness, DiamondIntegral.Section6.corollary_6_23_discharged, DiamondIntegral.Section6.ProperInvariantGeometry}
+\lean{SpecializingHK.PaperI.input_diamond_boundedness, DiamondIntegral.Section6.corollary_6_23, DiamondIntegral.Section5.GammaQE.gamma_piecewise_rational_affine, DiamondIntegral.Section6.ProperInvariantGeometry}
+\leanok
 A proper-invariant object has bounded VF coordinates and bounded form values, and hence is bounded in the sense of Definition~\ref{defn:bdd}. Its class maps to the bounded VF Grothendieck ring.
 
-\emph{Formalization.} Forey–Yin, Bounded integral and motivic Milnor fiber, Corollary 6.23. Extract the ambient bounds and use definable endpoints and nontriviality to choose a common lower bound in the actual base value group.
+\emph{Formalization.} Forey–Yin, Bounded integral and motivic Milnor fiber, Corollary 6.23, applied to the proved Γ-linearity input.
 \end{blueprintentry}
 
 \begin{blueprintentry}[{Quoted input. Retractions in the unbounded RV ring}]
 \label{input-unbounded-retraction}
 \uses{defn:cats}
 \lean{SpecializingHK.PaperI.input_unbounded_retraction, DiamondIntegral.Section4.Section3LinkedRetractionStatements.proposition_4_7_discharged}
+\leanok
 The retractions from the unbounded measured RV Grothendieck ring to its residue part take values in a quotient in which the class of the affine line vanishes.
 
-\emph{Formalization.} Forey–Yin, Bounded integral and motivic Milnor fiber, Proposition 4.7. Identify the provider's residue quotient and its affine-line class in the measured RV presentation.
+\emph{Formalization.} Forey–Yin, Bounded integral and motivic Milnor fiber, Proposition 4.7; also states that the measured residue quotient kills the residue affine line (torus plus point).
 \end{blueprintentry}
 
 \setcounter{section}{2}

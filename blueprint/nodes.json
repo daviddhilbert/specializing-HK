@@ -1575,12 +1575,12 @@
    "definition-2-4"
   ],
   "proof_uses": [],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "Grothendieck semigroups are presentations, as in the providers; K^bdd μVF[*] is the ring completion of the graded bounded presentation, its degree pieces are the images of K^bdd μVF[k], and injectivity of these maps is not proved.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.definition_5_1",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 5/SpecializingHK/PaperI/Section5/Paper.lean"
   },
   "cited": null
  },
@@ -1602,12 +1602,12 @@
    "corollary-4-17",
    "setup-local"
   ],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "The collapse identity in K₊ μVF[2] and K₊ μVF[*], the vanishing of [𝐎 × 𝐌] in the groupifications, the local volumes, and the absence of a volume homomorphism on the groupification of K₊ μVF[2] and on the Grothendieck ring of all objects.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.remark_5_2",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 5/SpecializingHK/PaperI/Section5/Paper.lean"
   },
   "cited": null
  },
@@ -1632,12 +1632,12 @@
    "convention-4-2",
    "setup-local"
   ],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "Equality of classes in the presentation replaces 𝐀 ⊎ 𝐙 ≅ 𝐁 ⊎ 𝐙; the finite-volume certificate is also stated on its own (lemma_5_3_finite).",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.lemma_5_3",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 5/SpecializingHK/PaperI/Section5/Paper.lean"
   },
   "cited": null
  },
@@ -1660,12 +1660,12 @@
    "lemma-4-6",
    "setup-local"
   ],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "Target Filter.Germ largeP ℝ; vol is characterized on objects with parameter-free quantifier-free codes, which every bounded object over 𝕊_ϖ has. The ultrafilter sentence after the corollary is not formalized.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.corollary_5_4",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 5/SpecializingHK/PaperI/Section5/Paper.lean"
   },
   "cited": null
  },
@@ -1683,12 +1683,12 @@
    "definition-2-4"
   ],
   "proof_uses": [],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "Isomorphisms of RV-form objects preserve forms up to rv(jac) exactly, so the source is the commutative quotient of the oriented RV-form Grothendieck ring; the parenthetical on the converse is not formalized.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.remark_5_5",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 5/SpecializingHK/PaperI/Section5/Paper.lean"
   },
   "cited": null
  },
@@ -1706,8 +1706,8 @@
    "input-diamond-forgetful"
   ],
   "proof_uses": [],
-  "lean_status": "adapter",
-  "scope_note": "Forey–Yin, Bounded integral and motivic Milnor fiber, Theorem 7.26 and Remark 7.25. Identify the presentations by object generators and relations, their degree pieces, lift and homogeneous kernel with the paper’s measured categories.",
+  "lean_status": "formalized",
+  "scope_note": "Forey–Yin, Bounded integral and motivic Milnor fiber, Theorem 7.26 and Remark 7.25, proved in diamond-integral; no hypothesis.",
   "declarations": [
    {
     "name": "DiamondIntegral.Section7.Theorem726.exists_chart_lift",
@@ -1742,7 +1742,7 @@
   ],
   "lean_target": {
    "name": "SpecializingHK.PaperI.theorem_5_6",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 5/SpecializingHK/PaperI/Section5/Paper.lean"
   },
   "cited": null
  },
@@ -1769,12 +1769,12 @@
    "lemma-4-4",
    "setup-local"
   ],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "vol^◇ and ev^db are characterized on objects with parameter-free codes; the paper's Step 1 is replaced by the boundedness input.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperI.corollary_5_7",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 5/SpecializingHK/PaperI/Section5/Paper.lean"
   },
   "cited": null
  },
@@ -1791,8 +1791,8 @@
    "notation-2-5"
   ],
   "proof_uses": [],
-  "lean_status": "adapter",
-  "scope_note": "Compare the measured Section 3 targets and named-base HK classes. Reconcile the provider bound on the structural image with the paper's bound on the domain, including extended RV coordinates.",
+  "lean_status": "formalized",
+  "scope_note": "The VF side in full; the RV side through forgetMRV and lift compatibility.",
   "declarations": [
    {
     "name": "DiamondIntegral.Section6.DiamondCategory.VFObject",
@@ -1827,7 +1827,7 @@
   ],
   "lean_target": {
    "name": "SpecializingHK.PaperI.input_diamond_forgetful",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 5/SpecializingHK/PaperI/Section5/Paper.lean"
   },
   "cited": null
  },
@@ -1846,14 +1846,20 @@
    "fact-2-14"
   ],
   "proof_uses": [],
-  "lean_status": "adapter",
-  "scope_note": "Forey–Yin, Bounded integral and motivic Milnor fiber, Corollary 6.23. Extract the ambient bounds and use definable endpoints and nontriviality to choose a common lower bound in the actual base value group.",
+  "lean_status": "formalized",
+  "scope_note": "Forey–Yin, Bounded integral and motivic Milnor fiber, Corollary 6.23, applied to the proved Γ-linearity input.",
   "declarations": [
    {
-    "name": "DiamondIntegral.Section6.corollary_6_23_discharged",
+    "name": "DiamondIntegral.Section6.corollary_6_23",
     "provider": "diamond_integral",
-    "file": "section 6/Section6GammaLinearityDischarged.lean",
-    "line": 780
+    "file": "section 6/GammaFormBounds.lean",
+    "line": 73
+   },
+   {
+    "name": "DiamondIntegral.Section5.GammaQE.gamma_piecewise_rational_affine",
+    "provider": "fubini_theorems",
+    "file": "FubiniTheorems/Decomposition/GammaQEFiniteLaws.lean",
+    "line": 25
    },
    {
     "name": "DiamondIntegral.Section6.ProperInvariantGeometry",
@@ -1864,7 +1870,7 @@
   ],
   "lean_target": {
    "name": "SpecializingHK.PaperI.input_diamond_boundedness",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 5/SpecializingHK/PaperI/Section5/Paper.lean"
   },
   "cited": null
  },
@@ -1881,8 +1887,8 @@
    "definition-2-4"
   ],
   "proof_uses": [],
-  "lean_status": "adapter",
-  "scope_note": "Forey–Yin, Bounded integral and motivic Milnor fiber, Proposition 4.7. Identify the provider's residue quotient and its affine-line class in the measured RV presentation.",
+  "lean_status": "formalized",
+  "scope_note": "Forey–Yin, Bounded integral and motivic Milnor fiber, Proposition 4.7; also states that the measured residue quotient kills the residue affine line (torus plus point).",
   "declarations": [
    {
     "name": "DiamondIntegral.Section4.Section3LinkedRetractionStatements.proposition_4_7_discharged",
@@ -1893,7 +1899,7 @@
   ],
   "lean_target": {
    "name": "SpecializingHK.PaperI.input_unbounded_retraction",
-   "file": "SpecializingHK/PaperI.lean"
+   "file": "formalization/paper I/section 5/SpecializingHK/PaperI/Section5/Paper.lean"
   },
   "cited": null
  },

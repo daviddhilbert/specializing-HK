@@ -78,16 +78,16 @@ This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovsk
 
 | Number | Title | Status | Lean target or provider declaration | Note |
 | --- | --- | --- | --- | --- |
-| Definition I.5.1 | Bounded measured VF objects | planned | `SpecializingHK.PaperI.definition_5_1` | — |
-| Remark I.5.2 | Collapse after unbounded groupification | planned | `SpecializingHK.PaperI.remark_5_2` | — |
-| Lemma I.5.3 | Certifying equality of finite bounded volumes | planned | `SpecializingHK.PaperI.lemma_5_3` | — |
-| Corollary I.5.4 | Real-valued specialization on bounded classes | planned | `SpecializingHK.PaperI.corollary_5_4` | — |
-| Remark I.5.5 | Forgetting RV volume forms | planned | `SpecializingHK.PaperI.remark_5_5` | — |
-| Theorem I.5.6 | The bounded motivic integral | adapter | `SpecializingHK.PaperI.theorem_5_6` | Forey–Yin, Bounded integral and motivic Milnor fiber, Theorem 7.26 and Remark 7.25. Identify the presentations by object generators and relations, their degree pieces, lift and homogeneous kernel with the paper’s measured categories. |
-| Corollary I.5.7 | Specialization of the bounded motivic integral | planned | `SpecializingHK.PaperI.corollary_5_7` | — |
-| Input | Forgetful maps from bounded measured categories | adapter | `SpecializingHK.PaperI.input_diamond_forgetful` | Compare the measured Section 3 targets and named-base HK classes. Reconcile the provider bound on the structural image with the paper's bound on the domain, including extended RV coordinates. |
-| Input | Diamond objects have a base-valued bound | adapter | `SpecializingHK.PaperI.input_diamond_boundedness` | Forey–Yin, Bounded integral and motivic Milnor fiber, Corollary 6.23. Extract the ambient bounds and use definable endpoints and nontriviality to choose a common lower bound in the actual base value group. |
-| Input | Retractions in the unbounded RV ring | adapter | `SpecializingHK.PaperI.input_unbounded_retraction` | Forey–Yin, Bounded integral and motivic Milnor fiber, Proposition 4.7. Identify the provider's residue quotient and its affine-line class in the measured RV presentation. |
+| Definition I.5.1 | Bounded measured VF objects | formalized | `SpecializingHK.PaperI.definition_5_1` | Grothendieck semigroups are presentations, as in the providers; K^bdd μVF[*] is the ring completion of the graded bounded presentation, its degree pieces are the images of K^bdd μVF[k], and injectivity of these maps is not proved. |
+| Remark I.5.2 | Collapse after unbounded groupification | formalized | `SpecializingHK.PaperI.remark_5_2` | The collapse identity in K₊ μVF[2] and K₊ μVF[*], the vanishing of [𝐎 × 𝐌] in the groupifications, the local volumes, and the absence of a volume homomorphism on the groupification of K₊ μVF[2] and on the Grothendieck ring of all objects. |
+| Lemma I.5.3 | Certifying equality of finite bounded volumes | formalized | `SpecializingHK.PaperI.lemma_5_3` | Equality of classes in the presentation replaces 𝐀 ⊎ 𝐙 ≅ 𝐁 ⊎ 𝐙; the finite-volume certificate is also stated on its own (lemma_5_3_finite). |
+| Corollary I.5.4 | Real-valued specialization on bounded classes | formalized | `SpecializingHK.PaperI.corollary_5_4` | Target Filter.Germ largeP ℝ; vol is characterized on objects with parameter-free quantifier-free codes, which every bounded object over 𝕊_ϖ has. The ultrafilter sentence after the corollary is not formalized. |
+| Remark I.5.5 | Forgetting RV volume forms | formalized | `SpecializingHK.PaperI.remark_5_5` | Isomorphisms of RV-form objects preserve forms up to rv(jac) exactly, so the source is the commutative quotient of the oriented RV-form Grothendieck ring; the parenthetical on the converse is not formalized. |
+| Theorem I.5.6 | The bounded motivic integral | formalized | `SpecializingHK.PaperI.theorem_5_6` | Forey–Yin, Bounded integral and motivic Milnor fiber, Theorem 7.26 and Remark 7.25, proved in diamond-integral; no hypothesis. |
+| Corollary I.5.7 | Specialization of the bounded motivic integral | formalized | `SpecializingHK.PaperI.corollary_5_7` | vol^◇ and ev^db are characterized on objects with parameter-free codes; the paper's Step 1 is replaced by the boundedness input. |
+| Input | Forgetful maps from bounded measured categories | formalized | `SpecializingHK.PaperI.input_diamond_forgetful` | The VF side in full; the RV side through forgetMRV and lift compatibility. |
+| Input | Diamond objects have a base-valued bound | formalized | `SpecializingHK.PaperI.input_diamond_boundedness` | Forey–Yin, Bounded integral and motivic Milnor fiber, Corollary 6.23, applied to the proved Γ-linearity input. |
+| Input | Retractions in the unbounded RV ring | formalized | `SpecializingHK.PaperI.input_unbounded_retraction` | Forey–Yin, Bounded integral and motivic Milnor fiber, Proposition 4.7; also states that the measured residue quotient kills the residue affine line (torus plus point). |
 
 ## III.3. The coefficient rings of the Fourier transform
 
@@ -141,10 +141,10 @@ This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovsk
 
 | Status | Nodes |
 | --- | ---: |
-| formalized | 47 |
+| formalized | 57 |
 | provided | 16 |
-| adapter | 14 |
+| adapter | 10 |
 | cited | 2 |
-| planned | 16 |
+| planned | 10 |
 | later | 1 |
 | **Total** | **96** |
