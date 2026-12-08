@@ -14,6 +14,8 @@ import SpecializingHK.PaperI.Section4.EvIsp
 import SpecializingHK.PaperI.Section4.ResolutionCert
 import SpecializingHK.PaperI.Section4.ResolutionExists
 import SpecializingHK.PaperI.Section4.VolEv
+import SpecializingHK.PaperI.Section4.Transfer
+import SpecializingHK.PaperI.Section4.Jacobian
 import SpecializingHK.PaperI.Section4.Germs
 import SpecializingHK.PaperI.Section4.Convention
 import SpecializingHK.PaperI.Section4.Paper

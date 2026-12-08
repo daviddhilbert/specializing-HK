@@ -11,8 +11,10 @@ Over any base `𝕊`, use the objects `𝐌 = (𝔪, 0)`, `𝐎 = (𝒪, 0)`,
 
 The class of `𝐎 × 𝐌` vanishes in the groupification of `K₊ μVF[2]`
 (`collapse_groupification`) and of `K₊ μVF[*]` (`collapse_ring`).
-Its local volume is `q_L` for every `L ∈ 𝔏` (`codeOM_volL`). Over `𝕊_ϖ` this obstructs
-additive maps induced by the local volumes (`no_vol_hom`, `no_vol_hom_ring`).
+Its local volume is `q_L` for every `L ∈ 𝔏` (`codeOM_volL`). Over any base `𝕊`, this obstructs
+additive maps agreeing with the volume germs on eventually finite-volume coded generators
+(`no_vol_hom_general`, `no_vol_hom_ring_general`), and in particular over `𝕊_ϖ`
+(`no_vol_hom`, `no_vol_hom_ring`).
 The local volume identity in the positive semiring reads `∞ = q_L + ∞`.
 
 The `RV` side of the remark (the retractions of Forey–Yin, Proposition 4.7) is
@@ -693,6 +695,46 @@ private theorem codeOM_germ_ne_zero :
   obtain ⟨L, hL⟩ := hh.exists
   exact (Nat.ne_of_gt (Nat.zero_lt_one.trans (one_lt_q L.carrier))) (by exact_mod_cast hL)
 
+/-- **Remark 5.2.** Over any base `𝕊`, no additive map on the groupification of `K₊ μVF[2]`
+agrees with the germs of `vol_L` on the eventually finite-volume parameter-free coded generators
+(even restricting to codes whose realization does not depend on the constant `ϖ`). Such a map
+would send the zero class of `𝐎 × 𝐌` to the nonzero germ of `L ↦ q_L`. -/
+theorem no_vol_hom_general :
+    ¬ ∃ f : KGroup (vfPresentation hc hv S 2) →+ Filter.Germ largeP ℝ,
+      ∀ (A : GammaGroundMeasuredVFData hc S.toGammaGroundContext.base 2) (c : VFCode 0 0 2),
+        c.IsQF → (∀ ϖ : M, c.RealizesIn hc S.toGammaGroundContext.base ϖ noParams A) →
+        (∀ᶠ L in largeP, c.volL L Fin.elim0 Fin.elim0 < ⊤) →
+        f (groupClass (vfPresentation hc hv S 2) A) =
+          ((fun L : PointedLocalField => (c.volL L Fin.elim0 Fin.elim0).toReal :
+            PointedLocalField → ℝ) : Filter.Germ largeP ℝ) := by
+  rintro ⟨f, hf⟩
+  have he := hf ((objO hc S).product (objM hc S)) (codeO.prod codeM)
+    (VFCode.prod_isQF codeO_isQF codeM_isQF) (codeOM_realizes hc S)
+    (Filter.Eventually.of_forall fun L => by rw [codeOM_volL]; exact ENNReal.natCast_lt_top _)
+  rw [collapse_groupification hc hv S, map_zero] at he
+  exact codeOM_germ_ne_zero he.symm
+
+/-- **Remark 5.2.** Over any base `𝕊`, no additive map on the Grothendieck ring of all measured
+VF objects agrees with the germs of `vol_L` on the eventually finite-volume parameter-free coded
+generators (even restricting to codes whose realization does not depend on the constant `ϖ`). -/
+theorem no_vol_hom_ring_general :
+    ¬ ∃ f : GammaGroundMeasuredVFGrothendieckRing S.toGammaGroundContext hc hv →+
+        Filter.Germ largeP ℝ,
+      ∀ {k : ℕ} (A : GammaGroundMeasuredVFData hc S.toGammaGroundContext.base k)
+        (c : VFCode 0 0 k),
+        c.IsQF → (∀ ϖ : M, c.RealizesIn hc S.toGammaGroundContext.base ϖ noParams A) →
+        (∀ᶠ L in largeP, c.volL L Fin.elim0 Fin.elim0 < ⊤) →
+        f (Algebra.GrothendieckAddGroup.of
+          (gammaGroundMeasuredVFSemiringClass S.toGammaGroundContext hc hv A)) =
+          ((fun L : PointedLocalField => (c.volL L Fin.elim0 Fin.elim0).toReal :
+            PointedLocalField → ℝ) : Filter.Germ largeP ℝ) := by
+  rintro ⟨f, hf⟩
+  have he := hf ((objO hc S).product (objM hc S)) (codeO.prod codeM)
+    (VFCode.prod_isQF codeO_isQF codeM_isQF) (codeOM_realizes hc S)
+    (Filter.Eventually.of_forall fun L => by rw [codeOM_volL]; exact ENNReal.natCast_lt_top _)
+  rw [collapse_ring hc hv S, map_zero] at he
+  exact codeOM_germ_ne_zero he.symm
+
 section Pointed
 
 variable (ϖ : M) (hU : ModelsTheory ϖ ACVFpt) (hS : S.base = pointedBase hc ϖ)
@@ -710,13 +752,9 @@ theorem no_vol_hom :
         (∀ᶠ L in largeP, c.volL L Fin.elim0 Fin.elim0 < ⊤) →
         f (groupClass (vfPresentation hc hv S 2) A) =
           ((fun L : PointedLocalField => (c.volL L Fin.elim0 Fin.elim0).toReal :
-            PointedLocalField → ℝ) : Filter.Germ largeP ℝ) := by
-  rintro ⟨f, hf⟩
-  have he := hf ((objO hc S).product (objM hc S)) (codeO.prod codeM)
-    (VFCode.prod_isQF codeO_isQF codeM_isQF) (codeOM_realizes hc S ϖ)
-    (Filter.Eventually.of_forall fun L => by rw [codeOM_volL]; exact ENNReal.natCast_lt_top _)
-  rw [collapse_groupification hc hv S, map_zero] at he
-  exact codeOM_germ_ne_zero he.symm
+            PointedLocalField → ℝ) : Filter.Germ largeP ℝ) :=
+  fun ⟨f, hf⟩ =>
+    no_vol_hom_general hc hv S ⟨f, fun A c hcq hcA hfin => hf A c hcq (hcA ϖ) hfin⟩
 
 include hU hS hhens in
 /-- **Remark 5.2.** Over `𝕊_ϖ`, the local volumes of eventually finite-volume codes
@@ -731,13 +769,9 @@ theorem no_vol_hom_ring :
         f (Algebra.GrothendieckAddGroup.of
           (gammaGroundMeasuredVFSemiringClass S.toGammaGroundContext hc hv A)) =
           ((fun L : PointedLocalField => (c.volL L Fin.elim0 Fin.elim0).toReal :
-            PointedLocalField → ℝ) : Filter.Germ largeP ℝ) := by
-  rintro ⟨f, hf⟩
-  have he := hf ((objO hc S).product (objM hc S)) (codeO.prod codeM)
-    (VFCode.prod_isQF codeO_isQF codeM_isQF) (codeOM_realizes hc S ϖ)
-    (Filter.Eventually.of_forall fun L => by rw [codeOM_volL]; exact ENNReal.natCast_lt_top _)
-  rw [collapse_ring hc hv S, map_zero] at he
-  exact codeOM_germ_ne_zero he.symm
+            PointedLocalField → ℝ) : Filter.Germ largeP ℝ) :=
+  fun ⟨f, hf⟩ =>
+    no_vol_hom_ring_general hc hv S ⟨f, fun A c hcq hcA hfin => hf A c hcq (hcA ϖ) hfin⟩
 
 end Pointed
 

@@ -4,10 +4,10 @@ Lean 4 formalization of paper I, [`paper/specializing-hk.tex`](../../paper/speci
 
 | Section | Title | Status |
 | --- | --- | --- |
-| [`section 2`](<section 2>) | Preliminaries | formalized: every item 2.1–2.15 and every input; three small parts not formalized are listed in its README |
+| [`section 2`](<section 2>) | Preliminaries | formalized: every item 2.1–2.15 and every input; readings (including the cover form of Remark 2.12, second paragraph) listed in its README |
 | [`section 3`](<section 3>) | Henselian substructures and rational points | formalized: every item 3.1–3.5; readings listed in its README |
 | [`section 4`](<section 4>) | Local fields | formalized: every item 4.1–4.17, the setup of §4.1 and the replacement of `𝕌`; one cited hypothesis (Engler–Prestel); readings listed in its README |
-| [`section 5`](<section 5>) | Rings of bounded objects | formalized: every item 5.1–5.7 and every input, with no cited hypothesis; readings listed in its README |
+| [`section 5`](<section 5>) | Rings of bounded objects | formalized: every item 5.1–5.7 and every input; no cited hypothesis of its own (the `*_pointed` forms use Section 4's); readings listed in its README |
 
 ## Packages and names
 
@@ -72,7 +72,7 @@ by an independent review, and the blueprint statuses are updated. Heavy results 
 
 1. **Section 2, Preliminaries** (Notation 2.1 – Lemma 2.15 and the inputs listed in the blueprint). It begins with the
    blueprint's integration test, which fixes the encodings that every later section uses: the `L_RV(ϖ)`-structure of a
-   valued field (sorts `VF` and `RV ∪ {∞}`) in the language of special-transformations, the pointed structure
+   valued field (sorts `VF` and `RV_∞ = RV ∪ {∞}`) in the language of special-transformations, the pointed structure
    `(L, ϖ_L)` on a nonarchimedean local field, one quantifier-free disc formula interpreted both in `L` and in a model
    of ACVF, the normalized order and the Haar measure with `μ_L(𝔪_L) = 1`, and the mass of an RV fibre,
    `μ_L(t^♯(L)) = q_L^{-Σ vrv(t_i)}` (with the empty VF tuple, and a distinguished point of order two). These
@@ -80,15 +80,16 @@ by an independent review, and the blueprint statuses are updated. Heavy results 
    bases and RV-polydiscs (2.1), presentations of Γ-valued functions (2.2), the polynomial lemma (2.3), the measured
    categories and their Grothendieck semirings (2.4, 2.5), the HK integral, proved in diamond-integral with no
    literature hypothesis (2.6), special bijections, resolutions and contractions (2.7–2.10), the tensor presentation
-   and its failure (2.11, 2.12), and the monomial decompositions (2.13–2.15). Done: about 5,700 lines in 23 modules.
+   and its failure (2.11, 2.12), and the monomial decompositions (2.13–2.15). Done: about 8,450 lines in 26 modules.
 2. **Section 3, Henselian substructures and rational points** (Definition 3.1 – Proposition 3.5). Fact 3.2 comes from
    special-transformations (Lemma 6.2). Done: about 1,150 lines in 8 modules, with no literature hypothesis.
 3. **Section 4, Local fields** (the setup of 4.1, Lemmas 4.1–4.9, the specialization maps, Theorems 4.11 and 4.13,
    Corollaries 4.15–4.17). The cited input is the henselization of the pointed base (Engler–Prestel), as an explicit
    hypothesis. The saturated, strongly homogeneous ambient after Lemma 4.1 is not a cited input: fubini-theorems proves
-   its existence from Mathlib. Done: about 13,000 lines in 22 modules.
+   its existence from Mathlib. Done: about 16,300 lines in 25 modules.
 4. **Section 5, Rings of bounded objects** (Definition 5.1 – Corollary 5.7), with the bounded integral of Forey–Yin
-   (Theorem 5.6) from diamond-integral. Done: about 5,200 lines in 14 modules, with no cited hypothesis.
+   (Theorem 5.6) from diamond-integral. Done: about 10,900 lines in 16 modules, with no cited hypothesis of its own (the forms from the
+   primitive pointed setting use Section 4's henselization input).
 
 Before a section is reported done, its package is rebuilt, the axiom audit is run, and the paper-facing statements
 are compared with the paper, once directly and once in an independent review.

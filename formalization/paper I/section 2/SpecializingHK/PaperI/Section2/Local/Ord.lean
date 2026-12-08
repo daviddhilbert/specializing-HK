@@ -6,7 +6,7 @@ import RVValueMap
 
 Paper I, §4.1: `val : L^× → ℤ` is the normalized valuation (a uniformizer has order `1`), the
 value group `Γ(L)` is identified with `ℤ`, and `vrv : RV(L) → ℤ` is the induced map. With
-`∞` adjoined these become `ord : L → ℤ ∪ {∞}` and `vrv : RV(L) ∪ {∞} → ℤ ∪ {∞}`
+`∞` adjoined these become `ord : L → ℤ ∪ {∞}` and `vrv : RV_∞(L) → ℤ ∪ {∞}`
 (`WithTop ℤ`). Mathlib's valuation `vL L` is multiplicative and order-reversing with respect
 to `ord`: `vL L x < vL L y ↔ ord y < ord x`.
 
@@ -127,7 +127,7 @@ noncomputable def vrvZ : RVLUnit L → ℤ :=
     (fun u hu => by simpa using ordZ_eq_zero_of_mem_principalUnits hu)
   |> fun f t => Multiplicative.toAdd (f t)
 
-/-- `vrv : RV(L) ∪ {∞} → ℤ ∪ {∞}`, with `vrv ∞ = ∞`. -/
+/-- `vrv : RV_∞(L) → ℤ ∪ {∞}`, with `vrv ∞ = ∞`. -/
 noncomputable def vrv : RVL L → WithTop ℤ
   | none => ⊤
   | some t => (vrvZ L t : WithTop ℤ)

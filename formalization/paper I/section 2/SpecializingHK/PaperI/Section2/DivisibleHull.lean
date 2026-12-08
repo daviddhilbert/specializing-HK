@@ -128,15 +128,15 @@ private theorem valueGroup_inv_mem (N : LRV.Substructure M) {γ : Γ M}
     rw [rvFiniteValue_val, Values.gamma_val_inv, rvFiniteValue_val]
     exact map_inv₀ RVOperations.vrvHom t.val
 
-/-- **Input: the divisible-hull bound.** A value `γ` definable over a small substructure `N`
+/-- **Input: the divisible-hull bound.** A value `γ` definable over a substructure `N`
 lies in `ℚ ⊗ Γ(N)`. -/
 theorem mem_divisibleHull_of_definable (hc : CanonicalStructure.IsCanonical (M := M))
-    (S : PaperBase M) (N : LRV.Substructure M) (hN : Cardinal.mk N < S.κ) (γ : Γ M)
+    (S : PaperBase M) (N : LRV.Substructure M) (γ : Γ M)
     (hγ : (N : Set M).Definable LRV
       (DiamondIntegral.Section2.GammaStable.codeSet ({fun _ => γ} : Set (Fin 1 → Γ M)))) :
     γ ∈ divisibleHull (N : Set M) := by
   obtain ⟨m, hm, hmem⟩ := exists_zpow_mem_of_halfspaceBoolean_singleton S _ γ
-    (halfspaceBoolean_of_definable hc S N hN _ hγ)
+    (halfspaceBoolean_of_definable hc S N _ hγ)
   cases m with
   | ofNat n =>
     change γ ^ (n : ℤ) ∈ valueGroup (N : Set M) at hmem
@@ -199,11 +199,7 @@ theorem formValue_mem_divisibleHull (hc : CanonicalStructure.IsCanonical (M := M
     ⟨mixedValues x.val, mixedValues_mem_domain x.val⟩
   let B := S.toGammaGroundContext.base
   let P : Set M := (S.base : Set M) ∪ Set.range c.val
-  let N₀ := Substructure.closure LRV P
-  have hN₀ : Cardinal.mk N₀ < S.κ := DiamondIntegral.Section2.GammaStable.closure_small
-    S.uncountable P (small_union_finite S.uncountable.le _ S.small _ (Set.finite_range _))
-  have hsub : N₀ ≤ N := by
-    apply Substructure.closure_le.mpr
+  have hPN : P ⊆ (N : Set M) := by
     rintro _ (hs | ⟨i, rfl⟩)
     · exact hSN hs
     · cases i with
@@ -231,8 +227,6 @@ theorem formValue_mem_divisibleHull (hc : CanonicalStructure.IsCanonical (M := M
     rw [codeSet_singleton_eq hc]
     change (volumeGammaSpace hc).Definable P {(ω x).val}
     exact hreal
-  obtain ⟨d, hd, t, ht, hval⟩ := mem_divisibleHull_of_definable hc S N₀ hN₀
-    (gammaGroundFormValue ω x) (hcode.mono Substructure.subset_closure)
-  exact ⟨d, hd, t, hsub ht, hval⟩
+  exact mem_divisibleHull_of_definable hc S N (gammaGroundFormValue ω x) (hcode.mono hPN)
 
 end SpecializingHK.PaperI.Section2

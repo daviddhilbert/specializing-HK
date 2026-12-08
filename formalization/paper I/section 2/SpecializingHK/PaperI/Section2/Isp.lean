@@ -1,6 +1,11 @@
 import SpecializingHK.PaperI.Section2.Setting
 import «section 3».GammaGroundCitedMeasuredIntegral
 import «section 3».GammaGroundMeasuredRVGradingConsequences
+import «section 3».GammaCompletedMeasuredInputs
+import «section 3».GammaMeasuredDegreeKernel
+import «section 3».GammaGroundGradedIntegral
+import FubiniTheorems.Prerequisites.Grothendieck.GammaGroundGammaVolumeCategories
+import FubiniTheorems.Prerequisites.Grothendieck.RVAngularQuotient
 import HilbertMathlib.Foundation.Grothendieck.PrincipalAdditiveContextDescent
 
 /-! The fixed-degree chains and the lifts of the two generators in Notation 2.5. -/
@@ -269,5 +274,120 @@ theorem generatorLifts_zeroForm :
       (∀ q, gammaGroundFormValue
         (gammaGroundMeasuredObjectLift (gammaGroundMeasuredRVPositive hc B)).form q = 1) :=
   ⟨fun _ => rfl, fun _ => rfl⟩
+
+/-! ## Section 2.2 & 2.4 category, grading, degreewise-integral, and monomial lemmas -/
+
+/-- **Section 2.2** (after Definition 2.4): in `μRV[k]`, preservation of combined weight
+`ω_f(u) = ω(u) + ∑_i vrv(f_i(u))` is equivalent to the Forey–Yin Jacobian condition
+`ω(u) = σ(F(u)) + (∑_i vrv(g_i(F(u))) - ∑_i vrv(f_i(u)))` (written multiplicatively in `Γ`). -/
+theorem gammaGroundMeasuredRV_equation_iff {k : ℕ}
+    (U V : GammaGroundMeasuredRVObject hc B k)
+    (F : GammaGroundBijection U.underlying.domain V.underlying.domain)
+    (u : U.underlying.domain) :
+    gammaGroundFormValue U.form u =
+        gammaGroundFormValue V.form (F.map u) *
+          ((∏ i, DiamondIntegral.Section2.rvFiniteValue (V.underlying.target (F.map u) i)) /
+            ∏ i, DiamondIntegral.Section2.rvFiniteValue (U.underlying.target u i)) ↔
+      U.combinedWeight u = V.combinedWeight (F.map u) := by
+  unfold GammaGroundMeasuredRVObject.combinedWeight
+  rw [← mul_div_assoc, eq_div_iff_mul_eq']
+
+/-- **Section 2.2**: `μRES[k]` is a groupoid (full subcategory of the groupoid `μRV[k]`). -/
+@[instance_reducible] noncomputable def gammaGroundMeasuredRESGroupoid (k : ℕ) :
+    CategoryTheory.Groupoid (GammaGroundMeasuredRESObject hc B k) :=
+  CategoryTheory.Groupoid.ofFullyFaithfulToGroupoid
+    (gammaGroundMeasuredResProperty (hc := hc) (ground := B) (k := k)).ι
+    (gammaGroundMeasuredResProperty (hc := hc) (ground := B) (k := k)).fullyFaithfulι
+
+/-- **Section 2.2**: `μΓ^fin[k]` is a groupoid (full subcategory of the groupoid `μΓ[k]`). -/
+@[instance_reducible] noncomputable def gammaGroundMeasuredFiniteGammaGroupoid (k : ℕ) :
+    CategoryTheory.Groupoid (GammaGroundMeasuredFiniteGammaObject hc B k) :=
+  CategoryTheory.Groupoid.ofFullyFaithfulToGroupoid
+    (gammaGroundMeasuredFiniteGammaProperty (hc := hc) (ground := B) (k := k)).ι
+    (gammaGroundMeasuredFiniteGammaProperty (hc := hc) (ground := B) (k := k)).fullyFaithfulι
+
+/-- The degree-`k` inclusion `(K₊ μRV[k] / μI_sp) →+ (K₊ μRV[*] / μI_sp)`. -/
+noncomputable def fixedSpecialQuotientToSemiringQuotient (k : ℕ) :
+    (gammaGroundMeasuredRVFixedSpecialCongruence S.toGammaGroundContext hc k).Quotient →+
+      (gammaGroundMeasuredRVSpecialCongruence hc B).Quotient :=
+  (gammaGroundMeasuredRVFixedSpecialCongruence S.toGammaGroundContext hc k).lift
+    (gammaGroundMeasuredRVFixedSpecialHom S.toGammaGroundContext hc k) le_rfl
+
+/-- The degree-`k` inclusion `(K₊ μRV[k] / μI_sp) →+ (K₊ μRV[*] / μI_sp)` is injective. -/
+theorem fixedSpecialQuotientToSemiringQuotient_injective (k : ℕ) :
+    Function.Injective (fixedSpecialQuotientToSemiringQuotient S hc k) := by
+  intro x y h
+  obtain ⟨a, rfl⟩ := AddCon.mk'_surjective x
+  obtain ⟨b, rfl⟩ := AddCon.mk'_surjective y
+  exact (gammaGroundMeasuredRVFixedSpecialCongruence S.toGammaGroundContext hc k).eq.mpr h
+
+/-- **Theorem 2.6**: compatibility of the degreewise integral `gammaGroundDegreeMeasuredIntegral`
+with the semiring integral `gammaGroundMeasuredPositiveIntegral` (`theorem_2_6_semiring`). -/
+theorem degreeMeasuredIntegral_compat_semiring
+    [CharZero (VF M)] {G : Type} [LinearOrderedCommGroupWithZero G] [Valued (VF M) G]
+    (hv : ∀ x y : VF M, VFValued.predV x y ↔ Valued.v x ≤ Valued.v y) (k : ℕ)
+    (x : GammaGroundMeasuredVFKPlus (hc := hc) (ground := B)
+      S.toGammaGroundContext.uncountable.le S.toGammaGroundContext.saturated
+      S.toGammaGroundContext.small_real hv k) :
+    gammaGroundMeasuredPositiveIntegral
+        (completedGammaGroundMeasuredLiftInput S.toGammaGroundContext hc hv)
+        (gammaGroundMeasuredVFKPlusToSemiring S.toGammaGroundContext hc hv x) =
+      fixedSpecialQuotientToSemiringQuotient S hc k
+        (gammaGroundDegreeMeasuredIntegral
+          (completedGammaGroundDegreeMeasuredLiftInput S.toGammaGroundContext hc hv) k x) := by
+  let C := S.toGammaGroundContext
+  let H := completedGammaGroundMeasuredLiftInput C hc hv
+  let D := completedGammaGroundDegreeMeasuredLiftInput C hc hv
+  obtain ⟨y, rfl⟩ := D.surjective k x
+  have hcompat := DFunLike.congr_fun (gammaGroundMeasuredLift_degree_compat H D k) y
+  change H.lift (gammaGroundMeasuredRVKPlusToSemiring y) =
+    gammaGroundMeasuredVFKPlusToSemiring C hc hv (D.lift k y) at hcompat
+  rw [← hcompat]
+  have hlhs : gammaGroundMeasuredPositiveIntegral H
+      (H.lift (gammaGroundMeasuredRVKPlusToSemiring y)) =
+      gammaGroundMeasuredRVFixedSpecialHom C hc k y :=
+    (semiringIntegralFromKernel_characterization H.lift H.surjective _ H.kernel _ _).mpr rfl
+  have hrhs : gammaGroundDegreeMeasuredIntegral D k (D.lift k y) =
+      (gammaGroundMeasuredRVFixedSpecialCongruence C hc k).mk' y :=
+    (integralFromKernel_characterization (D.lift k) (D.surjective k) _ (D.kernel k) _ _).mpr rfl
+  rw [hlhs, hrhs]
+  rfl
+
+/-- **Theorem 2.6**: compatibility of the degreewise integral `gammaGroundDegreeMeasuredIntegral`
+with the graded direct-sum semiring integral `gammaGroundMeasuredGradedIntegral`. -/
+theorem degreeMeasuredIntegral_compat_graded
+    [CharZero (VF M)] {G : Type} [LinearOrderedCommGroupWithZero G] [Valued (VF M) G]
+    (hv : ∀ x y : VF M, VFValued.predV x y ↔ Valued.v x ≤ Valued.v y) (k : ℕ)
+    (x : GammaGroundMeasuredVFKPlus (hc := hc) (ground := B)
+      S.toGammaGroundContext.uncountable.le S.toGammaGroundContext.saturated
+      S.toGammaGroundContext.small_real hv k) :
+    let C := S.toGammaGroundContext
+    let H := completedGammaGroundMeasuredLiftInput C hc hv
+    let D := completedGammaGroundDegreeMeasuredLiftInput C hc hv
+    letI := gammaGroundMeasuredVFDirectSumCommSemiring H D
+    gammaGroundMeasuredGradedIntegral H D (DirectSum.of _ k x) =
+      fixedSpecialQuotientToSemiringQuotient S hc k
+        (gammaGroundDegreeMeasuredIntegral D k x) := by
+  intro C H D
+  let := gammaGroundMeasuredVFDirectSumCommSemiring H D
+  change gammaGroundMeasuredPositiveIntegral H
+    (gammaGroundMeasuredVFDirectSumToSemiring (DirectSum.of _ k x)) = _
+  rw [gammaGroundMeasuredVFDirectSumToSemiring_of]
+  exact degreeMeasuredIntegral_compat_semiring S hc hv k x
+
+/-- **Section 2.4**: for `A ∈ GL_m(ℤ)` and `u ∈ RV^m`, `h_A⁻¹ = h_{A⁻¹}` (`integerMonomialEquiv`)
+and `vrv(h_A(u)) = A · vrv(u)` (`monomial_map_value`). -/
+theorem monomialMap_vrv {m : ℕ} (A : Matrix (Fin m) (Fin m) ℤ)
+    (u : Fin m → (CanonicalRV.RVSort M)ˣ) :
+    rvUnitTupleValues (integerMonomialMap A u) = integerMonomialMap A (rvUnitTupleValues u) :=
+  monomial_map_value (rvUnitValueHom (M := M)) A u
+
+/-- **Section 2.4**: for `A ∈ GL_m(ℤ)`, `h_A⁻¹ = h_{A⁻¹}` on `RV^m`. -/
+theorem monomialMap_inv {m : ℕ} (A : (Matrix (Fin m) (Fin m) ℤ)ˣ)
+    (u : Fin m → (CanonicalRV.RVSort M)ˣ) :
+    integerMonomialMap A.inv (integerMonomialMap A.val u) = u ∧
+      integerMonomialMap A.val (integerMonomialMap A.inv u) = u :=
+  let e := integerMonomialEquiv (G := (CanonicalRV.RVSort M)ˣ) A.val A.inv A.val_inv A.inv_val
+  ⟨e.left_inv u, e.right_inv u⟩
 
 end SpecializingHK.PaperI.Section2

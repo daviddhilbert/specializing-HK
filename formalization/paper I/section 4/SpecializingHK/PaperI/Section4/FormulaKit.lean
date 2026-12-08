@@ -11,7 +11,7 @@ the formula constructors and their semantics:
 * `allT φ`, `exT φ`, `exUniqueT φ`: `∀`, `∃`, `∃!` over a tuple of `n` variables of sort `VF` and
   `m` of sort `RV` (guarded by the sort predicates), with their meaning in every `L_RV`-structure
   (`holds_allT`, `holds_exT`, `holds_exUniqueT`) and in every `L ∈ 𝔏`, where the sorted tuples are
-  exactly the points `(x, t) ∈ L^n × RV(L)^m` (`PointedLocalField.holds_allT`, …).
+  exactly the points `(x, t) ∈ L^n × RV_∞(L)^m` (`PointedLocalField.holds_allT`, …).
 * `Downward φ`: truth of `φ` in a canonical model `M` of `ACVF(0,0)` with parameters in a henselian
   substructure `N ∋ ϖ` implies its truth in `N` with the induced structure. Quantifier-free
   formulas are absolute (`holds_substructure_iff_of_isQF`). `Downward` is closed under `⊓`, `⊔`
@@ -46,15 +46,15 @@ private def tupleSorts : LRVpt.Formula (α ⊕ (Fin n ⊕ Fin m)) :=
     (Formula.iInf fun j : Fin m =>
       Relations.formula₁ (Sum.inl Rel.memRV) (Term.var (Sum.inr (Sum.inr j))))
 
-/-- `∀ x ∈ VF^n × RV^m, φ(a, x)`. -/
+/-- `∀ x ∈ VF^n × RV_∞^m, φ(a, x)`. -/
 def allT (φ : LRVpt.Formula (α ⊕ (Fin n ⊕ Fin m))) : LRVpt.Formula α :=
   Formula.iAlls (Fin n ⊕ Fin m) (tupleSorts.imp φ)
 
-/-- `∃ x ∈ VF^n × RV^m, φ(a, x)`. -/
+/-- `∃ x ∈ VF^n × RV_∞^m, φ(a, x)`. -/
 def exT (φ : LRVpt.Formula (α ⊕ (Fin n ⊕ Fin m))) : LRVpt.Formula α :=
   Formula.iExs (Fin n ⊕ Fin m) (tupleSorts ⊓ φ)
 
-/-- `∃! x ∈ VF^n × RV^m, φ(a, x)`. -/
+/-- `∃! x ∈ VF^n × RV_∞^m, φ(a, x)`. -/
 def exUniqueT (φ : LRVpt.Formula (α ⊕ (Fin n ⊕ Fin m))) : LRVpt.Formula α :=
   Formula.iExsUnique (Fin n ⊕ Fin m) (tupleSorts ⊓ φ)
 
@@ -114,7 +114,7 @@ private theorem isSorted_localAssign {n m : ℕ} (L : PointedLocalField)
   ⟨fun i => ACVFQE.Models.ConcreteValued.vf_inl (vL L.carrier) (x i),
     fun j => ACVFQE.Models.ConcreteValued.rv_inr (vL L.carrier) (t j)⟩
 
-/-- The sorted tuples of `L.K` are exactly the points of `L^n × RV(L)^m`. -/
+/-- The sorted tuples of `L.K` are exactly the points of `L^n × RV_∞(L)^m`. -/
 theorem PointedLocalField.isSorted_iff {n m : ℕ} (L : PointedLocalField)
     (s : Fin n ⊕ Fin m → L.K) :
     IsSorted s ↔ ∃ (x : Fin n → L.carrier) (t : Fin m → L.RV), s = L.assign x t := by
@@ -400,5 +400,315 @@ def leftBlock {α : Type} {p p' : ℕ} (b : Fin (p + p') → α) : Fin p → α 
 /-- The second block of an appended tuple. -/
 def rightBlock {α : Type} {p p' : ℕ} (b : Fin (p + p') → α) : Fin p' → α :=
   fun i => b (Fin.natAdd p i)
+
+/-! ## Coded bijections on the base (running text before Lemma 4.8) -/
+
+private theorem pointed_definable_base (R : HenRealization) {α β : Type}
+    (s : α → R.base) (φ : LRVpt.Formula (α ⊕ β)) :
+    (R.S.base : Set R.M).Definable LRV {v | Holds R.ϖ φ (Sum.elim (Subtype.val ∘ s) v)} := by
+  let f : Unit ⊕ (α ⊕ β) → R.S.base ⊕ β :=
+    Sum.elim (fun _ => Sum.inl R.basePt) (Sum.map s id)
+  let ψ : LRV.Formula (Unit ⊕ (α ⊕ β)) := BoundedFormula.constantsVarsEquiv φ
+  refine Set.definable_iff_exists_formula_sum.mpr ⟨ψ.relabel f, ?_⟩
+  ext v
+  rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, Formula.realize_relabel]
+  have hf : Sum.elim (fun a : (R.S.base : Set R.M) => (a : R.M)) v ∘ f =
+      Sum.elim (fun _ : Unit => R.ϖ) (Sum.elim (Subtype.val ∘ s) v) := by
+    funext i
+    rcases i with i | (i | i) <;> rfl
+  rw [hf]
+  exact (BoundedFormula.realize_constantsVarsEquiv
+    (M := Pointed R.M R.ϖ) (φ := φ) (xs := Fin.elim0)).symm
+
+/-- **Running text before Lemma 4.8** ("The basic source of certificates is Fact 3.2"): let `R` be
+a henselian realization, and let quantifier-free `L_RV(ϖ)`-formulas `φX`, `φY`, `φG` with
+parameters `s` in `R.S.base` define `X`, `Y` and the graph of a bijection `F : X → Y` in `R.M`.
+Then in `R.base` (with `ϖ = R.basePt`), `φG` defines a bijection between the sets defined by `φX`
+and `φY` (which are the traces of `X` and `Y` on `R.S.base`, by `holds_substructure_iff_of_isQF`).
+Moreover, every quantifier-free condition `ψ(x, y)` that holds on all pairs of the graph in `R.M`
+holds on all pairs of the graph in `R.base`. -/
+theorem coded_bijection_base (R : HenRealization) {α : Type} {n r n' r' : ℕ}
+    (φX : LRVpt.Formula (α ⊕ (Fin n ⊕ Fin r))) (hX : φX.IsQF)
+    (φY : LRVpt.Formula (α ⊕ (Fin n' ⊕ Fin r'))) (hY : φY.IsQF)
+    (φG : LRVpt.Formula ((α ⊕ (Fin n ⊕ Fin r)) ⊕ (Fin n' ⊕ Fin r'))) (hG : φG.IsQF)
+    (s : α → R.base)
+    (hdom : ∀ (x : Fin n ⊕ Fin r → R.M) (y : Fin n' ⊕ Fin r' → R.M),
+      IsSorted x → IsSorted y →
+      Holds R.ϖ φG (Sum.elim (Sum.elim (Subtype.val ∘ s) x) y) →
+        Holds R.ϖ φX (Sum.elim (Subtype.val ∘ s) x) ∧
+        Holds R.ϖ φY (Sum.elim (Subtype.val ∘ s) y))
+    (hfun : ∀ x : Fin n ⊕ Fin r → R.M, IsSorted x →
+      Holds R.ϖ φX (Sum.elim (Subtype.val ∘ s) x) →
+      ∃! y : {y : Fin n' ⊕ Fin r' → R.M // IsSorted y},
+        Holds R.ϖ φG (Sum.elim (Sum.elim (Subtype.val ∘ s) x) y.val))
+    (hinv : ∀ y : Fin n' ⊕ Fin r' → R.M, IsSorted y →
+      Holds R.ϖ φY (Sum.elim (Subtype.val ∘ s) y) →
+      ∃! x : {x : Fin n ⊕ Fin r → R.M // IsSorted x},
+        Holds R.ϖ φG (Sum.elim (Sum.elim (Subtype.val ∘ s) x.val) y)) :
+    ((∀ (x : Fin n ⊕ Fin r → R.base) (y : Fin n' ⊕ Fin r' → R.base),
+        IsSorted x → IsSorted y →
+        Holds R.basePt φG (Sum.elim (Sum.elim s x) y) →
+          Holds R.basePt φX (Sum.elim s x) ∧ Holds R.basePt φY (Sum.elim s y)) ∧
+      (∀ x : Fin n ⊕ Fin r → R.base, IsSorted x → Holds R.basePt φX (Sum.elim s x) →
+        ∃! y : {y : Fin n' ⊕ Fin r' → R.base // IsSorted y},
+          Holds R.basePt φG (Sum.elim (Sum.elim s x) y.val)) ∧
+      (∀ y : Fin n' ⊕ Fin r' → R.base, IsSorted y → Holds R.basePt φY (Sum.elim s y) →
+        ∃! x : {x : Fin n ⊕ Fin r → R.base // IsSorted x},
+          Holds R.basePt φG (Sum.elim (Sum.elim s x.val) y))) ∧
+    (∀ (ψ : LRVpt.Formula ((α ⊕ (Fin n ⊕ Fin r)) ⊕ (Fin n' ⊕ Fin r'))), ψ.IsQF →
+      (∀ (x : Fin n ⊕ Fin r → R.M) (y : Fin n' ⊕ Fin r' → R.M),
+        IsSorted x → IsSorted y →
+        Holds R.ϖ φG (Sum.elim (Sum.elim (Subtype.val ∘ s) x) y) →
+        Holds R.ϖ ψ (Sum.elim (Sum.elim (Subtype.val ∘ s) x) y)) →
+      ∀ (x : Fin n ⊕ Fin r → R.base) (y : Fin n' ⊕ Fin r' → R.base),
+        IsSorted x → IsSorted y →
+        Holds R.basePt φG (Sum.elim (Sum.elim s x) y) →
+        Holds R.basePt ψ (Sum.elim (Sum.elim s x) y)) := by
+  classical
+  let P := SpecialTransformations.Section4.rawMixedSpace (M := R.M) n r
+  let Q := SpecialTransformations.Section4.rawMixedSpace (M := R.M) n' r'
+  have mixed_sorted {k l : ℕ} (a : (SpecialTransformations.Section4.rawMixedSpace (M := R.M) k l).Carrier) :
+      IsSorted (SpecialTransformations.Section4.mixedValues a) :=
+    ⟨fun i => (a.1 i).property, fun j => (a.2 j).property⟩
+  let mkMixed {k l : ℕ} (x : Fin k ⊕ Fin l → R.M) (hx : IsSorted x) :
+      (SpecialTransformations.Section4.rawMixedSpace (M := R.M) k l).Carrier :=
+    (fun i => ⟨x (.inl i), hx.1 i⟩, fun j => ⟨x (.inr j), hx.2 j⟩)
+  have mkMixed_values {k l : ℕ} (x : Fin k ⊕ Fin l → R.M) {hx : IsSorted x} :
+      SpecialTransformations.Section4.mixedValues (mkMixed x hx) = x := by
+    funext i
+    cases i <;> rfl
+  let X : SpecialTransformations.DefinableGeometry.DefSet P (R.S.base : Set R.M) :=
+    { carrier := {x | Holds R.ϖ φX (Sum.elim (Subtype.val ∘ s)
+        (SpecialTransformations.Section4.mixedValues x))}
+      definable := by
+        change (R.S.base : Set R.M).Definable LRV (P.preimage _)
+        have he : P.preimage {x | Holds R.ϖ φX (Sum.elim (Subtype.val ∘ s)
+              (SpecialTransformations.Section4.mixedValues x))} =
+            P.domain ∩ {v | Holds R.ϖ φX (Sum.elim (Subtype.val ∘ s) v)} := by
+          ext v
+          constructor
+          · rintro ⟨hv, h⟩
+            refine ⟨hv, ?_⟩
+            change Holds R.ϖ φX (Sum.elim (Subtype.val ∘ s)
+              (SpecialTransformations.Section4.mixedValues
+                ((SpecialTransformations.Section4.rawMixedSpace (M := R.M) n r).decode ⟨v, hv⟩))) at h
+            rwa [SpecialTransformations.Section4.mixedValues_decode] at h
+          · rintro ⟨hv, h⟩
+            refine ⟨hv, ?_⟩
+            change Holds R.ϖ φX (Sum.elim (Subtype.val ∘ s)
+              (SpecialTransformations.Section4.mixedValues
+                ((SpecialTransformations.Section4.rawMixedSpace (M := R.M) n r).decode ⟨v, hv⟩)))
+            rwa [SpecialTransformations.Section4.mixedValues_decode]
+        rw [he]
+        exact (P.definable_domain (R.S.base : Set R.M)).inter (pointed_definable_base R s φX) }
+  let Y : SpecialTransformations.DefinableGeometry.DefSet Q (R.S.base : Set R.M) :=
+    { carrier := {y | Holds R.ϖ φY (Sum.elim (Subtype.val ∘ s)
+        (SpecialTransformations.Section4.mixedValues y))}
+      definable := by
+        change (R.S.base : Set R.M).Definable LRV (Q.preimage _)
+        have he : Q.preimage {y | Holds R.ϖ φY (Sum.elim (Subtype.val ∘ s)
+              (SpecialTransformations.Section4.mixedValues y))} =
+            Q.domain ∩ {v | Holds R.ϖ φY (Sum.elim (Subtype.val ∘ s) v)} := by
+          ext v
+          constructor
+          · rintro ⟨hv, h⟩
+            refine ⟨hv, ?_⟩
+            change Holds R.ϖ φY (Sum.elim (Subtype.val ∘ s)
+              (SpecialTransformations.Section4.mixedValues
+                ((SpecialTransformations.Section4.rawMixedSpace (M := R.M) n' r').decode ⟨v, hv⟩))) at h
+            rwa [SpecialTransformations.Section4.mixedValues_decode] at h
+          · rintro ⟨hv, h⟩
+            refine ⟨hv, ?_⟩
+            change Holds R.ϖ φY (Sum.elim (Subtype.val ∘ s)
+              (SpecialTransformations.Section4.mixedValues
+                ((SpecialTransformations.Section4.rawMixedSpace (M := R.M) n' r').decode ⟨v, hv⟩)))
+            rwa [SpecialTransformations.Section4.mixedValues_decode]
+        rw [he]
+        exact (Q.definable_domain (R.S.base : Set R.M)).inter (pointed_definable_base R s φY) }
+  have hex (x : X) := hfun (SpecialTransformations.Section4.mixedValues x.val) (mixed_sorted x.val) x.property
+  let fFun (x : X) : Y :=
+    let yRaw := (hex x).choose
+    ⟨mkMixed yRaw.val yRaw.property, by
+      change Holds R.ϖ φY (Sum.elim (Subtype.val ∘ s)
+        (SpecialTransformations.Section4.mixedValues (mkMixed yRaw.val yRaw.property)))
+      rw [mkMixed_values yRaw.val (hx := yRaw.property)]
+      exact (hdom _ _ (mixed_sorted x.val) yRaw.property (hex x).choose_spec.1).2⟩
+  have hfGraph (a : P.Carrier) (b : Q.Carrier) :
+      (∃ x : X, x.val = a ∧ (fFun x).val = b) ↔
+        Holds R.ϖ φG (Sum.elim (Sum.elim (Subtype.val ∘ s)
+          (SpecialTransformations.Section4.mixedValues a))
+          (SpecialTransformations.Section4.mixedValues b)) := by
+    constructor
+    · rintro ⟨x, rfl, rfl⟩
+      change Holds R.ϖ φG (Sum.elim (Sum.elim (Subtype.val ∘ s)
+        (SpecialTransformations.Section4.mixedValues x.val))
+        (SpecialTransformations.Section4.mixedValues (mkMixed (hex x).choose.val (hex x).choose.property)))
+      rw [mkMixed_values (hex x).choose.val (hx := (hex x).choose.property)]
+      exact (hex x).choose_spec.1
+    · intro hg
+      have ha : a ∈ X.carrier := (hdom _ _ (mixed_sorted a) (mixed_sorted b) hg).1
+      let x : X := ⟨a, ha⟩
+      refine ⟨x, rfl, ?_⟩
+      have heq := (hex x).choose_spec.2 ⟨SpecialTransformations.Section4.mixedValues b, mixed_sorted b⟩ hg
+      apply SpecialTransformations.Section4.mixedValues_injective
+      change SpecialTransformations.Section4.mixedValues
+        (mkMixed (hex x).choose.val (hex x).choose.property) = _
+      rw [mkMixed_values (hex x).choose.val (hx := (hex x).choose.property)]
+      exact (congrArg Subtype.val heq).symm
+  let F : SpecialTransformations.DefinableGeometry.Map X Y :=
+    { toFun := fFun
+      graph_definable := by
+        change (R.S.base : Set R.M).Definable LRV
+          (P.relation Q (fun a b => ∃ x : X, x.val = a ∧ (fFun x).val = b))
+        let φG' := φG.relabel (Equiv.sumAssoc α (Fin n ⊕ Fin r) (Fin n' ⊕ Fin r'))
+        have he : P.relation Q (fun a b => ∃ x : X, x.val = a ∧ (fFun x).val = b) =
+            (P.prod Q).domain ∩ {v | Holds R.ϖ φG' (Sum.elim (Subtype.val ∘ s) v)} := by
+          ext v
+          have hassoc : Sum.elim (Subtype.val ∘ s) v ∘
+              Equiv.sumAssoc α (Fin n ⊕ Fin r) (Fin n' ⊕ Fin r') =
+              Sum.elim (Sum.elim (Subtype.val ∘ s) (v ∘ Sum.inl)) (v ∘ Sum.inr) := by
+            funext i
+            rcases i with (i | i) | i <;> rfl
+          have hrelabel : Holds R.ϖ φG' (Sum.elim (Subtype.val ∘ s) v) ↔
+              Holds R.ϖ φG (Sum.elim (Sum.elim (Subtype.val ∘ s) (v ∘ Sum.inl)) (v ∘ Sum.inr)) :=
+            (Formula.realize_relabel (M := Pointed R.M R.ϖ)).trans
+              (Iff.of_eq (congrArg (Holds R.ϖ φG) hassoc))
+          constructor
+          · rintro ⟨h1, h2, hrel⟩
+            refine ⟨⟨h1, h2⟩, hrelabel.mpr ?_⟩
+            have hg := (hfGraph _ _).mp hrel
+            change Holds R.ϖ φG (Sum.elim (Sum.elim (Subtype.val ∘ s)
+              (SpecialTransformations.Section4.mixedValues
+                ((SpecialTransformations.Section4.rawMixedSpace (M := R.M) n r).decode ⟨v ∘ Sum.inl, h1⟩)))
+              (SpecialTransformations.Section4.mixedValues
+                ((SpecialTransformations.Section4.rawMixedSpace (M := R.M) n' r').decode ⟨v ∘ Sum.inr, h2⟩))) at hg
+            rwa [SpecialTransformations.Section4.mixedValues_decode,
+              SpecialTransformations.Section4.mixedValues_decode] at hg
+          · rintro ⟨⟨h1, h2⟩, hg⟩
+            refine ⟨h1, h2, (hfGraph _ _).mpr ?_⟩
+            change Holds R.ϖ φG (Sum.elim (Sum.elim (Subtype.val ∘ s)
+              (SpecialTransformations.Section4.mixedValues
+                ((SpecialTransformations.Section4.rawMixedSpace (M := R.M) n r).decode ⟨v ∘ Sum.inl, h1⟩)))
+              (SpecialTransformations.Section4.mixedValues
+                ((SpecialTransformations.Section4.rawMixedSpace (M := R.M) n' r').decode ⟨v ∘ Sum.inr, h2⟩)))
+            rw [SpecialTransformations.Section4.mixedValues_decode,
+              SpecialTransformations.Section4.mixedValues_decode]
+            exact hrelabel.mp hg
+        rw [he]
+        exact ((P.prod Q).definable_domain (R.S.base : Set R.M)).inter
+          (pointed_definable_base R s φG') }
+  have hF : Function.Bijective F := by
+    constructor
+    · intro x₁ x₂ h
+      have hg₁ := (hfGraph x₁.val (F x₁).val).mp ⟨x₁, rfl, rfl⟩
+      have hg₂ := (hfGraph x₂.val (F x₁).val).mp ⟨x₂, rfl, congrArg Subtype.val h.symm⟩
+      have hu := hinv _ (mixed_sorted (F x₁).val) (F x₁).property
+      have he₁ := hu.choose_spec.2 ⟨_, mixed_sorted x₁.val⟩ hg₁
+      have he₂ := hu.choose_spec.2 ⟨_, mixed_sorted x₂.val⟩ hg₂
+      exact Subtype.ext (SpecialTransformations.Section4.mixedValues_injective
+        (congrArg Subtype.val (he₁.trans he₂.symm)))
+    · intro y
+      obtain ⟨xRaw, hxG, _⟩ := hinv _ (mixed_sorted y.val) y.property
+      let xM := mkMixed xRaw.val xRaw.property
+      have hxG' : Holds R.ϖ φG (Sum.elim (Sum.elim (Subtype.val ∘ s)
+          (SpecialTransformations.Section4.mixedValues xM))
+          (SpecialTransformations.Section4.mixedValues y.val)) := by
+        rwa [mkMixed_values xRaw.val (hx := xRaw.property)]
+      obtain ⟨x, _, hFx⟩ := (hfGraph xM y.val).mpr hxG'
+      exact ⟨x, Subtype.ext hFx⟩
+  obtain ⟨e, he⟩ := R.hens.bijection_trace R.hc R.S.model00 F hF
+  have holdsX_iff (x : Fin n ⊕ Fin r → R.base) :
+      Holds R.basePt φX (Sum.elim s x) ↔
+        Holds R.ϖ φX (Sum.elim (Subtype.val ∘ s) (Subtype.val ∘ x)) := by
+    simpa only [HenRealization.basePt, Sum.comp_elim] using
+      holds_substructure_iff_of_isQF R.S.base R.mem hX (Sum.elim s x)
+  have holdsY_iff (y : Fin n' ⊕ Fin r' → R.base) :
+      Holds R.basePt φY (Sum.elim s y) ↔
+        Holds R.ϖ φY (Sum.elim (Subtype.val ∘ s) (Subtype.val ∘ y)) := by
+    simpa only [HenRealization.basePt, Sum.comp_elim] using
+      holds_substructure_iff_of_isQF R.S.base R.mem hY (Sum.elim s y)
+  have holdsG_iff (x : Fin n ⊕ Fin r → R.base) (y : Fin n' ⊕ Fin r' → R.base) :
+      Holds R.basePt φG (Sum.elim (Sum.elim s x) y) ↔
+        Holds R.ϖ φG (Sum.elim (Sum.elim (Subtype.val ∘ s) (Subtype.val ∘ x)) (Subtype.val ∘ y)) := by
+    simpa only [HenRealization.basePt, Sum.comp_elim] using
+      holds_substructure_iff_of_isQF R.S.base R.mem hG (Sum.elim (Sum.elim s x) y)
+  let ofTrace {k l : ℕ}
+      (a : (SpecialTransformations.Section4.rawMixedSpace (M := R.M) k l).Carrier)
+      (h1 : ∀ i, (a.1 i).val ∈ R.S.base) (h2 : ∀ j, (a.2 j).val ∈ R.S.base) :
+      {x : Fin k ⊕ Fin l → R.base // IsSorted x} :=
+    ⟨Sum.elim (fun i => ⟨(a.1 i).val, h1 i⟩) (fun j => ⟨(a.2 j).val, h2 j⟩),
+      (isSorted_embedding_iff R.S.base.subtype _).mp ⟨fun i => (a.1 i).property, fun j => (a.2 j).property⟩⟩
+  have ofTrace_val {k l : ℕ}
+      (a : (SpecialTransformations.Section4.rawMixedSpace (M := R.M) k l).Carrier)
+      (h1 : ∀ i, (a.1 i).val ∈ R.S.base) (h2 : ∀ j, (a.2 j).val ∈ R.S.base) :
+      Subtype.val ∘ (ofTrace a h1 h2).val = SpecialTransformations.Section4.mixedValues a := by
+    funext i
+    cases i <;> rfl
+  refine ⟨⟨?_, ?_, ?_⟩, ?_⟩
+  · intro x y hx hy hg
+    have hgM := (holdsG_iff x y).mp hg
+    have hxy := hdom _ _ ((isSorted_embedding_iff R.S.base.subtype x).mpr hx)
+      ((isSorted_embedding_iff R.S.base.subtype y).mpr hy) hgM
+    exact ⟨(holdsX_iff x).mpr hxy.1, (holdsY_iff y).mpr hxy.2⟩
+  · intro x hx hxb
+    have hxM : IsSorted (Subtype.val ∘ x) := (isSorted_embedding_iff R.S.base.subtype x).mpr hx
+    let xM : P.Carrier := mkMixed (Subtype.val ∘ x) hxM
+    have hxX : xM ∈ X.carrier := by
+      change Holds R.ϖ φX (Sum.elim (Subtype.val ∘ s)
+        (SpecialTransformations.Section4.mixedValues xM))
+      rw [mkMixed_values (Subtype.val ∘ x) (hx := hxM)]
+      exact (holdsX_iff x).mp hxb
+    let xT : {a : X // a.val ∈ Section2.trace X.carrier (R.S.base : Set R.M)} :=
+      ⟨⟨xM, hxX⟩, hxX, fun i => (x (.inl i)).property, fun j => (x (.inr j)).property⟩
+    let yT := e xT
+    let y := ofTrace yT.val.val yT.property.2.1 yT.property.2.2
+    have hgM : Holds R.ϖ φG (Sum.elim (Sum.elim (Subtype.val ∘ s) (Subtype.val ∘ x))
+        (Subtype.val ∘ y.val)) := by
+      rw [ofTrace_val, ← mkMixed_values (Subtype.val ∘ x) (hx := hxM)]
+      exact (hfGraph xM yT.val.val).mp ⟨xT.val, rfl, (he xT).symm ▸ rfl⟩
+    refine ⟨y, (holdsG_iff x y.val).mpr hgM, fun y' hy' => ?_⟩
+    have hy'M := (holdsG_iff x y'.val).mp hy'
+    have hu := hfun _ hxM ((holdsX_iff x).mp hxb)
+    have h1 := hu.choose_spec.2 ⟨Subtype.val ∘ y'.val,
+      (isSorted_embedding_iff R.S.base.subtype y'.val).mpr y'.property⟩ hy'M
+    have h2 := hu.choose_spec.2 ⟨Subtype.val ∘ y.val,
+      (isSorted_embedding_iff R.S.base.subtype y.val).mpr y.property⟩ hgM
+    exact Subtype.ext (funext fun i => Subtype.ext (congrFun (congrArg Subtype.val (h1.trans h2.symm)) i))
+  · intro y hy hyb
+    have hyM : IsSorted (Subtype.val ∘ y) := (isSorted_embedding_iff R.S.base.subtype y).mpr hy
+    let yM : Q.Carrier := mkMixed (Subtype.val ∘ y) hyM
+    have hyY : yM ∈ Y.carrier := by
+      change Holds R.ϖ φY (Sum.elim (Subtype.val ∘ s)
+        (SpecialTransformations.Section4.mixedValues yM))
+      rw [mkMixed_values (Subtype.val ∘ y) (hx := hyM)]
+      exact (holdsY_iff y).mp hyb
+    let yT : {b : Y // b.val ∈ Section2.trace Y.carrier (R.S.base : Set R.M)} :=
+      ⟨⟨yM, hyY⟩, hyY, fun i => (y (.inl i)).property, fun j => (y (.inr j)).property⟩
+    let xT := e.symm yT
+    let x := ofTrace xT.val.val xT.property.2.1 xT.property.2.2
+    have hFx : F xT.val = yT.val := by
+      rw [← he xT, e.apply_symm_apply]
+    have hgM : Holds R.ϖ φG (Sum.elim (Sum.elim (Subtype.val ∘ s) (Subtype.val ∘ x.val))
+        (Subtype.val ∘ y)) := by
+      rw [ofTrace_val, ← mkMixed_values (Subtype.val ∘ y) (hx := hyM)]
+      exact (hfGraph xT.val.val yM).mp ⟨xT.val, rfl, congrArg Subtype.val hFx⟩
+    refine ⟨x, (holdsG_iff x.val y).mpr hgM, fun x' hx' => ?_⟩
+    have hx'M := (holdsG_iff x'.val y).mp hx'
+    have hu := hinv _ hyM ((holdsY_iff y).mp hyb)
+    have h1 := hu.choose_spec.2 ⟨Subtype.val ∘ x'.val,
+      (isSorted_embedding_iff R.S.base.subtype x'.val).mpr x'.property⟩ hx'M
+    have h2 := hu.choose_spec.2 ⟨Subtype.val ∘ x.val,
+      (isSorted_embedding_iff R.S.base.subtype x.val).mpr x.property⟩ hgM
+    exact Subtype.ext (funext fun i => Subtype.ext (congrFun (congrArg Subtype.val (h1.trans h2.symm)) i))
+  · intro ψ hψ hM x y hx hy hgx
+    have hAll : Holds R.ϖ (allT (allT (φG.imp ψ))) (Subtype.val ∘ s) := by
+      apply (holds_allT R.ϖ _ _).mpr
+      intro xM hxM
+      apply (holds_allT R.ϖ _ _).mpr
+      intro yM hyM
+      exact Formula.realize_imp.mpr (hM xM yM hxM hyM)
+    have hBase := R.holds_base_of_downward ((downward_of_isQF (hG.imp hψ)).allT.allT) s hAll
+    exact Formula.realize_imp.mp
+      ((holds_allT R.basePt _ _).mp ((holds_allT R.basePt _ _).mp hBase x hx) y hy) hgx
 
 end SpecializingHK.PaperI.Section4

@@ -19,6 +19,8 @@ open SpecialTransformations.Section4.ResiduePurity
 open DiamondIntegral.Section2 (RV rvZero rvFiniteValue vfValue)
 open DiamondIntegral.Section3 DiamondIntegral.Section5 DiamondIntegral.Section5.PuiseuxOriginal
 open DiamondIntegral.Section4.GammaEndpointInvariant (translationSubgroup)
+open DiamondIntegral.Section4.Proposition318CubeRoots
+  (exists_cube_root value_definable value_mem_translation)
 
 namespace SpecializingHK.PaperI.Section2
 
@@ -311,6 +313,38 @@ theorem laurentRVUnit_value_noncube (A : PuiseuxAmbient) :
   have hm := (IsMulTorsionFree.zpow_eq_one_iff_right (laurentRVUnit_value_gt_one A).ne').mp he
   omega
 
+/-- Before Lemma 2.2, the cube root of the value of `rv(t)` is definable over the Laurent base.
+It lies outside `Γ(S)`, so it has no representative among the RV units definable over `S`. -/
+theorem laurent_rational_points_obstruction (A : PuiseuxAmbient := puiseuxAmbient) :
+    ∃ δ : Γ A.N, δ ^ 3 = rvUnitValueHom (laurentRVUnit A) ∧
+      GammaDefinableClosureAtBase (laurentBase A).toGammaGroundContext.base δ ∧
+      δ ∉ (laurentBase A).valueSubgroup ∧
+      ¬ ∃ u : (CanonicalRV.RVSort A.N)ˣ,
+        GammaGroundDefinable A.hc (laurentBase A).toGammaGroundContext.base
+          (rawRVUnitSpace 1) {fun _ => u} ∧ rvUnitValueHom u = δ := by
+  let B := (laurentBase A).toGammaGroundContext.base
+  have ht := laurentRVUnit_groundDefinable A
+  have hval : translationSubgroup A.hc B = (laurentBase A).valueSubgroup := by
+    apply le_antisymm (translationSubgroup_le_valueSubgroup A.hc (laurentBase A))
+    intro γ hγ
+    change γ ∈ valueGroup ((laurentBase A).base : Set A.N) at hγ
+    rw [laurentBase_valueGroup] at hγ
+    obtain ⟨m, rfl⟩ := hγ
+    exact (translationSubgroup A.hc B).zpow_mem (value_mem_translation _ ht) m
+  obtain ⟨s, hs⟩ := exists_cube_root (laurentRVUnit A)
+  let δ := rvUnitValueHom s
+  have hδ3 : δ ^ 3 = rvUnitValueHom (laurentRVUnit A) := by
+    rw [← map_pow, hs]
+  have hδ : GammaDefinableClosureAtBase B δ :=
+    remark_3_14_converse B 3 (by decide) δ (hδ3 ▸ value_definable _ ht)
+  have hδS : δ ∉ (laurentBase A).valueSubgroup := by
+    rw [← hval]
+    exact fun h => laurentRVUnit_value_noncube A δ h hδ3
+  refine ⟨δ, hδ3, hδ, hδS, ?_⟩
+  rintro ⟨u, hu, hvalue⟩
+  exact hδS (hvalue ▸ translationSubgroup_le_valueSubgroup A.hc (laurentBase A)
+    (value_mem_translation (fun _ => u) hu))
+
 /-- **Remark 2.12**, Laurent-series example. The unmeasured tensor map over ℂ((t)) is
 noninjective. The noncube input is rv(t), so the provider's coefficient is the set of its
 RV cube roots. `RY` is diamond-integral's Reichstein–Youssin input. -/
@@ -346,6 +380,27 @@ theorem puiseux_residue_charZero (A : PuiseuxAmbient) : CharZero (ModelResidue A
 
 attribute [local instance] puiseux_residue_charZero
 
+/-- **Remark 2.12**, Laurent-series example. For `r₀ = rv(t)` the two named measured
+tensors are distinct, have the same image under `μΨ`, and forget to the named unmeasured
+tensors. `RY` is diamond-integral's Reichstein–Youssin input. -/
+theorem remarkTensor_laurent (A : PuiseuxAmbient := puiseuxAmbient)
+    (RY : ∀ (E : Subfield (ModelResidue A.N)), Cardinal.mk E ≤ Cardinal.aleph0 →
+      ∀ [IsAlgClosed E] (a b : Fin 1 → (CanonicalRV.RVSort A.N)ˣ),
+        ReichsteinYoussinInput E
+          (RVOriginalDiagonalWeightGroup (laurentBase A).toGammaGroundContext.base a b)) :
+    let r₀ : Fin 1 → (CanonicalRV.RVSort A.N)ˣ := fun _ => laurentRVUnit A
+    let hr := laurentRVUnit_groundDefinable A
+    let left := remarkTensorLeft A.hc (laurentBase A) r₀ hr
+    let right := remarkTensorRight A.hc (laurentBase A) r₀ hr
+    left ≠ right ∧
+      gammaGroundMeasuredTensorMap left = gammaGroundMeasuredTensorMap right ∧
+      forgetMeasuredTensor left = remarkTensorLeftUnmeasured A.hc (laurentBase A) r₀ hr ∧
+      forgetMeasuredTensor right = remarkTensorRightUnmeasured A.hc (laurentBase A) r₀ hr :=
+  ⟨remarkTensor_ne A.hc (laurentBase A) _ (laurentRVUnit_groundDefinable A) RY
+      (laurentRVUnit_value_noncube A),
+    remarkTensor_map_eq A.hc (laurentBase A) _ (laurentRVUnit_groundDefinable A),
+    remarkTensor_forget A.hc (laurentBase A) _ (laurentRVUnit_groundDefinable A)⟩
+
 /-- **Remark 2.12**, Laurent-series example. The unmeasured tensor map over ℂ((t)) is
 noninjective, with residue characteristic zero supplied by the Puiseux ambient. -/
 theorem remark_2_12_laurent' (A : PuiseuxAmbient := puiseuxAmbient)
@@ -369,5 +424,10 @@ theorem remark_2_12_laurent_measured' (A : PuiseuxAmbient := puiseuxAmbient)
   remark_2_12_laurent_measured A RY
 
 end
+
+/-- The base of `laurentBase A` is the tagged Laurent base `A.G.real` of the Puiseux ambient. -/
+theorem laurentBase_base (A : PuiseuxAmbient := puiseuxAmbient) :
+    (laurentBase A).base = A.G.real :=
+  Substructure.ext (Set.ext_iff.mp ((ambientLaurent_carrier A.e A.hc).trans A.hB.symm))
 
 end SpecializingHK.PaperI.Section2

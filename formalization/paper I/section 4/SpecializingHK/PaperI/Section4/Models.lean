@@ -290,6 +290,15 @@ abbrev base : Type := R.S.base
 /-- The point `ϖ` of `𝕄`. -/
 def basePt : R.base := ⟨R.ϖ, R.mem⟩
 
+/-- `dcl(ϖ) ⊆ 𝕄` in the ambient model of a henselian realization (`𝕊_ϖ ⊆ 𝕄`). -/
+theorem dcl_point_subset : definableClosure ({R.ϖ} : Set R.M) ⊆ (R.S.base : Set R.M) :=
+  (definableClosure_mono (Set.singleton_subset_iff.mpr R.mem)).trans
+    (R.hens.definableClosure_subset R.hc R.S.model00)
+
+/-- `𝕊_ϖ = dcl(ϖ) ≤ 𝕄` as `L_RV`-substructures of the ambient model. -/
+theorem dcl_point_le : definableClosureSubstructure R.hc {R.ϖ} ≤ R.S.base :=
+  R.dcl_point_subset
+
 end HenRealization
 
 /-! ## The replacement of the ambient model -/
@@ -334,6 +343,16 @@ theorem exists_henRealization {K : Type}
       hv := Values.presentation_compatible }
   refine ⟨R, j.equivRange, ?_⟩
   exact Subtype.ext (Embedding.equivRange_apply j ϖ)
+
+/-- **Ambient replacement** with `dcl(ϖ) ≤ 𝕄` (blueprint setup-replace-U): every model of `HEN₀` is
+isomorphic, as an `L_RV(ϖ)`-structure, to the henselian base `𝕄 = R.S.base` of a henselian
+realization, and the definable closure `dcl(ϖ)` of the new ambient model is contained in `𝕄`. -/
+theorem exists_henRealization_with_dcl {K : Type}
+    [LRV.Structure K] (ϖ : K) (hK : ModelsTheory ϖ HEN0) :
+    ∃ (R : HenRealization) (e : K ≃[LRV] R.base),
+      e ϖ = R.basePt ∧ definableClosureSubstructure R.hc {R.ϖ} ≤ R.S.base := by
+  obtain ⟨R, e, he⟩ := exists_henRealization ϖ hK
+  exact ⟨R, e, he, R.dcl_point_le⟩
 
 /-- `L_RV(ϖ)`-formulas are invariant under isomorphisms that preserve the point. -/
 theorem holds_equiv {K₁ K₂ : Type} [LRV.Structure K₁] [LRV.Structure K₂] (e : K₁ ≃[LRV] K₂)
@@ -594,5 +613,21 @@ theorem acvfpt_isComplete : ACVFpt.IsComplete := by
     have h := @models_iff_of_ACVFpt M N (incl.reduct M) (incl.reduct N) _ _
       (pointedModel M) (pointedModel N) σ
     exact (models_pointed_reduct σ).symm.trans (h.trans (models_pointed_reduct σ))
+
+/-- A canonical model of `ACVF(0,0)` with a nonzero element `ϖ` of its maximal ideal is a model
+of `ACVF ∪ {ϖ ∈ 𝔪 \ 0}`. -/
+theorem modelsTheory_ACVFpt_of_pointed {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF]
+    (hc : CanonicalStructure.IsCanonical (M := M)) (h00 : M ⊨ Axioms.ACVF00)
+    {ϖ : VFType (M := M)} (hϖ : ϖ ≠ 0) (hϖ1 : Section3.ambientValuation ϖ < 1) :
+    ModelsTheory ϖ.val ACVFpt := by
+  have := valuedField_of_acvf (M := M)
+  let F := nativeVFMap (Embedding.refl LRV M)
+  let v := (Section3.ambientValuation (M := M)).comap F
+  have hv (x y : NativeField.VF M) : NativeValuation.predV x y ↔ v x ≤ v y :=
+    Values.presentation_compatible (F x) (F y)
+  refine (modelsTheory_ACVFpt_iff ϖ.val).mpr ⟨h00, native_of_canonical hc, ?_⟩
+  refine (models_point_iff_native v hv ϖ.val).mpr ⟨⟨ϖ.val, ϖ.property⟩, rfl, ?_, hϖ1⟩
+  intro hz
+  exact hϖ (Subtype.ext (congrArg Subtype.val hz))
 
 end SpecializingHK.PaperI.Section4

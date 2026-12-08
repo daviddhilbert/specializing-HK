@@ -12,8 +12,8 @@ use.
   `≤` is the paper's order: `s ≤ t` iff `val s ≤ val t`, that is `v t ≤ v s` for Mathlib's
   multiplicative valuation `v`, which is order-reversing.
 * The `L_RV`-structure of a valued field `(K, v)` is ACVF-QE's concrete structure
-  `ConcreteValued.nativeStructure v` on `VFRV v = K ⊕ RV(K)`, with
-  `RV(K) = K^×/(1 + 𝔪) ∪ {∞}` (`RVCalc.RV v`, `none = ∞ = rv 0`).
+  `ConcreteValued.nativeStructure v` on `VFRV v = K ⊕ RV_∞(K)`, with
+  `RV_∞(K) = RV(K) ∪ {∞} = K^×/(1 + 𝔪) ∪ {∞}` (`RVCalc.RV v`, `none = ∞ = rv 0`).
 * `L_RV(ϖ)` is `L_RV[[Unit]]`: `L_RV` with one new constant, interpreted in a VF element.
   `Pointed M ϖ` is the type `M` with `ϖ` named.
 * A formula in `n` variables of sort `VF` and `m` of sort `RV` is an
@@ -39,7 +39,7 @@ section ValuedField
 variable {K Γ : Type} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ)
 
 /-- The two sorts of a valued field `(K, v)` on one tagged carrier: `VF = K` and
-`RV = K^×/(1+𝔪) ∪ {∞}`. -/
+`RV_∞ = RV ∪ {∞} = K^×/(1+𝔪) ∪ {∞}`. -/
 abbrev VFRV : Type := ACVFQE.Models.ConcreteValued.Carrier v
 
 /-- The `L_RV`-structure of a valued field (ACVF-QE's concrete structure). -/

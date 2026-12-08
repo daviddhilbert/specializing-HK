@@ -18,8 +18,9 @@ import «section 3».GammaGroundMeasuredVFRelativeComparison
   may be checked over any base `𝕊' ⊆ 𝕄` (in particular `𝕊_ϖ⟨b⟩`): an isomorphism over a base is
   one over every larger base.
 * `change_of_variables` (**Corollary 4.15**): if `𝐀_b ≅ 𝐁_b` in `μVF[k]_𝕄` for every `𝕄 ⊨ HEN₀` and
-  `b ∈ B(𝕄)`, then `vol_L(𝐀_b) = vol_L(𝐁_b)` for `p_L` large; `change_of_variables_integral`: the
-  same for families of sets in `VF^k` (no RV coordinates) with forms, as integrals.
+  `b ∈ B(𝕄)`, then `vol_L(𝐀_b) = vol_L(𝐁_b)` for `p_L` large. The integral notation is expanded
+  in `change_of_variables_integral` as a sum over RV labels and in
+  `change_of_variables_integral_no_rv` as a single integral when both RV arities are zero.
 * `null_sets` (**Corollary 4.16**): if `dim_VF(X_b) < k` for all `b`, then `μ_L(X_b(L)) = 0` for
   `p_L` large.
 
@@ -455,6 +456,25 @@ theorem change_of_variables {p q k : ℕ}
   simp only [leftBlock_append, rightBlock_append] at hb
   exact hb.1.trans hb.2.symm
 
+/-- **Corollary 4.15**, in terms of integrals. Each integral over a mixed VF–RV set is the sum
+of the integrals over its VF fibres, as in Definition 4.10. -/
+theorem change_of_variables_integral {p q k : ℕ}
+    (B : LRVpt.Formula (Fin p ⊕ Fin q)) (hB : B.IsQF) (A A₂ : VFCode p q k) (hA : A.IsQF)
+    (hA₂ : A₂.IsQF)
+    (h : ∀ (R : HenRealization) (s : Fin p ⊕ Fin q → R.M), IsSorted s → (∀ a, s a ∈ R.S.base) →
+      Holds R.ϖ B s →
+      ∃ W W₂ : VFCode.Obj R k, A.Realizes R s W ∧ A₂.Realizes R s W₂ ∧
+        gammaGroundMeasuredVFSemiringClass R.S.toGammaGroundContext R.hc R.hv W =
+          gammaGroundMeasuredVFSemiringClass R.S.toGammaGroundContext R.hc R.hv W₂) :
+    ∃ N : ℕ, ∀ L : PointedLocalField, N < L.p → ∀ (b : Fin p → L.carrier) (c : Fin q → L.RV),
+      L.HoldsAt B b c →
+        (∑' u, ∫⁻ y in A₂.fibreL L b c u, qpowQ L.carrier (A₂.formL L b c y u)
+          ∂(haarPi L.carrier k)) =
+        ∑' t, ∫⁻ x in A.fibreL L b c t, qpowQ L.carrier (A.formL L b c x t)
+          ∂(haarPi L.carrier k) := by
+  obtain ⟨N, hN⟩ := change_of_variables B hB A A₂ hA hA₂ h
+  exact ⟨N, fun L hp b c hb => (hN L hp b c hb).symm⟩
+
 private theorem volL_no_rv {p q k : ℕ} (A : VFCode p q k) (hm : A.m = 0)
     (L : PointedLocalField) (b : Fin p → L.carrier) (c : Fin q → L.RV) :
     A.volL L b c =
@@ -469,7 +489,7 @@ private theorem volL_no_rv {p q k : ℕ} (A : VFCode p q k) (hm : A.m = 0)
 /-- **Corollary 4.15**, in terms of integrals: for families of sets `A_b, B_b ⊆ VF^k` (no RV
 coordinates) with forms `ω`, `σ`, under the hypothesis of `change_of_variables`,
 `∫_{B_b(L)} q_L^{-σ(y)} dμ_L(y) = ∫_{A_b(L)} q_L^{-ω(x)} dμ_L(x)` for `p_L` large. -/
-theorem change_of_variables_integral {p q k : ℕ}
+theorem change_of_variables_integral_no_rv {p q k : ℕ}
     (B : LRVpt.Formula (Fin p ⊕ Fin q)) (hB : B.IsQF) (A A₂ : VFCode p q k) (hA : A.IsQF)
     (hA₂ : A₂.IsQF) (hm : A.m = 0) (hm₂ : A₂.m = 0)
     (h : ∀ (R : HenRealization) (s : Fin p ⊕ Fin q → R.M), IsSorted s → (∀ a, s a ∈ R.S.base) →

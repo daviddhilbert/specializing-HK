@@ -6,7 +6,7 @@ import ConcreteRVAxioms
 
 Paper I, §4.1, equation (4.1): for `t ∈ RV(L)^k`,
 `μ_L(t^♯(L)) = q_L^{-Σ_i vrv(t_i)}`.
-With `q_L^{-∞} = 0` the same holds for `t ∈ (RV(L) ∪ {∞})^k`: a degenerate polydisc has
+With `q_L^{-∞} = 0` the same holds for `t ∈ RV_∞(L)^k`: a degenerate polydisc has
 measure `0`. For `k = 0` both sides are `1`.
 -/
 
@@ -93,7 +93,7 @@ theorem haar_rvL_fibre_none : haar L (rvL L ⁻¹' {none}) = 0 := by
     simpa only [mul_one] using mul_lt_mul_of_pos_left hbval (pos_iff_ne_zero.mpr hγ)
   exact measure_singleton 0
 
-/-- Equation (4.1) on `(RV(L) ∪ {∞})^k`, with `q_L^{-∞} = 0`. -/
+/-- Equation (4.1) on `RV_∞(L)^k`, with `q_L^{-∞} = 0`. -/
 theorem haarPi_rvFibre_withTop {k : ℕ} (t : Fin k → RVL L) :
     haarPi L k (rvFibre L t) = qpow L (∑ i, vrv L (t i)) := by
   rw [rvFibre_eq_pi L, haarPi_pi L]

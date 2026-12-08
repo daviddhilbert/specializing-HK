@@ -298,21 +298,15 @@ private theorem jacobian_one_of_preservesVF
         hasVFDerivativeAt_affine (LinearMap.id : (Fin k → VF) →ₗ[VF] (Fin k → VF)) 0 p.val.1
     simpa only [LinearMap.toMatrix'_id, Matrix.det_one] using hId.hasJacobianAt
 
-private theorem essential_measure_of_restriction
+private def essentialMap_of_restriction
     {U V : GammaGroundMeasuredVFData hc B k}
     {Y : ΓSet (rawMixedSpace (M := M) k V.arity)}
     (f : GammaGroundBijection U.domain Y) (hV : V.domain.carrier ⊆ Y.carrier)
     (hsmall : DiamondIntegral.Section2.vfDimension (U.domain.sdiff (f.inverseImage V.domain)).carrier <
-      (k : WithBot ℕ))
-    (hjac : ∀ p : U.domain, AlgebraicIndependent (vfParameterField B.real) p.val.1 →
-      HasMixedVFJacobianAt f.map p 1)
-    (hform : ∀ (p : U.domain) (q : V.domain), (f.map p).val = q.val →
-      gammaGroundFormValue U.form p = gammaGroundFormValue V.form q) :
-    Nonempty (GammaGroundMeasuredVFHom hκ hs hB hv U V) := by
+      (k : WithBot ℕ)) :
+    GammaGroundEssentialVFMap U.domain V.domain :=
   let g := f.restrictTarget V.domain hV
-  let i (p : f.inverseImage V.domain) : U.domain := ⟨p.val, f.inverseImage_subset V.domain p.property⟩
-  let F : GammaGroundEssentialVFMap U.domain V.domain := {
-    source := f.inverseImage V.domain
+  { source := f.inverseImage V.domain
     target := V.domain
     source_subset := f.inverseImage_subset V.domain
     target_subset := Set.Subset.refl _
@@ -323,18 +317,31 @@ private theorem essential_measure_of_restriction
       exact WithBot.bot_lt_coe _
     map := g.map
     bijective := g.bijective }
-  have hF : F.PreservesGeneric Values.vfValueHom (gammaGroundMeasuredVFWeight U)
-      (gammaGroundMeasuredVFWeight V) := by
-    intro p hp
-    obtain ⟨_, chart, hChart, hDer⟩ := gammaGround_differentiable_of_independent hκ hs hB hv F.map p hp
-    have hG := hDer.hasJacobianAt
-    have hJ : HasMixedVFJacobianAt F.map p _ := ⟨chart, hChart, hG⟩
-    have hval (x : F.source) : (F.map x).val = (f.map (i x)).val := rfl
-    have he := mixedJacobian_eq_of_restriction f.map F.map i (fun _ => rfl) hval p (hjac (i p) hp) hJ
-    refine ⟨1, he.symm ▸ hJ, ?_⟩
-    rw [map_one, mul_one]
-    exact congrArg Subtype.val (hform (i p) (F.map p) (hval p).symm)
-  exact ⟨gammaMeasuredHomOfGenericEssential hκ hs hB hv F hF⟩
+
+include hκ hs hB hv in
+private theorem essentialMap_of_restriction_preservesGeneric
+    {U V : GammaGroundMeasuredVFData hc B k}
+    {Y : ΓSet (rawMixedSpace (M := M) k V.arity)}
+    (f : GammaGroundBijection U.domain Y) (hV : V.domain.carrier ⊆ Y.carrier)
+    (hsmall : DiamondIntegral.Section2.vfDimension (U.domain.sdiff (f.inverseImage V.domain)).carrier <
+      (k : WithBot ℕ))
+    (hjac : ∀ p : U.domain, AlgebraicIndependent (vfParameterField B.real) p.val.1 →
+      HasMixedVFJacobianAt f.map p 1)
+    (hform : ∀ (p : U.domain) (q : V.domain), (f.map p).val = q.val →
+      gammaGroundFormValue U.form p = gammaGroundFormValue V.form q) :
+    (essentialMap_of_restriction f hV hsmall).PreservesGeneric Values.vfValueHom
+      (gammaGroundMeasuredVFWeight U) (gammaGroundMeasuredVFWeight V) := by
+  let F := essentialMap_of_restriction f hV hsmall
+  let i (p : f.inverseImage V.domain) : U.domain := ⟨p.val, f.inverseImage_subset V.domain p.property⟩
+  intro p hp
+  obtain ⟨_, chart, hChart, hDer⟩ := gammaGround_differentiable_of_independent hκ hs hB hv F.map p hp
+  have hG := hDer.hasJacobianAt
+  have hJ : HasMixedVFJacobianAt F.map p _ := ⟨chart, hChart, hG⟩
+  have hval (x : F.source) : (F.map x).val = (f.map (i x)).val := rfl
+  have he := mixedJacobian_eq_of_restriction f.map F.map i (fun _ => rfl) hval p (hjac (i p) hp) hJ
+  refine ⟨1, he.symm ▸ hJ, ?_⟩
+  rw [map_one, mul_one]
+  exact congrArg Subtype.val (hform (i p) (F.map p) (hval p).symm)
 
 include hκ hs hB hv in
 private theorem jacobian_one_comp {t : ℕ}
@@ -362,13 +369,18 @@ variable {A : GammaGroundMeasuredVFData hc S.toGammaGroundContext.base k}
 variable {P : Presentation hc S A.domain A.form}
 variable (T : Resolution (graphTau A P))
 
-/-- In **Fact 2.10**, the resolution induces a measured VF isomorphism from the original
-object to the lift of its contraction. In positive degree the representative drops the
-preimage of the degenerate RV-polydiscs. -/
-theorem measuredHom :
-    Nonempty (GammaGroundMeasuredVFHom S.toGammaGroundContext.uncountable.le
-      S.toGammaGroundContext.saturated S.toGammaGroundContext.small_real hv
-      A (gammaGroundMeasuredObjectLift T.contraction)) := by
+omit [CharZero (DiamondIntegral.Section2.VF M)] in
+private theorem contraction_lift_subset_flat :
+    (gammaGroundMeasuredObjectLift T.contraction).domain.carrier ⊆ (T.flatDomain (hc := hc)).carrier :=
+  fun q hq => ((T.mem_contraction_lift q).mp hq).1
+
+omit [CharZero (DiamondIntegral.Section2.VF M)] in
+include hv in
+private theorem nondegenerate_complement_small :
+    DiamondIntegral.Section2.vfDimension
+        (A.domain.sdiff (T.resolved.inverseImage
+          (gammaGroundMeasuredObjectLift T.contraction).domain)).carrier <
+      (k : WithBot ℕ) := by
   let C := S.toGammaGroundContext
   let c := (groundSpecialBijection (hc := hc) (S := S)
     (SpecialTransformations.Section5.Primitive.canonical (graphTau A P)).toMap
@@ -378,8 +390,6 @@ theorem measuredHom :
   let e := T.resolved
   let V := gammaGroundMeasuredObjectLift T.contraction
   have he (p : A.domain) : (e.map p).val = (f.map (c.map p)).val := T.resolved_value p
-  have hV : V.domain.carrier ⊆ (T.flatDomain (hc := hc)).carrier :=
-    fun q hq => ((T.mem_contraction_lift q).mp hq).1
   have hretain (p : A.domain) (hp : (c.map p).val ∉ (T.degeneratePreimage hc).carrier) :
       (e.map p).val ∈ V.domain.carrier := by
     apply (T.mem_contraction_lift _).mpr
@@ -393,40 +403,166 @@ theorem measuredHom :
       AlgebraicIndependent (vfParameterField C.base.real) (c.map p).val.1 :=
     gammaGround_independent_map c.map (GammaGroundMap.finiteFibres_of_injective c.bijective.injective)
       C.uncountable.le C.small_real p hp
-  have hsmall : DiamondIntegral.Section2.vfDimension (A.domain.sdiff (e.inverseImage V.domain)).carrier <
-      (k : WithBot ℕ) := by
-    rcases Nat.eq_zero_or_pos k with rfl | hk
-    · rw [show (A.domain.sdiff (e.inverseImage V.domain)).carrier = ∅ by
-        apply Set.eq_empty_iff_forall_notMem.mpr
-        rintro q ⟨hq, hn⟩
-        refine hn ⟨⟨q, hq⟩, rfl, hretain ⟨q, hq⟩ ?_⟩
-        simp [T.degeneratePreimage_eq_empty_zero hc], DiamondIntegral.Section2.vfDimension_empty]
-      exact WithBot.bot_lt_coe _
-    · apply gammaGround_small_complement_of_generic _ _ C.uncountable.le C.saturated C.small_real hv hk
-      intro p
-      have hdim := T.degeneratePreimage_vfDim_lt hc S.saturated S.small hk
-      have hd := DiamondIntegral.Section3.EssentialVFMap.independent_not_mem hc
-        (T.degeneratePreimage hc) hdim (c.map p.val).val (hind p.val p.property)
-      exact ⟨p.val, rfl, hretain p.val hd⟩
-  refine essential_measure_of_restriction C.uncountable.le C.saturated C.small_real hv
-    e hV hsmall ?_ ?_
-  · intro p hp
-    have hcVF (q : A.domain) : (c.map q).val.1 = q.val.1 := by
-      change ((graphTauBijection A P).map q).val.1 = q.val.1
-      rw [graphTauBijection_value]
-    have hJc := jacobian_one_of_preservesVF C.uncountable.le C.saturated C.small_real hv c.map hcVF p hp
-    obtain ⟨L, ⟨chart, hChart, hL⟩, hDet⟩ := T.det_one_of_independent hc
-      C.uncountable.le S.saturated S.small hv (c.map p) (hind p hp)
-    have hJf : HasMixedVFJacobianAt f.map (c.map p) 1 :=
-      ⟨chart, hChart, hDet ▸ hL.hasJacobianAt⟩
-    exact jacobian_one_comp C.uncountable.le C.saturated C.small_real hv c f.map p hp hJc hJf
-  · intro p q hpq
-    have hlabel : q.val.2 ∈ (T.labelsDomain (hc := hc)).carrier := by
-      rw [T.labelsDomain_carrier]
-      exact ((T.mem_contraction_lift q.val).mp q.property).2.1
-    change gammaGroundFormValue A.form p = gammaGroundFormValue T.omegaBar ⟨q.val.2, hlabel⟩
-    exact (T.omegaBar_apply p).symm.trans
-      (congrArg (gammaGroundFormValue T.omegaBar) (Subtype.ext (congrArg Prod.snd hpq)))
+  rcases Nat.eq_zero_or_pos k with rfl | hk
+  · rw [show (A.domain.sdiff (e.inverseImage V.domain)).carrier = ∅ by
+      apply Set.eq_empty_iff_forall_notMem.mpr
+      rintro q ⟨hq, hn⟩
+      refine hn ⟨⟨q, hq⟩, rfl, hretain ⟨q, hq⟩ ?_⟩
+      simp [T.degeneratePreimage_eq_empty_zero hc], DiamondIntegral.Section2.vfDimension_empty]
+    exact WithBot.bot_lt_coe _
+  · apply gammaGround_small_complement_of_generic _ _ C.uncountable.le C.saturated C.small_real hv hk
+    intro p
+    have hdim := T.degeneratePreimage_vfDim_lt hc S.saturated S.small hk
+    have hd := DiamondIntegral.Section3.EssentialVFMap.independent_not_mem hc
+      (T.degeneratePreimage hc) hdim (c.map p.val).val (hind p.val p.property)
+    exact ⟨p.val, rfl, hretain p.val hd⟩
+
+omit [CharZero (DiamondIntegral.Section2.VF M)] in
+/-- In **Fact 2.10**, the essential bijection `A → 𝕃𝐔_T` obtained by restricting `T.resolved` to
+the preimage of the nondegenerate RV-polydiscs. -/
+def measuredEssentialMap :
+    GammaGroundEssentialVFMap A.domain (gammaGroundMeasuredObjectLift T.contraction).domain :=
+  essentialMap_of_restriction T.resolved (T.contraction_lift_subset_flat (hc := hc))
+    (T.nondegenerate_complement_small hv)
+
+omit [CharZero (DiamondIntegral.Section2.VF M)] in
+/-- The essential bijection induced by a resolution agrees with `T.resolved` on its source
+(the preimage of the nondegenerate RV-polydiscs). -/
+theorem measuredEssentialMap_apply (p : (T.measuredEssentialMap hv).source) :
+    ((T.measuredEssentialMap hv).map p).val =
+      (T.resolved.map ⟨p.val, (T.measuredEssentialMap hv).source_subset p.property⟩).val :=
+  rfl
+
+include hv in
+private theorem resolved_jacobian_one (p : A.domain)
+    (hp : AlgebraicIndependent (vfParameterField S.toGammaGroundContext.base.real) p.val.1) :
+    HasMixedVFJacobianAt T.resolved.map p 1 := by
+  let C := S.toGammaGroundContext
+  let c := (groundSpecialBijection (hc := hc) (S := S)
+    (SpecialTransformations.Section5.Primitive.canonical (graphTau A P)).toMap
+    (SpecialTransformations.Section5.Primitive.canonical (graphTau A P)).bijective).comp
+    (graphTauBijection A P)
+  let f := groundSpecialBijection (hc := hc) (S := S) T.toMap T.toMap_bijective
+  have hind : AlgebraicIndependent (vfParameterField C.base.real) (c.map p).val.1 :=
+    gammaGround_independent_map c.map (GammaGroundMap.finiteFibres_of_injective c.bijective.injective)
+      C.uncountable.le C.small_real p hp
+  have hcVF (q : A.domain) : (c.map q).val.1 = q.val.1 := by
+    change ((graphTauBijection A P).map q).val.1 = q.val.1
+    rw [graphTauBijection_value]
+  have hJc := jacobian_one_of_preservesVF C.uncountable.le C.saturated C.small_real hv c.map hcVF p hp
+  obtain ⟨L, ⟨chart, hChart, hL⟩, hDet⟩ := T.det_one_of_independent hc
+    C.uncountable.le S.saturated S.small hv (c.map p) hind
+  have hJf : HasMixedVFJacobianAt f.map (c.map p) 1 :=
+    ⟨chart, hChart, hDet ▸ hL.hasJacobianAt⟩
+  exact jacobian_one_comp C.uncountable.le C.saturated C.small_real hv c f.map p hp hJc hJf
+
+include hv in
+private theorem measuredEssentialMap_preservesGeneric :
+    (T.measuredEssentialMap hv).PreservesGeneric Values.vfValueHom
+      (gammaGroundMeasuredVFWeight A)
+      (gammaGroundMeasuredVFWeight (gammaGroundMeasuredObjectLift T.contraction)) := by
+  refine essentialMap_of_restriction_preservesGeneric
+    (U := A) (V := gammaGroundMeasuredObjectLift T.contraction)
+    S.toGammaGroundContext.uncountable.le S.toGammaGroundContext.saturated
+    S.toGammaGroundContext.small_real hv
+    T.resolved (T.contraction_lift_subset_flat (hc := hc)) (T.nondegenerate_complement_small hv)
+    (T.resolved_jacobian_one hv) ?_
+  intro p q hpq
+  have hlabel : q.val.2 ∈ (T.labelsDomain (hc := hc)).carrier := by
+    rw [T.labelsDomain_carrier]
+    exact ((T.mem_contraction_lift q.val).mp q.property).2.1
+  change gammaGroundFormValue A.form p = gammaGroundFormValue T.omegaBar ⟨q.val.2, hlabel⟩
+  exact (T.omegaBar_apply p).symm.trans
+    (congrArg (gammaGroundFormValue T.omegaBar) (Subtype.ext (congrArg Prod.snd hpq)))
+
+/-- **Fact 2.10**: the measured VF isomorphism `𝐀 → 𝕃𝐔_T` in `μVF[k]` induced by the
+resolution `T` (restricting `T.resolved` to the preimage of the nondegenerate RV-polydiscs). -/
+def measuredIso :
+    GammaGroundMeasuredVFHom S.toGammaGroundContext.uncountable.le
+      S.toGammaGroundContext.saturated S.toGammaGroundContext.small_real hv
+      A (gammaGroundMeasuredObjectLift T.contraction) :=
+  gammaMeasuredHomOfGenericEssential S.toGammaGroundContext.uncountable.le
+    S.toGammaGroundContext.saturated S.toGammaGroundContext.small_real hv
+    (T.measuredEssentialMap hv) (T.measuredEssentialMap_preservesGeneric hv)
+
+/-- In **Fact 2.10** (degree `0`), the underlying bijection of `T.measuredIso hv` agrees with
+`T.resolved` at every point of `A`. -/
+theorem measuredIso_zero_apply
+    {A : GammaGroundMeasuredVFData hc S.toGammaGroundContext.base 0}
+    {P : Presentation hc S A.domain A.form}
+    (T : Resolution (graphTau A P)) (p : A.domain) :
+    ((T.measuredIso hv).bijection.map p).val = (T.resolved.map p).val :=
+  rfl
+
+/-- In **Fact 2.10** (positive degree), the germ of `T.measuredIso hv` agrees with `T.resolved`
+at every generic point of `A`. -/
+theorem measuredIso_succ_apply {n : ℕ}
+    {A : GammaGroundMeasuredVFData hc S.toGammaGroundContext.base (n + 1)}
+    {P : Presentation hc S A.domain A.form}
+    (T : Resolution (graphTau A P)) (p : GammaGroundGeneric A.domain) :
+    ((T.measuredIso hv).val p).val.val = (T.resolved.map p.val).val :=
+  rfl
+
+/-- In **Fact 2.10** (positive degree), `T.measuredIso hv` is represented by a pointwise
+measure-preserving essential bijection `r : A → 𝕃𝐔_T` whose source lies in the preimage of the
+nondegenerate RV-polydiscs and whose underlying map agrees with `T.resolved` on all of its
+source. -/
+theorem measuredIso_representative {n : ℕ}
+    {A : GammaGroundMeasuredVFData hc S.toGammaGroundContext.base (n + 1)}
+    {P : Presentation hc S A.domain A.form}
+    (T : Resolution (graphTau A P)) :
+    ∃ r : GammaGroundMeasuredVFRepresentative A (gammaGroundMeasuredObjectLift T.contraction),
+      gammaGroundMeasuredOfRepresentative S.toGammaGroundContext.uncountable.le
+          S.toGammaGroundContext.saturated S.toGammaGroundContext.small_real hv
+          (Nat.zero_lt_succ n) r = T.measuredIso hv ∧
+        r.val.source.carrier ⊆
+          (T.resolved.inverseImage (gammaGroundMeasuredObjectLift T.contraction).domain).carrier ∧
+        ∀ p : r.val.source,
+          (r.val.map p).val = (T.resolved.map ⟨p.val, r.val.source_subset p.property⟩).val := by
+  let C := S.toGammaGroundContext
+  let hn : 0 < n + 1 := Nat.zero_lt_succ n
+  let V := gammaGroundMeasuredObjectLift T.contraction
+  let F := T.measuredEssentialMap hv
+  have hF := T.measuredEssentialMap_preservesGeneric hv
+  let D := gammaGroundRegularMeasureLocus hn F.map (F.sourceForm A.form) (F.targetForm V.form)
+  let E := gammaGroundFibreInterior hn D
+  have hE : E.carrier ⊆ F.source.carrier :=
+    (gammaGroundFibreInterior_subset hn D).trans
+      (gammaGroundRegularMeasureLocus_subset hn F.map (F.sourceForm A.form) (F.targetForm V.form))
+  have hsmall : DiamondIntegral.Section2.vfDimension (A.domain.sdiff E).carrier <
+      ((n + 1 : ℕ) : WithBot ℕ) :=
+    gammaGroundFibreInterior_preserves_cofull A.domain D
+      C.uncountable.le C.saturated C.small_real hv hn
+      (F.regularMeasureLocus_cofull C.uncountable.le C.saturated C.small_real hv hn A.form V.form hF)
+  let g := F.restrictSource C.uncountable.le C.saturated C.small_real hv hn E hE hsmall
+  have hg : g.Preserves Values.vfValueHom
+      (gammaGroundMeasuredVFWeight A) (gammaGroundMeasuredVFWeight V) := by
+    intro p
+    have hpD := gammaGroundFibreInterior_subset hn D p.property
+    obtain ⟨q, hq, L, hL, hw⟩ :=
+      (mem_gammaGroundRegularMeasureLocus hn F.map (F.sourceForm A.form) (F.targetForm V.form) p.val).mp hpD
+    let p0 : F.source := ⟨p.val, hE p.property⟩
+    have hpq : p0 = q := Subtype.ext hq.symm
+    have hJ : HasMixedVFJacobianAt F.map p0 (LinearMap.toMatrix' L).det := by
+      rw [hpq]
+      obtain ⟨chart, hChart, hder⟩ := hL
+      exact ⟨chart, hChart, hder.hasJacobianAt⟩
+    refine ⟨(LinearMap.toMatrix' L).det,
+      F.restrictSource_jacobian C.uncountable.le C.saturated C.small_real hv hn E hE hsmall
+        (gammaGroundFibreInterior_open_fibres hn D) p _ hJ, ?_⟩
+    rw [← hpq] at hw
+    exact hw
+  refine ⟨⟨g, hg⟩, Subtype.ext (F.genericEquiv_restrictSource C.uncountable.le C.saturated
+    C.small_real hv hn E hE hsmall), hE, fun p => rfl⟩
+
+/-- In **Fact 2.10**, the resolution induces a measured VF isomorphism from the original
+object to the lift of its contraction. In positive degree the representative drops the
+preimage of the degenerate RV-polydiscs. -/
+theorem measuredHom :
+    Nonempty (GammaGroundMeasuredVFHom S.toGammaGroundContext.uncountable.le
+      S.toGammaGroundContext.saturated S.toGammaGroundContext.small_real hv
+      A (gammaGroundMeasuredObjectLift T.contraction)) :=
+  ⟨T.measuredIso hv⟩
 
 /-- In **Fact 2.10**, the positive measured integral of the original object is the
 semiring class of its contraction modulo the measured special congruence. -/
@@ -438,9 +574,8 @@ theorem integral_eq_contraction :
         (gammaGroundMeasuredRVSemiringClass T.contraction) := by
   let C := S.toGammaGroundContext
   let H := completedGammaGroundMeasuredLiftInput C hc hv
-  obtain ⟨f⟩ := T.measuredHom hv
   exact (gammaGroundMeasuredPositiveIntegral_characterization H A T.contraction).mpr
-    (gammaGroundMeasuredVFSemiringClass_iso C hc hv f)
+    (gammaGroundMeasuredVFSemiringClass_iso C hc hv (T.measuredIso hv))
 
 end Integral
 

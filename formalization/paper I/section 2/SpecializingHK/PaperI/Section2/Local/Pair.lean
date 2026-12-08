@@ -13,7 +13,7 @@ topology comes from its valuation); these are the finite extensions of `ℚ_p` a
 `𝔽_p((t))`. Its valuation `vL L` is Mathlib's multiplicative one, with values in
 `ValueGroupWithZero L`.
 
-As an `L_RV`-structure, `L` is `VFRV (vL L) = L ⊕ RV(L)` with `RV(L) = L^×/(1 + 𝔪_L) ∪ {∞}`.
+As an `L_RV`-structure, `L` is `VFRV (vL L) = L ⊕ RV_∞(L)` with `RV_∞(L) = RV(L) ∪ {∞} = L^×/(1 + 𝔪_L) ∪ {∞}`.
 A point `ϖ_L` is a nonzero element of the maximal ideal (`IsPoint`), and `(L, ϖ_L)` is the
 `L_RV(ϖ)`-structure `Pointed (VFRV (vL L)) (Sum.inl ϖ_L)`. The class `𝔏` of the paper is the
 class of these pairs; `PointedLocalField` bundles one of them.
@@ -29,13 +29,13 @@ variable (L : Type) [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchim
 /-- The valuation of `L` (Mathlib's multiplicative convention: `vL L x < 1` iff `x ∈ 𝔪_L`). -/
 noncomputable abbrev vL : Valuation L (ValueGroupWithZero L) := ValuativeRel.valuation L
 
-/-- `RV(L) ∪ {∞} = L^×/(1 + 𝔪_L) ∪ {∞}`; the element `none` is `∞ = rv 0`. -/
+/-- `RV_∞(L) = RV(L) ∪ {∞} = L^×/(1 + 𝔪_L) ∪ {∞}`; the element `none` is `∞ = rv 0`. -/
 abbrev RVL : Type := RVCalc.RV (vL L)
 
 /-- `RV(L) = L^×/(1 + 𝔪_L)`. -/
 abbrev RVLUnit : Type := RVCalc.RVUnit (vL L)
 
-/-- The leading-term map `rv : L → RV(L) ∪ {∞}`. -/
+/-- The leading-term map `rv : L → RV_∞(L)`. -/
 noncomputable abbrev rvL : L → RVL L := RVCalc.rv (vL L)
 
 /-- `L` as an `L_RV`-structure. -/

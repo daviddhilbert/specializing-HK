@@ -153,7 +153,7 @@ private theorem uniform_rows (R : HenRealization) {p q k : ℕ} (A : VFCode p q 
       exact (hW.dom x t).mpr ((holds_fibreAt A _ _ _ _).mp ht)
   obtain ⟨D, hD, hsub, hcov⟩ := R.S.saturated.definable_finite_subcover_tuple
     (R.S.base : Set R.M) R.S.small X ((rawVFSpace k).definable_domain _)
-    (Set.range E) (by rintro _ ⟨d, rfl⟩; exact pointedDefinable R s _)
+    (Set.range E) (by rintro _ ⟨d, rfl⟩; exact pointedDefinable R.S R.ϖ R.mem (Subtype.val ∘ s) (fun i => (s i).property) _)
     (by
       intro x hx
       let y := (rawVFSpace k).decode ⟨x, hx⟩

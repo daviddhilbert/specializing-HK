@@ -182,7 +182,7 @@ theorem hrep_of_divisible
   have hcode : (S.base : Set M).Definable LRV (codeSet I) := by
     rw [himage]
     exact (groundDefinable_over_paperBase S hI).image_comp (fun i => (i, (0 : Fin 1)))
-  obtain ⟨n, hn, hpow⟩ := mem_divisibleHull_of_definable hc S S.base S.small δ hcode
+  obtain ⟨n, hn, hpow⟩ := mem_divisibleHull_of_definable hc S S.base δ hcode
   obtain ⟨β, hβ, hβpow⟩ := hdiv _ hpow n hn
   have he : β = δ := pow_left_injective hn.ne' hβpow
   obtain ⟨t, ht, hval⟩ := he ▸ hβ
@@ -316,7 +316,7 @@ private theorem forgetMeasuredGamma_class {k : ℕ} (A : GammaGroundMeasuredGamm
 
 set_option maxHeartbeats 600000 in
 /-- Forgetting the forms on both factors respects balancing over finite Gamma objects. -/
-private noncomputable def forgetMeasuredTensor :
+noncomputable def forgetMeasuredTensor :
     GammaGroundMeasuredPositiveTensor hc B →+* GammaGroundUnmeasuredPositiveTensor hc B :=
   balancedSquareMap (R := GammaGroundMeasuredFiniteGammaPositiveSemiring hc B)
     (V := GammaGroundUnmeasuredPositiveTensor hc B)
@@ -338,11 +338,13 @@ private noncomputable def forgetMeasuredTensor :
       rw [← gammaGroundFiniteGammaToRESSemiring_class, ← gammaGroundFiniteGammaToGammaSemiring_class]
       exact Algebra.TensorProduct.tmul_one_eq_one_tmul (gammaGroundFiniteGammaSemiringClass A₀))
 
-private theorem forgetMeasuredTensor_classes {k l : ℕ}
+/-- On a pure tensor of object classes, forgetting the forms takes the underlying class
+in each factor. -/
+theorem forgetMeasuredTensor_classes {k l : ℕ}
     (X : GammaGroundMeasuredRESObject hc B k) (G : GammaGroundMeasuredGammaObject hc B l) :
     forgetMeasuredTensor (gammaGroundMeasuredRESDirectSumClass X
       ⊗ₜ[GammaGroundMeasuredFiniteGammaPositiveSemiring hc B] gammaGroundMeasuredGammaSemiringClass G) =
-      gammaGroundRESDirectSumClass (forgetMeasuredRESObject X)
+      gammaGroundRESDirectSumClass (⟨X.obj.underlying, X.property⟩ : GammaGroundRESObject hc B k)
         ⊗ₜ[GammaGroundFiniteGammaPositiveSemiring hc B] gammaGroundGammaSemiringClass G.underlying := by
   rw [forgetMeasuredTensor, balancedSquareMap_tmul]
   change (forgetMeasuredRES (gammaGroundMeasuredRESDirectSumClass X)
@@ -351,15 +353,26 @@ private theorem forgetMeasuredTensor_classes {k l : ℕ}
       forgetMeasuredGamma (gammaGroundMeasuredGammaSemiringClass G)) = _
   rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul,
     forgetMeasuredRES_class, forgetMeasuredGamma_class]
+  rfl
 
 end Forgetting
+
+/-- The residue field of the ambient model of any paper base has characteristic zero, by
+`ACVF(0,0)`. -/
+theorem PaperBase.residue_charZero (S : PaperBase M) : CharZero (ModelResidue M) :=
+  rvResidueField_charZero S.model00
+
+/-- Every subfield of the residue field of a paper base's ambient model has characteristic zero. -/
+theorem PaperBase.residueSubfield_charZero (S : PaperBase M)
+    (E : Subfield (ModelResidue M)) : CharZero E := by
+  have : CharZero (ModelResidue M) := S.residue_charZero
+  infer_instance
 
 section
 
 open DiamondIntegral.Section4.GammaEndpointInvariant (translationSubgroup)
 open DiamondIntegral.Section4.Proposition318Witness (pairLeft pairRight)
 
-variable [CharZero (ModelResidue M)]
 variable (hc : CanonicalStructure.IsCanonical (M := M)) (S : PaperBase M)
 
 local notation "B" => S.toGammaGroundContext.base
@@ -367,39 +380,219 @@ local notation "B" => S.toGammaGroundContext.base
 /-- Remark 2.12: the unmeasured tensor presentation is not injective (diamond-integral, section 4).
 Over ℂ((t)) with r₀ = rv(t) the hypotheses hold; RY is diamond-integral's explicit
 Reichstein–Youssin input. -/
-theorem unmeasuredTensorMap_not_injective_of_noncube
-    (RY : ∀ (E : Subfield (ModelResidue M)), Cardinal.mk E ≤ Cardinal.aleph0 →
-      ∀ [IsAlgClosed E] (a b : Fin 1 → (CanonicalRV.RVSort M)ˣ),
-        ReichsteinYoussinInput E (RVOriginalDiagonalWeightGroup B a b))
-    (r₀ : Fin 1 → (CanonicalRV.RVSort M)ˣ) (hr : GammaGroundDefinable hc B (rawRVUnitSpace 1) {r₀})
-    (hcube : ∀ γ ∈ translationSubgroup hc B, γ ^ 3 ≠ rvUnitValueHom (r₀ 0)) :
-    ∃ a b : GammaGroundUnmeasuredPositiveTensor hc B,
-      gammaGroundUnmeasuredCoefficientPair a b ∧
-        gammaGroundUnmeasuredTensorMap a = gammaGroundUnmeasuredTensorMap b ∧ a ≠ b :=
-  DiamondIntegral.Section4.Proposition318CubeRoots.proposition_3_18_kernel_nontrivial_of_noncube
-    S.toGammaGroundContext.uncountable S.saturated S.model00 S.small
-    S.toGammaGroundContext.small_gamma RY r₀ hr hcube
-
-/-- Remark 2.12: the unmeasured tensor presentation is not injective (diamond-integral, section 4).
-Over ℂ((t)) with r₀ = rv(t) the hypotheses hold; RY is diamond-integral's explicit
-Reichstein–Youssin input. -/
 theorem unmeasuredTensorMap_kernel_nontrivial
     (RY : ∀ (E : Subfield (ModelResidue M)), Cardinal.mk E ≤ Cardinal.aleph0 →
       ∀ [IsAlgClosed E] (a b : Fin 1 → (CanonicalRV.RVSort M)ˣ),
-        ReichsteinYoussinInput E (RVOriginalDiagonalWeightGroup B a b))
+        @ReichsteinYoussinInput E _ _ (S.residueSubfield_charZero E)
+          (RVOriginalDiagonalWeightGroup B a b) _)
     (X : GammaGroundRESObject hc B 0) (hX : Nonempty X.obj.domain)
     (δ : Values.Gamma (M := M)) (hδ : GammaDefinableClosureAtBase B δ)
     (hav : GammaGroundRESAvailableValueTuple X (fun _ : Fin 1 => δ))
     (hδT : δ * δ ∉ translationSubgroup hc B) :
     gammaGroundUnmeasuredCoefficientPair (pairLeft X) (pairRight X δ hδ) ∧
       gammaGroundUnmeasuredTensorMap (pairLeft X) = gammaGroundUnmeasuredTensorMap (pairRight X δ hδ) ∧
-      pairLeft X ≠ pairRight X δ hδ :=
-  DiamondIntegral.Section4.Proposition318Witness.proposition_3_18_unmeasured_kernel_nontrivial
+      pairLeft X ≠ pairRight X δ hδ := by
+  have : CharZero (ModelResidue M) := S.residue_charZero
+  exact DiamondIntegral.Section4.Proposition318Witness.proposition_3_18_unmeasured_kernel_nontrivial
     S.toGammaGroundContext.uncountable S.saturated S.model00 S.small
     S.toGammaGroundContext.small_gamma RY X hX δ hδ hav hδT
 
 open scoped TensorProduct
-open DiamondIntegral.Section4.Proposition318CubeRoots in
+open DiamondIntegral.Section4.Proposition318CubeRoots
+
+section Witnesses
+
+variable (r₀ : Fin 1 → (CanonicalRV.RVSort M)ˣ)
+
+/-- An ambient RV cube root of the parameter, used to present the cube-root coefficient. -/
+private noncomputable def remarkCubeRoot : {s : (CanonicalRV.RVSort M)ˣ // s ^ 3 = r₀ 0} :=
+  ⟨(exists_cube_root (r₀ 0)).choose, (exists_cube_root (r₀ 0)).choose_spec⟩
+
+/-- The common value of the RV cube roots of the parameter. -/
+private noncomputable def remarkCubeValue : Γ M :=
+  rvUnitValueHom (remarkCubeRoot r₀).val
+
+local notation "δ" => remarkCubeValue r₀
+
+/-- Cubing the common value recovers the value of the parameter. -/
+private theorem remarkCubeValue_pow : δ ^ 3 = rvUnitValueHom (r₀ 0) := by
+  rw [remarkCubeValue, ← map_pow, (remarkCubeRoot r₀).property]
+
+/-- The common value is definable over the paper base. -/
+private theorem remarkCubeValue_definable
+    (hr : GammaGroundDefinable hc B (rawRVUnitSpace 1) {r₀}) : GammaDefinableClosureAtBase B δ :=
+  remark_3_14_converse B 3 (by norm_num) δ (remarkCubeValue_pow r₀ ▸ value_definable r₀ hr)
+
+/-- The set of cube roots of the parameter as a degree-zero RES object. -/
+private noncomputable def remarkCoefficient
+    (hr : GammaGroundDefinable hc B (rawRVUnitSpace 1) {r₀}) : GammaGroundRESObject hc B 0 :=
+  cubeRootObject S.model00 r₀ hr (remarkCubeRoot r₀).val (remarkCubeRoot r₀).property
+
+/-- The degree-zero cube-root coefficient with constant form `1`. -/
+private noncomputable def remarkMeasuredCoefficient
+    (hr : GammaGroundDefinable hc B (rawRVUnitSpace 1) {r₀}) : GammaGroundMeasuredRESObject hc B 0 :=
+  let coefficient := remarkCoefficient hc S r₀ hr
+  ⟨⟨coefficient.obj, gammaGroundOneForm coefficient.obj.domain⟩, coefficient.property⟩
+
+/-- The combined weight on the right tail is the coordinate multiplied by the form `δ⁻¹`. -/
+private theorem remarkRightWeight
+    (hr : GammaGroundDefinable hc B (rawRVUnitSpace 1) {r₀}) :
+    FullGammaFunction (integrationGammaBase B) (fun g : Fin 1 → Γ M => δ⁻¹ * g 0) :=
+  (FullGammaFunction.constant δ (integrationGammaDefinable
+    (remarkCubeValue_definable hc S r₀ hr))).inv.mul (FullGammaFunction.proj _ 0)
+
+/-- **Remark 2.12**, left measured tensor. The cube-root coefficient is tensored with the
+open tail above `1` with form `1` in multiplicative notation. -/
+noncomputable def remarkTensorLeft
+    (hr : GammaGroundDefinable hc B (rawRVUnitSpace 1) {r₀}) : GammaGroundMeasuredPositiveTensor hc B :=
+  gammaGroundMeasuredRESDirectSumClass (remarkMeasuredCoefficient hc S r₀ hr)
+    ⊗ₜ[GammaGroundMeasuredFiniteGammaPositiveSemiring hc B]
+      gammaGroundMeasuredGammaSemiringClass
+        (gammaGroundMeasuredGammaSingleWeight gammaGroundGammaPositiveTail _
+          (FullGammaFunction.proj _ 0))
+
+/-- **Remark 2.12**, right measured tensor. The cube-root coefficient is tensored with the
+open tail above `δ` with form `δ⁻¹`, where `δ^3 = value(r₀)`. -/
+noncomputable def remarkTensorRight
+    (hr : GammaGroundDefinable hc B (rawRVUnitSpace 1) {r₀}) : GammaGroundMeasuredPositiveTensor hc B :=
+  gammaGroundMeasuredRESDirectSumClass (remarkMeasuredCoefficient hc S r₀ hr)
+    ⊗ₜ[GammaGroundMeasuredFiniteGammaPositiveSemiring hc B]
+      gammaGroundMeasuredGammaSemiringClass
+        (gammaGroundMeasuredGammaSingleWeight
+          (gammaGroundGammaTail δ (remarkCubeValue_definable hc S r₀ hr)) _
+          (remarkRightWeight hc S r₀ hr))
+
+/-- **Remark 2.12**, left unmeasured tensor. The cube-root coefficient is tensored with the
+open tail above `1`. -/
+noncomputable def remarkTensorLeftUnmeasured
+    (hr : GammaGroundDefinable hc B (rawRVUnitSpace 1) {r₀}) : GammaGroundUnmeasuredPositiveTensor hc B :=
+  pairLeft (remarkCoefficient hc S r₀ hr)
+
+/-- **Remark 2.12**, right unmeasured tensor. The cube-root coefficient is tensored with the
+open tail above `δ`, where `δ^3 = value(r₀)`. -/
+noncomputable def remarkTensorRightUnmeasured
+    (hr : GammaGroundDefinable hc B (rawRVUnitSpace 1) {r₀}) : GammaGroundUnmeasuredPositiveTensor hc B :=
+  pairRight (remarkCoefficient hc S r₀ hr) δ (remarkCubeValue_definable hc S r₀ hr)
+
+/-- Forgetting the forms of the two measured tensors gives the two unmeasured tensors. -/
+theorem remarkTensor_forget
+    (hr : GammaGroundDefinable hc B (rawRVUnitSpace 1) {r₀}) :
+    forgetMeasuredTensor (remarkTensorLeft hc S r₀ hr) = remarkTensorLeftUnmeasured hc S r₀ hr ∧
+      forgetMeasuredTensor (remarkTensorRight hc S r₀ hr) = remarkTensorRightUnmeasured hc S r₀ hr := by
+  constructor
+  · rw [remarkTensorLeft, forgetMeasuredTensor_classes]
+    rfl
+  · rw [remarkTensorRight, forgetMeasuredTensor_classes]
+    rfl
+
+/-- The common value of the cube roots is available on the cube-root coefficient. -/
+private theorem remarkCoefficient_available
+    (hr : GammaGroundDefinable hc B (rawRVUnitSpace 1) {r₀}) :
+    GammaGroundRESAvailableValueTuple (remarkCoefficient hc S r₀ hr) (fun _ : Fin 1 => δ) := by
+  let R := cubeRoots r₀ hr
+  let e := gammaGroundRVUnitPresentationBijection R
+  let U := GammaGroundDefSet.univ hc B (rawRVUnitSpace 1)
+  let incl : GammaGroundMap R U := GammaGroundMap.inclusion (fun _ _ => Set.mem_univ _)
+  refine ⟨incl.comp e.symm.map, ?_⟩
+  intro a
+  let s := e.symm.map a
+  have hs : s.val 0 ^ 3 = r₀ 0 := (mem_cubeRoots r₀ hr _).mp s.property
+  funext i
+  rw [Subsingleton.elim i 0]
+  change rvUnitValueHom (s.val 0) = δ
+  have hp : rvUnitValueHom (s.val 0) ^ 3 = δ ^ 3 := by
+    rw [← map_pow, hs, remarkCubeValue_pow r₀]
+  exact pow_left_injective (by decide : (3 : ℕ) ≠ 0) hp
+
+/-- **Remark 2.12**: multiplication by the RV cube root on the second coordinate
+identifies the images of the two measured tensors under `μΨ`. -/
+theorem remarkTensor_map_eq
+    (hr : GammaGroundDefinable hc B (rawRVUnitSpace 1) {r₀}) :
+    gammaGroundMeasuredTensorMap (remarkTensorLeft hc S r₀ hr) =
+      gammaGroundMeasuredTensorMap (remarkTensorRight hc S r₀ hr) := by
+  have hpair : gammaGroundMeasuredCoefficientPair (remarkTensorLeft hc S r₀ hr)
+      (remarkTensorRight hc S r₀ hr) := by
+    have hf := FullGammaFunction.proj (integrationGammaBase B) (0 : Fin 1)
+    have hδ := remarkCubeValue_definable hc S r₀ hr
+    refine ⟨0, 1, 0, remarkMeasuredCoefficient hc S r₀ hr, gammaGroundGammaPositiveTail,
+      gammaGroundGammaTail δ hδ, _, _, hf, remarkRightWeight hc S r₀ hr, fun _ => δ,
+      fun j hj => absurd (Subsingleton.elim j 0) hj, fun _ => hδ,
+      remarkCoefficient_available hc S r₀ hr, ?_, ?_, rfl, rfl⟩
+    · intro g
+      change 1 < g 0 ↔ δ < δ * g 0
+      simpa only [mul_one] using (mul_lt_mul_iff_left δ : δ * 1 < δ * g 0 ↔ 1 < g 0).symm
+    · intro g _
+      exact (inv_mul_cancel_left δ (g 0)).symm
+  have hker : gammaGroundMeasuredCoefficientCongruence
+      (remarkTensorLeft hc S r₀ hr) (remarkTensorRight hc S r₀ hr) :=
+    RingCon.le_ringConGen _ _ hpair
+  rw [proposition_3_18_measured_kernel S.toGammaGroundContext] at hker
+  exact hker
+
+/-- **Remark 2.12**: the unmeasured tensors are a coefficient pair with equal images and
+distinct classes when the value of `r₀` is a noncube in the translation subgroup. -/
+theorem remarkTensor_unmeasured
+    (hr : GammaGroundDefinable hc B (rawRVUnitSpace 1) {r₀})
+    (RY : ∀ (E : Subfield (ModelResidue M)), Cardinal.mk E ≤ Cardinal.aleph0 →
+      ∀ [IsAlgClosed E] (a b : Fin 1 → (CanonicalRV.RVSort M)ˣ),
+        @ReichsteinYoussinInput E _ _ (S.residueSubfield_charZero E)
+          (RVOriginalDiagonalWeightGroup B a b) _)
+    (hcube : ∀ γ ∈ translationSubgroup hc B, γ ^ 3 ≠ rvUnitValueHom (r₀ 0)) :
+    gammaGroundUnmeasuredCoefficientPair (remarkTensorLeftUnmeasured hc S r₀ hr)
+        (remarkTensorRightUnmeasured hc S r₀ hr) ∧
+      gammaGroundUnmeasuredTensorMap (remarkTensorLeftUnmeasured hc S r₀ hr) =
+        gammaGroundUnmeasuredTensorMap (remarkTensorRightUnmeasured hc S r₀ hr) ∧
+      remarkTensorLeftUnmeasured hc S r₀ hr ≠ remarkTensorRightUnmeasured hc S r₀ hr := by
+  have hδ3 := remarkCubeValue_pow r₀
+  have hδT : δ * δ ∉ translationSubgroup hc B := by
+    intro h
+    have he : δ = rvUnitValueHom (r₀ 0) * (δ * δ)⁻¹ := by rw [← hδ3]; group
+    have hmem : δ ∈ translationSubgroup hc B :=
+      he ▸ (translationSubgroup hc B).mul_mem (value_mem_translation r₀ hr)
+        ((translationSubgroup hc B).inv_mem h)
+    exact hcube δ hmem hδ3
+  let e := gammaGroundRVUnitPresentationBijection (cubeRoots r₀ hr)
+  let s := remarkCubeRoot r₀
+  let X := remarkCoefficient hc S r₀ hr
+  have hX : Nonempty X.obj.domain :=
+    ⟨e.map ⟨fun _ => s.val, (mem_cubeRoots r₀ hr _).mpr s.property⟩⟩
+  exact unmeasuredTensorMap_kernel_nontrivial hc S RY X hX δ
+    (remarkCubeValue_definable hc S r₀ hr) (remarkCoefficient_available hc S r₀ hr) hδT
+
+/-- **Remark 2.12**: the two measured tensors are distinct because their unmeasured
+images are distinct. -/
+theorem remarkTensor_ne
+    (hr : GammaGroundDefinable hc B (rawRVUnitSpace 1) {r₀})
+    (RY : ∀ (E : Subfield (ModelResidue M)), Cardinal.mk E ≤ Cardinal.aleph0 →
+      ∀ [IsAlgClosed E] (a b : Fin 1 → (CanonicalRV.RVSort M)ˣ),
+        @ReichsteinYoussinInput E _ _ (S.residueSubfield_charZero E)
+          (RVOriginalDiagonalWeightGroup B a b) _)
+    (hcube : ∀ γ ∈ translationSubgroup hc B, γ ^ 3 ≠ rvUnitValueHom (r₀ 0)) :
+    remarkTensorLeft hc S r₀ hr ≠ remarkTensorRight hc S r₀ hr := by
+  intro he
+  have h := congrArg (fun z : GammaGroundMeasuredPositiveTensor hc B => forgetMeasuredTensor z) he
+  obtain ⟨hleft, hright⟩ := remarkTensor_forget hc S r₀ hr
+  rw [hleft, hright] at h
+  exact (remarkTensor_unmeasured hc S r₀ hr RY hcube).2.2 h
+
+end Witnesses
+
+/-- Remark 2.12: the unmeasured tensor presentation is not injective (diamond-integral, section 4).
+Over ℂ((t)) with r₀ = rv(t) the hypotheses hold; RY is diamond-integral's explicit
+Reichstein–Youssin input. -/
+theorem unmeasuredTensorMap_not_injective_of_noncube
+    (RY : ∀ (E : Subfield (ModelResidue M)), Cardinal.mk E ≤ Cardinal.aleph0 →
+      ∀ [IsAlgClosed E] (a b : Fin 1 → (CanonicalRV.RVSort M)ˣ),
+        @ReichsteinYoussinInput E _ _ (S.residueSubfield_charZero E)
+          (RVOriginalDiagonalWeightGroup B a b) _)
+    (r₀ : Fin 1 → (CanonicalRV.RVSort M)ˣ) (hr : GammaGroundDefinable hc B (rawRVUnitSpace 1) {r₀})
+    (hcube : ∀ γ ∈ translationSubgroup hc B, γ ^ 3 ≠ rvUnitValueHom (r₀ 0)) :
+    ∃ a b : GammaGroundUnmeasuredPositiveTensor hc B,
+      gammaGroundUnmeasuredCoefficientPair a b ∧
+        gammaGroundUnmeasuredTensorMap a = gammaGroundUnmeasuredTensorMap b ∧ a ≠ b :=
+  ⟨remarkTensorLeftUnmeasured hc S r₀ hr, remarkTensorRightUnmeasured hc S r₀ hr,
+    remarkTensor_unmeasured hc S r₀ hr RY hcube⟩
+
 /-- **Remark 2.12**, first paragraph. A definable RV unit whose value is a noncube in the
 translation subgroup gives two distinct elements with the same image under `μΨ`.
 The witnesses are the cube-root coefficient tensored with the two measured tails, whose forms
@@ -408,73 +601,14 @@ Forgetting the forms gives diamond-integral's distinct unmeasured witnesses. -/
 theorem measuredTensorMap_not_injective_of_noncube
     (RY : ∀ (E : Subfield (ModelResidue M)), Cardinal.mk E ≤ Cardinal.aleph0 →
       ∀ [IsAlgClosed E] (a b : Fin 1 → (CanonicalRV.RVSort M)ˣ),
-        ReichsteinYoussinInput E (RVOriginalDiagonalWeightGroup B a b))
+        @ReichsteinYoussinInput E _ _ (S.residueSubfield_charZero E)
+          (RVOriginalDiagonalWeightGroup B a b) _)
     (r₀ : Fin 1 → (CanonicalRV.RVSort M)ˣ) (hr : GammaGroundDefinable hc B (rawRVUnitSpace 1) {r₀})
     (hcube : ∀ γ ∈ translationSubgroup hc B, γ ^ 3 ≠ rvUnitValueHom (r₀ 0)) :
     ∃ a b : GammaGroundMeasuredPositiveTensor hc B,
-      a ≠ b ∧ gammaGroundMeasuredTensorMap a = gammaGroundMeasuredTensorMap b := by
-  obtain ⟨s₀, hs₀⟩ := exists_cube_root (r₀ 0)
-  let δ := rvUnitValueHom s₀
-  have hδ3 : δ ^ 3 = rvUnitValueHom (r₀ 0) := by rw [← map_pow, hs₀]
-  have hδ : GammaDefinableClosureAtBase B δ :=
-    remark_3_14_converse B 3 (by norm_num) δ (hδ3 ▸ value_definable r₀ hr)
-  have hδT : δ * δ ∉ translationSubgroup hc B := by
-    intro h
-    have he : δ = rvUnitValueHom (r₀ 0) * (δ * δ)⁻¹ := by rw [← hδ3]; group
-    have hmem : δ ∈ translationSubgroup hc B :=
-      he ▸ (translationSubgroup hc B).mul_mem (value_mem_translation r₀ hr)
-        ((translationSubgroup hc B).inv_mem h)
-    exact hcube δ hmem hδ3
-  let X := cubeRootObject S.model00 r₀ hr s₀ hs₀
-  let R := cubeRoots r₀ hr
-  let e := gammaGroundRVUnitPresentationBijection R
-  have hX : Nonempty X.obj.domain := ⟨e.map ⟨fun _ => s₀, (mem_cubeRoots r₀ hr _).mpr hs₀⟩⟩
-  have hav : GammaGroundRESAvailableValueTuple X (fun _ : Fin 1 => δ) := by
-    let U := GammaGroundDefSet.univ hc B (rawRVUnitSpace 1)
-    let incl : GammaGroundMap R U := GammaGroundMap.inclusion (fun _ _ => Set.mem_univ _)
-    refine ⟨incl.comp e.symm.map, ?_⟩
-    intro a
-    let s := e.symm.map a
-    have hs : s.val 0 ^ 3 = r₀ 0 := (mem_cubeRoots r₀ hr _).mp s.property
-    funext i
-    rw [Subsingleton.elim i 0]
-    change rvUnitValueHom (s.val 0) = δ
-    have hp : rvUnitValueHom (s.val 0) ^ 3 = δ ^ 3 := by rw [← map_pow, hs, hδ3]
-    exact pow_left_injective (by decide : (3 : ℕ) ≠ 0) hp
-  obtain ⟨_, _, hne⟩ := unmeasuredTensorMap_kernel_nontrivial hc S RY X hX δ hδ hav hδT
-  let Xμ : GammaGroundMeasuredRESObject hc B 0 :=
-    ⟨⟨X.obj, gammaGroundOneForm X.obj.domain⟩, X.property⟩
-  let G : GammaGroundGammaPiece hc B 1 := gammaGroundGammaPositiveTail
-  let H := gammaGroundGammaTail (hc := hc) δ hδ
-  -- The combined weights include the coordinate, so the forms are 1 and δ⁻¹.
-  have hf : FullGammaFunction (integrationGammaBase B) (fun g : Fin 1 → Γ M => g 0) :=
-    FullGammaFunction.proj _ 0
-  have hh : FullGammaFunction (integrationGammaBase B) (fun g : Fin 1 → Γ M => δ⁻¹ * g 0) :=
-    (FullGammaFunction.constant δ (integrationGammaDefinable hδ)).inv.mul hf
-  let Gμ := gammaGroundMeasuredGammaSingleWeight G _ hf
-  let Hμ := gammaGroundMeasuredGammaSingleWeight H _ hh
-  let a : GammaGroundMeasuredPositiveTensor hc B := gammaGroundMeasuredRESDirectSumClass Xμ
-    ⊗ₜ[GammaGroundMeasuredFiniteGammaPositiveSemiring hc B] gammaGroundMeasuredGammaSemiringClass Gμ
-  let b : GammaGroundMeasuredPositiveTensor hc B := gammaGroundMeasuredRESDirectSumClass Xμ
-    ⊗ₜ[GammaGroundMeasuredFiniteGammaPositiveSemiring hc B] gammaGroundMeasuredGammaSemiringClass Hμ
-  have hpair : gammaGroundMeasuredCoefficientPair a b := by
-    refine ⟨0, 1, 0, Xμ, G, H, _, _, hf, hh, fun _ => δ,
-      fun j hj => absurd (Subsingleton.elim j 0) hj, fun _ => hδ, hav, ?_, ?_, rfl, rfl⟩
-    · intro g
-      change 1 < g 0 ↔ δ < δ * g 0
-      simpa only [mul_one] using (mul_lt_mul_iff_left δ : δ * 1 < δ * g 0 ↔ 1 < g 0).symm
-    · intro g _
-      exact (inv_mul_cancel_left δ (g 0)).symm
-  refine ⟨a, b, ?_, ?_⟩
-  · intro he
-    have h := congrArg (fun z : GammaGroundMeasuredPositiveTensor hc B => forgetMeasuredTensor z) he
-    dsimp only [a, b] at h
-    rw [forgetMeasuredTensor_classes, forgetMeasuredTensor_classes] at h
-    exact hne h
-  · have hker : gammaGroundMeasuredCoefficientCongruence (hc := hc) a b :=
-      RingCon.le_ringConGen a b hpair
-    rw [proposition_3_18_measured_kernel S.toGammaGroundContext] at hker
-    exact hker
+      a ≠ b ∧ gammaGroundMeasuredTensorMap a = gammaGroundMeasuredTensorMap b :=
+  ⟨remarkTensorLeft hc S r₀ hr, remarkTensorRight hc S r₀ hr,
+    remarkTensor_ne hc S r₀ hr RY hcube, remarkTensor_map_eq hc S r₀ hr⟩
 
 end
 

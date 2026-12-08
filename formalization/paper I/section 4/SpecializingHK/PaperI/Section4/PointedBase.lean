@@ -1,4 +1,5 @@
 import SpecializingHK.PaperI.Section4.FormulaKit
+import RVLeadingSums
 import Mathlib.NumberTheory.Padics.LocalField
 import Mathlib.RingTheory.Congruence.Defs
 
@@ -15,11 +16,17 @@ Theorems 5.2.2 and 5.2.5 and §3.2, for the henselian immediacy of `F^h/F` and t
 of valuation extensions to a normal algebraic extension. These enter as the explicit
 hypothesis `HenselizationInput` (the same premise as special-transformations' assumption "Immediate
 henselization", Engler–Prestel 4.1.3, 5.2.2, 5.2.5). From it (and Fact 3.2), as in the paper:
-`VF(𝕊_ϖ) = F^h` (`pointedBase_vf`), `𝕊_ϖ` is a henselian substructure and a base
-(`pointedBase_isHenselian`), `Γ(𝕊_ϖ) = ℤ vv(ϖ)` and its residue field is `ℚ`
-(`pointedBase_valueGroup`, `pointedBase_residue`).
+`VF(𝕊_ϖ) = F^h` (`pointedBase_vf`), `𝕊_ϖ` is a henselian substructure and a `PaperBase`
+(`pointedBase_isHenselian`, `pointedPaperBase`), `Γ(𝕊_ϖ) = ℤ vv(ϖ)` as an equality
+(`pointedBase_valueGroup`, `pointedBase_valueGroup_eq`, `pointedBase_ambientValueGroup_eq`), and
+its residue field is canonically isomorphic to `ℚ` (`pointedBase_residue`,
+`pointedBase_residueEquiv`, `pointedBase_residueField`).
 
-The valuation of `F` is the `ϖ`-adic one (`ratField_valuation`, no input needed).
+The valuation of `F` is the `ϖ`-adic one (`ratField_valuation`), and the leading-term identity
+`rv(P(ϖ)) = rv(a_j) · rv(ϖ)^j` holds for nonzero polynomials over `ℤ` and `ℚ`
+(`rv_aeval_int_eq_leading`, `rv_aeval_rat_eq_leading`, `intPoly_rv`, `ratField_rv`, no input
+needed). In any henselian realization, `𝕊_ϖ ≤ 𝕄` (`pointedBase_le_base`,
+`exists_henRealization_pointed`).
 
 ## Lemma 4.7
 
@@ -28,10 +35,11 @@ The valuation of `F` is the `ϖ`-adic one (`ratField_valuation`, no input needed
   has a unique `a_L` with `L ⊨ φ_a(a_L)`. By `base_spec_1_indep`, the class of `(a_L)_L` in
   `(∏_{L ∈ 𝔏} L)/𝔉` does not depend on `φ_a`.
 * (2) `base_spec_2`: `a ↦ (a_L)_L` is an injective ring homomorphism `VF(𝕊_ϖ) → (∏_L L)/𝔉`
-  (`LocalGerm`); valuations and residues specialize.
-* (3) `base_spec_3`: a definable family of functions between quantifier-free sets of `VF` and `RV`
-  tuples, given by a quantifier-free graph, defines functions in every `L` with `p_L` large,
-  uniformly in the parameters.
+  (`LocalGerm`); valuations (including `a_L ≠ 0`) and residues specialize (`base_spec_2_residue`
+  for the residue-field form `a_L ∈ 𝒪[L]` and `residue(a_L) = (r : 𝓀[L])` for `p_L > r.den`).
+* (3) `base_spec_3` and `base_spec_3_graph`: a definable family of functions between quantifier-free
+  sets of `VF` and `RV` tuples, given by a quantifier-free graph, defines functions (and graphs of
+  functions `X_b(L) → Y_b(L)`) in every `L` with `p_L` large, uniformly in the parameters.
 -/
 
 set_option autoImplicit false
@@ -41,6 +49,7 @@ set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 open FirstOrder FirstOrder.Language
+open scoped ValuativeRel
 open SpecialTransformations.Milestone0 SpecialTransformations.Milestone0.LRV
 open SpecialTransformations.Section3
 open SpecialTransformations.Milestone0.Transfer
@@ -72,7 +81,181 @@ theorem LocalGerm.mk_eq_mk_iff (a b : ∀ L : PointedLocalField, L.carrier) :
     LocalGerm.mk a = LocalGerm.mk b ↔ ∃ N : ℕ, ∀ L : PointedLocalField, N < L.p → a L = b L := by
   exact Quotient.eq.trans (eventually_largeP_iff fun L => a L = b L)
 
+/-! ## Leading-term identity for polynomials in `ϖ` -/
+
+/-- The leading-term map `rv : K → RV(K) ∪ {0}` viewed in `WithZero (RVUnit v)`, carrying the
+multiplicative `CommGroupWithZero` structure on `RV`. -/
+def rvWithZero {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀]
+    (v : Valuation K Γ₀) (x : K) : WithZero (_root_.RVCalc.RVUnit v) :=
+  _root_.RVCalc.rv v x
+
+private theorem rvWithZero_zero {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀]
+    (v : Valuation K Γ₀) : rvWithZero v 0 = 0 :=
+  _root_.RVCalc.rv_zero
+
+private theorem rvWithZero_of_ne {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀]
+    (v : Valuation K Γ₀) {x : K} (hx : x ≠ 0) :
+    rvWithZero v x = WithZero.coe (QuotientGroup.mk (Units.mk0 x hx)) :=
+  _root_.RVCalc.rv_of_ne hx
+
+private theorem rvWithZero_mul {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀]
+    (v : Valuation K Γ₀) (x y : K) :
+    rvWithZero v (x * y) = rvWithZero v x * rvWithZero v y := by
+  by_cases hx : x = 0
+  · subst hx
+    rw [zero_mul, rvWithZero_zero]
+    exact (zero_mul (rvWithZero v y)).symm
+  · by_cases hy : y = 0
+    · subst hy
+      rw [mul_zero, rvWithZero_zero]
+      exact (mul_zero (rvWithZero v x)).symm
+    · rw [rvWithZero_of_ne v (mul_ne_zero hx hy), rvWithZero_of_ne v hx, rvWithZero_of_ne v hy,
+        ← WithZero.coe_mul, ← QuotientGroup.mk_mul]
+      exact congrArg (fun u => WithZero.coe (QuotientGroup.mk u)) (Units.ext rfl)
+
+private theorem rvWithZero_pow {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀]
+    (v : Valuation K Γ₀) (x : K) (n : ℕ) :
+    rvWithZero v (x ^ n) = rvWithZero v x ^ n := by
+  induction n with
+  | zero =>
+    rw [pow_zero, pow_zero (rvWithZero v x), rvWithZero_of_ne v one_ne_zero]
+    simp only [Units.mk0_one, QuotientGroup.mk_one]
+    rfl
+  | succ n ih =>
+    rw [pow_succ, pow_succ (rvWithZero v x), rvWithZero_mul, ih]
+
+/-- In a valued field of residue characteristic zero with `ϖ ∈ 𝔪 \ 0`, for any nonzero polynomial
+`P = ∑ a_i x^i ∈ ℤ[x]` with lowest nonzero coefficient `a_j`, `rv(P(ϖ)) = rv(a_j) · rv(ϖ)^j`
+(paper I, §4.1, proof of Lemma 4.1). -/
+theorem rv_aeval_int_eq_leading {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀]
+    (v : Valuation K Γ₀) (hres : ∀ n : ℕ, n ≠ 0 → v (n : K) = 1)
+    {ϖ : K} (hϖ : ϖ ≠ 0) (hϖ1 : v ϖ < 1) (P : Polynomial ℤ) (hP : P ≠ 0) :
+    rvWithZero v (Polynomial.aeval ϖ P) =
+      rvWithZero v (P.coeff P.natTrailingDegree : K) * rvWithZero v ϖ ^ P.natTrailingDegree := by
+  classical
+  have hint (n : ℤ) (hn : n ≠ 0) : v (n : K) = 1 := by
+    cases n with
+    | ofNat k =>
+      simpa only [Int.ofNat_eq_natCast, Int.cast_natCast] using
+        hres k (fun hk => hn (congrArg Int.ofNat hk))
+    | negSucc k =>
+      rw [Int.cast_negSucc, Valuation.map_neg]
+      exact hres (k + 1) (Nat.succ_ne_zero k)
+  let j := P.natTrailingDegree
+  have hj : j ∈ P.support := Polynomial.mem_support_iff.mpr
+    (Polynomial.coeff_natTrailingDegree_ne_zero.mpr hP)
+  have hterm (i : ℕ) (hi : i ∈ P.support) :
+      v ((P.coeff i : K) * ϖ ^ i) = v ϖ ^ i := by
+    rw [map_mul, map_pow, hint _ (Polynomial.mem_support_iff.mp hi), one_mul]
+  have hj0 : v ((P.coeff j : K) * ϖ ^ j) ≠ 0 := by
+    rw [hterm j hj]
+    exact pow_ne_zero _ (v.ne_zero_iff.mpr hϖ)
+  have hlt (i : ℕ) (hi : i ∈ P.support \ {j}) :
+      v ((P.coeff i : K) * ϖ ^ i) < v ((P.coeff j : K) * ϖ ^ j) := by
+    obtain ⟨his, hij⟩ := Finset.mem_sdiff.mp hi
+    rw [hterm i his, hterm j hj]
+    exact pow_lt_pow_right_of_lt_one₀ (pos_iff_ne_zero.mpr (v.ne_zero_iff.mpr hϖ)) hϖ1
+      (lt_of_le_of_ne (Polynomial.natTrailingDegree_le_of_ne_zero
+        (Polynomial.mem_support_iff.mp his)) (Ne.symm (Finset.notMem_singleton.mp hij)))
+  have hsum : Polynomial.aeval ϖ P = ∑ i ∈ P.support, (P.coeff i : K) * ϖ ^ i := by
+    rw [Polynomial.aeval_def, Polynomial.eval₂_eq_sum, Polynomial.sum]
+    rfl
+  rw [← rvWithZero_pow, ← rvWithZero_mul]
+  change _root_.RVCalc.rv v (Polynomial.aeval ϖ P) = _
+  rw [hsum, _root_.RVCalc.rv_sum_eq_of_lt hj hj0 hlt]
+  rfl
+
+/-- In a valued field of residue characteristic zero with `ϖ ∈ 𝔪 \ 0`, for any nonzero polynomial
+`P = ∑ a_i x^i ∈ ℚ[x]` with lowest nonzero coefficient `a_j`, `rv(P(ϖ)) = rv(a_j) · rv(ϖ)^j`. -/
+theorem rv_aeval_rat_eq_leading {K Γ₀ : Type*} [Field K] [Algebra ℚ K]
+    [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation K Γ₀)
+    (hres : ∀ r : ℚ, r ≠ 0 → v (r : K) = 1)
+    {ϖ : K} (hϖ : ϖ ≠ 0) (hϖ1 : v ϖ < 1) (P : Polynomial ℚ) (hP : P ≠ 0) :
+    rvWithZero v (Polynomial.aeval ϖ P) =
+      rvWithZero v (P.coeff P.natTrailingDegree : K) * rvWithZero v ϖ ^ P.natTrailingDegree := by
+  classical
+  let j := P.natTrailingDegree
+  have hj : j ∈ P.support := Polynomial.mem_support_iff.mpr
+    (Polynomial.coeff_natTrailingDegree_ne_zero.mpr hP)
+  have hterm (i : ℕ) (hi : i ∈ P.support) :
+      v ((P.coeff i : K) * ϖ ^ i) = v ϖ ^ i := by
+    rw [map_mul, map_pow, hres _ (Polynomial.mem_support_iff.mp hi), one_mul]
+  have hj0 : v ((P.coeff j : K) * ϖ ^ j) ≠ 0 := by
+    rw [hterm j hj]
+    exact pow_ne_zero _ (v.ne_zero_iff.mpr hϖ)
+  have hlt (i : ℕ) (hi : i ∈ P.support \ {j}) :
+      v ((P.coeff i : K) * ϖ ^ i) < v ((P.coeff j : K) * ϖ ^ j) := by
+    obtain ⟨his, hij⟩ := Finset.mem_sdiff.mp hi
+    rw [hterm i his, hterm j hj]
+    exact pow_lt_pow_right_of_lt_one₀ (pos_iff_ne_zero.mpr (v.ne_zero_iff.mpr hϖ)) hϖ1
+      (lt_of_le_of_ne (Polynomial.natTrailingDegree_le_of_ne_zero
+        (Polynomial.mem_support_iff.mp his)) (Ne.symm (Finset.notMem_singleton.mp hij)))
+  have hsum : Polynomial.aeval ϖ P = ∑ i ∈ P.support, (P.coeff i : K) * ϖ ^ i := by
+    rw [Polynomial.aeval_def, Polynomial.eval₂_eq_sum, Polynomial.sum]
+    exact Finset.sum_congr rfl fun i _ => by rw [eq_ratCast]
+  rw [← rvWithZero_pow, ← rvWithZero_mul]
+  change _root_.RVCalc.rv v (Polynomial.aeval ϖ P) = _
+  rw [hsum, _root_.RVCalc.rv_sum_eq_of_lt hj hj0 hlt]
+  rfl
+
 /-! ## The pointed base -/
+
+/-- The value `vv(x) ∈ Γ(𝕌)` of a nonzero VF element `x`. -/
+def vfFiniteValue {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF]
+    (x : VFType (M := M)) (hx : x ≠ 0) : Γ M :=
+  DiamondIntegral.Section2.rvFiniteValue
+    ⟨CanonicalRV.encodedRv x, fun h =>
+      hx ((CanonicalRV.encodedRv_zero_iff x).mp (congrArg Subtype.val h))⟩
+
+private def gammaToPresentation {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF] :
+    Γ M →* Values.presentationType (M := M) where
+  toFun γ := MonoidWithZeroHom.ValueGroup₀.embedding
+    (OrderDual.ofDual (Values.paperValueEquiv (M := M) γ.val))
+  map_one' := by
+    rw [Values.gamma_val_one, Values.paperValue_one]
+    exact map_one _
+  map_mul' x y := by
+    rw [Values.gamma_val_mul, Values.paperValue_mul]
+    exact map_mul _ _ _
+
+private theorem gammaToPresentation_injective {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF] :
+    Function.Injective (gammaToPresentation (M := M)) :=
+  MonoidWithZeroHom.ValueGroup₀.embedding_injective.comp
+    (OrderDual.ofDual.injective.comp
+      ((Values.paperValueEquiv (M := M)).injective.comp Subtype.val_injective))
+
+private theorem gammaToPresentation_apply_vf {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF]
+    (x : VFType (M := M)) (hx : x ≠ 0) :
+    gammaToPresentation (vfFiniteValue x hx) = Section3.ambientValuation x := by
+  change MonoidWithZeroHom.ValueGroup₀.embedding
+    (OrderDual.ofDual (Values.paperValueEquiv (M := M) (vfFiniteValue x hx).val)) = _
+  rw [vfFiniteValue, DiamondIntegral.Section2.rvFiniteValue_val]
+  change MonoidWithZeroHom.ValueGroup₀.embedding
+    (OrderDual.ofDual (Values.valueEquiv Section3.ambientValuation Values.presentation_compatible
+      (Values.vrv (CanonicalRV.encodedRv x)))) = _
+  rw [Values.valueEquiv_apply_vf]
+  exact Valuation.embedding_restrict Section3.ambientValuation x
+
+private theorem gammaToPresentation_zpow {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF]
+    (γ : Γ M) (n : ℤ) :
+    gammaToPresentation (γ ^ n) = gammaToPresentation γ ^ n := by
+  have hinv (a : Γ M) : gammaToPresentation a⁻¹ = (gammaToPresentation a)⁻¹ := by
+    change MonoidWithZeroHom.ValueGroup₀.embedding
+      (OrderDual.ofDual (Values.paperValueEquiv (M := M) (a⁻¹).val)) = _
+    rw [Values.gamma_val_inv, Values.paperValue_inv]
+    exact map_inv₀ _ _
+  cases n with
+  | ofNat k =>
+    simpa only [Int.ofNat_eq_natCast, zpow_natCast] using map_pow gammaToPresentation γ k
+  | negSucc k =>
+    rw [zpow_negSucc, zpow_negSucc, hinv, map_pow]
+
+private theorem vfFiniteValue_eq_zpow_iff {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF]
+    {x y : VFType (M := M)} (hx : x ≠ 0) (hy : y ≠ 0) (n : ℤ) :
+    vfFiniteValue x hx = vfFiniteValue y hy ^ n ↔
+      Section3.ambientValuation x = Section3.ambientValuation y ^ n := by
+  rw [← (gammaToPresentation_injective (M := M)).eq_iff, gammaToPresentation_zpow,
+    gammaToPresentation_apply_vf, gammaToPresentation_apply_vf]
 
 section PointedBase
 
@@ -577,6 +760,46 @@ theorem ratField_valuation (h00 : M ⊨ Axioms.ACVF00) (hϖ : ϖ ≠ 0)
   change v (∑ i ∈ P.support, (P.coeff i : VFType (M := M)) * ϖ ^ i) = _
   rw [Valuation.map_sum_eq_of_lt v hj hlt, hterm j hj]
 
+/-- Leading-term identity in `𝕌`: for a nonzero polynomial `P = ∑ a_i x^i ∈ ℚ[x]` with lowest
+nonzero coefficient `a_j`, `rv(P(ϖ)) = rv(a_j) · rv(ϖ)^j`. -/
+theorem ratField_rv (h00 : M ⊨ Axioms.ACVF00) (hϖ : ϖ ≠ 0)
+    (hϖ1 : Section3.ambientValuation ϖ < 1) (P : Polynomial ℚ) (hP : P ≠ 0) :
+    (letI := vfCharZero h00; CanonicalRV.encodedRv (Polynomial.aeval ϖ P)) =
+      CanonicalRV.encodedRv (P.coeff P.natTrailingDegree : VFType (M := M)) *
+        CanonicalRV.encodedRv ϖ ^ P.natTrailingDegree := by
+  let := vfCharZero h00
+  let v := Section3.ambientValuation (M := M)
+  have hrv : _root_.RVCalc.rv v (Polynomial.aeval ϖ P) =
+      _root_.RVCalc.rv v ((P.coeff P.natTrailingDegree : VFType (M := M)) *
+        ϖ ^ P.natTrailingDegree) := by
+    change rvWithZero v (Polynomial.aeval ϖ P) = rvWithZero v _
+    rw [rvWithZero_mul, rvWithZero_pow]
+    exact rv_aeval_rat_eq_leading v (ratCast_value_one h00) hϖ hϖ1 P hP
+  have heq := (CanonicalRV.same_fibers v Values.presentation_compatible _ _).mp hrv
+  rw [heq]
+  exact (RVOperations.rv_mul _ _).trans (congrArg _ (map_pow RVOperations.rvHom ϖ _))
+
+/-- Leading-term identity in `𝕌` for integer polynomials (paper I, proof of Lemma 4.1): for a
+nonzero polynomial `P = ∑ a_i x^i ∈ ℤ[x]` with lowest nonzero coefficient `a_j`,
+`rv(P(ϖ)) = rv(a_j) · rv(ϖ)^j`. -/
+theorem intPoly_rv (h00 : M ⊨ Axioms.ACVF00) (hϖ : ϖ ≠ 0)
+    (hϖ1 : Section3.ambientValuation ϖ < 1) (P : Polynomial ℤ) (hP : P ≠ 0) :
+    CanonicalRV.encodedRv (Polynomial.aeval ϖ P) =
+      CanonicalRV.encodedRv (P.coeff P.natTrailingDegree : VFType (M := M)) *
+        CanonicalRV.encodedRv ϖ ^ P.natTrailingDegree := by
+  let v := Section3.ambientValuation (M := M)
+  have hres (n : ℕ) (hn : n ≠ 0) : v (n : VFType (M := M)) = 1 :=
+    Barycentre.natCast_value_one v Values.presentation_compatible h00 n hn
+  have hrv : _root_.RVCalc.rv v (Polynomial.aeval ϖ P) =
+      _root_.RVCalc.rv v ((P.coeff P.natTrailingDegree : VFType (M := M)) *
+        ϖ ^ P.natTrailingDegree) := by
+    change rvWithZero v (Polynomial.aeval ϖ P) = rvWithZero v _
+    rw [rvWithZero_mul, rvWithZero_pow]
+    exact rv_aeval_int_eq_leading v hres hϖ hϖ1 P hP
+  have heq := (CanonicalRV.same_fibers v Values.presentation_compatible _ _).mp hrv
+  rw [heq]
+  exact (RVOperations.rv_mul _ _).trans (congrArg _ (map_pow RVOperations.rvHom ϖ _))
+
 private theorem ratField_representation (h00 : M ⊨ Axioms.ACVF00) {x : VFType (M := M)}
     (hx : x ∈ ratField ϖ) :
     let := vfCharZero h00
@@ -635,6 +858,129 @@ private theorem ratField_residue (h00 : M ⊨ Axioms.ACVF00) (hϖ : ϖ ≠ 0)
     rfl
   rw [e, map_div₀, div_lt_one₀ (pos_iff_ne_zero.mpr hQ0)]
   exact hsmall
+
+/-- The value group of `F = ℚ(ϖ)` under `Section3.ambientValuation` is the integer powers of
+`ambientValuation ϖ`, before passing to the henselization (no `HenselizationInput` needed). -/
+theorem ratField_ambientValueGroup_eq (h00 : M ⊨ Axioms.ACVF00) (hϖ : ϖ ≠ 0)
+    (hϖ1 : Section3.ambientValuation ϖ < 1) :
+    {γ | ∃ x : VFType (M := M), x ∈ ratField ϖ ∧ x ≠ 0 ∧
+        Section3.ambientValuation x = γ} =
+      {γ | ∃ n : ℤ, Section3.ambientValuation ϖ ^ n = γ} := by
+  let := vfCharZero h00
+  ext γ
+  constructor
+  · rintro ⟨x, hx, hx0, rfl⟩
+    obtain ⟨P, Q, hPQ⟩ := ratField_representation ϖ h00 hx
+    have hP : P ≠ 0 := fun h => hx0 (by simp only [hPQ, h, map_zero, zero_div])
+    have hQ : Q ≠ 0 := fun h => hx0 (by simp only [hPQ, h, map_zero, div_zero])
+    refine ⟨(P.natTrailingDegree : ℤ) - Q.natTrailingDegree, ?_⟩
+    rw [hPQ, map_div₀, ratField_valuation ϖ h00 hϖ hϖ1 P hP,
+      ratField_valuation ϖ h00 hϖ hϖ1 Q hQ,
+      zpow_sub₀ (Section3.ambientValuation.ne_zero_iff.mpr hϖ), zpow_natCast, zpow_natCast]
+  · rintro ⟨n, rfl⟩
+    have hϖF : ϖ ∈ ratField ϖ := Subfield.subset_closure (Set.mem_singleton ϖ)
+    exact ⟨ϖ ^ n, (ratField ϖ).zpow_mem hϖF n, zpow_ne_zero n hϖ,
+      map_zpow₀ Section3.ambientValuation ϖ n⟩
+
+/-- The value group of `F = ℚ(ϖ)` is `ℤ vv(ϖ)` as an equality of subsets of `Γ(𝕌)` (written
+multiplicatively: the cyclic subgroup generated by `vv(ϖ)`), before passing to the henselization
+(no `HenselizationInput` needed). -/
+theorem ratField_valueGroup_eq (h00 : M ⊨ Axioms.ACVF00) (hϖ : ϖ ≠ 0)
+    (hϖ1 : Section3.ambientValuation ϖ < 1) :
+    {γ : Γ M | ∃ (x : VFType (M := M)) (hx0 : x ≠ 0),
+        x ∈ ratField ϖ ∧ vfFiniteValue x hx0 = γ} =
+      (Subgroup.zpowers (vfFiniteValue ϖ hϖ) : Set (Γ M)) := by
+  ext γ
+  simp only [Set.mem_ofPred_eq, SetLike.mem_coe, Subgroup.mem_zpowers_iff]
+  constructor
+  · rintro ⟨x, hx0, hx, rfl⟩
+    have hmem : Section3.ambientValuation x ∈
+        {δ | ∃ n : ℤ, Section3.ambientValuation ϖ ^ n = δ} := by
+      rw [← ratField_ambientValueGroup_eq ϖ h00 hϖ hϖ1]
+      exact ⟨x, hx, hx0, rfl⟩
+    obtain ⟨n, hn⟩ := hmem
+    exact ⟨n, ((vfFiniteValue_eq_zpow_iff hx0 hϖ n).mpr hn.symm).symm⟩
+  · rintro ⟨n, rfl⟩
+    have hϖF : ϖ ∈ ratField ϖ := Subfield.subset_closure (Set.mem_singleton ϖ)
+    exact ⟨ϖ ^ n, zpow_ne_zero n hϖ, (ratField ϖ).zpow_mem hϖF n,
+      (vfFiniteValue_eq_zpow_iff (zpow_ne_zero n hϖ) hϖ n).mpr
+        (map_zpow₀ Section3.ambientValuation ϖ n)⟩
+
+/-- The residue field of `F = ℚ(ϖ)` has characteristic zero. -/
+theorem ratField_residueField_charZero (h00 : M ⊨ Axioms.ACVF00) :
+    CharZero (IsLocalRing.ResidueField
+      ((Section3.ambientValuation (M := M)).comap (ratField ϖ).subtype).valuationSubring) := by
+  let R := ((Section3.ambientValuation (M := M)).comap (ratField ϖ).subtype).valuationSubring
+  apply charZero_of_inj_zero
+  intro n hn
+  by_contra hn0
+  have hmem : (n : R) ∈ IsLocalRing.maximalIdeal R := by
+    rw [← IsLocalRing.residue_eq_zero_iff, map_natCast]
+    exact hn
+  have hlt : Section3.ambientValuation (n : VFType (M := M)) < 1 := by
+    have hv := (Valuation.mem_maximalIdeal_iff (ratField ϖ)
+      ((Section3.ambientValuation (M := M)).comap (ratField ϖ).subtype)).mp hmem
+    have hcoe : (ratField ϖ).subtype (R.subtype (n : R)) = (n : VFType (M := M)) := by
+      rw [map_natCast, map_natCast]
+    exact hcoe ▸ hv
+  have heq : Section3.ambientValuation (n : VFType (M := M)) = 1 :=
+    Barycentre.natCast_value_one Section3.ambientValuation Values.presentation_compatible h00 n hn0
+  exact (ne_of_lt hlt) heq
+
+/-- The residue field of `F = ℚ(ϖ)` is canonically isomorphic to `ℚ` as a field, before passing
+to the henselization (no `HenselizationInput` needed). -/
+def ratField_residueEquiv (h00 : M ⊨ Axioms.ACVF00) (hϖ : ϖ ≠ 0)
+    (hϖ1 : Section3.ambientValuation ϖ < 1) :
+    ℚ ≃+* IsLocalRing.ResidueField
+      ((Section3.ambientValuation (M := M)).comap (ratField ϖ).subtype).valuationSubring := by
+  let R := ((Section3.ambientValuation (M := M)).comap (ratField ϖ).subtype).valuationSubring
+  letI : CharZero (IsLocalRing.ResidueField R) := ratField_residueField_charZero ϖ h00
+  letI : CharZero (VFType (M := M)) := vfCharZero h00
+  refine RingEquiv.ofBijective (Rat.castHom (IsLocalRing.ResidueField R))
+    ⟨(Rat.castHom _).injective, fun k => ?_⟩
+  obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective (R := R) k
+  obtain ⟨r, hr⟩ := ratField_residue ϖ h00 hϖ hϖ1 x.val.val x.val.property x.property
+  refine ⟨r, ?_⟩
+  have hr_coe : ((r : ratField ϖ) : VFType (M := M)) = (r : VFType (M := M)) :=
+    map_ratCast (ratField ϖ).subtype r
+  have hrR : (r : ratField ϖ) ∈ R := by
+    change Section3.ambientValuation ((r : ratField ϖ) : VFType (M := M)) ≤ 1
+    rw [hr_coe]
+    by_cases hr0 : r = 0
+    · rw [hr0, Rat.cast_zero, map_zero]; exact zero_le_one
+    · rw [ratCast_value_one h00 r hr0]
+  let rR : R := ⟨(r : ratField ϖ), hrR⟩
+  have hres_r : IsLocalRing.residue R rR = Rat.castHom (IsLocalRing.ResidueField R) r := by
+    have hmul : (r.den : R) * rR = (r.num : R) := by
+      apply Subtype.ext
+      apply Subtype.ext
+      change (ratField ϖ).subtype (R.subtype ((r.den : R) * rR)) =
+        (ratField ϖ).subtype (R.subtype (r.num : R))
+      rw [map_mul, map_mul, map_natCast, map_natCast, map_intCast, map_intCast]
+      change (r.den : VFType (M := M)) * ((r : ratField ϖ) : VFType (M := M)) =
+        (r.num : VFType (M := M))
+      rw [hr_coe, Rat.cast_def, mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr r.den_nz)]
+    have hmul' := congrArg (IsLocalRing.residue R) hmul
+    rw [map_mul, map_natCast, map_intCast] at hmul'
+    change IsLocalRing.residue R rR = (r : IsLocalRing.ResidueField R)
+    rw [Rat.cast_def, eq_div_iff (Nat.cast_ne_zero.mpr r.den_nz), mul_comm]
+    exact hmul'
+  have hdiff : x - rR ∈ IsLocalRing.maximalIdeal R := by
+    apply (Valuation.mem_maximalIdeal_iff (ratField ϖ)
+      ((Section3.ambientValuation (M := M)).comap (ratField ϖ).subtype)).mpr
+    change Section3.ambientValuation (x.val.val - ((r : ratField ϖ) : VFType (M := M))) < 1
+    rwa [hr_coe]
+  have hsub0 : IsLocalRing.residue R x - IsLocalRing.residue R rR = 0 := by
+    rw [← map_sub]
+    exact (IsLocalRing.residue_eq_zero_iff _).mpr hdiff
+  exact hres_r.symm.trans (sub_eq_zero.mp hsub0).symm
+
+@[simp] theorem ratField_residueEquiv_apply (h00 : M ⊨ Axioms.ACVF00) (hϖ : ϖ ≠ 0)
+    (hϖ1 : Section3.ambientValuation ϖ < 1) (r : ℚ) :
+    ratField_residueEquiv ϖ h00 hϖ hϖ1 r =
+      (r : IsLocalRing.ResidueField
+        ((Section3.ambientValuation (M := M)).comap (ratField ϖ).subtype).valuationSubring) :=
+  rfl
 
 variable {κ : Cardinal} (h00 : M ⊨ Axioms.ACVF00) (hκ : Cardinal.aleph0 < κ)
   (hsat : Saturated M κ) (hϖ : ϖ ≠ 0) (hϖ1 : Section3.ambientValuation ϖ < 1)
@@ -736,6 +1082,196 @@ theorem pointedBase_isVFField {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF]
 def pointedBaseVF {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF]
     (hc : CanonicalStructure.IsCanonical (M := M)) (ϖ : M) : Subfield (VFType (M := M)) :=
   Section3.vfSubfield (pointedBase hc ϖ) (pointedBase_isVFField hc ϖ)
+
+/-! ## Value group, residue field, and `PaperBase` of `𝕊_ϖ` -/
+
+/-- The residue field of `𝕊_ϖ` has characteristic zero. -/
+theorem pointedBase_residueField_charZero {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF]
+    (hc : CanonicalStructure.IsCanonical (M := M)) (h00 : M ⊨ Axioms.ACVF00) (ϖ₀ : M) :
+    CharZero (IsLocalRing.ResidueField
+      (Section3.valuationRing (pointedBase hc ϖ₀) (pointedBase_isVFField hc ϖ₀))) := by
+  let R := Section3.valuationRing (pointedBase hc ϖ₀) (pointedBase_isVFField hc ϖ₀)
+  apply charZero_of_inj_zero
+  intro n hn
+  by_contra hn0
+  have hmem : (n : R) ∈ IsLocalRing.maximalIdeal R := by
+    rw [← IsLocalRing.residue_eq_zero_iff, map_natCast]
+    exact hn
+  have hlt : Section3.ambientValuation (n : VFType (M := M)) < 1 := by
+    have hv := (Valuation.mem_maximalIdeal_iff (pointedBaseVF hc ϖ₀)
+      ((Section3.ambientValuation (M := M)).comap (pointedBaseVF hc ϖ₀).subtype)).mp hmem
+    have hcoe : (pointedBaseVF hc ϖ₀).subtype (R.subtype (n : R)) = (n : VFType (M := M)) := by
+      rw [map_natCast, map_natCast]
+    exact hcoe ▸ hv
+  have heq : Section3.ambientValuation (n : VFType (M := M)) = 1 :=
+    Barycentre.natCast_value_one Section3.ambientValuation Values.presentation_compatible h00 n hn0
+  exact (ne_of_lt hlt) heq
+
+section PointedBaseProperties
+
+variable {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF]
+  (hc : CanonicalStructure.IsCanonical (M := M)) (ϖ : VFType (M := M))
+  {κ : Cardinal} (h00 : M ⊨ Axioms.ACVF00) (hκ : Cardinal.aleph0 < κ)
+  (hsat : Saturated M κ) (hϖ : ϖ ≠ 0) (hϖ1 : Section3.ambientValuation ϖ < 1)
+
+include hc h00 hκ hsat hϖ hϖ1 in
+/-- `Γ(𝕊_ϖ) = ℤ vv(ϖ)` as an equality of subsets of `Γ(𝕌)` (written multiplicatively: the cyclic
+subgroup generated by `vv(ϖ)`). -/
+theorem pointedBase_valueGroup_eq (hin : HenselizationInput ϖ) :
+    Section2.valueGroup (pointedBase hc ϖ.val : Set M) =
+      (Subgroup.zpowers (vfFiniteValue ϖ hϖ) : Set (Γ M)) := by
+  ext γ
+  simp only [SetLike.mem_coe, Subgroup.mem_zpowers_iff]
+  constructor
+  · rintro ⟨t, ht, rfl⟩
+    have hhens := pointedBase_isHenselian hc ϖ h00 hκ hsat hϖ hϖ1 hin
+    obtain ⟨a, ha, haVF, hrv⟩ := hhens.vfGenerated t.val.val ht t.val.property
+    let x : VFType (M := M) := ⟨a, haVF⟩
+    have hx0 : x ≠ 0 := fun h => t.property (Subtype.ext (by
+      rw [← hrv]
+      exact (congrArg (fun z : VFType (M := M) => iRv z.val) h).trans
+        (RVCalc.rv_zero_eq inferInstance)))
+    obtain ⟨n, hn⟩ := pointedBase_valueGroup hc ϖ h00 hκ hsat hϖ hϖ1 hin x ha hx0
+    refine ⟨n, ?_⟩
+    have htv : DiamondIntegral.Section2.rvFiniteValue t = vfFiniteValue x hx0 := by
+      apply Subtype.ext
+      rw [vfFiniteValue, DiamondIntegral.Section2.rvFiniteValue_val,
+        DiamondIntegral.Section2.rvFiniteValue_val]
+      congr 1
+      exact Subtype.ext hrv.symm
+    exact ((vfFiniteValue_eq_zpow_iff hx0 hϖ n).mpr hn).symm.trans htv.symm
+  · rintro ⟨n, rfl⟩
+    let B := pointedBaseVF hc ϖ.val
+    have hϖB : ϖ ∈ B :=
+      subset_definableClosure ({ϖ.val} : Set M) (Set.mem_singleton ϖ.val)
+    have hpowB : ϖ ^ n ∈ B := B.zpow_mem hϖB n
+    have hpow0 : ϖ ^ n ≠ 0 := zpow_ne_zero n hϖ
+    let t : DiamondIntegral.Section2.RV M := ⟨CanonicalRV.encodedRv (ϖ ^ n), fun h =>
+      hpow0 ((CanonicalRV.encodedRv_zero_iff (ϖ ^ n)).mp (congrArg Subtype.val h))⟩
+    refine ⟨t, ?_, ?_⟩
+    · exact (pointedBase hc ϖ.val).fun_mem Fn.rvMap ![(ϖ ^ n).val] (fun i => by
+        rw [Fin.eq_zero i]
+        exact hpowB)
+    · exact (vfFiniteValue_eq_zpow_iff hpow0 hϖ n).mpr (map_zpow₀ Section3.ambientValuation ϖ n)
+
+include hc h00 hκ hsat hϖ hϖ1 in
+/-- The value group of `𝕊_ϖ` under `Section3.ambientValuation` is exactly the integer powers of
+`ambientValuation ϖ`. -/
+theorem pointedBase_ambientValueGroup_eq (hin : HenselizationInput ϖ) :
+    {γ | ∃ x : VFType (M := M), x.val ∈ pointedBase hc ϖ.val ∧ x ≠ 0 ∧
+        Section3.ambientValuation x = γ} =
+      {γ | ∃ n : ℤ, Section3.ambientValuation ϖ ^ n = γ} := by
+  ext γ
+  constructor
+  · rintro ⟨x, hx, hx0, rfl⟩
+    obtain ⟨n, hn⟩ := pointedBase_valueGroup hc ϖ h00 hκ hsat hϖ hϖ1 hin x hx hx0
+    exact ⟨n, hn.symm⟩
+  · rintro ⟨n, rfl⟩
+    have hϖB : ϖ ∈ pointedBaseVF hc ϖ.val :=
+      subset_definableClosure ({ϖ.val} : Set M) (Set.mem_singleton ϖ.val)
+    exact ⟨ϖ ^ n, (pointedBaseVF hc ϖ.val).zpow_mem hϖB n, zpow_ne_zero n hϖ,
+      map_zpow₀ Section3.ambientValuation ϖ n⟩
+
+include hc h00 hκ hsat hϖ hϖ1 in
+/-- The residue field of `𝕊_ϖ` is canonically isomorphic to `ℚ` as a field. -/
+def pointedBase_residueEquiv (hin : HenselizationInput ϖ) :
+    ℚ ≃+* IsLocalRing.ResidueField
+      (Section3.valuationRing (pointedBase hc ϖ.val) (pointedBase_isVFField hc ϖ.val)) := by
+  let R := Section3.valuationRing (pointedBase hc ϖ.val) (pointedBase_isVFField hc ϖ.val)
+  letI : CharZero (IsLocalRing.ResidueField R) := pointedBase_residueField_charZero hc h00 ϖ.val
+  letI : CharZero (VFType (M := M)) := vfCharZero h00
+  refine RingEquiv.ofBijective (Rat.castHom (IsLocalRing.ResidueField R))
+    ⟨(Rat.castHom _).injective, fun k => ?_⟩
+  obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective (R := R) k
+  obtain ⟨r, hr⟩ := pointedBase_residue hc ϖ h00 hκ hsat hϖ hϖ1 hin x.val.val x.val.property
+    x.property
+  refine ⟨r, ?_⟩
+  have hr_coe : ((r : pointedBaseVF hc ϖ.val) : VFType (M := M)) = (r : VFType (M := M)) :=
+    map_ratCast (pointedBaseVF hc ϖ.val).subtype r
+  have hrR : (r : pointedBaseVF hc ϖ.val) ∈ R := by
+    change Section3.ambientValuation ((r : pointedBaseVF hc ϖ.val) : VFType (M := M)) ≤ 1
+    rw [hr_coe]
+    by_cases hr0 : r = 0
+    · rw [hr0, Rat.cast_zero, map_zero]; exact zero_le_one
+    · rw [ratCast_value_one h00 r hr0]
+  let rR : R := ⟨(r : pointedBaseVF hc ϖ.val), hrR⟩
+  have hres_r : IsLocalRing.residue R rR = Rat.castHom (IsLocalRing.ResidueField R) r := by
+    have hmul : (r.den : R) * rR = (r.num : R) := by
+      apply Subtype.ext
+      apply Subtype.ext
+      change (pointedBaseVF hc ϖ.val).subtype (R.subtype ((r.den : R) * rR)) =
+        (pointedBaseVF hc ϖ.val).subtype (R.subtype (r.num : R))
+      rw [map_mul, map_mul, map_natCast, map_natCast, map_intCast, map_intCast]
+      change (r.den : VFType (M := M)) * ((r : pointedBaseVF hc ϖ.val) : VFType (M := M)) =
+        (r.num : VFType (M := M))
+      rw [hr_coe, Rat.cast_def, mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr r.den_nz)]
+    have hmul' := congrArg (IsLocalRing.residue R) hmul
+    rw [map_mul, map_natCast, map_intCast] at hmul'
+    change IsLocalRing.residue R rR = (r : IsLocalRing.ResidueField R)
+    rw [Rat.cast_def, eq_div_iff (Nat.cast_ne_zero.mpr r.den_nz), mul_comm]
+    exact hmul'
+  have hdiff : x - rR ∈ IsLocalRing.maximalIdeal R := by
+    apply (Valuation.mem_maximalIdeal_iff (pointedBaseVF hc ϖ.val)
+      ((Section3.ambientValuation (M := M)).comap (pointedBaseVF hc ϖ.val).subtype)).mpr
+    change Section3.ambientValuation (x.val.val - ((r : pointedBaseVF hc ϖ.val) : VFType (M := M))) < 1
+    rwa [hr_coe]
+  have hsub0 : IsLocalRing.residue R x - IsLocalRing.residue R rR = 0 := by
+    rw [← map_sub]
+    exact (IsLocalRing.residue_eq_zero_iff _).mpr hdiff
+  exact hres_r.symm.trans (sub_eq_zero.mp hsub0).symm
+
+include hc h00 hκ hsat hϖ hϖ1 in
+@[simp] theorem pointedBase_residueEquiv_apply (hin : HenselizationInput ϖ) (r : ℚ) :
+    pointedBase_residueEquiv hc ϖ h00 hκ hsat hϖ hϖ1 hin r =
+      (r : IsLocalRing.ResidueField
+        (Section3.valuationRing (pointedBase hc ϖ.val) (pointedBase_isVFField hc ϖ.val))) :=
+  rfl
+
+include hc h00 hκ hsat hϖ hϖ1 in
+/-- The residue field of `𝕊_ϖ` is isomorphic to `ℚ` via the canonical map `r ↦ (r : k(𝕊_ϖ))`. -/
+theorem pointedBase_residueField (hin : HenselizationInput ϖ) :
+    ∃ e : ℚ ≃+* IsLocalRing.ResidueField
+        (Section3.valuationRing (pointedBase hc ϖ.val) (pointedBase_isVFField hc ϖ.val)),
+      ∀ r : ℚ, e r = (r : IsLocalRing.ResidueField
+        (Section3.valuationRing (pointedBase hc ϖ.val) (pointedBase_isVFField hc ϖ.val))) :=
+  ⟨pointedBase_residueEquiv hc ϖ h00 hκ hsat hϖ hϖ1 hin,
+    pointedBase_residueEquiv_apply hc ϖ h00 hκ hsat hϖ hϖ1 hin⟩
+
+/-- `𝕊_ϖ = dcl(ϖ)` is a `PaperBase` (constructed from the primitive pointed setting and the
+Engler–Prestel henselization input alone). -/
+def pointedPaperBase (hhom : StronglyHomogeneous M κ) (hin : HenselizationInput ϖ) :
+    PaperBase M :=
+  Section3.PaperBase.ofHenselian hc h00 κ hκ hsat hhom (pointedBase hc ϖ.val)
+    (IntegrationInACVF.Section7.small_definable_closure hc hκ {ϖ.val}
+      ((Set.finite_singleton ϖ.val).lt_aleph0.trans hκ))
+    (pointedBase_isHenselian hc ϖ h00 hκ hsat hϖ hϖ1 hin)
+
+@[simp] theorem pointedPaperBase_base (hhom : StronglyHomogeneous M κ)
+    (hin : HenselizationInput ϖ) :
+    (pointedPaperBase hc ϖ h00 hκ hsat hϖ hϖ1 hhom hin).base = pointedBase hc ϖ.val :=
+  rfl
+
+theorem pointedPaperBase_valueSubgroup (hhom : StronglyHomogeneous M κ)
+    (hin : HenselizationInput ϖ) :
+    (pointedPaperBase hc ϖ h00 hκ hsat hϖ hϖ1 hhom hin).valueSubgroup =
+      Subgroup.zpowers (vfFiniteValue ϖ hϖ) :=
+  Subgroup.ext fun _ => Set.ext_iff.mp (pointedBase_valueGroup_eq hc ϖ h00 hκ hsat hϖ hϖ1 hin) _
+
+end PointedBaseProperties
+
+/-- In any henselian realization, `𝕊_ϖ = dcl(ϖ)` is contained in the henselian base `𝕄`. -/
+theorem pointedBase_le_base (R : HenRealization) :
+    pointedBase R.hc R.ϖ ≤ R.S.base :=
+  R.dcl_point_le
+
+/-- **After Lemma 4.1** (blueprint setup-replace-U): every model of `HEN₀` is isomorphic, as an
+`L_RV(ϖ)`-structure, to the henselian base `𝕄 = R.S.base` of a henselian realization, and the
+pointed base `𝕊_ϖ = dcl(ϖ)` of the new ambient model is contained in `𝕄`. -/
+theorem exists_henRealization_pointed {K : Type}
+    [LRV.Structure K] (ϖ : K) (hK : ModelsTheory ϖ HEN0) :
+    ∃ (R : HenRealization) (e : K ≃[LRV] R.base),
+      e ϖ = R.basePt ∧ pointedBase R.hc R.ϖ ≤ R.S.base :=
+  exists_henRealization_with_dcl ϖ hK
 
 /-! ## Lemma 4.7 -/
 
@@ -1186,11 +1722,152 @@ private theorem specialize_one (hU : ModelsTheory ϖU ACVFpt)
     (fun _ => hφ) (fun _ => ha) (fun _ => hu) ψ hq hx
 
 include hU in
+private theorem transfer_int_residue
+    (a : pointedBaseVF hc ϖU) (θ : LRVpt.Formula (Fin 1 ⊕ Fin 0)) (c d : ℤ)
+    (hθ : θ.IsQF)
+    (hθa : ∀ y : U, iVF y → (Holds ϖU θ (Sum.elim ![y] Fin.elim0) ↔ y = a.val.val))
+    (hθu : ∀ (K : Type) [LRV.Structure K] (ϖ : K), ModelsTheory ϖ HEN0 →
+      ∃! y : {y : K // iVF y}, Holds ϖ θ (Sum.elim ![y.val] Fin.elim0))
+    (hres : Section3.ambientValuation ((d : VFType (M := U)) * a.val - (c : VFType)) < 1) :
+    ∃ N : ℕ, ∀ L : PointedLocalField, N < L.p →
+      vL L.carrier ((d : L.carrier) * localValue θ L - (c : L.carrier)) < 1 := by
+  let F := ambientField (K := U)
+  let T : LRVpt.Term (Fin 1 ⊕ Fin 0) :=
+    vfAddT (vfMulT (vfIntT d) (vfCoord 0)) (vfNegT (vfIntT c))
+  let ψ := ∼(valueLeT vfOneT T)
+  have hT {K Γ W : Type} [Field K] [LinearOrderedCommGroupWithZero Γ] [LRV.Structure W]
+      {v : Valuation K Γ} (F : FieldInterpretation (M := W) v)
+      (p : W) (s : Fin 1 ⊕ Fin 0 → W) (x : K) (hx : s (Sum.inl 0) = F.pack x) :
+      T.realize (M := Pointed W p) s = F.pack ((d : K) * x - (c : K)) := by
+    rw [sub_eq_add_neg]
+    exact realize_addT F p s _ _ _ _
+      (realize_mulT F p s _ _ _ _ (realize_intT F p s d) hx)
+      (realize_negT F p s _ _ (realize_intT F p s c))
+  have ht : Holds ϖU ψ (Sum.elim ![a.val.val] Fin.elim0) := by
+    apply Formula.realize_not.mpr
+    rw [← Holds, holds_valueLeT F ϖU _ (realize_oneT F ϖU _) (hT F ϖU _ a.val rfl),
+      map_one, not_le]
+    exact hres
+  apply (eventually_largeP_iff _).mp
+  refine (specialize_one hU a.val θ hθ hθa hθu
+    (BoundedFormula.IsAtomic.rel _ _ |>.isQF.not) ht).mono ?_
+  intro L hL
+  let FL := ACVFQE.Models.ConcreteValued.fieldInterpretation (vL L.carrier)
+  let s := L.assign ![localValue θ L] Fin.elim0
+  have hn : ¬ Holds L.pt (valueLeT vfOneT T) s := Formula.realize_not.mp hL
+  apply not_le.mp
+  intro hge
+  exact hn ((holds_valueLeT FL L.pt s (realize_oneT FL L.pt s)
+    (hT FL L.pt s (localValue θ L) rfl)).mpr (by simpa only [map_one] using hge))
+
+include hU in
+/-- **Lemma 4.7 (2)**, residue-field form: if `a ∈ 𝒪(𝕊_ϖ)` has residue `r ∈ ℚ`, then for all
+`L ∈ 𝔏` with `p_L` large (in particular `p_L > r.den`, so `r` has a well-defined image in
+`𝓀[L]`), `a_L ∈ 𝒪[L]` and the residue of `a_L` in `𝓀[L]` is the image of `r`. -/
+theorem base_spec_2_residue
+    (a : pointedBaseVF hc ϖU) (φ : LRVpt.Formula (Fin 1 ⊕ Fin 0)) (r : ℚ)
+    (hφ : φ.IsQF)
+    (hφa : ∀ y : U, iVF y → (Holds ϖU φ (Sum.elim ![y] Fin.elim0) ↔ y = a.val.val))
+    (hφu : ∀ (K : Type) [LRV.Structure K] (ϖ : K), ModelsTheory ϖ HEN0 →
+      ∃! y : {y : K // iVF y}, Holds ϖ φ (Sum.elim ![y.val] Fin.elim0))
+    (ha : a ∈ Section3.valuationRing (pointedBase hc ϖU) (pointedBase_isVFField hc ϖU))
+    (hres : IsLocalRing.residue _ ⟨a, ha⟩ =
+      (r : IsLocalRing.ResidueField
+        (Section3.valuationRing (pointedBase hc ϖU) (pointedBase_isVFField hc ϖU)))) :
+    ∃ N : ℕ, ∀ L : PointedLocalField, N < L.p →
+      ∃ hmem : localValue φ L ∈ 𝒪[L.carrier],
+        (r.den : 𝓀[L.carrier]) ≠ 0 ∧
+        IsLocalRing.residue 𝒪[L.carrier] ⟨localValue φ L, hmem⟩ = (r : 𝓀[L.carrier]) := by
+  let h00 : U ⊨ Axioms.ACVF00 := ((modelsTheory_ACVFpt_iff ϖU).mp hU).1
+  let R := Section3.valuationRing (pointedBase hc ϖU) (pointedBase_isVFField hc ϖU)
+  let : CharZero (IsLocalRing.ResidueField R) := pointedBase_residueField_charZero hc h00 ϖU
+  have hdenR : (r.den : IsLocalRing.ResidueField R) ≠ 0 := Nat.cast_ne_zero.mpr r.den_nz
+  have hres0 : IsLocalRing.residue R ((r.den : R) * ⟨a, ha⟩ - (r.num : R)) = 0 := by
+    rw [map_sub, map_mul, map_natCast, map_intCast, hres, Rat.cast_def,
+      mul_div_cancel₀ _ hdenR, sub_self]
+  have hmemR : (r.den : R) * ⟨a, ha⟩ - (r.num : R) ∈ IsLocalRing.maximalIdeal R :=
+    (IsLocalRing.residue_eq_zero_iff _).mp hres0
+  have hltU : Section3.ambientValuation
+      (((r.den : ℤ) : VFType (M := U)) * a.val - (r.num : VFType (M := U))) < 1 := by
+    have hv := (Valuation.mem_maximalIdeal_iff (pointedBaseVF hc ϖU)
+      ((Section3.ambientValuation (M := U)).comap (pointedBaseVF hc ϖU).subtype)).mp hmemR
+    have hcoe : (pointedBaseVF hc ϖU).subtype (R.subtype ((r.den : R) * ⟨a, ha⟩ - (r.num : R))) =
+        (((r.den : ℤ) : VFType (M := U)) * a.val - (r.num : VFType (M := U))) := by
+      rw [map_sub, map_sub, map_mul, map_mul, map_natCast, map_natCast, map_intCast, map_intCast,
+        Int.cast_natCast]
+      rfl
+    exact hcoe ▸ hv
+  obtain ⟨N₀, hN₀⟩ := transfer_int_residue hc hU a φ r.num (r.den : ℤ) hφ hφa hφu hltU
+  refine ⟨max N₀ r.den, fun L hL => ?_⟩
+  have hltL : vL L.carrier ((r.den : L.carrier) * localValue φ L - (r.num : L.carrier)) < 1 := by
+    simpa only [Int.cast_natCast] using hN₀ L ((le_max_left _ _).trans_lt hL)
+  have hden_lt : r.den < L.p := (le_max_right _ _).trans_lt hL
+  have hnotdvd : ¬ L.p ∣ r.den := Nat.not_dvd_of_pos_of_lt r.pos hden_lt
+  have hden_ne : (r.den : 𝓀[L.carrier]) ≠ 0 := by
+    intro hzero
+    exact hnotdvd ((CharP.cast_eq_zero_iff 𝓀[L.carrier] L.p r.den).mp hzero)
+  have hden_val : vL L.carrier (r.den : L.carrier) = 1 := by
+    have hle : vL L.carrier (r.den : L.carrier) ≤ 1 := by
+      have hm : ((r.den : 𝒪[L.carrier]) : L.carrier) = (r.den : L.carrier) :=
+        map_natCast (𝒪[L.carrier]).subtype r.den
+      exact hm ▸ (r.den : 𝒪[L.carrier]).property
+    apply le_antisymm hle
+    by_contra hlt
+    have hmemd : (r.den : 𝒪[L.carrier]) ∈ IsLocalRing.maximalIdeal 𝒪[L.carrier] := by
+      apply Valuation.Integer.not_isUnit_iff_valuation_lt_one.mpr
+      have hm : ((r.den : 𝒪[L.carrier]) : L.carrier) = (r.den : L.carrier) :=
+        map_natCast (𝒪[L.carrier]).subtype r.den
+      exact hm.symm ▸ not_le.mp hlt
+    have hz := (IsLocalRing.residue_eq_zero_iff (r.den : 𝒪[L.carrier])).mpr hmemd
+    rw [map_natCast] at hz
+    exact hden_ne hz
+  have hnum_le : vL L.carrier (r.num : L.carrier) ≤ 1 := by
+    have hm : ((r.num : 𝒪[L.carrier]) : L.carrier) = (r.num : L.carrier) :=
+      map_intCast (𝒪[L.carrier]).subtype r.num
+    exact hm ▸ (r.num : 𝒪[L.carrier]).property
+  have hmem : localValue φ L ∈ 𝒪[L.carrier] := by
+    change vL L.carrier (localValue φ L) ≤ 1
+    calc
+      vL L.carrier (localValue φ L)
+          = vL L.carrier (r.den : L.carrier) * vL L.carrier (localValue φ L) := by
+            rw [hden_val, one_mul]
+      _ = vL L.carrier ((r.den : L.carrier) * localValue φ L) := (map_mul _ _ _).symm
+      _ = vL L.carrier (((r.den : L.carrier) * localValue φ L - (r.num : L.carrier)) +
+            (r.num : L.carrier)) := by rw [sub_add_cancel]
+      _ ≤ max (vL L.carrier ((r.den : L.carrier) * localValue φ L - (r.num : L.carrier)))
+            (vL L.carrier (r.num : L.carrier)) := (vL L.carrier).map_add _ _
+      _ ≤ 1 := max_le hltL.le hnum_le
+  refine ⟨hmem, hden_ne, ?_⟩
+  have hdiff : (r.den : 𝒪[L.carrier]) * ⟨localValue φ L, hmem⟩ - (r.num : 𝒪[L.carrier]) ∈
+      IsLocalRing.maximalIdeal 𝒪[L.carrier] := by
+    apply Valuation.Integer.not_isUnit_iff_valuation_lt_one.mpr
+    have hcoe : (((r.den : 𝒪[L.carrier]) * ⟨localValue φ L, hmem⟩ - (r.num : 𝒪[L.carrier]) :
+        𝒪[L.carrier]) : L.carrier) =
+        (r.den : L.carrier) * localValue φ L - (r.num : L.carrier) := by
+      push_cast
+      rfl
+    exact hcoe.symm ▸ hltL
+  have hresL := (IsLocalRing.residue_eq_zero_iff _).mpr hdiff
+  rw [map_sub, map_mul, map_natCast, map_intCast, sub_eq_zero] at hresL
+  rw [Rat.cast_def, eq_div_iff hden_ne, mul_comm]
+  exact hresL
+
+/-- The point axiom of `ACVFpt` implies that the distinguished element `ϖ` lies in the `VF`
+sort. -/
+theorem iVF_of_modelsTheory_ACVFpt {U : Type} [LRV.Structure U] {ϖU : U}
+    (hU : ModelsTheory ϖU ACVFpt) : iVF ϖU := by
+  have hp := ((modelsTheory_ACVFpt_iff ϖU).mp hU).2.2
+  have hvf := (Formula.realize_inf.mp (Formula.realize_inf.mp hp).1).1
+  exact (Formula.realize_rel₁ (L := LRVpt) (M := Pointed U ϖU)
+    (R := Sum.inl Rel.memVF) (t := tPt)
+    (v := Section2.Pointed.mk ϖU ∘ (default : Empty → U))).mp hvf
+
+include hU in
 /-- **Lemma 4.7 (2).** The map `a ↦ (a_L)_L` is an injective ring homomorphism
-`VF(𝕊_ϖ) → (∏_L L)/𝔉`. If `vv(a) = m vv(ϖ)` then `vv_L(a_L) = m vv_L(ϖ_L)` for `p_L` large.
-If moreover `m = 0` and the residue of `a` is `r = c/d ∈ ℚ` (that is, `vv(d a - c) > 0`), then
-the residue of `a_L` is the image of `r` (`vv_L(d a_L - c) > 0`) for `p_L` large. -/
-theorem base_spec_2 (hϖ : iVF ϖU) :
+`VF(𝕊_ϖ) → (∏_L L)/𝔉`. If `vv(a) = m vv(ϖ)` then `a_L ≠ 0` and `vv_L(a_L) = m vv_L(ϖ_L)` for
+`p_L` large. If moreover `a ∈ 𝒪(𝕊_ϖ)` has residue `r ∈ ℚ`, then for `p_L` large (excluding
+divisors of `r.den`), `a_L ∈ 𝒪_L` and the residue of `a_L` in `𝓀[L]` is the image of `r`. -/
+theorem base_spec_2 :
     ∃ ι : (pointedBaseVF hc ϖU) →+* LocalGerm, Function.Injective ι ∧
       (∀ (a : pointedBaseVF hc ϖU) (φ : LRVpt.Formula (Fin 1 ⊕ Fin 0)),
         φ.IsQF → (∀ y : U, iVF y → (Holds ϖU φ (Sum.elim ![y] Fin.elim0) ↔ y = a.val.val)) →
@@ -1202,20 +1879,33 @@ theorem base_spec_2 (hϖ : iVF ϖU) :
         (∀ (K : Type) [LRV.Structure K] (ϖ : K), ModelsTheory ϖ HEN0 →
           ∃! y : {y : K // iVF y}, Holds ϖ φ (Sum.elim ![y.val] Fin.elim0)) →
         Section3.ambientValuation a.val =
-          Section3.ambientValuation (⟨ϖU, hϖ⟩ : VFType (M := U)) ^ m →
+          Section3.ambientValuation (⟨ϖU, iVF_of_modelsTheory_ACVFpt hU⟩ : VFType (M := U)) ^ m →
         ∃ N : ℕ, ∀ L : PointedLocalField, N < L.p →
-          ordZ L.carrier (localValue φ L) = m * ordZ L.carrier L.point) ∧
+          localValue φ L ≠ 0 ∧ ordZ L.carrier (localValue φ L) = m * ordZ L.carrier L.point) ∧
       (∀ (a : pointedBaseVF hc ϖU) (φ : LRVpt.Formula (Fin 1 ⊕ Fin 0)) (c d : ℤ),
         φ.IsQF → (∀ y : U, iVF y → (Holds ϖU φ (Sum.elim ![y] Fin.elim0) ↔ y = a.val.val)) →
         (∀ (K : Type) [LRV.Structure K] (ϖ : K), ModelsTheory ϖ HEN0 →
           ∃! y : {y : K // iVF y}, Holds ϖ φ (Sum.elim ![y.val] Fin.elim0)) →
         d ≠ 0 → Section3.ambientValuation ((d : VFType (M := U)) * a.val - (c : VFType)) < 1 →
         ∃ N : ℕ, ∀ L : PointedLocalField, N < L.p →
-          vL L.carrier ((d : L.carrier) * localValue φ L - (c : L.carrier)) < 1) := by
+          vL L.carrier ((d : L.carrier) * localValue φ L - (c : L.carrier)) < 1) ∧
+      (∀ (a : pointedBaseVF hc ϖU) (φ : LRVpt.Formula (Fin 1 ⊕ Fin 0)) (r : ℚ),
+        φ.IsQF → (∀ y : U, iVF y → (Holds ϖU φ (Sum.elim ![y] Fin.elim0) ↔ y = a.val.val)) →
+        (∀ (K : Type) [LRV.Structure K] (ϖ : K), ModelsTheory ϖ HEN0 →
+          ∃! y : {y : K // iVF y}, Holds ϖ φ (Sum.elim ![y.val] Fin.elim0)) →
+        ∀ ha : a ∈ Section3.valuationRing (pointedBase hc ϖU) (pointedBase_isVFField hc ϖU),
+          IsLocalRing.residue _ ⟨a, ha⟩ =
+            (r : IsLocalRing.ResidueField
+              (Section3.valuationRing (pointedBase hc ϖU) (pointedBase_isVFField hc ϖU))) →
+          ∃ N : ℕ, ∀ L : PointedLocalField, N < L.p →
+            ∃ hmem : localValue φ L ∈ 𝒪[L.carrier],
+              (r.den : 𝓀[L.carrier]) ≠ 0 ∧
+              IsLocalRing.residue 𝒪[L.carrier] ⟨localValue φ L, hmem⟩ = (r : 𝓀[L.carrier])) := by
   classical
   let B := pointedBaseVF hc ϖU
   let u := Section3.ambientValuation (M := U)
   let F := ambientField (K := U)
+  let hϖ : iVF ϖU := iVF_of_modelsTheory_ACVFpt hU
   let pt : VFType (M := U) := ⟨ϖU, hϖ⟩
   have hp0 : pt ≠ 0 := point_ne_zero hU hϖ
   have hchoice (a : B) := base_spec_1 hc hU a.val.val a.property a.val.property
@@ -1283,7 +1973,7 @@ theorem base_spec_2 (hϖ : iVF ϖU) :
     obtain ⟨L, hL⟩ := exists_large_local (max N N')
     exact (Formula.realize_not.mp (hN L ((le_max_left _ _).trans_lt hL)))
       (Formula.realize_equal.mpr (congrArg Sum.inl (hN' L ((le_max_right _ _).trans_lt hL))))
-  refine ⟨ι, hinj, ?_, ?_, ?_⟩
+  refine ⟨ι, hinj, ?_, ?_, ?_, ?_⟩
   · intro a θ hθ hθa hθu
     exact base_spec_1_indep hU _ _ θ (hφ a) hθ (hdef a) hθa (hu a) hθu
   · intro a θ m hθ hθa hθu hm
@@ -1310,7 +2000,7 @@ theorem base_spec_2 (hϖ : iVF ϖU) :
         (realize_powT FL L.pt _ tPt L.point rfl n)).mp hL
       have hpow := pow_ne_zero n L.isPoint.1
       have hne := (vL L.carrier).ne_zero_iff.mp (he.trans_ne ((vL L.carrier).ne_zero_iff.mpr hpow))
-      rw [(vL_eq_iff hne hpow).mp he, ordZ_pow, Int.ofNat_eq_natCast]
+      exact ⟨hne, by rw [(vL_eq_iff hne hpow).mp he, ordZ_pow, Int.ofNat_eq_natCast]⟩
     | negSucc n =>
       let T : LRVpt.Term (Fin 1 ⊕ Fin 0) := vfMulT (vfCoord 0) (vfPowT tPt (n + 1))
       let ψ := valueEqT T vfOneT
@@ -1331,44 +2021,21 @@ theorem base_spec_2 (hϖ : iVF ϖU) :
           (realize_powT FL L.pt s tPt L.point rfl (n + 1))) (realize_oneT FL L.pt s)).mp hL
       rw [map_one] at he
       have hn := (vL L.carrier).ne_zero_iff.mp (he.trans_ne one_ne_zero)
+      have hne := left_ne_zero_of_mul hn
       have horder := (vL_eq_one_iff hn).mp he
-      rw [ordZ_mul (left_ne_zero_of_mul hn) (pow_ne_zero _ L.isPoint.1), ordZ_pow] at horder
-      change ordZ L.carrier (localValue θ L) = Int.negSucc n * ordZ L.carrier L.point
+      rw [ordZ_mul hne (pow_ne_zero _ L.isPoint.1), ordZ_pow] at horder
+      refine ⟨hne, ?_⟩
       rw [Int.negSucc_eq, neg_mul]
       exact eq_neg_of_add_eq_zero_left horder
   · intro a θ c d hθ hθa hθu _ hres
-    let T : LRVpt.Term (Fin 1 ⊕ Fin 0) :=
-      vfAddT (vfMulT (vfIntT d) (vfCoord 0)) (vfNegT (vfIntT c))
-    let ψ := ∼(valueLeT vfOneT T)
-    have hT {K Γ W : Type} [Field K] [LinearOrderedCommGroupWithZero Γ] [LRV.Structure W]
-        {v : Valuation K Γ} (F : FieldInterpretation (M := W) v)
-        (p : W) (s : Fin 1 ⊕ Fin 0 → W) (x : K) (hx : s (Sum.inl 0) = F.pack x) :
-        T.realize (M := Pointed W p) s = F.pack ((d : K) * x - (c : K)) := by
-      rw [sub_eq_add_neg]
-      exact realize_addT F p s _ _ _ _
-        (realize_mulT F p s _ _ _ _ (realize_intT F p s d) hx)
-        (realize_negT F p s _ _ (realize_intT F p s c))
-    have ht : Holds ϖU ψ (Sum.elim ![a.val.val] Fin.elim0) := by
-      apply Formula.realize_not.mpr
-      rw [← Holds, holds_valueLeT F ϖU _ (realize_oneT F ϖU _) (hT F ϖU _ a.val rfl),
-        map_one, not_le]
-      exact hres
-    apply (eventually_largeP_iff _).mp
-    refine (specialize_one hU a.val θ hθ hθa hθu
-      (BoundedFormula.IsAtomic.rel _ _ |>.isQF.not) ht).mono ?_
-    intro L hL
-    let FL := ACVFQE.Models.ConcreteValued.fieldInterpretation (vL L.carrier)
-    let s := L.assign ![localValue θ L] Fin.elim0
-    have hn : ¬ Holds L.pt (valueLeT vfOneT T) s := Formula.realize_not.mp hL
-    apply not_le.mp
-    intro hge
-    exact hn ((holds_valueLeT FL L.pt s (realize_oneT FL L.pt s)
-      (hT FL L.pt s (localValue θ L) rfl)).mpr (by simpa only [map_one] using hge))
+    exact transfer_int_residue hc hU a θ c d hθ hθa hθu hres
+  · intro a θ r hθ hθa hθu ha hres
+    exact base_spec_2_residue hc hU a θ r hθ hθa hθu ha hres
 
 set_option linter.unusedSectionVars false in
 include hU in
-/-- **Lemma 4.7 (3).** Let `B ⊆ VF^p × RV^q` and a family over `B` of functions `g_b : X_b → Y_b`
-between sets in `VF^n × RV^m` and `VF^{n'} × RV^{m'}` be given by quantifier-free formulas, so that
+/-- **Lemma 4.7 (3).** Let `B ⊆ VF^p × RV_∞^q` and a family over `B` of functions `g_b : X_b → Y_b`
+between sets in `VF^n × RV_∞^m` and `VF^{n'} × RV_∞^{m'}` be given by quantifier-free formulas, so that
 in `𝕌` the graph of `g_b` defines a function `X_b → Y_b` for every `b ∈ B` (each `x ∈ X_b` has exactly
 one `y` with `G(b, x, y)`, and it lies in `Y_b`). Then there is `N` such that for all `L ∈ 𝔏` with
 `p_L > N` and all `b ∈ B(L)` the formula for `g` defines a function from `X_b(L)` into `Y_b(L)`. -/
@@ -1481,6 +2148,114 @@ theorem base_spec_3 {p q n m n' m' : ℕ} (B : LRVpt.Formula (Fin p ⊕ Fin q)) 
     have hy' := (PointedLocalField.holds_allT L (G'.imp Y') ax).mp hy y.1 y.2
     exact (relabelY L.pt e bL xL yL).mp
       (Formula.realize_imp.mp hy' ((relabelG L.pt e bL xL yL).mpr hg))
+
+set_option linter.unusedSectionVars false in
+include hU in
+/-- **Lemma 4.7 (3)**, graph form: when `G(b, x, y)` defines the graph of a function `X_b → Y_b`
+in `𝕌` for every `b ∈ B` (each `x ∈ X_b` has a unique `y` with `G(b, x, y)`, and conversely
+`G(b, x, y)` implies `x ∈ X_b` and `y ∈ Y_b`), then there is `N` such that for all `L ∈ 𝔏` with
+`p_L > N` and all `b ∈ B(L)`, `G` defines the graph of a function `X_b(L) → Y_b(L)`. -/
+theorem base_spec_3_graph {p q n m n' m' : ℕ} (B : LRVpt.Formula (Fin p ⊕ Fin q)) (hB : B.IsQF)
+    (X : LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin n ⊕ Fin m))) (hX : X.IsQF)
+    (Y : LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin n' ⊕ Fin m'))) (hY : Y.IsQF)
+    (G : LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ ((Fin n ⊕ Fin m) ⊕ (Fin n' ⊕ Fin m')))) (hG : G.IsQF)
+    (hfun : ∀ b : Fin p ⊕ Fin q → U, IsSorted b → Holds ϖU B b →
+      (∀ x : Fin n ⊕ Fin m → U, IsSorted x → Holds ϖU X (Sum.elim b x) →
+        ∃! y : {y : Fin n' ⊕ Fin m' → U // IsSorted y},
+          Holds ϖU G (Sum.elim b (Sum.elim x y.val))) ∧
+      ∀ (x : Fin n ⊕ Fin m → U) (y : Fin n' ⊕ Fin m' → U),
+        IsSorted x → IsSorted y → Holds ϖU G (Sum.elim b (Sum.elim x y)) →
+          Holds ϖU X (Sum.elim b x) ∧ Holds ϖU Y (Sum.elim b y)) :
+    ∃ N : ℕ, ∀ L : PointedLocalField, N < L.p →
+      ∀ (b : Fin p → L.carrier) (c : Fin q → L.RV), L.HoldsAt B b c →
+        (∀ (x : Fin n → L.carrier) (t : Fin m → L.RV), L.HoldsAt₂ X b c x t →
+          ∃! yu : (Fin n' → L.carrier) × (Fin m' → L.RV),
+            Holds L.pt G (Sum.elim (L.assign b c) (Sum.elim (L.assign x t) (L.assign yu.1 yu.2)))) ∧
+        ∀ (x : Fin n → L.carrier) (t : Fin m → L.RV)
+          (yu : (Fin n' → L.carrier) × (Fin m' → L.RV)),
+          Holds L.pt G (Sum.elim (L.assign b c) (Sum.elim (L.assign x t) (L.assign yu.1 yu.2))) →
+            L.HoldsAt₂ X b c x t ∧ L.HoldsAt₂ Y b c yu.1 yu.2 := by
+  obtain ⟨N₁, hN₁⟩ := base_spec_3 hU B hB X hX Y hY G hG fun b hbS hb x hxS hx =>
+    ⟨(hfun b hbS hb).1 x hxS hx, fun y hyS hg => ((hfun b hbS hb).2 x y hxS hyS hg).2⟩
+  let α := Fin p ⊕ Fin q
+  let β := Fin n ⊕ Fin m
+  let γ := Fin n' ⊕ Fin m'
+  let fB : α → Empty ⊕ α := Sum.inr
+  let fX : α ⊕ β → ((Empty ⊕ α) ⊕ β) ⊕ γ :=
+    Sum.elim (Sum.inl ∘ Sum.inl ∘ fB) (Sum.inl ∘ Sum.inr)
+  let fY : α ⊕ γ → ((Empty ⊕ α) ⊕ β) ⊕ γ := Sum.map (Sum.inl ∘ fB) id
+  let fG : α ⊕ (β ⊕ γ) → ((Empty ⊕ α) ⊕ β) ⊕ γ :=
+    Sum.elim (Sum.inl ∘ Sum.inl ∘ fB) (Sum.map Sum.inr id)
+  let X' := X.relabel fX
+  let Y' := Y.relabel fY
+  let G' := G.relabel fG
+  let θ := (B.relabel fB).imp (allT (allT (G'.imp (X' ⊓ Y'))))
+  let τ := allT θ
+  have hθ : Downward θ :=
+    Downward.imp_of_isQF (isQF_relabel hB fB)
+      ((downward_of_isQF ((isQF_relabel hG fG).imp
+        ((isQF_relabel hX fX).inf (isQF_relabel hY fY)))).allT.allT)
+  have relabelB {K : Type} [LRV.Structure K] (ϖ : K) (e : Empty → K) (b : α → K) :
+      Holds ϖ (B.relabel fB) (Sum.elim e b) ↔ Holds ϖ B b :=
+    holds_relabel ϖ B fB _
+  have relabelX {K : Type} [LRV.Structure K] (ϖ : K) (e : Empty → K)
+      (b : α → K) (x : β → K) (y : γ → K) :
+      Holds ϖ X' (Sum.elim (Sum.elim (Sum.elim e b) x) y) ↔
+        Holds ϖ X (Sum.elim b x) := by
+    change Holds ϖ (X.relabel fX) _ ↔ _
+    rw [holds_relabel, show Sum.elim (Sum.elim (Sum.elim e b) x) y ∘ fX =
+        Sum.elim b x by
+      funext i
+      rcases i with i | i <;> rfl]
+  have relabelY {K : Type} [LRV.Structure K] (ϖ : K) (e : Empty → K)
+      (b : α → K) (x : β → K) (y : γ → K) :
+      Holds ϖ Y' (Sum.elim (Sum.elim (Sum.elim e b) x) y) ↔
+        Holds ϖ Y (Sum.elim b y) := by
+    change Holds ϖ (Y.relabel fY) _ ↔ _
+    rw [holds_relabel, show Sum.elim (Sum.elim (Sum.elim e b) x) y ∘ fY =
+        Sum.elim b y by
+      funext i
+      rcases i with i | i <;> rfl]
+  have relabelG {K : Type} [LRV.Structure K] (ϖ : K) (e : Empty → K)
+      (b : α → K) (x : β → K) (y : γ → K) :
+      Holds ϖ G' (Sum.elim (Sum.elim (Sum.elim e b) x) y) ↔
+        Holds ϖ G (Sum.elim b (Sum.elim x y)) := by
+    change Holds ϖ (G.relabel fG) _ ↔ _
+    rw [holds_relabel, show Sum.elim (Sum.elim (Sum.elim e b) x) y ∘ fG =
+        Sum.elim b (Sum.elim x y) by
+      funext i
+      rcases i with i | (i | i) <;> rfl]
+  have hτU : Models ϖU τ := by
+    change Holds ϖU (allT θ) default
+    apply (holds_allT ϖU θ default).mpr
+    intro b hbS
+    apply Formula.realize_imp.mpr
+    intro hb
+    apply (holds_allT ϖU _ _).mpr
+    intro x hxS
+    apply (holds_allT ϖU _ _).mpr
+    intro y hyS
+    apply Formula.realize_imp.mpr
+    intro hg
+    obtain ⟨hx, hy⟩ := (hfun b hbS ((relabelB ϖU default b).mp hb)).2 x y hxS hyS
+      ((relabelG ϖU default b x y).mp hg)
+    exact Formula.realize_inf.mpr
+      ⟨(relabelX ϖU default b x y).mpr hx, (relabelY ϖU default b x y).mpr hy⟩
+  obtain ⟨N₂, hN₂⟩ := eventually_of_downward hθ.allT hU hτU
+  refine ⟨max N₁ N₂, fun L hL b c hb => ⟨fun x t hx =>
+    (hN₁ L ((le_max_left _ _).trans_lt hL) b c hb x t hx).1, fun x t yu hg => ?_⟩⟩
+  let bL := L.assign b c
+  let xL := L.assign x t
+  let yL := L.assign yu.1 yu.2
+  let e : Empty → Pointed L.K L.pt := default
+  have hτL : Holds L.pt (allT θ) e := hN₂ L ((le_max_right _ _).trans_lt hL)
+  have hb' := (PointedLocalField.holds_allT L θ e).mp hτL b c
+  have hall₁ := Formula.realize_imp.mp hb' ((relabelB L.pt e bL).mpr hb)
+  have hall₂ := (PointedLocalField.holds_allT L _ _).mp hall₁ x t
+  have himp := (PointedLocalField.holds_allT L _ _).mp hall₂ yu.1 yu.2
+  obtain ⟨hxL, hyL⟩ := Formula.realize_inf.mp
+    (Formula.realize_imp.mp himp ((relabelG L.pt e bL xL yL).mpr hg))
+  exact ⟨(relabelX L.pt e bL xL yL).mp hxL, (relabelY L.pt e bL xL yL).mp hyL⟩
 
 end BaseSpec
 

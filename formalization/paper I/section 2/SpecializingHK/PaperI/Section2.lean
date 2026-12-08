@@ -8,6 +8,7 @@ import SpecializingHK.PaperI.Section2.Setting
 import SpecializingHK.PaperI.Section2.Inputs
 import SpecializingHK.PaperI.Section2.Zariski
 import SpecializingHK.PaperI.Section2.GammaStructure
+import SpecializingHK.PaperI.Section2.NormalFormModels
 import SpecializingHK.PaperI.Section2.DivisibleHull
 import SpecializingHK.PaperI.Section2.Presentations
 import SpecializingHK.PaperI.Section2.Tensor
@@ -19,6 +20,8 @@ import SpecializingHK.PaperI.Section2.Bridge
 import SpecializingHK.PaperI.Section2.ResolutionIntegral
 import SpecializingHK.PaperI.Section2.Remark87
 import SpecializingHK.PaperI.Section2.LaurentBase
+import SpecializingHK.PaperI.Section2.Remark87Laurent
+import SpecializingHK.PaperI.Section2.VFIsoClasses
 import SpecializingHK.PaperI.Section2.Paper
 
 /-!

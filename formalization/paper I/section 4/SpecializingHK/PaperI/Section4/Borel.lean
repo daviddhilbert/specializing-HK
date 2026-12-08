@@ -9,7 +9,8 @@ import SpecializingHK.PaperI.Section4.Volumes
   In every valued field `(F, v)` with a point `ϖ`, the truth of `φ(x, t)` is the truth of a
   quantifier-free formula `ψ` in variables of sort `RV` at `(rv(P_1(ϖ, x)), …, rv(P_r(ϖ, x)), t)`.
 * `borel` (**Lemma 4.9**): for a quantifier-free formula with parameters in `L ∈ 𝔏` and every `t`
-  in `RV(L)`, the set `{x ∈ L^n | L ⊨ φ(x, t)}` is a Borel subset of `L^n`.
+  in `RV_∞(L)` (Lean: `Fin m → L.RV`, including `∞`), the set `{x ∈ L^n | L ⊨ φ(x, t)}` is a Borel
+  subset of `L^n`.
 
 Polynomials in `ϖ` and the `x_i` are `MvPolynomial (Option (Fin n)) ℤ`, with `none` standing for
 `ϖ` (`polyEval`).
@@ -503,7 +504,8 @@ private theorem holds_relabel {K α β : Type} [LRV.Structure K] (pt : K)
 
 /-- **Lemma 4.9.** Let `φ(x, t)` be a quantifier-free `L_RV(ϖ)`-formula with parameters `(b, c)` in
 `L ∈ 𝔏`, `x` a tuple of `n` variables of sort `VF` and `t` a tuple of `m` variables of sort `RV`.
-Then for every `t` in `RV(L)` the set `{x ∈ L^n | L ⊨ φ(b, c; x, t)}` is a Borel subset of `L^n`. -/
+Then for every `t` in `RV_∞(L)` (Lean: `Fin m → L.RV`, including `∞`) the set
+`{x ∈ L^n | L ⊨ φ(b, c; x, t)}` is a Borel subset of `L^n`. -/
 theorem borel {p q n m : ℕ} (L : PointedLocalField)
     (φ : LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin n ⊕ Fin m))) (hφ : φ.IsQF)
     (b : Fin p → L.carrier) (c : Fin q → L.RV) (t : Fin m → L.RV) :
@@ -625,10 +627,11 @@ private theorem measurable_presValueL {α X : Type} [MeasurableSpace X] (τ : Pr
   exact (measurable_of_countable eval).comp hf
 
 /-- The form of a quantifier-free code is a Borel function of the VF coordinates: for fixed
-parameters and RV coordinates, `x ↦ q_L^{-ω(x, t)}` is measurable. -/
-theorem measurable_qpow_formL {p q k : ℕ} (A : VFCode p q k) (hA : A.IsQF)
+parameters and RV coordinates, `x ↦ ω(x, t)` is measurable into the countable discrete space
+`ℚ ∪ {∞}` (`WithTop ℚ` with the discrete σ-algebra `⊤`). -/
+theorem measurable_formL {p q k : ℕ} (A : VFCode p q k) (hA : A.IsQF)
     (L : PointedLocalField) (b : Fin p → L.carrier) (c : Fin q → L.RV) (t : Fin A.m → L.RV) :
-    Measurable fun x : Fin k → L.carrier => qpowQ L.carrier (A.formL L b c x t) := by
+    @Measurable (Fin k → L.carrier) (WithTop ℚ) _ ⊤ fun x => A.formL L b c x t := by
   classical
   let _ : MeasurableSpace (WithTop ℚ) := ⊤
   let _ : MeasurableSingletonClass (WithTop ℚ) := ⟨fun _ => trivial⟩
@@ -656,8 +659,17 @@ theorem measurable_qpow_formL {p q k : ℕ} (A : VFCode p q k) (hA : A.IsQF)
           id_eq, VFCode.assignL, PointedLocalField.assign, mixedAssign, t', Fin.append_left,
           Fin.append_right, PointedLocalField.rvPt]
     simp only [PresCode.HoldsL, PointedLocalField.HoldsAt₂, Set.mem_ofPred_eq, holds_relabel, he]
-  have hsum : Measurable fun a : Fin A.form.r → WithTop ℚ =>
-      qpowQ L.carrier (∑ j, a j) := measurable_of_countable _
+  have hsum : Measurable fun a : Fin A.form.r → WithTop ℚ => ∑ j, a j :=
+    measurable_of_countable _
   exact hsum.comp (Measurable.of_eval hp)
+
+/-- The form of a quantifier-free code is a Borel function of the VF coordinates: for fixed
+parameters and RV coordinates, `x ↦ q_L^{-ω(x, t)}` is measurable. -/
+theorem measurable_qpow_formL {p q k : ℕ} (A : VFCode p q k) (hA : A.IsQF)
+    (L : PointedLocalField) (b : Fin p → L.carrier) (c : Fin q → L.RV) (t : Fin A.m → L.RV) :
+    Measurable fun x : Fin k → L.carrier => qpowQ L.carrier (A.formL L b c x t) := by
+  let _ : MeasurableSpace (WithTop ℚ) := ⊤
+  let _ : MeasurableSingletonClass (WithTop ℚ) := ⟨fun _ => trivial⟩
+  exact (measurable_of_countable (qpowQ L.carrier)).comp (measurable_formL A hA L b c t)
 
 end SpecializingHK.PaperI.Section4

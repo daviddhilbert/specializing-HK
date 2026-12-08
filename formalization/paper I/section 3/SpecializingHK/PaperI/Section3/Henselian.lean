@@ -72,7 +72,7 @@ noncomputable def valuationRing (N : LRV.Substructure M) (h : IsVFField N) :
   ((ambientValuation (M := M)).comap (vfSubfield N h).subtype).valuationSubring
 
 /-- **Definition 3.1.** A substructure `N` is henselian if it is VF-generated
-(`RV(N) = rv(VF(N))`), `VF(N)` is a field, and the valued field `(VF(N), 𝒪(N))` is henselian and
+(`RV_∞(N) = rv(VF(N))`), `VF(N)` is a field, and the valued field `(VF(N), 𝒪(N))` is henselian and
 nontrivially valued. -/
 structure IsHenselian (N : LRV.Substructure M) : Prop where
   vfGenerated : IsVFGenerated (N : Set M)

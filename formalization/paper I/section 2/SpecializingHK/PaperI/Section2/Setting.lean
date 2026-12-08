@@ -7,7 +7,7 @@ import Section3.SortedInverseClosure
 
 Paper I works in a sufficiently saturated model `𝕌` of `ACVF` (equicharacteristic zero) in the
 two-sorted language `L_RV`, over a *base* `𝕊`: a substructure that is VF-generated
-(`RV(𝕊) = rv(VF(𝕊))`), definably closed, and whose value group `Γ(𝕊)` is nontrivial.
+(`RV_∞(𝕊) = rv(VF(𝕊))`), definably closed, and whose value group `Γ(𝕊)` is nontrivial.
 
 ## Encoding
 
@@ -15,10 +15,10 @@ two-sorted language `L_RV`, over a *base* `𝕊`: a substructure that is VF-gene
   and ACVF-QE). "Sufficiently saturated" is made precise as in the providers: `κ`-saturated and
   strongly `κ`-homogeneous for an uncountable `κ`, with the base of size `< κ`.
 * The sorts are those of Fubini-theorems / diamond-integral (`DiamondIntegral.Section2`):
-  `VF M`, `RVInfinity M = RV ∪ {∞}`, `RV M = RV \ {∞}`, the value group `Gamma M` (written
+  `VF M`, `RVInfinity M = RV_∞ = RV ∪ {∞}`, `RV M = RV = RV_∞ \ {∞}`, the value group `Gamma M` (written
   multiplicatively; its order is the paper's: `Values.GammaTop` is the order dual of the range of
   Mathlib's multiplicative valuation, so `∞ = val 0` is the top element), and `Mixed M n m = VF^n × RV_∞^m`.
-* `valueGroup S = Γ(S) = vrv(RV(S) \ {∞})` is the actual value group of `S`;
+* `valueGroup S = Γ(S) = vrv(RV(S))` is the actual value group of `S`;
   `divisibleHull S = ℚ ⊗ Γ(S)` is its divisible hull inside `Γ`. The two are kept apart.
 * `PaperBase M` packages the ambient and a base. `PaperBase.toGammaGroundContext` is the
   diamond-integral/Fubini context whose real part is `S` and whose Γ-names are exactly `Γ(S)`;
@@ -41,7 +41,7 @@ variable {M : Type} [LRV.Structure M] [hM : M ⊨ Axioms.ACVF]
 /-- The value group `Γ = Γ(𝕌)` (multiplicative notation). -/
 abbrev Γ (M : Type) [LRV.Structure M] [M ⊨ Axioms.ACVF] : Type := Values.Gamma (M := M)
 
-/-- `Γ(S) = vrv(RV(S) \ {∞})`, the actual value group of a set `S` of parameters. -/
+/-- `Γ(S) = vrv(RV(S))`, the actual value group of a set `S` of parameters. -/
 def valueGroup (S : Set M) : Set (Γ M) :=
   {γ | ∃ t : DiamondIntegral.Section2.RV M, t.val.val ∈ S ∧
     DiamondIntegral.Section2.rvFiniteValue t = γ}
@@ -53,7 +53,7 @@ def divisibleHull (S : Set M) : Set (Γ M) :=
 theorem valueGroup_subset_divisibleHull (S : Set M) : valueGroup S ⊆ divisibleHull S :=
   fun γ hγ => ⟨1, Nat.one_pos, by simpa using hγ⟩
 
-/-- `S` is VF-generated in the sense of paper I: `RV(S) = rv(VF(S))` (every RV point of `S`,
+/-- `S` is VF-generated in the sense of paper I: `RV_∞(S) = rv(VF(S))` (every RV point of `S`,
 including `∞ = rv 0`, is the leading term of a field point of `S`). -/
 def IsVFGenerated (S : Set M) : Prop :=
   ∀ t ∈ S, iRV t → ∃ a ∈ S, iVF a ∧ iRv a = t
@@ -91,7 +91,7 @@ private theorem rv_one_mem : (1 : CanonicalRV.RVSort M).val ∈ S.base := by
   rw [RVOperations.one_val]
   exact S.base.fun_mem Fn.rvOne Fin.elim0 (fun i => i.elim0)
 
-/-- `Γ(S)` is a subgroup of `Γ`: `RV(S) \ {∞}` is closed under the (named) RV operations. -/
+/-- `Γ(S)` is a subgroup of `Γ`: `RV(S) = RV_∞(S) \ {∞}` is closed under the (named) RV operations. -/
 def valueSubgroup : Subgroup (Γ M) where
   carrier := valueGroup (S.base : Set M)
   mul_mem' := by
@@ -215,7 +215,7 @@ open DiamondIntegral.Section2 (VF RVInfinity Mixed tupleRV rvZero vfValue)
 def dclWith (S : Set M) {n : ℕ} (a : Fin n → M) : Set M :=
   definableClosure (S ∪ Set.range a)
 
-/-- The trace `X(𝕄) = X ∩ (VF(𝕄)^n × RV(𝕄)^m)` of a set `X ⊆ VF^n × RV_∞^m` in a set `N`. -/
+/-- The trace `X(𝕄) = X ∩ (VF(𝕄)^n × RV_∞(𝕄)^m)` of a set `X ⊆ VF^n × RV_∞^m` in a set `N`. -/
 def trace {n m : ℕ} (X : Set (Mixed M n m)) (N : Set M) : Set (Mixed M n m) :=
   {p | p ∈ X ∧ (∀ i, (p.1 i).val ∈ N) ∧ ∀ j, (p.2 j).val ∈ N}
 

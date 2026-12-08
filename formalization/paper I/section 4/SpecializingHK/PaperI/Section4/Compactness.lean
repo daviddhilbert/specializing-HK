@@ -8,7 +8,7 @@ import CanonicalCountable
   `p_L` large (compactness).
 * Lemma 4.4 (`compact_cover`): if every `b ∈ β(𝕄)` in every `ℵ₁`-saturated `𝕄 ⊨ HEN₀` satisfies
   some `Θ ∈ 𝒲`, then a finite `𝒲₀ ⊆ 𝒲` covers `β(L)` for all `L ∈ 𝔏` with `p_L > N`.
-* Definition 4.5: `LocalProperty p q` (properties of pairs `(L, b)`, `b ∈ L^p × RV(L)^q`),
+* Definition 4.5: `LocalProperty p q` (properties of pairs `(L, b)`, `b ∈ L^p × RV_∞(L)^q`),
   `IsCertificate`, `CertifiedAt`.
 * Lemma 4.6 (1)–(4): `certified_eventually`, `CertifiedAt.and`, `CertifiedAt.of_append`,
   `certifiedAt_forall`.
@@ -199,7 +199,7 @@ theorem compact_cover {p q : ℕ} (β : LRVpt.Formula (Fin p ⊕ Fin q))
 
 /-! ## Definition 4.5 -/
 
-/-- A property `𝒫` of pairs `(L, b)`, `L ∈ 𝔏`, `b ∈ L^p × RV(L)^q` (a tuple of a fixed sort). -/
+/-- A property `𝒫` of pairs `(L, b)`, `L ∈ 𝔏`, `b ∈ L^p × RV_∞(L)^q` (a tuple of a fixed sort). -/
 abbrev LocalProperty (p q : ℕ) : Type 1 :=
   ∀ L : PointedLocalField, (Fin p → L.carrier) → (Fin q → L.RV) → Prop
 
@@ -213,6 +213,13 @@ def IsCertificate {p q : ℕ} (P : LocalProperty p q) (Θ : LRVpt.Formula (Fin p
 def CertifiedAt {p q : ℕ} (P : LocalProperty p q) {K : Type} [LRV.Structure K] (ϖ : K)
     (s : Fin p ⊕ Fin q → K) : Prop :=
   ∃ Θ : LRVpt.Formula (Fin p ⊕ Fin q), IsCertificate P Θ ∧ Holds ϖ Θ s
+
+/-- **Definition 4.5**, at a tuple of the paper's form: `𝒫` is certified at `(𝕄, b)` for a sorted
+tuple `b` (`p` points of sort `VF` followed by `q` points of sort `RV`). `CertifiedAt` itself allows
+any assignment of the variables; the paper's statements use it at sorted tuples. -/
+def CertifiedAtSorted {p q : ℕ} (P : LocalProperty p q) {K : Type} [LRV.Structure K] (ϖ : K)
+    (s : Fin p ⊕ Fin q → K) : Prop :=
+  IsSorted s ∧ CertifiedAt P ϖ s
 
 /-! ## Lemma 4.6 -/
 

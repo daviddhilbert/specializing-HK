@@ -8,25 +8,29 @@ import SpecializingHK.PaperI.Section4.Borel
 
 The certificate of the proof of Lemma 4.12, as a definition (paper II reuses it):
 
-* `StepCode`, `ChainCode`: a special bijection (Definition 2.7) on sets `⊆ VF^k × RV^m` in codes —
+* `StepCode`, `ChainCode`: a special bijection (Definition 2.7) on sets `⊆ VF^k × RV_∞^m` in codes —
   regularizations `(y, t) ↦ (y, rv(y), t)` and centripetal transformations in the `j`-th VF
   coordinate with a locus `C` and a focus (center) `λ` given by the graph `λ(x, t) = z` — together
   with the code of the image after each step.
-* `ResolutionCode`: the codes of an object `𝐀 = (A, ω)` of `μVF[k]` (`A ⊆ VF^k × RV^m`,
-  a form code for `ω`), a presentation `(n, τ)` of `ω`, and a special bijection on `A_0 = 𝕔(A^τ)`
-  up to the last regularization (image `A_s ⊆ VF^k × RV^l`), and of the labels `U = A^♭_RV ⊆
-  RV^{k+l}` of
-  `A^♭ = 𝕔(A_s)`. The code derives `A0`, `tauIndex` (the label coordinate that comes from `τ`),
-  `keptIndex` (the label coordinates that come from the RV coordinates `(t, τ)` of `A^τ`), `vfCode`
-  (`𝐀`) and `contraction` (`𝐔_T = (U°, f, ω̄)`), with `f(u)` the first `k` coordinates,
-  `U°` the labels with finite first `k` coordinates, and `ω̄(u) = vrv(u_{tauIndex})/n`.
-* `ResolutionCode.cert` (the formula `Θ` of the proof of Lemma 4.12): (0) the form code of `𝐀` and
-  `vrv(τ)/n` agree on `A`. (1) `τ` defines a function `A → RV \ {∞}`, giving
-  `A_0 = {(x, rv(x), t, τ(x, t))}`.
-  (2) each regularization step has the image `{(y, rv(y), t) | (y, t) ∈ A_{j-1}}`; (3) for each
-  centripetal step, the focus is a function from `A_{j-1} ∩ C` into `VF` independent of the `j`-th
-  coordinate, the transformation is injective on `A_{j-1}` and its image is `A_j`; (4)
-  `A^♭ = ⋃_{u ∈ U} f(u)^♯ × {u}`, i.e. `A_s(x, t) ↔ U(rv(x), t)`.
+* `ResolutionCode`: the codes of an object `𝐀 = (A, ω)` of `μVF[k]` (`A ⊆ VF^k × RV_∞^m`,
+  a form code `(n_l, τ_l)_l` for `ω`), a presentation `(n, τ)` of `ω`, and a special bijection on
+  `A_0 = 𝕔(A^τ)` up to the last regularization (image `A_s ⊆ VF^k × RV_∞^l`), and of the labels
+  `U = A^♭_RV ⊆ RV_∞^{k+l}` of `A^♭ = 𝕔(A_s)`. The code derives `A0`, `tauIndex` (the label
+  coordinate that comes from `τ`), `keptIndex` (the label coordinates that come from the RV
+  coordinates `(t, τ)` of `A^τ`), `vfCode` (`𝐀`) and `contraction` (`𝐔_T = (U°, f, ω̄)`), with
+  `f(u)` the first `k` coordinates, `U°` the labels whose first `k` coordinates lie in `RV`
+  (`≠ ∞`), and `ω̄` given by the presentation `(n, π)` where `π` projects onto `tauIndex`.
+* `ResolutionCode.cert` (the formula `Θ` of the proof of Lemma 4.12, clauses (1)–(4)):
+  (1) `presCert` (the formulas for `τ` and each `τ_l` define functions `A(K) → RV(K)`) and
+  `formAgreement` (`(1/n) vrv ∘ τ = Σ_l (1/n_l) vrv ∘ τ_l`, via cleared denominators), with
+  `A_0 = 𝕔(A^τ)` built directly into `A0 T` (giving `A_0(K) = {(x, rv(x), t, τ(x, t))}`);
+  (2) `regClause`: each regularization step has the image `{(y, rv(y), t) | (y, t) ∈ A_{j-1}(K)}`;
+  (3) `centClause`: for each centripetal step in the `i`-th VF coordinate, `focusExists` and
+  `focusAgrees` together state that `λ_j` defines a function `pr_ĩ((C_j ∩ A_{j-1})(K)) → VF(K)`,
+  and the remaining conjuncts state that the centripetal transformation is injective on `A_{j-1}(K)`
+  with image `A_j(K)`;
+  (4) `labelsCert`: `A_s(x, t) ↔ U(rv(x), t)`, i.e. `A^♭(K) = ⋃_{u ∈ U(K)} f(u)^♯(K) × {u}` (while
+  `U°`, `f` and the presentation `(n, π)` of `ω̄` are built into `ResolutionCode.contraction`).
 * `ResolutionCode.volume_eq` (the volume computation, for a general weight `W` of the RV
   coordinates `(t, τ(x, t))` of `A^τ`): if `L ⊨ Θ(b)` then
   `Σ_t ∫_{A_t(L)} W(t, τ(x, t)) dμ_L(x)
@@ -50,7 +54,7 @@ open SpecializingHK.PaperI.Section2
 
 /-! ## Coded special bijections -/
 
-/-- One coded step of a special bijection on sets `⊆ VF^k × RV^m`, with parameter variables `P`. -/
+/-- One coded step of a special bijection on sets `⊆ VF^k × RV_∞^m`, with parameter variables `P`. -/
 inductive StepCode (P : Type) (k : ℕ) : ℕ → ℕ → Type
   /-- the regularization `(y, t) ↦ (y, rv(y), t)` -/
   | reg (m : ℕ) : StepCode P k m (k + m)
@@ -71,7 +75,7 @@ inductive ChainCode (P : Type) (k : ℕ) : ℕ → ℕ → Type
 structure ResolutionCode (p q k : ℕ) where
   /-- the number of RV coordinates of `A` -/
   m : ℕ
-  /-- `A ⊆ VF^k × RV^m` -/
+  /-- `A ⊆ VF^k × RV_∞^m` -/
   dom : LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin k ⊕ Fin m))
   /-- the form `ω` of `𝐀` -/
   form : FormCode ((Fin p ⊕ Fin q) ⊕ (Fin k ⊕ Fin m))
@@ -79,10 +83,10 @@ structure ResolutionCode (p q k : ℕ) where
   pres : PresCode ((Fin p ⊕ Fin q) ⊕ (Fin k ⊕ Fin m))
   /-- the number of RV coordinates before the last regularization -/
   l : ℕ
-  /-- the special bijection on `A_0 = 𝕔(A^τ) ⊆ VF^k × RV^{k + (m + 1)}` up to the last
+  /-- the special bijection on `A_0 = 𝕔(A^τ) ⊆ VF^k × RV_∞^{k + (m + 1)}` up to the last
   regularization; the RV coordinates of `A_0` are `(rv(x), t, τ(x, t))` -/
   chain : ChainCode (Fin p ⊕ Fin q) k (k + (m + 1)) l
-  /-- `U = A^♭_RV ⊆ RV^{k + l}` -/
+  /-- `U = A^♭_RV ⊆ RV_∞^{k + l}` -/
   labels : LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ Fin (k + l))
 
 namespace ResolutionCode
@@ -136,7 +140,8 @@ private def nonzero {α : Type} (w : α) : LRVpt.Formula α :=
   ∼((Term.var w).equal PtTerm.rvZero)
 
 /-- The contraction `𝐔_T = (U°, f, ω̄)`: `U° = {u ∈ U | u_i ≠ ∞ for i < k}`, `f(u) = (u_i)_{i < k}`,
-`ω̄(u) = vrv(u_{tauIndex})/n`. -/
+and `ω̄` given by the presentation `(n, π)` where `π` projects onto `T.tauIndex` (so
+`ω̄(u) = vrv(u_{tauIndex})/n`). -/
 def contraction (T : ResolutionCode p q k) : RVCode p q k where
   m := k + T.l
   dom := T.labels ⊓ Formula.iInf fun i : Fin k => nonzero (Sum.inr (Fin.castAdd T.l i))
@@ -286,7 +291,7 @@ private def substRV {P : Type} {l : ℕ} (U : LRVpt.Formula (P ⊕ Fin (k + l)))
 private def labelsCert (T : ResolutionCode p q k) : LRVpt.Formula (Fin p ⊕ Fin q) :=
   allT ((lastStage (A0 T) T.chain).iff (substRV T.labels))
 
-/-- The certificate `Θ` of the proof of Lemma 4.12 (clauses (0)–(4) of the module docstring). -/
+/-- The certificate `Θ` of the proof of Lemma 4.12 (clauses (1)–(4) of the module docstring). -/
 def cert (T : ResolutionCode p q k) : LRVpt.Formula (Fin p ⊕ Fin q) :=
   (Formula.iInf fun j => presCert T.dom (T.form.pres j)) ⊓ T.formAgreement ⊓
     presCert T.dom T.pres ⊓ chainCert (A0 T) T.chain ⊓ T.labelsCert
@@ -402,7 +407,7 @@ theorem downward_cert (T : ResolutionCode p q k) (hT : T.IsQF) : Downward T.cert
         (qfIff (lastStageQF _ _ (A0QF T hT) hT.2.2.2.1)
           (qfSubst hT.2.2.2.2 _))).allT
 
-/-- The value `τ(x, t) ∈ RV(L)` (`∞` if it is not uniquely determined among `RV(L) \ {∞}`). -/
+/-- The value `τ(x, t) ∈ RV_∞(L)` (`∞` if it is not uniquely determined in `RV(L)`). -/
 def tauL (T : ResolutionCode p q k) (L : PointedLocalField) (b : Fin p → L.carrier)
     (c : Fin q → L.RV) (x : Fin k → L.carrier) (t : Fin T.m → L.RV) : L.RV := by
   classical

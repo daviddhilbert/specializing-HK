@@ -4,8 +4,11 @@ import SpecializingHK.PaperI.Section4.Borel
 # Paper I, Convention 4.2 and Definition 4.10: codes of disjoint unions and products
 
 The codes below implement disjoint unions and products by combining formulas (Convention 4.2).
-In a disjoint union, the last RV coordinate is the tag `1` or `∞`, and the other block is padded
-with `1`. Evaluation and volume are additive and multiplicative as in Definition 4.10.
+In a binary disjoint union (`RVCode.sum`, `VFCode.sum`), the two RV coordinate blocks are
+concatenated (padding the unused block with `1`) and the last RV coordinate carries the `RV_∞` tag
+`1` or `∞` (which are distinct in every `L ∈ 𝔏`; Convention 4.2 gives tags in `RV`, e.g.
+`1, rv(ϖ), …`, as examples). Forms and `f` are combined as in Convention 4.2, so evaluation and
+volume are additive and multiplicative in every `L ∈ 𝔏` as in Definition 4.10.
 Multiplicativity of volume uses Tonelli's theorem, with `0 · ∞ = 0`.
 -/
 

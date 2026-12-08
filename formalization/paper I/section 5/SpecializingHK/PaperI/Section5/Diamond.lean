@@ -151,6 +151,475 @@ theorem theorem_5_6 :
   · rw [← RelativeAnnularConverse.ideal_eq_manuscriptIdeal]
     exact FunctionalApertureCompatibility.ideal_homogeneous _
 
+/-! ## Gradings and the graded homomorphism in Theorem 5.6 -/
+
+/-- The degree-`k` piece of `K μRV^db[*]` (diamond-integral's polynomial-coaction grading). -/
+abbrev diamondRVPiece (k : ℕ) : AddSubgroup (RVBoundedRing.Ring (BT S.base)) :=
+  RVBoundedGrading.gradedPiece (BT S.base) k
+
+/-- `K μRV^db[*]` is a `ℕ`-graded commutative ring with pieces `diamondRVPiece S`. -/
+abbrev diamondRVGradedRing : GradedRing (diamondRVPiece S) :=
+  RVBoundedGrading.gradedRing (BT S.base)
+
+omit [CharZero (VF M)] in
+private def diamondVFCoactionInvariant :
+    DiamondRing.RingInvariant G hc (diamondUnit hc hv S)
+      (Polynomial (Theorem726.KVF G S.model00 hc S.uncountable S.saturated hv S.base S.small
+        S.nontrivialDefinableGamma)) where
+  value k A := Polynomial.monomial k (DiamondRing.ringClass G hc (diamondUnit hc hv S) A)
+  unit := by
+    simp only [DiamondRing.ringClass_one, Polynomial.monomial_zero_left, map_one]
+  product k l A B := by
+    rw [DiamondRing.ringClass_product, Polynomial.monomial_mul_monomial]
+  iso k A B h := congrArg (Polynomial.monomial k) (DiamondRing.ringClass_iso G hc _ h)
+  empty k := by
+    rw [DiamondRing.ringClass_empty, map_zero]
+  scissor k U X hX hP := by
+    simpa only [map_add] using congrArg (Polynomial.monomial k)
+      (DiamondRing.ringClass_scissor G hc _ U X hX hP)
+
+omit [CharZero (VF M)] in
+/-- Polynomial grading coaction on `K μVF^◇[*]`: sends each object class `[A]` of degree `k`
+to `[A] X^k`. -/
+def diamondVFCoaction :
+    PolynomialCoactionGrading.Coaction
+      (Theorem726.KVF G S.model00 hc S.uncountable S.saturated hv S.base S.small
+        S.nontrivialDefinableGamma) where
+  map := DiamondRing.lift (diamondVFCoactionInvariant hc hv S)
+  counit := by
+    apply DiamondRing.hom_ext
+    intro k A
+    change Polynomial.eval 1 (DiamondRing.lift (diamondVFCoactionInvariant hc hv S)
+      (DiamondRing.ringClass G hc (diamondUnit hc hv S) A)) = _
+    rw [DiamondRing.lift_ringClass]
+    change Polynomial.eval 1 (Polynomial.monomial k _) = _
+    rw [Polynomial.eval_monomial, one_pow, mul_one]
+    rfl
+  coassoc := by
+    apply DiamondRing.hom_ext
+    intro k A
+    change (DiamondRing.lift (diamondVFCoactionInvariant hc hv S)
+        (DiamondRing.ringClass G hc (diamondUnit hc hv S) A)).map
+        (DiamondRing.lift (diamondVFCoactionInvariant hc hv S)) =
+      PolynomialDiagonal.diagonal (DiamondRing.lift (diamondVFCoactionInvariant hc hv S)
+        (DiamondRing.ringClass G hc (diamondUnit hc hv S) A))
+    rw [DiamondRing.lift_ringClass]
+    change (Polynomial.monomial k (DiamondRing.ringClass G hc (diamondUnit hc hv S) A)).map
+        (DiamondRing.lift (diamondVFCoactionInvariant hc hv S)) =
+      PolynomialDiagonal.diagonal
+        (Polynomial.monomial k (DiamondRing.ringClass G hc (diamondUnit hc hv S) A))
+    rw [Polynomial.map_monomial, DiamondRing.lift_ringClass, PolynomialDiagonal.diagonal_monomial]
+    rfl
+
+omit [CharZero (VF M)] in
+/-- The degree-`k` piece of `K μVF^◇[*]`. -/
+def diamondVFPiece (k : ℕ) :
+    AddSubgroup (Theorem726.KVF G S.model00 hc S.uncountable S.saturated hv S.base S.small
+      S.nontrivialDefinableGamma) :=
+  (diamondVFCoaction hc hv S).piece k
+
+omit [CharZero (VF M)] in
+/-- `K μVF^◇[*]` is a `ℕ`-graded commutative ring with pieces `diamondVFPiece hc hv S`. -/
+instance diamondVFGradedRing : GradedRing (diamondVFPiece hc hv S) :=
+  (diamondVFCoaction hc hv S).grading
+
+omit [CharZero (VF M)] in
+/-- The class of a proper-invariant object of degree `k` lies in the degree-`k` piece of
+`K μVF^◇[*]`. -/
+theorem diamondRingClass_mem_piece {k : ℕ} (A : DiamondCategory.VFObject (S.base : Set M) k) :
+    DiamondRing.ringClass G hc (diamondUnit hc hv S) A ∈ diamondVFPiece hc hv S k :=
+  DiamondRing.lift_ringClass (diamondVFCoactionInvariant hc hv S) A
+
+omit [CharZero (VF M)] in
+/-- Every class in the image of `DiamondRing.degreeHom` in degree `k` lies in the degree-`k`
+piece of `K μVF^◇[*]`. -/
+theorem diamondDegreeHom_mem_piece {k : ℕ}
+    (x : DiamondGrothendieck.KPlus (S.base : Set M) G hc k) :
+    DiamondRing.degreeHom G hc (diamondUnit hc hv S) k x ∈ diamondVFPiece hc hv S k := by
+  let lhs : DiamondGrothendieck.KPlus (S.base : Set M) G hc k →+
+      Polynomial (Theorem726.KVF G S.model00 hc S.uncountable S.saturated hv S.base S.small
+        S.nontrivialDefinableGamma) :=
+    (diamondVFCoaction hc hv S).map.toAddMonoidHom.comp
+      (DiamondRing.degreeHom G hc (diamondUnit hc hv S) k)
+  let rhs : DiamondGrothendieck.KPlus (S.base : Set M) G hc k →+
+      Polynomial (Theorem726.KVF G S.model00 hc S.uncountable S.saturated hv S.base S.small
+        S.nontrivialDefinableGamma) :=
+    (Polynomial.monomial k).toAddMonoidHom.comp
+      (DiamondRing.degreeHom G hc (diamondUnit hc hv S) k)
+  have heq : lhs = rhs := by
+    apply PositiveAdditiveGrothendieck.hom_ext
+    intro A
+    change (diamondVFCoaction hc hv S).map
+        (DiamondRing.degreeHom G hc (diamondUnit hc hv S) k (vfClass G hc A)) =
+      Polynomial.monomial k
+        (DiamondRing.degreeHom G hc (diamondUnit hc hv S) k (vfClass G hc A))
+    rw [DiamondRing.degreeHom_vfClass]
+    exact diamondRingClass_mem_piece hc hv S A
+  exact DFunLike.congr_fun heq x
+
+omit [CharZero (VF M)] in
+/-- The degree-`k` piece of `K μVF^◇[*]` is the additive subgroup generated by the classes of
+degree-`k` proper-invariant objects. -/
+theorem diamondVFPiece_eq_closure (k : ℕ) :
+    diamondVFPiece hc hv S k =
+      AddSubgroup.closure
+        (Set.range (DiamondRing.ringClass G hc (diamondUnit hc hv S) (k := k))) := by
+  let P (n : ℕ) := AddSubgroup.closure
+    (Set.range (DiamondRing.ringClass G hc (diamondUnit hc hv S) (k := n)))
+  have hmul : ∀ {i j : ℕ} {x y}, x ∈ P i → y ∈ P j → x * y ∈ P (i + j) := by
+    intro i j x y hx hy
+    refine AddSubgroup.closure_induction (p := fun x _ => x * y ∈ P (i + j)) ?_ ?_ ?_ ?_ hx
+    · rintro _ ⟨A, rfl⟩
+      refine AddSubgroup.closure_induction
+        (p := fun y _ => DiamondRing.ringClass G hc (diamondUnit hc hv S) A * y ∈ P (i + j))
+        ?_ ?_ ?_ ?_ hy
+      · rintro _ ⟨B, rfl⟩
+        rw [← DiamondRing.ringClass_product]
+        exact AddSubgroup.subset_closure ⟨DiamondProduct.VFObject.product hc A B, rfl⟩
+      · rw [mul_zero]
+        exact zero_mem _
+      · intro y₁ y₂ _ _ hy₁ hy₂
+        rw [mul_add]
+        exact add_mem hy₁ hy₂
+      · intro y₁ _ hy₁
+        rw [mul_neg]
+        exact neg_mem hy₁
+    · rw [zero_mul]
+      exact zero_mem _
+    · intro x₁ x₂ _ _ hx₁ hx₂
+      rw [add_mul]
+      exact add_mem hx₁ hx₂
+    · intro x₁ _ hx₁
+      rw [neg_mul]
+      exact neg_mem hx₁
+  have hcoeff : ∀ (z : Theorem726.KVF G S.model00 hc S.uncountable S.saturated hv S.base S.small
+      S.nontrivialDefinableGamma) (n : ℕ), ((diamondVFCoaction hc hv S).map z).coeff n ∈ P n := by
+    let T : Subring (Theorem726.KVF G S.model00 hc S.uncountable S.saturated hv S.base S.small
+        S.nontrivialDefinableGamma) :=
+      { carrier := {z | ∀ n : ℕ, ((diamondVFCoaction hc hv S).map z).coeff n ∈ P n}
+        one_mem' := fun n => by
+          rw [map_one, Polynomial.coeff_one]
+          split_ifs with h
+          · subst h
+            rw [← DiamondRing.ringClass_one G hc (diamondUnit hc hv S)]
+            exact AddSubgroup.subset_closure ⟨diamondUnit hc hv S, rfl⟩
+          · exact zero_mem _
+        mul_mem' := fun {y z} hy hz n => by
+          rw [map_mul, Polynomial.coeff_mul]
+          refine sum_mem fun p hp => ?_
+          have hsum : p.1 + p.2 = n := Finset.HasAntidiagonal.mem_antidiagonal.mp hp
+          rw [← hsum]
+          exact hmul (hy p.1) (hz p.2)
+        zero_mem' := fun n => by
+          rw [map_zero, Polynomial.coeff_zero]
+          exact zero_mem _
+        add_mem' := fun {y z} hy hz n => by
+          rw [map_add, Polynomial.coeff_add]
+          exact add_mem (hy n) (hz n)
+        neg_mem' := fun {y} hy n => by
+          rw [map_neg, Polynomial.coeff_neg]
+          exact neg_mem (hy n) }
+    intro z
+    obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective z
+    have hf : Ideal.Quotient.mk (DiamondRing.relationIdeal G hc (diamondUnit hc hv S)) f ∈ T := by
+      induction f using FreeCommRing.induction_on with
+      | neg_one =>
+        rw [map_neg, map_one]
+        exact T.neg_mem T.one_mem
+      | of a =>
+        intro n
+        change ((diamondVFCoaction hc hv S).map
+          (DiamondRing.ringClass G hc (diamondUnit hc hv S) a.2)).coeff n ∈ P n
+        have hmem : (diamondVFCoaction hc hv S).map
+            (DiamondRing.ringClass G hc (diamondUnit hc hv S) a.2) =
+            Polynomial.monomial a.1 (DiamondRing.ringClass G hc (diamondUnit hc hv S) a.2) :=
+          diamondRingClass_mem_piece hc hv S a.2
+        rw [hmem, Polynomial.coeff_monomial]
+        split_ifs with h
+        · subst h
+          exact AddSubgroup.subset_closure ⟨a.2, rfl⟩
+        · exact zero_mem _
+      | add x y hx hy =>
+        rw [map_add]
+        exact T.add_mem hx hy
+      | mul x y hx hy =>
+        rw [map_mul]
+        exact T.mul_mem hx hy
+    exact hf
+  refine le_antisymm ?_ ?_
+  · intro y hy
+    have h1 := hcoeff y k
+    have hy' : (diamondVFCoaction hc hv S).map y = Polynomial.monomial k y := hy
+    rw [hy', Polynomial.coeff_monomial_same] at h1
+    exact h1
+  · rw [AddSubgroup.closure_le]
+    rintro _ ⟨A, rfl⟩
+    exact diamondRingClass_mem_piece hc hv S A
+
+omit [CharZero (VF M)] in
+/-- The degree-`k` piece of `K μVF^◇[*]` is the image of `K μVF^◇[k]` under the groupification
+of `DiamondRing.degreeHom`. -/
+theorem diamondVFPiece_eq_range (k : ℕ) :
+    diamondVFPiece hc hv S k =
+      (Algebra.GrothendieckAddGroup.lift
+        (DiamondRing.degreeHom G hc (diamondUnit hc hv S) k)).range := by
+  refine le_antisymm ?_ ?_
+  · rw [diamondVFPiece_eq_closure hc hv S k, AddSubgroup.closure_le]
+    rintro _ ⟨A, rfl⟩
+    refine ⟨DiamondIntegral.Section3.groupClass _ A, ?_⟩
+    change Algebra.GrothendieckAddGroup.lift (DiamondRing.degreeHom G hc (diamondUnit hc hv S) k)
+      (Algebra.GrothendieckAddGroup.of (vfClass G hc A)) = _
+    rw [Algebra.GrothendieckAddGroup.lift_apply_of, DiamondRing.degreeHom_vfClass]
+  · rintro _ ⟨z, rfl⟩
+    obtain ⟨a, b, rfl⟩ := Algebra.GrothendieckAddGroup.exists_eq_sub_of z
+    rw [map_sub, Algebra.GrothendieckAddGroup.lift_apply_of,
+      Algebra.GrothendieckAddGroup.lift_apply_of]
+    exact sub_mem (diamondDegreeHom_mem_piece hc hv S a) (diamondDegreeHom_mem_piece hc hv S b)
+
+omit [CharZero (VF M)] in
+/-- The bounded lift intertwines the polynomial grading coactions of `K μRV^db[*]` and
+`K μVF^◇[*]`, deduced from its action on object classes (`theorem_5_6`). -/
+theorem diamondVFCoaction_comp_liftRing :
+    (diamondVFCoaction hc hv S).map.comp (diamondLiftRing hc hv S) =
+      (Polynomial.mapRingHom (diamondLiftRing hc hv S)).comp
+        (RVBoundedGrading.coaction (BT S.base)) := by
+  apply RVBoundedGrading.hom_ext (BT S.base)
+  intro k a
+  change (diamondVFCoaction hc hv S).map (diamondLiftRing hc hv S (RVBoundedRing.objectClass a)) =
+    (RVBoundedGrading.coaction (BT S.base) (RVBoundedRing.objectClass a)).map
+      (diamondLiftRing hc hv S)
+  have hgen : diamondLiftRing hc hv S (RVBoundedRing.objectClass a) =
+      DiamondRing.ringClass G hc (diamondUnit hc hv S) (diamondLiftObject hc hv S a) := by
+    rw [← DiamondRing.degreeHom_vfClass]
+    exact (theorem_5_6 hc hv S).2.2.1 a
+  rw [RVBoundedGrading.coaction_class, Polynomial.map_monomial, hgen]
+  exact diamondRingClass_mem_piece hc hv S (diamondLiftObject hc hv S a)
+
+omit [CharZero (VF M)] in
+/-- The bounded lift maps every homogeneous element of degree `k` in `K μRV^db[*]` into the
+degree-`k` piece of `K μVF^◇[*]`. -/
+theorem diamondLiftRing_mem_piece {k : ℕ} {x : RVBoundedRing.Ring (BT S.base)}
+    (hx : x ∈ diamondRVPiece S k) :
+    diamondLiftRing hc hv S x ∈ diamondVFPiece hc hv S k := by
+  change (diamondVFCoaction hc hv S).map (diamondLiftRing hc hv S x) =
+    Polynomial.monomial k (diamondLiftRing hc hv S x)
+  have h := RingHom.congr_fun (diamondVFCoaction_comp_liftRing hc hv S) x
+  change (diamondVFCoaction hc hv S).map (diamondLiftRing hc hv S x) =
+    (RVBoundedGrading.coaction (BT S.base) x).map (diamondLiftRing hc hv S) at h
+  have hx' : RVBoundedGrading.coaction (BT S.base) x = Polynomial.monomial k x := hx
+  rw [h, hx', Polynomial.map_monomial]
+
+omit [CharZero (VF M)] in
+/-- The bounded lift as a graded ring homomorphism `K μRV^db[*] →+*ᵍ K μVF^◇[*]`. -/
+def diamondLiftGraded :
+    GradedRingHom (diamondRVPiece S) (diamondVFPiece hc hv S) where
+  toRingHom := diamondLiftRing hc hv S
+  map_mem := diamondLiftRing_mem_piece hc hv S
+
+omit [CharZero (VF M)] in
+/-- In each degree `k`, the bounded lift maps `diamondRVPiece S k` surjectively onto
+`diamondVFPiece hc hv S k`. -/
+theorem diamondLiftRing_piece_surjective (k : ℕ)
+    {y : Theorem726.KVF G S.model00 hc S.uncountable S.saturated hv S.base S.small
+      S.nontrivialDefinableGamma}
+    (hy : y ∈ diamondVFPiece hc hv S k) :
+    ∃ x ∈ diamondRVPiece S k, diamondLiftRing hc hv S x = y := by
+  obtain ⟨x, hx⟩ := (theorem_5_6 hc hv S).2.1 y
+  refine ⟨(RVBoundedGrading.coaction (BT S.base) x).coeff k,
+    (RVBoundedGrading.gradingCoaction (BT S.base)).coefficient_mem x k, ?_⟩
+  have h := congrArg (fun p => p.coeff k)
+    (RingHom.congr_fun (diamondVFCoaction_comp_liftRing hc hv S) x)
+  change ((diamondVFCoaction hc hv S).map (diamondLiftRing hc hv S x)).coeff k =
+    ((RVBoundedGrading.coaction (BT S.base) x).map (diamondLiftRing hc hv S)).coeff k at h
+  have hy' : (diamondVFCoaction hc hv S).map y = Polynomial.monomial k y := hy
+  rw [Polynomial.coeff_map, hx, hy', Polynomial.coeff_monomial_same] at h
+  exact h.symm
+
+omit [CharZero (VF M)] in
+/-- Polynomial grading coaction on `K μRV^db[*] / J_var`, descended along the homogeneous
+ideal `J_var`. -/
+def diamondQRVCoaction :
+    PolynomialCoactionGrading.Coaction (Theorem726.QRV S.base) :=
+  (RVBoundedGrading.gradingCoaction (BT S.base)).quotient
+    (RelativeAnnularGenerators.manuscriptIdeal (BT S.base))
+    ((RVBoundedGrading.gradingCoaction (BT S.base)).homogeneous_ideal_coefficients _
+      (by
+        rw [← RelativeAnnularConverse.ideal_eq_manuscriptIdeal]
+        exact FunctionalApertureCompatibility.ideal_homogeneous _))
+
+omit [CharZero (VF M)] in
+/-- The degree-`k` piece of `K μRV^db[*] / J_var`. -/
+def diamondQRVPiece (k : ℕ) : AddSubgroup (Theorem726.QRV S.base) :=
+  (diamondQRVCoaction S).piece k
+
+omit [CharZero (VF M)] in
+/-- `K μRV^db[*] / J_var` is a `ℕ`-graded commutative ring with pieces `diamondQRVPiece S`. -/
+instance diamondQRVGradedRing : GradedRing (diamondQRVPiece S) :=
+  (diamondQRVCoaction S).grading
+
+omit [CharZero (VF M)] in
+/-- The quotient projection `K μRV^db[*] → K μRV^db[*] / J_var` preserves the grading. -/
+theorem diamondQRV_mk_mem_piece {k : ℕ} {x : RVBoundedRing.Ring (BT S.base)}
+    (hx : x ∈ diamondRVPiece S k) :
+    Ideal.Quotient.mk (RelativeAnnularGenerators.manuscriptIdeal (BT S.base)) x ∈
+      diamondQRVPiece S k :=
+  (RVBoundedGrading.gradingCoaction (BT S.base)).quotient_mem _ _ hx
+
+omit [CharZero (VF M)] in
+private theorem diamondQRVCoaction_comp_integral :
+    (diamondQRVCoaction S).map.comp (diamondIntegral hc hv S).toRingHom =
+      (Polynomial.mapRingHom (diamondIntegral hc hv S).toRingHom).comp
+        (diamondVFCoaction hc hv S).map := by
+  apply DiamondRing.hom_ext
+  intro k A
+  obtain ⟨a, ha⟩ := exists_diamond_chart_lift hc hv S A
+  have hA : DiamondRing.ringClass G hc (diamondUnit hc hv S) A =
+      diamondLiftRing hc hv S (RVBoundedRing.objectClass a) := by
+    rw [DiamondRing.ringClass_iso G hc _ ha, ← DiamondRing.degreeHom_vfClass]
+    exact ((theorem_5_6 hc hv S).2.2.1 a).symm
+  have hint : diamondIntegral hc hv S (DiamondRing.ringClass G hc (diamondUnit hc hv S) A) =
+      Ideal.Quotient.mk (RelativeAnnularGenerators.manuscriptIdeal (BT S.base))
+        (RVBoundedRing.objectClass a) := by
+    rw [hA, ← diamondIntegral_symm_mk hc hv S, RingEquiv.apply_symm_apply]
+  change (diamondQRVCoaction S).map
+      (diamondIntegral hc hv S (DiamondRing.ringClass G hc (diamondUnit hc hv S) A)) =
+    ((diamondVFCoaction hc hv S).map
+      (DiamondRing.ringClass G hc (diamondUnit hc hv S) A)).map
+      (diamondIntegral hc hv S).toRingHom
+  have hmem : (diamondVFCoaction hc hv S).map
+      (DiamondRing.ringClass G hc (diamondUnit hc hv S) A) =
+      Polynomial.monomial k (DiamondRing.ringClass G hc (diamondUnit hc hv S) A) :=
+    diamondRingClass_mem_piece hc hv S A
+  rw [hmem, Polynomial.map_monomial]
+  change (diamondQRVCoaction S).map
+      (diamondIntegral hc hv S (DiamondRing.ringClass G hc (diamondUnit hc hv S) A)) =
+    Polynomial.monomial k
+      (diamondIntegral hc hv S (DiamondRing.ringClass G hc (diamondUnit hc hv S) A))
+  rw [hint]
+  exact diamondQRV_mk_mem_piece S (RVBoundedGrading.class_mem (BT S.base) a)
+
+omit [CharZero (VF M)] in
+/-- The bounded integral `∫^◇ : K μVF^◇[*] ≃+* K μRV^db[*] / J_var` preserves the grading
+in both directions. -/
+theorem diamondIntegral_mem_piece_iff {k : ℕ}
+    {y : Theorem726.KVF G S.model00 hc S.uncountable S.saturated hv S.base S.small
+      S.nontrivialDefinableGamma} :
+    diamondIntegral hc hv S y ∈ diamondQRVPiece S k ↔ y ∈ diamondVFPiece hc hv S k := by
+  have h := RingHom.congr_fun (diamondQRVCoaction_comp_integral hc hv S) y
+  change (diamondQRVCoaction S).map (diamondIntegral hc hv S y) =
+    ((diamondVFCoaction hc hv S).map y).map (diamondIntegral hc hv S).toRingHom at h
+  change (diamondQRVCoaction S).map (diamondIntegral hc hv S y) =
+      Polynomial.monomial k ((diamondIntegral hc hv S).toRingHom y) ↔
+    (diamondVFCoaction hc hv S).map y = Polynomial.monomial k y
+  rw [h, ← Polynomial.map_monomial (f := (diamondIntegral hc hv S).toRingHom)]
+  exact (Polynomial.map_injective _ (diamondIntegral hc hv S).injective).eq_iff
+
+omit [CharZero (VF M)] in
+/-- The bounded integral maps the degree-`k` piece of `K μVF^◇[*]` into the degree-`k` piece
+of `K μRV^db[*] / J_var`. -/
+theorem diamondIntegral_mem_piece {k : ℕ}
+    {y : Theorem726.KVF G S.model00 hc S.uncountable S.saturated hv S.base S.small
+      S.nontrivialDefinableGamma} (hy : y ∈ diamondVFPiece hc hv S k) :
+    diamondIntegral hc hv S y ∈ diamondQRVPiece S k :=
+  (diamondIntegral_mem_piece_iff hc hv S).mpr hy
+
+omit [CharZero (VF M)] in
+/-- The lift induced on `K μRV^db[*] / J_var` maps the degree-`k` piece of `K μRV^db[*] / J_var`
+into the degree-`k` piece of `K μVF^◇[*]`. -/
+theorem diamondIntegral_symm_mem_piece {k : ℕ} {q : Theorem726.QRV S.base}
+    (hq : q ∈ diamondQRVPiece S k) :
+    (diamondIntegral hc hv S).symm q ∈ diamondVFPiece hc hv S k :=
+  (diamondIntegral_mem_piece_iff hc hv S).mp (by
+    simpa only [RingEquiv.apply_symm_apply] using hq)
+
+omit [CharZero (VF M)] in
+/-- The bounded integral as a graded ring homomorphism
+`K μVF^◇[*] →+*ᵍ K μRV^db[*] / J_var`. -/
+def diamondIntegralGraded :
+    GradedRingHom (diamondVFPiece hc hv S) (diamondQRVPiece S) where
+  toRingHom := (diamondIntegral hc hv S).toRingHom
+  map_mem := diamondIntegral_mem_piece hc hv S
+
+omit [CharZero (VF M)] in
+/-- The lift on the quotient as a graded ring homomorphism
+`K μRV^db[*] / J_var →+*ᵍ K μVF^◇[*]`, inverse to `diamondIntegralGraded`. -/
+def diamondLiftQuotGraded :
+    GradedRingHom (diamondQRVPiece S) (diamondVFPiece hc hv S) where
+  toRingHom := (diamondIntegral hc hv S).symm.toRingHom
+  map_mem := diamondIntegral_symm_mem_piece hc hv S
+
+omit [CharZero (VF M)] in
+/-- Compatibility of `diamondVFPiece` with diamond-integral's `Theorem726.theorem_7_26_graded`
+and `RelativeAnnularQuotient.piece`. -/
+theorem theorem_7_26_graded_mem_iff {k : ℕ}
+    {y : Theorem726.KVF G S.model00 hc S.uncountable S.saturated hv S.base S.small
+      S.nontrivialDefinableGamma} :
+    Theorem726.theorem_7_26_graded G S.model00 hc S.uncountable S.saturated hv S.base S.small
+      S.nontrivialDefinableGamma S.fieldBase (S.fieldBase_nontrivial hv) y ∈
+        RelativeAnnularQuotient.piece (BT S.base) k ↔ y ∈ diamondVFPiece hc hv S k := by
+  let e := Theorem726.theorem_7_26_graded G S.model00 hc S.uncountable S.saturated hv S.base
+    S.small S.nontrivialDefinableGamma S.fieldBase (S.fieldBase_nontrivial hv)
+  have hcomp :
+      (RelativeAnnularQuotient.coaction (BT S.base)).map.comp e.toRingHom =
+        (Polynomial.mapRingHom e.toRingHom).comp (diamondVFCoaction hc hv S).map := by
+    apply DiamondRing.hom_ext
+    intro m A
+    change (RelativeAnnularQuotient.coaction (BT S.base)).map
+        (e (DiamondRing.ringClass G hc (diamondUnit hc hv S) A)) =
+      ((diamondVFCoaction hc hv S).map
+        (DiamondRing.ringClass G hc (diamondUnit hc hv S) A)).map e.toRingHom
+    have hmem : (diamondVFCoaction hc hv S).map
+        (DiamondRing.ringClass G hc (diamondUnit hc hv S) A) =
+        Polynomial.monomial m (DiamondRing.ringClass G hc (diamondUnit hc hv S) A) :=
+      diamondRingClass_mem_piece hc hv S A
+    rw [hmem, Polynomial.map_monomial]
+    exact Theorem726.theorem_7_26_graded_mem G S.model00 hc S.uncountable S.saturated hv S.base
+      S.small S.nontrivialDefinableGamma S.fieldBase (S.fieldBase_nontrivial hv) A
+  have h := RingHom.congr_fun hcomp y
+  change (RelativeAnnularQuotient.coaction (BT S.base)).map (e y) =
+    ((diamondVFCoaction hc hv S).map y).map e.toRingHom at h
+  change (RelativeAnnularQuotient.coaction (BT S.base)).map (e y) =
+      Polynomial.monomial k (e.toRingHom y) ↔
+    (diamondVFCoaction hc hv S).map y = Polynomial.monomial k y
+  rw [h, ← Polynomial.map_monomial (f := e.toRingHom)]
+  exact (Polynomial.map_injective _ e.injective).eq_iff
+
+omit [CharZero (VF M)] in
+/-- **Theorem 5.6 (graded homomorphism and graded isomorphism).** With the gradings
+`diamondRVPiece S` of `K μRV^db[*]`, `diamondVFPiece hc hv S` of `K μVF^◇[*]`, and
+`diamondQRVPiece S` of `K μRV^db[*] / J_var`:
+1. `diamondLiftRing` maps `diamondRVPiece S k` into `diamondVFPiece hc hv S k` for every `k`
+   (bundled as `diamondLiftGraded`), and is surjective in each degree `k`;
+2. `diamondVFPiece hc hv S k` is the image of `K μVF^◇[k]` under the groupification of
+   `DiamondRing.degreeHom` (and equals the subgroup generated by degree-`k` object classes);
+3. the quotient map `K μRV^db[*] → K μRV^db[*] / J_var` maps degree `k` into degree `k`;
+4. the bounded integral `diamondIntegral : K μVF^◇[*] ≃+* K μRV^db[*] / J_var` and its inverse
+   preserve the grading in every degree `k` (bundled as `diamondIntegralGraded` and
+   `diamondLiftQuotGraded`). -/
+theorem theorem_5_6_graded :
+    (∀ {k : ℕ} {x : RVBoundedRing.Ring (BT S.base)},
+      x ∈ diamondRVPiece S k → diamondLiftRing hc hv S x ∈ diamondVFPiece hc hv S k) ∧
+    (∀ k : ℕ, ∀ y ∈ diamondVFPiece hc hv S k,
+      ∃ x ∈ diamondRVPiece S k, diamondLiftRing hc hv S x = y) ∧
+    (∀ k : ℕ, diamondVFPiece hc hv S k =
+      (Algebra.GrothendieckAddGroup.lift
+        (DiamondRing.degreeHom G hc (diamondUnit hc hv S) k)).range) ∧
+    (∀ {k : ℕ} {x : RVBoundedRing.Ring (BT S.base)},
+      x ∈ diamondRVPiece S k →
+        Ideal.Quotient.mk (RelativeAnnularGenerators.manuscriptIdeal (BT S.base)) x ∈
+          diamondQRVPiece S k) ∧
+    (∀ {k : ℕ} {y : Theorem726.KVF G S.model00 hc S.uncountable S.saturated hv S.base S.small
+        S.nontrivialDefinableGamma},
+      diamondIntegral hc hv S y ∈ diamondQRVPiece S k ↔ y ∈ diamondVFPiece hc hv S k) ∧
+    (∀ {k : ℕ} {q : Theorem726.QRV S.base},
+      q ∈ diamondQRVPiece S k → (diamondIntegral hc hv S).symm q ∈ diamondVFPiece hc hv S k) :=
+  ⟨fun hx => diamondLiftRing_mem_piece hc hv S hx,
+    fun k _ hy => diamondLiftRing_piece_surjective hc hv S k hy,
+    fun k => diamondVFPiece_eq_range hc hv S k,
+    fun hx => diamondQRV_mk_mem_piece S hx,
+    fun {_ _} => diamondIntegral_mem_piece_iff hc hv S,
+    fun hq => diamondIntegral_symm_mem_piece hc hv S hq⟩
+
 omit [CharZero (VF M)] in
 include hc in
 /-- The two unbounded measured RV retractions land in the measured residue quotient.
@@ -427,7 +896,7 @@ private theorem exists_baseGamma_of_lower_set (X : Set (Γ M)) (hne : X.Nonempty
     (hX : (S.base : Set M).Definable LRV (codeSet {z : Fin 1 → Γ M | z 0 ∈ X})) :
     ∃ g ∈ S.valueSubgroup, g ∈ X := by
   obtain ⟨g, hg, h⟩ := halfspaceBoolean_constant_below S
-    (SpecializingHK.PaperI.fact_2_14_2 hc S S.base S.small _ hX)
+    ((SpecializingHK.PaperI.fact_2_14_2 hc S S.base _).mp hX)
   obtain ⟨x, hx⟩ := hne
   exact ⟨g, hg, (h (min x g) (min_le_right _ _)).mp (hLower (min_le_left _ _) hx)⟩
 

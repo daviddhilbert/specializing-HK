@@ -7,6 +7,8 @@ import Section4.RVFibreDimension
 import Section8.GammaRadiusBase
 import Section9.PartialDerivativesAE
 import Section9.MixedJacobianValue
+import Section9.MixedDifferentiationAE
+import «section 6».SpecialCovariant
 
 /-!
 # Inputs of §2 provided by special-transformations
@@ -52,6 +54,22 @@ theorem vfDim_eq_zariski (hc : CanonicalStructure.IsCanonical (M := M)) (S : Pap
   exact (vfDim_le_vfZariski_dimension hc S.uncountable.le S.saturated S.small _ hΔ A hne).antisymm
     (vfZariski_dimension_le hc S.saturated S.small _ hΔ A)
 
+open Classical in
+/-- The `VF`-dimension, with `dim ∅ = ⊥`, equals the Krull dimension of the coordinate ring
+of the Zariski closure of the `VF` projection. -/
+theorem vfDim_eq_zariski' (hc : CanonicalStructure.IsCanonical (M := M)) (S : PaperBase M)
+    {n r : ℕ} (A : DefSet (rawMixedSpace (M := M) n r) (S.base : Set M)) :
+    (if A.carrier.Nonempty then (vfDim (rawRVSpace (M := M) 1) A : WithBot ℕ∞) else ⊥) =
+      ringKrullDim (MvPolynomial (Fin n) (VFType (M := M)) ⧸ vfVanishingIdeal A) := by
+  classical
+  by_cases hne : A.carrier.Nonempty
+  · simpa only [ite_eq_left hne] using vfDim_eq_zariski hc S A hne
+  · have htop : vfVanishingIdeal A = ⊤ := by
+      apply top_unique
+      intro p _
+      exact (mem_vfVanishingIdeal_iff A p).mpr fun a => (hne ⟨a.val, a.property⟩).elim
+    rw [ite_eq_right hne, htop, ringKrullDim_eq_bot_of_subsingleton]
+
 /-- A definable bijection preserves the finiteness of all the fibres over the `VF` coordinates
 (Yin, *Special transformations*, Lemma 4.13, with the characterization of RV-fibre dimension
 zero, `Section4.rvFibreDim_eq_zero_iff_finite_fibres`). -/
@@ -96,5 +114,80 @@ theorem vf_jacobian_generic {n m : ℕ} {G : Type} [LinearOrderedCommGroupWithZe
       SpecialTransformations.Section9.continuouslyPartiallyDifferentiable_ae
         hc S.uncountable.le S.saturated S.small (Nat.succ_pos n) hv f hf
     exact ⟨B, hB, Or.inl hdim, hpartial⟩
+
+/-- **Input (§2, Definition 2.4(1))**: for a definable map `f : A → B` between definable sets
+`A ⊆ VF^k × RV_∞^r` and `B ⊆ VF^k × RV_∞^s`, there are a definable function `j : A → VF` and a
+definable subset `E ⊆ A` of `VF`-dimension `< k` (empty when `k = 0`) such that `j(p)` is the
+`VF`-Jacobian of `f` (`HasMixedVFJacobianAt`) at every `p ∈ A \ E`. -/
+theorem mixed_vf_jacobian_ae {k r s : ℕ} {G : Type} [LinearOrderedCommGroupWithZero G]
+    [Valued VF G] [CharZero VF] (hc : CanonicalStructure.IsCanonical (M := M))
+    (S : PaperBase M)
+    (hv : ∀ x y : VF, VFValued.predV x y ↔ Valued.v x ≤ Valued.v y)
+    {A : DefSet (rawMixedSpace (M := M) k r) (S.base : Set M)}
+    {B : DefSet (rawMixedSpace (M := M) k s) (S.base : Set M)}
+    (f : Map A B) :
+    ∃ (j : Map A (DefSet.univ (rawVFSpace (M := M) 1) (S.base : Set M)))
+      (E : DefSet (rawMixedSpace (M := M) k r) (S.base : Set M)),
+      E.carrier ⊆ A.carrier ∧
+      (vfDim (rawRVSpace (M := M) 1) E < k ∨ E.carrier = ∅) ∧
+      ∀ p : A, p.val ∉ E.carrier →
+        SpecialTransformations.Section9.HasMixedVFJacobianAt f p ((j p).val 0) := by
+  obtain ⟨j, hj⟩ := SpecialTransformations.Section9.exists_totalMixedJacobianMap f
+  cases k with
+  | zero =>
+    refine ⟨j, DefSet.empty (rawMixedSpace (M := M) 0 r) (S.base : Set M),
+      Set.empty_subset _, Or.inr rfl, fun p _ => ?_⟩
+    have hD : SpecialTransformations.Section9.HasMixedVFDerivativeAt f p 0 := by
+      let F : (Fin 0 → VF) → Fin 0 → VF := fun _ => (f p).val.1
+      refine ⟨F, ⟨1, fun x _ => ?_⟩, fun _ => ⟨1, fun x hx _ => (hx (funext fun i => i.elim0)).elim⟩⟩
+      have hx : x = p.val.1 := funext fun i => i.elim0
+      subst x
+      exact ⟨p.property, rfl⟩
+    have hj1 : (j p).val 0 = 1 :=
+      (hj p 0 hD).trans Matrix.det_isEmpty
+    rw [hj1]
+    exact SpecialTransformations.Section9.hasMixedVFJacobianAt_zero_arity f p
+  | succ k =>
+    have hk : 0 < k + 1 := Nat.succ_pos k
+    let P := rawMixedSpace (M := M) (k + 1) r
+    let D : DefSet P (S.base : Set M) :=
+      ⟨{x | ∃ p : A, p.val = x ∧
+          ∃ L, SpecialTransformations.Section9.HasMixedVFDerivativeAt f p L},
+        SpecialTransformations.Section9.mixedDifferentiabilityLocus_definable hk f⟩
+    let E : DefSet P (S.base : Set M) := ⟨A.carrier \ D.carrier, A.definable.sdiff P D.definable⟩
+    refine ⟨j, E, Set.sdiff_subset, Or.inl ?_, fun p hp => ?_⟩
+    · apply SpecialTransformations.Section9.mixed_vfDim_lt_of_no_independent hc S.saturated S.small
+        _ (rawRVSpace_rvCoded 1) hk E
+      intro q hq
+      let a : A := ⟨q.val, q.property.1⟩
+      exact q.property.2 ⟨a, rfl,
+        SpecialTransformations.Section9.mixedDifferentiableAt_of_independent
+          hc S.uncountable.le S.saturated S.small hv f a hq⟩
+    · have hpD : p.val ∈ D.carrier := by
+        by_contra hnot
+        exact hp ⟨p.property, hnot⟩
+      obtain ⟨q, hq, L, hL⟩ := hpD
+      have hqp : q = p := Subtype.ext hq
+      subst q
+      rw [hj p L hL]
+      obtain ⟨F, hF, hDer⟩ := hL
+      exact ⟨F, hF, hDer.hasJacobianAt⟩
+
+/-- **Input (§2, Definition 2.4(1))**: the mixed VF-Jacobian theorem with the canonical
+presentation valuation and VF characteristic zero supplied by the paper base. -/
+theorem mixed_vf_jacobian_ae' {k r s : ℕ} (hc : CanonicalStructure.IsCanonical (M := M))
+    (S : PaperBase M)
+    {A : DefSet (rawMixedSpace (M := M) k r) (S.base : Set M)}
+    {B : DefSet (rawMixedSpace (M := M) k s) (S.base : Set M)}
+    (f : Map A B) :
+    ∃ (j : Map A (DefSet.univ (rawVFSpace (M := M) 1) (S.base : Set M)))
+      (E : DefSet (rawMixedSpace (M := M) k r) (S.base : Set M)),
+      E.carrier ⊆ A.carrier ∧
+      (vfDim (rawRVSpace (M := M) 1) E < k ∨ E.carrier = ∅) ∧
+      ∀ p : A, p.val ∉ E.carrier →
+        SpecialTransformations.Section9.HasMixedVFJacobianAt f p ((j p).val 0) := by
+  let : Valued VF (Values.presentationType (M := M)) := Valued.mk' Values.presentationValuation
+  have : CharZero VF := DiamondIntegral.Section6.vf_charZero_of_model00 S.model00
+  exact mixed_vf_jacobian_ae hc S Values.presentation_compatible f
 
 end SpecializingHK.PaperI.Section2

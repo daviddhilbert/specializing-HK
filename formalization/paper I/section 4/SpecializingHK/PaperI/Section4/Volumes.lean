@@ -4,21 +4,21 @@ import SpecializingHK.PaperI.Section4.Codes
 # Paper I, Definition 4.10: `ev_L` and `vol_L`
 
 For `L ∈ 𝔏`, an object `𝐔 = (U, f, ω)` of `μRV[k]` and an object `𝐀 = (A, ω)` of `μVF[k]` with
-`A ⊆ VF^k × RV^m`, given by codes (Convention 4.2) with parameters `(b, c)` in `L`,
+`A ⊆ VF^k × RV_∞^m`, given by codes (Convention 4.2) with parameters `(b, c)` in `L`,
 
   `ev_L(𝐔) = Σ_{u ∈ U(L)} q_L^{-ω_f(u)}` and
-  `vol_L(𝐀) = Σ_{t ∈ RV(L)^m} ∫_{A_t(L)} q_L^{-ω(x, t)} dμ_L(x)`,
+  `vol_L(𝐀) = Σ_{t ∈ RV_∞(L)^m} ∫_{A_t(L)} q_L^{-ω(x, t)} dμ_L(x)`,
 
 elements of `[0, ∞] = ℝ≥0∞` (`q_L^{-∞} = 0`; sums are unconditional sums in `ℝ≥0∞`; the integral is
 the lower Lebesgue integral for the normalized Haar measure `μ_L = haarPi` of Section 2, with
 `μ_L(𝔪_L) = 1`, on the Borel σ-algebra of `L`).
 
-Proved here: equation (4.3) `ev_L(𝟏) = ev_L(𝐑) = 1` for every `L`; equation (4.4)
-`vol_L(𝕃𝐔) = ev_L(𝐔)` whenever `f` maps `U(L)` into `RV(L)^k`; invariance of `ev_L` under bijections
-of the points in `L` that preserve the combined weights, and the decomposition
-`ev_L(𝐖) = ev_L(𝐂) + ev_L(𝐃) ev_L(𝐏)` along a partition of `W(L)` with bijections onto `C(L)` and
-`D(L) × P(L)` (additivity on disjoint unions and multiplicativity on products, in the form used in
-the proof of Theorem 4.11).
+Proved here: equation (4.2) `ev_L(𝟏) = 1` and `ev_L(𝐑) = Σ_{j ≥ 1} (q_L - 1) q_L^{-j} = 1` for
+every `L`; equation (4.3) `vol_L(𝕃𝐔) = ev_L(𝐔)` whenever `f` maps `U(L)` into `RV(L)^k`; invariance
+of `ev_L` under bijections of the points in `L` that preserve the combined weights, and the
+decomposition `ev_L(𝐖) = ev_L(𝐂) + ev_L(𝐃) ev_L(𝐏)` along a partition of `W(L)` with bijections
+onto `C(L)` and `D(L) × P(L)` (additivity on disjoint unions and multiplicativity on products, in
+the form used in the proof of Theorem 4.11).
 -/
 
 set_option autoImplicit false
@@ -76,14 +76,14 @@ namespace VFCode
 
 variable {p q k : ℕ} (A : VFCode p q k) (L : PointedLocalField)
 
-/-- `vol_L(𝐀_b) = Σ_{t ∈ RV(L)^m} ∫_{(A_b)_t(L)} q_L^{-ω(x, t)} dμ_L(x)`. -/
+/-- `vol_L(𝐀_b) = Σ_{t ∈ RV_∞(L)^m} ∫_{(A_b)_t(L)} q_L^{-ω(x, t)} dμ_L(x)`. -/
 noncomputable def volL (b : Fin p → L.carrier) (c : Fin q → L.RV) : ℝ≥0∞ :=
   ∑' t : Fin A.m → L.RV,
     ∫⁻ x in A.fibreL L b c t, qpowQ L.carrier (A.formL L b c x t) ∂(haarPi L.carrier k)
 
 end VFCode
 
-/-! ## Equation (4.3) -/
+/-! ## Equation (4.2) -/
 
 private theorem finOne_eq_const {α : Type} (u : Fin 1 → α) : u = fun _ => u 0 :=
   funext fun i => congrArg u (Subsingleton.elim i 0)
@@ -133,7 +133,7 @@ private theorem identity_graph {p q : ℕ} (L : PointedLocalField) (b : Fin p �
   change (Sum.inr (some (t 0)) : L.K) = Sum.inr (u 0) ↔ _
   rw [hu, Sum.inr.injEq, Option.some.injEq]
 
-/-- Equation (4.3): `ev_L(𝟏) = 1` for every `L ∈ 𝔏`. -/
+/-- Equation (4.2): `ev_L(𝟏) = 1` for every `L ∈ 𝔏`. -/
 theorem evL_one {p q : ℕ} (L : PointedLocalField) (b : Fin p → L.carrier) (c : Fin q → L.RV) :
     (RVCode.one : RVCode p q 1).evL L b c = 1 := by
   let u : (RVCode.one : RVCode p q 1).pointsL L b c :=
@@ -200,71 +200,114 @@ private noncomputable def rvOrderFibreEquiv (L : PointedLocalField) (j : ℤ) :
 
 private noncomputable def posRIndexEquiv {p q : ℕ} (L : PointedLocalField)
     (b : Fin p → L.carrier) (c : Fin q → L.RV) :
-    (ℕ × (𝓀[L.carrier])ˣ) ≃ (RVCode.posR : RVCode p q 1).pointsL L b c := by
-  let e (n : ℕ) := rvOrderFibreEquiv L ((n : ℤ) + 1)
-  let f (a : ℕ × (𝓀[L.carrier])ˣ) : (RVCode.posR : RVCode p q 1).pointsL L b c :=
+    ({j : ℕ // 1 ≤ j} × (𝓀[L.carrier])ˣ) ≃ (RVCode.posR : RVCode p q 1).pointsL L b c := by
+  let e (j : {j : ℕ // 1 ≤ j}) := rvOrderFibreEquiv L (j.val : ℤ)
+  let f (a : {j : ℕ // 1 ≤ j} × (𝓀[L.carrier])ˣ) : (RVCode.posR : RVCode p q 1).pointsL L b c :=
     ⟨fun _ => some (e a.1 a.2).val,
-      (posR_mem_iff L b c _).2 ⟨_, rfl, by rw [(e a.1 a.2).property]; positivity⟩⟩
+      (posR_mem_iff L b c _).2 ⟨_, rfl, by rw [(e a.1 a.2).property]; exact_mod_cast a.1.property⟩⟩
   refine Equiv.ofBijective f ⟨?_, ?_⟩
-  · rintro ⟨n, a⟩ ⟨m, d⟩ h
-    have ht : (e n a).val = (e m d).val :=
+  · rintro ⟨j, a⟩ ⟨k, d⟩ h
+    have ht : (e j a).val = (e k d).val :=
       Option.some.inj (congrArg (fun u => u.val (0 : Fin 1)) h)
-    have hn := congrArg (vrvZ L.carrier) ht
-    rw [(e n a).property, (e m d).property] at hn
-    have hnm : n = m := by exact_mod_cast add_right_cancel hn
-    subst m
-    exact congrArg (Prod.mk n) ((e n).injective (Subtype.ext ht))
+    have hjk : j = k := by
+      have hv := congrArg (vrvZ L.carrier) ht
+      rw [(e j a).property, (e k d).property] at hv
+      exact Subtype.ext (Int.ofNat.inj hv)
+    subst k
+    exact congrArg (Prod.mk j) ((e j).injective (Subtype.ext ht))
   · intro u
     obtain ⟨s, hs, hspos⟩ := (posR_mem_iff L b c u.val).1 u.property
-    let n := (vrvZ L.carrier s - 1).toNat
-    have hn : vrvZ L.carrier s = (n : ℤ) + 1 := by
-      dsimp [n]
-      rw [Int.toNat_of_nonneg (by omega), sub_add_cancel]
-    refine ⟨(n, (e n).symm ⟨s, hn⟩), Subtype.ext ?_⟩
-    change (fun _ => some (e n ((e n).symm ⟨s, hn⟩)).val) = u.val
+    let j : {j : ℕ // 1 ≤ j} := ⟨(vrvZ L.carrier s).toNat, by omega⟩
+    have hj : vrvZ L.carrier s = (j.val : ℤ) := by
+      dsimp [j]
+      exact (Int.toNat_of_nonneg (by omega)).symm
+    refine ⟨(j, (e j).symm ⟨s, hj⟩), Subtype.ext ?_⟩
+    change (fun _ => some (e j ((e j).symm ⟨s, hj⟩)).val) = u.val
     rw [Equiv.apply_symm_apply]
     exact (congrArg (fun a _ => a) hs.symm).trans (finOne_eq_const u.val).symm
 
-/-- Equation (4.3): `ev_L(𝐑) = Σ_{j ≥ 1} (q_L - 1) q_L^{-j} = 1` for every `L ∈ 𝔏`. -/
-theorem evL_posR {p q : ℕ} (L : PointedLocalField) (b : Fin p → L.carrier)
+/-- Equation (4.2), middle identity: `ev_L(𝐑) = Σ_{j ≥ 1} (q_L - 1) q_L^{-j}` for every
+`L ∈ 𝔏`. -/
+theorem evL_posR_series {p q : ℕ} (L : PointedLocalField) (b : Fin p → L.carrier)
     (c : Fin q → L.RV) :
-    (RVCode.posR : RVCode p q 1).evL L b c = 1 := by
-  let Q : ℝ≥0∞ := Section2.q L.carrier
-  have hQ : 1 < Q := by
-    dsimp [Q]
-    exact_mod_cast one_lt_q L.carrier
-  have hQ₀ : Q ≠ 0 := (zero_lt_one.trans hQ).ne'
-  have hQtop : Q ≠ ⊤ := ENNReal.natCast_ne_top _
+    (RVCode.posR : RVCode p q 1).evL L b c =
+      ∑' j : {j : ℕ // 1 ≤ j}, ((L.q : ℝ≥0∞) - 1) * (L.q : ℝ≥0∞) ^ (-(j.val : ℤ)) := by
   let e := posRIndexEquiv L b c
   unfold RVCode.evL
   rw [← e.tsum_eq]
-  have hterm (a : ℕ × (𝓀[L.carrier])ˣ) :
-      qpowQ L.carrier (RVCode.posR.weightL L b c (e a).val) = Q⁻¹ ^ (a.1 + 1) := by
-    let s := rvOrderFibreEquiv L ((a.1 : ℤ) + 1) a.2
+  have hterm (a : {j : ℕ // 1 ≤ j} × (𝓀[L.carrier])ˣ) :
+      qpowQ L.carrier (RVCode.posR.weightL L b c (e a).val) =
+        (L.q : ℝ≥0∞) ^ (-(a.1.val : ℤ)) := by
+    let s := rvOrderFibreEquiv L (a.1.val : ℤ) a.2
     change qpowQ L.carrier (RVCode.posR.weightL L b c (fun _ => some s.val)) = _
     have hw := identity_weight RVCode.posR L b c (fun _ : Fin 1 => some s.val) s.val rfl
       (identity_graph L b c (fun _ => some s.val) s.val rfl)
     refine (congrArg (qpowQ L.carrier) hw).trans ?_
-    rw [qpowQ_coe_int, qpow_coe, s.property, ← Int.natCast_succ, ENNReal.zpow_neg,
-      zpow_natCast, ENNReal.inv_pow]
+    rw [qpowQ_coe_int, qpow_coe, s.property]
+    rfl
   simp only [hterm]
   rw [ENNReal.tsum_prod']
   let _ := Fintype.ofFinite (𝓀[L.carrier])ˣ
-  have hcard : (Fintype.card (𝓀[L.carrier])ˣ : ℝ≥0∞) = Q - 1 := by
+  have hcard : (Fintype.card (𝓀[L.carrier])ˣ : ℝ≥0∞) = (L.q : ℝ≥0∞) - 1 := by
     rw [← Nat.card_eq_fintype_card, Nat.card_units]
-    change ((Section2.q L.carrier - 1 : ℕ) : ℝ≥0∞) = (Section2.q L.carrier : ℝ≥0∞) - 1
+    change ((L.q - 1 : ℕ) : ℝ≥0∞) = (L.q : ℝ≥0∞) - 1
     rw [ENNReal.natCast_sub, Nat.cast_one]
   simp only [tsum_fintype, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hcard]
+
+/-- Equation (4.2), geometric series: `Σ_{j ≥ 1} (q_L - 1) q_L^{-j} = 1` for every `L ∈ 𝔏`. -/
+theorem tsum_posR_eq_one (L : PointedLocalField) :
+    (∑' j : {j : ℕ // 1 ≤ j}, ((L.q : ℝ≥0∞) - 1) * (L.q : ℝ≥0∞) ^ (-(j.val : ℤ))) = 1 := by
+  let Q : ℝ≥0∞ := L.q
+  have hQ : 1 < Q := by
+    dsimp [Q, PointedLocalField.q]
+    exact_mod_cast one_lt_q L.carrier
+  have hQ₀ : Q ≠ 0 := (zero_lt_one.trans hQ).ne'
+  have hQtop : Q ≠ ⊤ := ENNReal.natCast_ne_top _
+  let e : ℕ ≃ {j : ℕ // 1 ≤ j} :=
+    { toFun := fun n => ⟨n + 1, Nat.succ_pos n⟩
+      invFun := fun j => j.val - 1
+      left_inv := fun n => Nat.add_sub_cancel n 1
+      right_inv := fun j => Subtype.ext (Nat.sub_add_cancel j.property) }
+  rw [← e.tsum_eq]
+  have hterm (n : ℕ) :
+      ((L.q : ℝ≥0∞) - 1) * (L.q : ℝ≥0∞) ^ (-((e n).val : ℤ)) = (Q - 1) * Q⁻¹ ^ (n + 1) := by
+    rw [ENNReal.zpow_neg, zpow_natCast, ENNReal.inv_pow]
+    rfl
+  simp only [hterm]
   rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric_add_one, ← mul_assoc,
     ENNReal.sub_mul (fun _ _ => ENNReal.inv_ne_top.2 hQ₀),
     ENNReal.mul_inv_cancel hQ₀ hQtop, one_mul]
   refine ENNReal.mul_inv_cancel ?_ (ne_top_of_le_ne_top ENNReal.one_ne_top tsub_le_self)
   exact (tsub_pos_of_lt (ENNReal.inv_lt_one.mpr hQ)).ne'
 
-/-! ## Equation (4.4) -/
+/-- Equation (4.2): `ev_L(𝐑) = 1` for every `L ∈ 𝔏` (via `evL_posR_series` and
+`tsum_posR_eq_one`). -/
+theorem evL_posR {p q : ℕ} (L : PointedLocalField) (b : Fin p → L.carrier)
+    (c : Fin q → L.RV) :
+    (RVCode.posR : RVCode p q 1).evL L b c = 1 :=
+  (evL_posR_series L b c).trans (tsum_posR_eq_one L)
 
-/-- `f` maps `U_b(L)` into `RV(L)^k`: for every `u ∈ U_b(L)` the graph of `f` holds at `(u, s)`,
-`s ∈ RV(L)^k` (`∞` allowed), for exactly one `s`, and that `s` has no coordinate `∞`. -/
+/-! ## Equation (4.3) -/
+
+/-- `f` maps `U_b(L)` into `RV(L)^k`: for every `u ∈ U_b(L)` the graph of `f` holds at `(u, s')`,
+`s' ∈ RV_∞(L)^k` (`∞` allowed), for exactly one `s'`, and that `s'` has no coordinate `∞`.
+
+**Comparison with the total local evaluators in `Codes.lean`.** The evaluators `PresCode.valueL`,
+`graphValueL`, `RVCode.fL`, and `RVCode.weightL` test uniqueness *among `RV(L)` / `RV(L)^k` outputs
+only* (`RVLUnit L.carrier`, i.e., `RV(L) = RV_∞(L) \ {∞}`), ignoring whether the graph formula also
+holds at `∞` or at a tuple in `RV_∞(L)^k` (`Fin k → L.RV`) having an `∞` coordinate. By contrast,
+`MapsIntoL` quantifies over *all* tuples `s' : Fin k → L.RV` (`RV_∞(L)^k`, with `∞` allowed),
+requiring that there be a unique solution in `RV_∞(L)^k` and that it lie in `RV(L)^k` (matching
+`RVCode.IsFamily` and `RVCode.RealizesIn`).
+
+`volL_lift` uses this stricter test because the lift code `U.lift` substitutes `rv(x_i)` into
+`U.graph`, where `rv(x_i)` ranges over all of `RV_∞(L)` (`L.RV`, including `rv(0) = ∞`). Under the
+weaker `RV(L)^k`-only test, `U.graph` could hold both at a unique tuple `s ∈ RV(L)^k` (so `U.fL`
+returns `some s`) and at a degenerate tuple `s'` with an `∞` coordinate, which would add degenerate
+points (`x_i = 0`) to the fibre `(𝕃𝐔)_u(L)` and break the set equality `(𝕃𝐔)_u(L) = f(u)^♯(L)`
+asserted after equation (4.3). Requiring `MapsIntoL` rules out those `∞` solutions so that
+`(𝕃𝐔)_u(L) = f(u)^♯(L)` holds literally and `U.fL L b c u = some s`. (For any definable family
+over `𝕊_ϖ`, the two tests agree for `p_L` sufficiently large.) -/
 def RVCode.MapsIntoL {p q k : ℕ} (U : RVCode p q k) (L : PointedLocalField)
     (b : Fin p → L.carrier) (c : Fin q → L.RV) : Prop :=
   ∀ u ∈ U.pointsL L b c, ∃ s : Fin k → RVLUnit L.carrier, ∀ s' : Fin k → L.RV,
@@ -335,7 +378,13 @@ private theorem mem_lift_fibre_iff {p q k : ℕ} (U : RVCode p q k) (L : Pointed
       exact hr.trans (congrArg (Section2.Pointed.mk L.pt)
         (ACVFQE.Models.ConcreteValued.rvMap_eq (vL L.carrier) (x i)))
 
-/-- Equation (4.4): `vol_L(𝕃𝐔) = ev_L(𝐔)` whenever `f` maps `U(L)` into `RV(L)^k`, by (4.1). -/
+/-- Equation (4.3): `vol_L(𝕃𝐔) = ev_L(𝐔)` whenever `f` maps `U(L)` into `RV(L)^k`, by (4.1).
+
+The hypothesis `U.MapsIntoL L b c` is the stricter all-`RV_∞(L)` uniqueness test (ruling out
+degenerate `∞` solutions of `U.graph`, unlike the `RV(L)`-only evaluators `RVCode.fL`/`weightL` in
+`Codes.lean`): it ensures both `U.fL L b c u = some s` and the exact fibre equality
+`U.lift.fibreL L b c u = rvFibre L.carrier (fun i => some (s i))` (since `U.lift` evaluates
+`U.graph` at `rv(x) ∈ RV_∞(L)^k`, where `x_i = 0` gives `rv(x_i) = ∞`). See `RVCode.MapsIntoL`. -/
 theorem volL_lift {p q k : ℕ} (U : RVCode p q k) (L : PointedLocalField)
     (b : Fin p → L.carrier) (c : Fin q → L.RV) (hU : U.MapsIntoL L b c) :
     U.lift.volL L b c = U.evL L b c := by

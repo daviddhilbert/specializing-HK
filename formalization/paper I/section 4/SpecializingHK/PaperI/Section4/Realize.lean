@@ -5,21 +5,25 @@ import SpecializingHK.PaperI.Section4.Codes
 # Paper I, Definition 4.3 and codes of objects over a henselian realization
 
 * `RVCode.IsFamily`, `VFCode.IsFamily` (**Definition 4.3**): a code over parameters in a definable set
-  `B` is a definable family of objects of `μRV[k]` (resp. `μVF[k]`) in a model `𝕌` (with `ϖ` named):
-  for every `b ∈ B`, the graph of `f_b` defines a finite-to-one function from `U_b` into `RV^k` (the
-  value is unique among tuples of `RV_∞` and has no coordinate `∞`), the presentations of `ω_b` define
-  functions into `RV \ {∞}` (in the same sense), and `U ⊆ B × RV^m` (resp. the fibres `A_{b,a}`,
-  `a ∈ VF^k`, are finite). `RVCode.exists_realizes`, `VFCode.exists_realizes` (`Families.lean`):
-  over a henselian realization, a quantifier-free family defines objects at every `b ∈ B(𝕄)`.
+  `B ⊆ VF^p × RV_∞^q` is a definable family of objects of `μRV[k]` (resp. `μVF[k]`) in a model `𝕌`
+  (with `ϖ` named): for every `b ∈ B`, the graph of `f_b` defines a finite-to-one function from `U_b`
+  into `RV^k` (the value is unique among tuples of `RV_∞` and has no coordinate `∞`, and fibres over
+  RV-sorted outputs are finite), the presentations of `ω_b` define functions into `RV` (`RV_∞ \ {∞}`,
+  in the same sense), and `U ⊆ B × RV_∞^m` (resp. the fibres `A_{b,a}`, `a ∈ VF^k`, are finite).
+  `RVCode.PaperFamily`, `VFCode.PaperFamily` bundle `IsFamily` with Convention 4.2's quantifier-free
+  requirements (`B.IsQF` and `IsQF`). `RVCode.exists_realizesIn`, `VFCode.exists_realizesIn`
+  (`Families.lean`): over any `PaperBase` containing `ϖ` and `b ∈ B` (and in particular over a
+  henselian realization `𝕄` with `b ∈ B(𝕄)`), a family defines a unique object (`RealizesIn.eq`,
+  `Realizes.eq`).
 * `RVCode.Realizes U R s W`: over a henselian realization `R` (`𝕄 = R.S.base ⊆ 𝕌 = R.M`), the code
   `U` at the parameters `s` (a tuple of `𝕌`) defines the object `W` of `μRV[k]_𝕄` (diamond-integral's
   `GammaGroundMeasuredRVObject` over `S.toGammaGroundContext.base`, Section 2): same number of RV
   coordinates, the same set, the graph of `f` is the graph of `W`'s map into `RV^k`, and each
-  presentation `(n_j, τ_j)` defines a function into `RV \ {∞}` with
+  presentation `(n_j, τ_j)` defines a function into `RV` (`RV_∞ \ {∞}`) with
   `ω_W = Σ_j vrv(τ_j)/n_j` (written multiplicatively in `Γ`: `ω_W = ∏ γ_j` with `γ_j^{n_j} = vrv(τ_j)`).
   `VFCode.Realizes` is the same for objects of `μVF[k]_𝕄` (`GammaGroundMeasuredVFData`).
-  Objects are determined by these data, so a realizer, when it exists, is unique up to the identity
-  isomorphism; for a definable family and `b ∈ B(𝕄)` it exists.
+  Objects are determined by these data, so a realizer, when it exists, is unique (`RealizesIn.eq`);
+  for a definable family and `b ∈ B` in a base containing `ϖ` and `b` it exists.
 -/
 
 set_option autoImplicit false
@@ -50,14 +54,25 @@ def IsFamily (B : LRVpt.Formula (Fin p ⊕ Fin q)) {M : Type} [LRV.Structure M] 
         (∃! t : Fin k → M, (∀ i, iRV (t i)) ∧ Holds ϖ U.graph (Sum.elim (Sum.elim s u) t)) ∧
         ∀ t : Fin k → M, (∀ i, iRV (t i)) → Holds ϖ U.graph (Sum.elim (Sum.elim s u) t) →
           ∀ i, t i ≠ iRVZero) ∧
-      (∀ t : Fin k → M, {u : Fin U.m → M | (∀ j, iRV (u j)) ∧ Holds ϖ U.dom (Sum.elim s u) ∧
-          Holds ϖ U.graph (Sum.elim (Sum.elim s u) t)}.Finite) ∧
+      (∀ t : Fin k → M, (∀ i, iRV (t i)) → {u : Fin U.m → M | (∀ j, iRV (u j)) ∧
+          Holds ϖ U.dom (Sum.elim s u) ∧ Holds ϖ U.graph (Sum.elim (Sum.elim s u) t)}.Finite) ∧
       (∀ (j : Fin U.form.r) (u : Fin U.m → M), (∀ i, iRV (u i)) →
         Holds ϖ U.dom (Sum.elim s u) →
           (∃! t : M, iRV t ∧
             Holds ϖ (U.form.pres j).graph (Sum.elim (Sum.elim s u) (fun _ => t))) ∧
           ∀ t : M, iRV t →
             Holds ϖ (U.form.pres j).graph (Sum.elim (Sum.elim s u) (fun _ => t)) → t ≠ iRVZero))
+
+/-- **Definition 4.3** together with **Convention 4.2**: `U` is a quantifier-free definable family
+over a quantifier-free parameter set `B` of objects of `μRV[k]` in the model `M` with `ϖ` named. -/
+structure PaperFamily (B : LRVpt.Formula (Fin p ⊕ Fin q)) {M : Type} [LRV.Structure M]
+    (ϖ : M) : Prop where
+  /-- `B` is given by a quantifier-free `L_RV(ϖ)`-formula (Convention 4.2). -/
+  base_isQF : B.IsQF
+  /-- All formulas of `U` are quantifier-free (Convention 4.2). -/
+  code_isQF : U.IsQF
+  /-- The fibrewise family conditions of Definition 4.3 hold in `(M, ϖ)`. -/
+  isFamily : U.IsFamily B ϖ
 
 end RVCode
 
@@ -66,8 +81,8 @@ namespace VFCode
 variable {p q k : ℕ} (A : VFCode p q k)
 
 /-- **Definition 4.3** for `μVF[k]`: `A` is a definable family over `B` of objects of `μVF[k]` in
-the model `M` with `ϖ` named: `A ⊆ B × VF^k × RV^m`, the fibres over the VF coordinates are finite,
-and the presentations define functions into `RV \ {∞}`. -/
+the model `M` with `ϖ` named: `A ⊆ B × VF^k × RV_∞^m`, the fibres over the VF coordinates are finite,
+and the presentations define functions into `RV` (`RV_∞ \ {∞}`). -/
 def IsFamily (B : LRVpt.Formula (Fin p ⊕ Fin q)) {M : Type} [LRV.Structure M] (ϖ : M) : Prop :=
   ∀ s : Fin p ⊕ Fin q → M, IsSorted s →
     (∀ x : Fin k ⊕ Fin A.m → M, IsSorted x → Holds ϖ A.dom (Sum.elim s x) → Holds ϖ B s) ∧
@@ -80,6 +95,18 @@ def IsFamily (B : LRVpt.Formula (Fin p ⊕ Fin q)) {M : Type} [LRV.Structure M] 
             Holds ϖ (A.form.pres j).graph (Sum.elim (Sum.elim s x) (fun _ => t))) ∧
           ∀ t : M, iRV t →
             Holds ϖ (A.form.pres j).graph (Sum.elim (Sum.elim s x) (fun _ => t)) → t ≠ iRVZero))
+
+/-- **Definition 4.3** together with **Convention 4.2** for `μVF[k]`: `A` is a quantifier-free
+definable family over a quantifier-free parameter set `B` of objects of `μVF[k]` in the model `M`
+with `ϖ` named. -/
+structure PaperFamily (B : LRVpt.Formula (Fin p ⊕ Fin q)) {M : Type} [LRV.Structure M]
+    (ϖ : M) : Prop where
+  /-- `B` is given by a quantifier-free `L_RV(ϖ)`-formula (Convention 4.2). -/
+  base_isQF : B.IsQF
+  /-- All formulas of `A` are quantifier-free (Convention 4.2). -/
+  code_isQF : A.IsQF
+  /-- The fibrewise family conditions of Definition 4.3 hold in `(M, ϖ)`. -/
+  isFamily : A.IsFamily B ϖ
 
 end VFCode
 

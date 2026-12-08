@@ -6,7 +6,7 @@ import SpecializingHK.PaperI.Section2.Paper
 Notation used throughout Section 3, in the encodings of Section 2 (`Section2.Setting`):
 `Mixed M n m = VF^n × RV_∞^m`, the trace `X(𝕄) = Section2.trace X 𝕄` of a set of mixed tuples.
 
-* `vfTrace X N = X ∩ VF(N)^n` for `X ⊆ VF^n`, and `rvTrace U N = U ∩ RV(N)^m` for `U ⊆ RV_∞^m`:
+* `vfTrace X N = X ∩ VF(N)^n` for `X ⊆ VF^n`, and `rvTrace U N = U ∩ RV_∞(N)^m` for `U ⊆ RV_∞^m`:
   the traces of sets with coordinates of one sort.
 * `SameMixed p p'`, `SameRV u u'`: two tuples, possibly in ambient spaces of different arities, are
   the same tuple (same length, same coordinates). The paper compares traces `A(𝕄) = A'(𝕄)` of sets
@@ -29,7 +29,7 @@ variable {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF]
 def vfTrace {n : ℕ} (X : Set (Fin n → VF M)) (N : Set M) : Set (Fin n → VF M) :=
   {a | a ∈ X ∧ ∀ i, (a i).val ∈ N}
 
-/-- The trace `U(N) = U ∩ RV(N)^m` of a set `U ⊆ RV_∞^m`. -/
+/-- The trace `U(N) = U ∩ RV_∞(N)^m` of a set `U ⊆ RV_∞^m`. -/
 def rvTrace {m : ℕ} (U : Set (Fin m → RVInfinity M)) (N : Set M) : Set (Fin m → RVInfinity M) :=
   {u | u ∈ U ∧ ∀ j, (u j).val ∈ N}
 

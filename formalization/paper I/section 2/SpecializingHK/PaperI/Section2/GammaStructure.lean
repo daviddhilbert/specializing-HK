@@ -15,13 +15,14 @@ import «section 2».GammaStableEmbedding
 has finite image (Hrushovski–Kazhdan, §2.1 and Lemma 3.10).
 
 (2) `Γ` is stably embedded, with the induced structure of a divisible ordered abelian group: a
-subset of `Γ^k` definable over a definably closed substructure `N` is a Boolean combination of
+subset of `Γ^k` is definable over a substructure `N` if and only if it is a Boolean combination of
 half-spaces `{γ | ∏ γ_i^{m_i} ≤ δ}` with `m ∈ ℤ^k` and `δ ∈ Γ(N)` (in the paper's additive
 notation `Σ m_i γ_i ≤ δ`), that is, a set definable in `(Γ, +, <)` with parameters from
 `Γ(N) ⊆ ℚ ⊗ Γ(N)`.
 
-(3) A function `X ⊆ Γ^m → Γ` definable over a small substructure `N` is piecewise
-rational-affine, with homogeneous pieces and forms in the parameter-free case.
+(3) A function `X ⊆ Γ^m → Γ^l` definable over a substructure `N` is piecewise rational-affine, with
+homogeneous pieces and forms in the parameter-free case; a parameter-free definable subset of `Γ^m`
+is a finite union of solution sets of finite homogeneous integer linear systems.
 -/
 
 set_option autoImplicit false
@@ -70,13 +71,15 @@ between `RV^n` and `Γ^m` (over the base `S`, with its Γ-names `Γ(S)`). -/
 theorem finite_image_of_finite_values (S : PaperBase M) {n m : ℕ}
     (U : Set (Fin n → M))
     (hU : DefinableOverBase S.toGammaGroundContext.base (fun _ => .rv) U)
-    (hsort : ∀ u ∈ U, ∀ i, iRV (u i))
     (hfin : ({γ | ∃ u ∈ U, ∃ h : ∀ i, iRV (u i), γ = fun i => Values.vrv ⟨u i, h i⟩} :
       Set (Fin n → Values.GammaTop (M := M))).Finite)
     (h : (Fin n → M) → Fin m → Γ M)
     (hh : DiamondIntegral.Section3.mixedGammaTupleDefinable S.toGammaGroundContext.base
       (fun u γ => u ∈ U ∧ h u = γ)) :
     (h '' U).Finite := by
+  have hsort : ∀ u ∈ U, ∀ i, iRV (u i) := by
+    obtain ⟨_, _, _, hdef⟩ := hU
+    exact hdef.proper
   let B := S.toGammaGroundContext.base
   let F : Set (Fin n → Values.GammaTop (M := M)) :=
     {γ | ∃ u ∈ U, ∃ hu : ∀ i, iRV (u i), γ = fun i => Values.vrv ⟨u i, hu i⟩}
@@ -154,17 +157,53 @@ private theorem substructureValues_eq_valueGroup (N : LRV.Substructure M) :
     exact ⟨t.val, ht, by simpa only [hzero] using t.property,
       (DiamondIntegral.Section2.rvFiniteValue_val t).symm⟩
 
-/-- **Fact 2.14 (2)**: stable embeddedness of `Γ` with the half-space description. A subset of
-`Γ^k` definable over a small substructure `N` is a Boolean combination of half-spaces with
-constants from the value group `Γ(N)`. -/
+private theorem halfspaceBoolean_mono {k : ℕ} {Δ₁ Δ₂ : Set (Γ M)} (hsub : Δ₁ ⊆ Δ₂)
+    {X : Set (Fin k → Γ M)}
+    (hX : DiamondIntegral.Section2.GammaStable.HalfspaceBoolean Δ₁ X) :
+    DiamondIntegral.Section2.GammaStable.HalfspaceBoolean Δ₂ X := by
+  induction hX with
+  | halfspace m δ hδ => exact .halfspace m δ (hsub hδ)
+  | compl _ ih => exact ih.compl
+  | inter _ _ ihX ihY => exact ihX.inter ihY
+  | univ => exact .univ
+
+/-- **Fact 2.14 (2)** (forward direction): stable embeddedness of `Γ` with the half-space
+description. A subset of `Γ^k` definable over a substructure `N` is a Boolean combination of
+half-spaces with constants from the value group `Γ(N)`. -/
 theorem halfspaceBoolean_of_definable (hc : CanonicalStructure.IsCanonical (M := M))
-    (S : PaperBase M) (N : LRV.Substructure M) (hN : Cardinal.mk N < S.κ) {k : ℕ}
+    (S : PaperBase M) (N : LRV.Substructure M) {k : ℕ}
     (X : Set (Fin k → Γ M))
     (hX : (N : Set M).Definable LRV (DiamondIntegral.Section2.GammaStable.codeSet X)) :
     DiamondIntegral.Section2.GammaStable.HalfspaceBoolean (valueGroup (N : Set M)) X := by
+  obtain ⟨A₀, hA₀, hX₀⟩ := Set.definable_iff_finitely_definable.mp hX
+  have hsmall : Cardinal.mk (A₀ : Set M) < S.κ :=
+    (Cardinal.lt_aleph0_of_finite (A₀ : Set M)).trans S.uncountable
   have h := DiamondIntegral.Section2.GammaStable.gamma_stably_embedded hc
-    S.uncountable S.saturated S.homogeneous (N : Set M) hN X hX
-  simpa only [Substructure.closure_eq, substructureValues_eq_valueGroup] using h
+    S.uncountable S.saturated S.homogeneous (A₀ : Set M) hsmall X hX₀
+  refine halfspaceBoolean_mono ?_ h
+  rw [substructureValues_eq_valueGroup]
+  have hle : Substructure.closure LRV (A₀ : Set M) ≤ N := Substructure.closure_le.mpr hA₀
+  rintro γ ⟨t, ht, rfl⟩
+  exact ⟨t, hle ht, rfl⟩
+
+/-- **Fact 2.14 (2)** (converse): every Boolean combination of half-spaces with constants from the
+value group `Γ(N)` is `N`-definable (via its RV-code preimage). -/
+theorem definable_of_halfspaceBoolean (N : LRV.Substructure M) {k : ℕ}
+    {X : Set (Fin k → Γ M)}
+    (hX : DiamondIntegral.Section2.GammaStable.HalfspaceBoolean (valueGroup (N : Set M)) X) :
+    (N : Set M).Definable LRV (DiamondIntegral.Section2.GammaStable.codeSet X) := by
+  rw [← substructureValues_eq_valueGroup N] at hX
+  exact hX.codeSet_definable N
+
+/-- **Fact 2.14 (2)**: stable embeddedness of `Γ` and exactness of its induced DOAG structure.
+A subset of `Γ^k` is definable over a substructure `N` if and only if it is a Boolean combination
+of half-spaces with constants from the value group `Γ(N)`. -/
+theorem definable_iff_halfspaceBoolean (hc : CanonicalStructure.IsCanonical (M := M))
+    (S : PaperBase M) (N : LRV.Substructure M) {k : ℕ}
+    (X : Set (Fin k → Γ M)) :
+    (N : Set M).Definable LRV (DiamondIntegral.Section2.GammaStable.codeSet X) ↔
+      DiamondIntegral.Section2.GammaStable.HalfspaceBoolean (valueGroup (N : Set M)) X :=
+  ⟨halfspaceBoolean_of_definable hc S N X, definable_of_halfspaceBoolean N⟩
 
 open DiamondIntegral.Section2.GammaStable
 
@@ -320,12 +359,12 @@ private theorem halfspaceBoolean_snoc_root {Δ : Subgroup (Γ M)} {m : ℕ}
   | inter _ _ ihG ihH => exact ihG.inter ihH
   | univ => exact .univ
 
-/-- **Fact 2.14, last sentence**, with parameters in a small substructure: the graph of
+/-- **Fact 2.14, last sentence**, with parameters in a substructure: the graph of
 `f` on `X ⊆ Γ^m` is `N`-definable, and on finitely many half-space Boolean pieces covering
 `X` it satisfies `f(x)^q = c · ∏ i, x_i^(p_i)`, with `q > 0` and `c ∈ Γ(N)`.
 The power equation expresses a rational-affine form in the paper's additive notation. -/
 theorem gamma_piecewise_rational_linear (hc : CanonicalStructure.IsCanonical (M := M))
-    (S : PaperBase M) (N : LRV.Substructure M) (hN : Cardinal.mk N < S.κ) {m : ℕ}
+    (S : PaperBase M) (N : LRV.Substructure M) {m : ℕ}
     (X : Set (Fin m → Γ M)) (f : (Fin m → Γ M) → Γ M)
     (hf : (N : Set M).Definable LRV
       (codeSet {z : Fin (m + 1) → Γ M | Fin.init z ∈ X ∧ f (Fin.init z) = z (Fin.last m)})) :
@@ -337,7 +376,7 @@ theorem gamma_piecewise_rational_linear (hc : CanonicalStructure.IsCanonical (M 
   classical
   let Δ := substructureValueSubgroup N
   let G : Set (Fin (m + 1) → Γ M) := {z | Fin.init z ∈ X ∧ f (Fin.init z) = z (Fin.last m)}
-  have hG : HalfspaceBoolean (Δ : Set (Γ M)) G := halfspaceBoolean_of_definable hc S N hN G hf
+  have hG : HalfspaceBoolean (Δ : Set (Γ M)) G := halfspaceBoolean_of_definable hc S N G hf
   have hmem (x : Fin m → Γ M) (y : Γ M) : Fin.snoc x y ∈ G ↔ x ∈ X ∧ f x = y := by
     simp [G]
   obtain ⟨E, hE⟩ := gamma_fibre_endpoints hG
@@ -425,10 +464,8 @@ theorem gamma_piecewise_rational_linear_parameterFree (hc : CanonicalStructure.I
     ∃ (r : ℕ) (p : Fin r → Fin m → ℤ) (q : Fin r → ℕ) (Y : Fin r → Set (Fin m → Γ M)),
       (∀ j, 0 < q j) ∧ (∀ j, HalfspaceBoolean ({1} : Set (Γ M)) (Y j)) ∧
       X ⊆ ⋃ j, Y j ∧ ∀ j, ∀ x ∈ X ∩ Y j, f x ^ q j = ∏ i, x i ^ p j i := by
-  have hsmall := closure_small S.uncountable (∅ : Set M)
-    (by simpa only [Cardinal.mk_eq_zero] using (Cardinal.aleph0_pos.trans S.uncountable))
   obtain ⟨r, p, q, c, Y, hq, hc', hY, hcover, heq⟩ := gamma_piecewise_rational_linear hc S
-    (Substructure.closure LRV (∅ : Set M)) hsmall X f (hf.mono Substructure.subset_closure)
+    (Substructure.closure LRV (∅ : Set M)) X f (hf.mono Substructure.subset_closure)
   rw [valueGroup_closure_empty hc S.model00] at hc' hY
   refine ⟨r, p, q, Y, hq, hY, hcover, fun j x hx => ?_⟩
   simpa only [Set.mem_singleton_iff.mp (hc' j), one_mul] using heq j x hx
@@ -482,7 +519,7 @@ private theorem gamma_tuple_coordinate_graph_definable {P : Set M} {m l : ℕ}
 `N`-definable. On each piece of a finite half-space Boolean cover, every output coordinate
 has a rational-affine form, written as a power equation with constant in `Γ(N)`. -/
 theorem gamma_piecewise_rational_linear_tuple (hc : CanonicalStructure.IsCanonical (M := M))
-    (S : PaperBase M) (N : LRV.Substructure M) (hN : Cardinal.mk N < S.κ) {m l : ℕ}
+    (S : PaperBase M) (N : LRV.Substructure M) {m l : ℕ}
     (X : Set (Fin m → Γ M)) (f : (Fin m → Γ M) → Fin l → Γ M)
     (hf : (N : Set M).Definable LRV
       (codeSet {z : Fin (m + l) → Γ M | z ∘ Fin.castAdd l ∈ X ∧
@@ -493,7 +530,7 @@ theorem gamma_piecewise_rational_linear_tuple (hc : CanonicalStructure.IsCanonic
       (∀ j, HalfspaceBoolean (valueGroup (N : Set M)) (Y j)) ∧
       X ⊆ ⋃ j, Y j ∧ ∀ j, ∀ x ∈ X ∩ Y j, ∀ i, f x i ^ q j i = c j i * ∏ k, x k ^ p j i k := by
   classical
-  have hcoord (i : Fin l) := gamma_piecewise_rational_linear hc S N hN X (fun x => f x i)
+  have hcoord (i : Fin l) := gamma_piecewise_rational_linear hc S N X (fun x => f x i)
     (gamma_tuple_coordinate_graph_definable X f hf i)
   choose r p q c Y hq hc' hY hcover heq using hcoord
   let e := Fintype.equivFin ((i : Fin l) → Fin (r i))
@@ -523,10 +560,8 @@ theorem gamma_piecewise_rational_linear_tuple_parameterFree
       (Y : Fin r → Set (Fin m → Γ M)),
       (∀ j i, 0 < q j i) ∧ (∀ j, HalfspaceBoolean ({1} : Set (Γ M)) (Y j)) ∧
       X ⊆ ⋃ j, Y j ∧ ∀ j, ∀ x ∈ X ∩ Y j, ∀ i, f x i ^ q j i = ∏ k, x k ^ p j i k := by
-  have hsmall := closure_small S.uncountable (∅ : Set M)
-    (by simpa only [Cardinal.mk_eq_zero] using (Cardinal.aleph0_pos.trans S.uncountable))
   obtain ⟨r, p, q, c, Y, hq, hc', hY, hcover, heq⟩ := gamma_piecewise_rational_linear_tuple hc S
-    (Substructure.closure LRV (∅ : Set M)) hsmall X f (hf.mono Substructure.subset_closure)
+    (Substructure.closure LRV (∅ : Set M)) X f (hf.mono Substructure.subset_closure)
   rw [valueGroup_closure_empty hc S.model00] at hc' hY
   refine ⟨r, p, q, Y, hq, hY, hcover, fun j x hx i => ?_⟩
   simpa only [Set.mem_singleton_iff.mp (hc' j i), one_mul] using heq j x hx i
@@ -623,5 +658,18 @@ theorem halfspaceBoolean_one_normalForm {m : ℕ} {X : Set (Fin m → Γ M)}
     exact ⟨A.flatMap (fun a => B.map (fun b => a ++ b)), Set.ext fun z =>
       (gamma_systems_inter z A B).symm⟩
   | univ => exact ⟨[ [] ], Set.ext fun z => by simp [GammaHomogeneousSystem.Holds]⟩
+
+/-- **After Fact 2.14**, parameter-free set description: a subset of `Γ^m` definable without
+parameters is a finite union of solution sets of finite systems of homogeneous integer equations
+and strict inequalities, written with products of powers in multiplicative `Γ`. -/
+theorem gamma_normalForm_parameterFree (hc : CanonicalStructure.IsCanonical (M := M))
+    (S : PaperBase M) {m : ℕ} (X : Set (Fin m → Γ M))
+    (hX : (∅ : Set M).Definable LRV (codeSet X)) :
+    ∃ systems : List (GammaHomogeneousSystem m),
+      X = {z | ∃ s ∈ systems, GammaHomogeneousSystem.Holds z s} := by
+  have hhb := halfspaceBoolean_of_definable hc S (Substructure.closure LRV (∅ : Set M)) X
+    (hX.mono Substructure.subset_closure)
+  rw [valueGroup_closure_empty hc S.model00] at hhb
+  exact halfspaceBoolean_one_normalForm hhb
 
 end SpecializingHK.PaperI.Section2

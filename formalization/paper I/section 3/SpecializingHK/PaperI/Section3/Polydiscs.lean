@@ -10,8 +10,8 @@ Over a henselian base `𝕄` (a `S : Section2.PaperBase M` with `IsHenselian S.b
 * (2) for an object `𝐔 = (U, f, ω)` of `μRV[k]_𝕄`,
   `(𝕃𝐔)(𝕄) = ⋃_{u ∈ U(𝕄)} f(u)^♯(𝕄) × {u}`, and each `f(u)^♯(𝕄)` is a product of `k` infinite
   subsets of `VF(𝕄)`;
-* (3) if `X ⊆ VF^k` is `𝕄`-definable with `dim_VF(X) < k` and `t ∈ RV(𝕄)^k` has no coordinate
-  `∞`, then `t^♯(𝕄) ⊄ X`.
+* (3) if `X ⊆ VF^k` is `𝕄`-definable with `dim_VF(X) < k` and `t ∈ RV(𝕄)^k` (in Lean:
+  `Fin k → RVInfinity M` with coordinates in `𝕄` different from `∞`), then `t^♯(𝕄) ⊄ X`.
 
 Sets `X ⊆ VF^k` are encoded as in Lemma 2.3, as `DefSet (rawMixedSpace k 0) 𝕄`, and `X` itself is
 `Section2.projVF X.carrier`. `dim_VF` is diamond-integral's `DiamondIntegral.Section2.vfDimension`
@@ -116,17 +116,15 @@ private theorem rv_fibre_trace_infinite {N : LRV.Substructure M} (hN : IsHenseli
         (K.mul_mem hcK (K.add_mem K.one_mem (K.pow_mem hyK (n + 1))))
   exact Set.infinite_of_injective_forall_mem hf_inj hf_mem
 
-include hc in
-/-- **Lemma 3.3 (2)**: over a henselian base, for `t ∈ RV(𝕄)^k` with no coordinate `∞`, the set
-`t^♯(𝕄)` is a product of `k` infinite subsets of `VF(𝕄)`. -/
-theorem rvSharp_trace_eq_pi (S : PaperBase M) (hS : IsHenselian S.base) {k : ℕ}
-    (t : Fin k → RVInfinity M) (ht : ∀ i, (t i).val ∈ S.base) (hne : ∀ i, t i ≠ rvZero M) :
-    ∃ D : Fin k → Set (VF M), (∀ i, (D i).Infinite ∧ ∀ x ∈ D i, x.val ∈ S.base) ∧
-      vfTrace (rvSharp {t}) (S.base : Set M) = Set.univ.pi D := by
-  let _ := hc
-  refine ⟨fun i => {x : VF M | DiamondIntegral.Section2.rv M x = t i ∧ x.val ∈ S.base}, ?_, ?_⟩
+/-- **Lemma 3.3 (2)**: over a henselian substructure `N`, for `t ∈ RV(N)^k` (coordinates in
+`RV_∞(N)` different from `∞`), the set `t^♯(N)` is a product of `k` infinite subsets of `VF(N)`. -/
+theorem rvSharp_trace_eq_pi (N : LRV.Substructure M) (hN : IsHenselian N) {k : ℕ}
+    (t : Fin k → RVInfinity M) (ht : ∀ i, (t i).val ∈ N) (hne : ∀ i, t i ≠ rvZero M) :
+    ∃ D : Fin k → Set (VF M), (∀ i, (D i).Infinite ∧ ∀ x ∈ D i, x.val ∈ N) ∧
+      vfTrace (rvSharp {t}) (N : Set M) = Set.univ.pi D := by
+  refine ⟨fun i => {x : VF M | DiamondIntegral.Section2.rv M x = t i ∧ x.val ∈ N}, ?_, ?_⟩
   · intro i
-    exact ⟨rv_fibre_trace_infinite hS (t i) (ht i) (hne i), fun _ hx => hx.2⟩
+    exact ⟨rv_fibre_trace_infinite hN (t i) (ht i) (hne i), fun _ hx => hx.2⟩
   · refine Set.ext fun a => ?_
     simp [vfTrace, rvSharp, DiamondIntegral.Section2.tupleRV, funext_iff, forall_and]
 
@@ -139,26 +137,25 @@ theorem lift_fibre_trace_eq_pi (S : PaperBase M) (hS : IsHenselian S.base) {k : 
     ∃ D : Fin k → Set (VF M), (∀ i, (D i).Infinite ∧ ∀ x ∈ D i, x.val ∈ S.base) ∧
       vfTrace (rvSharp {(U.underlying.volume u).val}) (S.base : Set M) = Set.univ.pi D := by
   have hvol := groundRVMap_mem_rvTrace hc S hS U.underlying.volume u hu
-  exact rvSharp_trace_eq_pi hc S hS (U.underlying.volume u).val hvol.2
+  exact rvSharp_trace_eq_pi S.base hS (U.underlying.volume u).val hvol.2
     (fun i hi => U.underlying.nonzero u i (congrArg Subtype.val hi))
 
 /-! ## Lemma 3.3 (3) -/
 
 section Dimension
 
-variable [CharZero (VF M)]
 variable {G : Type} [LinearOrderedCommGroupWithZero G] [Valued (VF M) G]
 variable (hv : ∀ x y : VF M, VFValued.predV x y ↔ Valued.v x ≤ Valued.v y)
 
 include hc hv in
 /-- **Lemma 3.3 (3).** Over a henselian base `𝕄`, if `X ⊆ VF^k` is `𝕄`-definable with
-`dim_VF(X) < k` and `t ∈ RV(𝕄)^k` has no coordinate `∞`, then `t^♯(𝕄) ⊄ X`. -/
+`dim_VF(X) < k` and `t ∈ RV(𝕄)^k` (coordinates in `RV_∞(𝕄)` different from `∞`), then
+`t^♯(𝕄) ⊄ X`. -/
 theorem rvSharp_trace_not_subset (S : PaperBase M) (hS : IsHenselian S.base) {k : ℕ}
     (X : DefSet (rawMixedSpace (M := M) k 0) (S.base : Set M))
     (hX : DiamondIntegral.Section2.vfDimension X.carrier < (k : WithBot ℕ))
     (t : Fin k → RVInfinity M) (ht : ∀ i, (t i).val ∈ S.base) (hne : ∀ i, t i ≠ rvZero M) :
     ¬ vfTrace (rvSharp {t}) (S.base : Set M) ⊆ projVF X.carrier := by
-  let _ := (inferInstance : CharZero (VF M))
   have hdim : SpecialTransformations.Section4.vfDim (rawRVSpace (M := M) 1) X < k ∨ X.carrier = ∅ := by
     by_cases hneX : X.carrier.Nonempty
     · left
@@ -166,7 +163,7 @@ theorem rvSharp_trace_not_subset (S : PaperBase M) (hS : IsHenselian S.base) {k 
       exact WithBot.coe_lt_coe.mp hX
     · exact Or.inr (Set.not_nonempty_iff_eq_empty.mp hneX)
   obtain ⟨P, hP0, _, hPvanish⟩ := exists_polynomial_vanishing hc S X hdim
-  obtain ⟨D, hD, hDeq⟩ := rvSharp_trace_eq_pi hc S hS t ht hne
+  obtain ⟨D, hD, hDeq⟩ := rvSharp_trace_eq_pi S.base hS t ht hne
   intro hsub
   rw [hDeq] at hsub
   have hF : ∀ i : Fin k, ∃ F : Finset (VF M), (F : Set (VF M)) ⊆ D i ∧ F.card = P.degreeOf i + 1 :=
