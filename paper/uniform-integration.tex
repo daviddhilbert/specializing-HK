@@ -748,6 +748,20 @@ in $\ggk^{\bdd} \mgVF[2n]_{\bb T}$. The right-hand side is the same for both pai
 (2) The argument of this subsection was found in an independent attempt on the problem made with the Codex model gpt-6.2-astra; we have checked it and arranged it into the lemmas above.
 \end{rem}
 
+\section{Number-field bases}\label{sec:numfield}
+
+\begin{rem}\label{rem:numfield}
+Let $E = \Q(\vartheta)$ be a number field, and let $P$, $\bb S_{E, \varpi} = \dcl(\vartheta, \varpi)$, $\hen_{0,E}$, $\gL_E$ and $\gF_E$ be as in \S~I.6. The results of \S\S~\ref{sec:def}--\ref{sec:add} hold over the base $\bb S_{E, \varpi}$ and for the members of $\gL_E$, with $\lan{}{RV}{}(\varpi, \vartheta)$ and $\hen_{0,E}$ in place of $\lan{}{RV}{}(\varpi)$ and $\hen_0$. The proofs are the same, with Lemmas~I.6.1 and I.6.2, Theorem~I.6.3 and Corollary~I.6.4 in place of Lemmas~I.4.1 and I.4.7, the results of \S~I.4 and Corollaries~I.4.17, I.5.4 and I.5.7; the certificate Lemmas~I.4.4, I.4.6, I.4.8 and I.5.3 are used as before, with $\vartheta$ among the parameters. For families one may equivalently apply the results as stated to the family over the set $\set{(y, b) \given P(y) = 0, \ b \in B_y}$, where $B_y$ is $B$ with $\vartheta$ replaced by $y$, as in \S~I.6. In each of them the number $N$ serves all $(L, \varpi_L, \vartheta_L) \in \gL_E$ with $p_L > N$, so it does not depend on the choice of the root $\vartheta_L$. In particular:
+\begin{enumerate}
+ \item in Theorem~\ref{def:local}(1) the polynomials $P_i$ lie in $\Z[\vartheta, \varpi][x]$;
+ \item Theorem~\ref{unif:int} and Corollary~\ref{igusa} hold for families over sets $B \sub \VF^{n_0}$ definable over $\bb S_{E, \varpi}$, and for polynomials $F_j$ with coefficients in $E$, with data $\beta_i$, $V_i$, $c_i$ that are definable over $\bb S_{E, \varpi}$ and evaluated at $\vartheta_L$;
+ \item Corollary~\ref{denef} holds for nonzero $F_1, \ldots, F_l \in E[x_1, \ldots, x_k]$, with sets $V_i$ definable over $\bb S_{E, \varpi}$ and rational functions $R_i \in \Q(X, T_1, \ldots, T_l)$ of the same form, for all $L \in \gL_E$ with $p_L > N$ in which $\varpi_L$ is a uniformizer;
+ \item Theorem~\ref{exp:spec} holds for families of exponential data over sets definable over $\bb S_{E, \varpi}$, with the hypothesis required for every $\bb M \models \hen_{0,E}$;
+ \item in Remark~\ref{rem:HK13}(1) the root chosen in $L$ is the image of the root chosen in $F$, as $\varpi_L = \varpi_F$ there;
+ \item Theorem~\ref{HK:bern} is stated over an arbitrary base, and Theorem~\ref{bern:local} already concerns all polynomials over the fields $L$, so they need no change.
+\end{enumerate}
+\end{rem}
+
 \begin{thebibliography}{99}
 
 \bibitem{aizenbud:cluckers}
