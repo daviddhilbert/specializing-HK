@@ -85,6 +85,17 @@ digraph specializing_hk_stage_1 {
     "theorem-6-3" [label="Theorem I.6.3\nUniform specialization for families over the number-field base", fillcolor="#8fd19e", tooltip="formalized"];
     "corollary-6-4" [label="Corollary I.6.4\nRing homomorphisms over the number-field base", fillcolor="#8fd19e", tooltip="formalized"];
   }
+  subgraph cluster_203 {
+    label="II.3. Definable sets over henselian fields";
+    "ii-fact-3-1" [label="Fact II.3.1\nElimination of field quantifiers", fillcolor="#fce3a9", tooltip="adapter"];
+    "ii-proposition-3-2" [label="Proposition II.3.2\nDefinable sets as pullbacks from RV", fillcolor="#8fd19e", tooltip="formalized"];
+    "ii-lemma-3-3" [label="Lemma II.3.3\nDefinable closure in expanded henselian fields", fillcolor="#8fd19e", tooltip="formalized"];
+    "ii-remark-3-4" [label="Remark II.3.4\nWhy the argument works one coordinate at a time", fillcolor="#8fd19e", tooltip="formalized"];
+    "ii-proposition-3-5" [label="Proposition II.3.5\nPiecewise decomposition of definable bijections", fillcolor="#8fd19e", tooltip="formalized"];
+    "ii-claim-before-theorem-3-6" [label="Claim before Theorem 3.6\nJacobian morphism of a definable bijection", fillcolor="#8fd19e", tooltip="formalized"];
+    "ii-theorem-3-6" [label="Theorem II.3.6\nDefinable sets, bijections and change of variables over local fields", fillcolor="#8fd19e", tooltip="formalized"];
+    "ii-remark-3-7" [label="Remark II.3.7\nAnalytic Jacobian and expansions on RV", fillcolor="#e7e7e7", tooltip="later"];
+  }
   subgraph cluster_103 {
     label="III.3. The coefficient rings of the Fourier transform";
     "defn-F-rings" [label="Fourier coefficient rings\nCoefficient rings, functions and representatives", fillcolor="#fce3a9", tooltip="adapter"];
@@ -460,4 +471,36 @@ digraph specializing_hk_stage_1 {
   "input-selected-coordinates" -> "input-convolution" [style=solid];
   "input-selected-coordinates" -> "input-real-integration" [style=solid];
   "input-distribution-formulas" -> "input-fourier-transform" [style=solid];
+  "ii-fact-3-1" -> "notation-2-1" [style=solid];
+  "ii-fact-3-1" -> "definition-3-1" [style=solid];
+  "ii-proposition-3-2" -> "notation-2-1" [style=solid];
+  "ii-proposition-3-2" -> "definition-3-1" [style=solid];
+  "ii-proposition-3-2" -> "ii-fact-3-1" [style=dashed];
+  "ii-lemma-3-3" -> "notation-2-1" [style=solid];
+  "ii-lemma-3-3" -> "definition-3-1" [style=solid];
+  "ii-lemma-3-3" -> "ii-proposition-3-2" [style=dashed];
+  "ii-lemma-3-3" -> "fact-3-2" [style=dashed];
+  "ii-remark-3-4" -> "ii-lemma-3-3" [style=solid];
+  "ii-proposition-3-5" -> "notation-2-1" [style=solid];
+  "ii-proposition-3-5" -> "definition-3-1" [style=solid];
+  "ii-proposition-3-5" -> "ii-lemma-3-3" [style=dashed];
+  "ii-proposition-3-5" -> "input-acvf-qe" [style=dashed];
+  "ii-proposition-3-5" -> "input-compactness" [style=dashed];
+  "ii-proposition-3-5" -> "input-henselian-envelope" [style=dashed];
+  "ii-proposition-3-5" -> "input-monster-models" [style=dashed];
+  "ii-claim-before-theorem-3-6" -> "notation-2-1" [style=solid];
+  "ii-claim-before-theorem-3-6" -> "definition-2-4" [style=solid];
+  "ii-claim-before-theorem-3-6" -> "input-vf-dimension" [style=solid];
+  "ii-claim-before-theorem-3-6" -> "input-vf-jacobian" [style=dashed];
+  "ii-theorem-3-6" -> "setup-local" [style=solid];
+  "ii-theorem-3-6" -> "convention-4-2" [style=solid];
+  "ii-theorem-3-6" -> "ii-proposition-3-5" [style=solid];
+  "ii-theorem-3-6" -> "ii-claim-before-theorem-3-6" [style=solid];
+  "ii-theorem-3-6" -> "lemma-4-1" [style=dashed];
+  "ii-theorem-3-6" -> "lemma-4-4" [style=dashed];
+  "ii-theorem-3-6" -> "lemma-4-9" [style=dashed];
+  "ii-theorem-3-6" -> "corollary-4-15" [style=dashed];
+  "ii-theorem-3-6" -> "ii-proposition-3-2" [style=dashed];
+  "ii-theorem-3-6" -> "input-compactness" [style=dashed];
+  "ii-remark-3-7" -> "ii-theorem-3-6" [style=solid];
 }

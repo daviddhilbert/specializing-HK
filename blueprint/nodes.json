@@ -3669,5 +3669,214 @@
    "reference": "Chen Chung Chang and H. Jerome Keisler, Model Theory, 3rd ed., Studies in Logic and the Foundations of Mathematics 73, North-Holland, Amsterdam, 1990, Theorem 6.1.1.",
    "form": "Pass saturation of the actual varying local-field ultraproduct, via the countably incomplete ultraproduct theorem, as an explicit hypothesis of Proposition III.3.8."
   }
+ },
+ {
+  "id": "ii-fact-3-1",
+  "label": "vfqe",
+  "section": 203,
+  "number": "Fact 3.1",
+  "kind": "fact",
+  "title": "Elimination of field quantifiers",
+  "statement": "Let $\\lan{}{RV}{}^+$ be an expansion of $\\lan{}{RV}{}$ by relation symbols on the sort $\\RV$, let $\\bb M^+$ be an $\\lan{}{RV}{}^+$-structure whose reduct $\\bb M$ to $\\lan{}{RV}{}$ is a henselian substructure of $\\bb U$, let $\\bb S \\sub \\bb M$ be a substructure, and let $T^+_{\\bb S}$ be the $\\lan{}{RV}{}^+(\\bb S)$-theory whose models are the expansions of the henselian valued fields of residue characteristic zero that contain $\\bb S$ as a substructure. Every $\\lan{}{RV}{}^+(\\bb S)$-formula is equivalent modulo $T^+_{\\bb S}$ to a formula without quantifiers of the sort $\\VF$.",
+  "proof": null,
+  "uses": [
+   "notation-2-1",
+   "definition-3-1"
+  ],
+  "proof_uses": [],
+  "lean_status": "adapter",
+  "scope_note": "fact_3_1 re-exports special-transformations' Section6.Paper.proposition_6_4 for well-sorted formulas of L_RV^+(𝕊) modulo HenselianTheory.named E 𝕊 (for any expansion E on RV). fact_3_1_raw extends it to arbitrary formulas of the one-sorted encoding on tuples of the declared sorts.",
+  "declarations": [
+   {
+    "name": "SpecialTransformations.Section6.Paper.proposition_6_4",
+    "provider": "special_transformations",
+    "file": "Section6/PaperResults.lean",
+    "line": 36
+   }
+  ],
+  "lean_target": {
+   "name": "SpecializingHK.PaperII.fact_3_1",
+   "file": "formalization/paper II/section 3/SpecializingHK/PaperII/Section3/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "ii-proposition-3-2",
+  "label": "def:sets",
+  "section": 203,
+  "number": "Proposition 3.2",
+  "kind": "proposition",
+  "title": "Definable sets as pullbacks from RV",
+  "statement": "Let $\\chi(x, t)$ be an $\\lan{}{RV}{}^+(\\bb S)$-formula, where $x$ is a tuple of variables of the sort $\\VF$ and $t$ a tuple of variables of the sort $\\RV$. Then there are polynomials $P_1, \\ldots, P_r$ in $x$ with coefficients in $\\VF(\\bb S)$ and an $\\lan{}{RV}{}^+(\\bb S)$-formula $\\psi(s, t)$, all of whose variables, free or bound, are of the sort $\\RV$, such that\n\\[\nT^+_{\\bb S} \\models \\chi(x, t) \\liff \\psi(\\rv(P_1(x)), \\ldots, \\rv(P_r(x)), t).\n\\]\nThus every set that is definable in a model of $T^+_{\\bb S}$ over $\\bb S$ is the pullback, along a function that is quantifier-free definable in $\\lan{}{RV}{}$, of a set that is definable in the sort $\\RV$ with its induced structure.",
+  "proof": "By Fact~\\ref{vfqe} we may assume that $\\chi$ has no quantifiers of the sort $\\VF$. Every term of the sort $\\VF$ in $\\chi$ is a polynomial in $x$ over $\\VF(\\bb S)$, and an equation $P(x) = P'(x)$ is equivalent to $\\rv(P(x) - P'(x)) = \\infty$. Thus $x$ occurs only through finitely many terms $\\rv(P_i(x))$, and replacing them by new $\\RV$-variables $s_i$ yields $\\psi$.",
+  "uses": [
+   "notation-2-1",
+   "definition-3-1"
+  ],
+  "proof_uses": [
+   "ii-fact-3-1"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "P_i are polynomial terms over VF(𝕊) (IsVFPoly), ψ is well sorted with free variables of sort RV and no VF quantifier, and χ may be any formula of the one-sorted encoding. proposition_3_2_pullback states the second sentence explicitly.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperII.proposition_3_2",
+   "file": "formalization/paper II/section 3/SpecializingHK/PaperII/Section3/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "ii-lemma-3-3",
+  "label": "dcl:plus",
+  "section": 203,
+  "number": "Lemma 3.3",
+  "kind": "lemma",
+  "title": "Definable closure in expanded henselian fields",
+  "statement": "Let $a$, $b$ be tuples in $\\bb M$ with $b \\in \\dcl^+(\\bb S, a)$ (where $\\dcl^+$ denotes definable closure in $\\bb M^+$ and $\\dcl$ denotes definable closure in $\\bb U$). Then there is a tuple $e$ in $\\RV(\\bb M) \\cap \\dcl^+(\\bb S, a)$ such that $b \\in \\dcl(\\bb S, a, e)$.",
+  "proof": "Put the $\\RV$-coordinates of $b$ into $e$ and assume $b$ is in $\\VF$. For each coordinate $b_j$, apply Proposition~\\ref{def:sets} to a formula defining $b_j$ over $(\\bb S, a)$ to obtain a tuple $e_j$ in $\\RV(\\bb M) \\cap \\dcl^+(\\bb S, a)$ and a definable set $D \\sub \\VF$ over $(\\bb S, a, e_j)$ with $D(\\bb M) = \\{b_j\\}$; by $C$-minimality and cofinality of $\\Gamma(\\bb M)$, $b_j$ is an isolated point of $D$, hence belongs to a finite definable set over $(\\bb S, a, e_j)$. Finite coding in $\\RV$ then yields an $(\\bb S, a, e')$-definable injection $g$ from the resulting finite set containing $b$ into a power of $\\RV$, with $g(b) \\in \\RV(\\bb M) \\cap \\dcl^+(\\bb S, a)$ by Fact~\\ref{func:closed}, so $e = (e', g(b))$ gives $b \\in \\dcl(\\bb S, a, e)$.",
+  "uses": [
+   "notation-2-1",
+   "definition-3-1"
+  ],
+  "proof_uses": [
+   "ii-proposition-3-2",
+   "fact-3-2"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "𝕌 is any canonical model of ACVF(0,0) containing 𝕄 (no saturation needed), and e lies in RV(𝕄) = RV_∞(𝕄) \\ {∞}. The Lean proof uses the normal form of Proposition 3.2, nontriviality of the valuation, finite coding in RV (special-transformations Lemma 3.9) and Fact I.3.2 instead of C-minimality and cofinality.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperII.lemma_3_3",
+   "file": "formalization/paper II/section 3/SpecializingHK/PaperII/Section3/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "ii-remark-3-4",
+  "label": null,
+  "section": 203,
+  "number": "Remark 3.4",
+  "kind": "remark",
+  "title": "Why the argument works one coordinate at a time",
+  "statement": "In Hrushovski--Kazhdan, Lemma~12.10, the argument with the ball around the point is applied to a tuple. For tuples it shows only that the point is not in the interior of $D$; for example, the origin is the only rational point of the curve $y_1^2 = 2 y_2^2$ over $\\Q(\\!(t)\\!)$, and it is not isolated. This is why Lemma~\\ref{dcl:plus} argues one coordinate at a time.",
+  "proof": "Comparing leading coefficients in $y_1^2 = 2 y_2^2$ over $\\Q(\\!(t)\\!)$ shows that the origin is the only $\\Q(\\!(t)\\!)$-point, since $2$ is not a square in $\\Q$. Over $\\R(\\!(t)\\!) \\supseteq \\Q(\\!(t)\\!)$ the curve contains the nonzero points $(\\sqrt{2}\\, t^N, t^N)$ of every order $N \\in \\Z$, so the origin is not isolated.",
+  "uses": [
+   "ii-lemma-3-3"
+  ],
+  "proof_uses": [],
+  "lean_status": "formalized",
+  "scope_note": "Formalizes the example: the only ℚ((t))-point of y₁² = 2 y₂² is the origin, and over ℝ((t)) ⊇ ℚ((t)) the nonzero points (√2 tᴺ, tᴺ) of every order N witness that the origin is not isolated. The rest of the remark is commentary on Hrushovski–Kazhdan Lemma 12.10.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperII.remark_3_4",
+   "file": "formalization/paper II/section 3/SpecializingHK/PaperII/Section3/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "ii-proposition-3-5",
+  "label": "bij:decom",
+  "section": 203,
+  "number": "Proposition 3.5",
+  "kind": "proposition",
+  "title": "Piecewise decomposition of definable bijections",
+  "statement": "Let $X \\sub \\VF(\\bb M)^n \\times \\RV(\\bb M)^m$ and $Y \\sub \\VF(\\bb M)^{n'} \\times \\RV(\\bb M)^{m'}$ be sets definable in $\\bb M^+$ over $\\bb S$ and $F : X \\fun Y$ a bijection definable in $\\bb M^+$ over $\\bb S$. Then there are a finite partition of $X$ into sets $X_i$ definable in $\\bb M^+$ over $\\bb S$ and, for each $i$, a function $\\epsilon_i : X_i \\fun \\RV(\\bb M)^{l_i}$ definable in $\\bb M^+$ over $\\bb S$ and a bijection $H_i : D_i \\fun D'_i$ definable in $\\bb U$ over $\\bb S$, where $D_i \\sub \\VF^n \\times \\RVV^{m} \\times \\RVV^{l_i}$ and $D'_i \\sub \\VF^{n'} \\times \\RVV^{m'} \\times \\RVV^{l_i}$, such that $H_i$ commutes with the projections to the last $l_i$ coordinates and, for all $x \\in X_i$,\n\\[\n(x, \\epsilon_i(x)) \\in D_i \\dand H_i(x, \\epsilon_i(x)) = (F(x), \\epsilon_i(x)).\n\\]",
+  "proof": "Pass to a $\\kappa^+$-saturated elementary extension $\\bb M^*$ of $\\bb M^+$ (for $\\kappa = \\abs{\\lan{}{RV}{}^+(\\bb S)}$), viewed as a henselian substructure of a model of $\\ACVF$. For each $a \\in X^*$ and $b = F^*(a)$, Lemma~\\ref{dcl:plus} yields an $\\RV$-tuple $e$ definable over $(\\bb S, a)$ with $b \\in \\dcl(\\bb S, a, e)$ and $a \\in \\dcl(\\bb S, b, e)$, which by $\\ACVF$ quantifier elimination gives an $\\bb S$-definable bijection $H : D \\fun D'$ commuting with the projection to $z$ and a definable $\\epsilon$ matching $F^*$ at $a$. By saturation finitely many pairs $(H, \\epsilon)$ cover $X^*$, hence also $X$ in $\\bb M^+$; making the pieces disjoint gives the partition.",
+  "uses": [
+   "notation-2-1",
+   "definition-3-1"
+  ],
+  "proof_uses": [
+   "ii-lemma-3-3",
+   "input-acvf-qe",
+   "input-compactness",
+   "input-henselian-envelope",
+   "input-monster-models"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "X and Y may have RV_∞ coordinates (more general than RV), ε_i maps into RV(𝕄), and each H_i is given by a graph definable in 𝕌 over 𝕊 commuting with the projections (IsCommutingBijGraph). Compactness and henselian envelopes replace the κ⁺-saturated extension.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperII.proposition_3_5",
+   "file": "formalization/paper II/section 3/SpecializingHK/PaperII/Section3/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "ii-claim-before-theorem-3-6",
+  "label": null,
+  "section": 203,
+  "number": "Claim before Theorem 3.6",
+  "kind": "lemma",
+  "title": "Jacobian morphism of a definable bijection",
+  "statement": "Let $H$ be a definable bijection between subsets of $\\VF^k$. Its Jacobian is defined and nonzero outside a definable set of $\\VF$-dimension less than $k$. Let $J_H(x) = \\vv(\\jcb_{\\VF} H(x))$ if the Jacobian is defined and nonzero at $x$, and $J_H(x) = 0$ otherwise. Then, for every definable function $\\sigma$ from the range of $H$ into $\\Gamma$, $H$ is a morphism from $(\\dom(H), \\sigma \\circ H + J_H)$ to $(\\ran(H), \\sigma)$ in $\\mgVF[k]$.",
+  "proof": "Both $H$ and $H^{-1}$ have defined $\\VF$-Jacobians outside definable sets of $\\VF$-dimension less than $k$, and invariance of $\\VF$-dimension keeps the preimage of the bad locus of $H^{-1}$ of dimension less than $k$. At every remaining point $x$, the Jacobians of $H$ at $x$ and of $H^{-1}$ at $H(x)$ are inverse to each other, hence nonzero. Restricting $H$ to the complement of this small locus gives an essential bijection satisfying the volume-form balance, hence a morphism in $\\mgVF[k]$.",
+  "uses": [
+   "notation-2-1",
+   "definition-2-4",
+   "input-vf-dimension"
+  ],
+  "proof_uses": [
+   "input-vf-jacobian"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Formalized in diamond-integral's measured VF category over a GammaGroundContext as Section3.jacobian_morphism: gives nonzero Jacobian off a definable set of VF-dimension < k, and for every object (ran H, σ) an essential bijection agreeing with H satisfying the Jacobian balance, yielding a morphism and equal classes in μVF[k].",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperII.claim_before_theorem_3_6",
+   "file": "formalization/paper II/section 3/SpecializingHK/PaperII/Section3/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "ii-theorem-3-6",
+  "label": "def:local",
+  "section": 203,
+  "number": "Theorem 3.6",
+  "kind": "theorem",
+  "title": "Definable sets, bijections and change of variables over local fields",
+  "statement": "Let $\\chi_X(x)$, $\\chi_Y(y)$ and $\\chi_F(x, y)$ be $\\lan{}{RV}{}(\\varpi)$-formulas, where $x$ and $y$ are $k$-tuples of variables of the sort $\\VF$. For $L \\in \\gL$ let $X_L = \\chi_X(L)$ and $Y_L = \\chi_Y(L)$. There is an integer $N$ with the following properties.\n\\begin{enumerate}\n\\item There are polynomials $P_1, \\ldots, P_r \\in \\Z[\\varpi][x]$ and a formula $\\psi(s)$ in the sort $\\RV$ such that, for all $L \\in \\gL$ with $p_L > N$,\n\\[\nX_L = \\set{x \\in L^k \\given L \\models \\psi(\\rv(P_1(x)), \\ldots, \\rv(P_r(x)))}.\n\\]\nIn particular $X_L$ is a Borel set, and it is the disjoint union, over the tuples $s$ in $\\RVV(L)$ that satisfy $\\psi$, of the sets $A_s(L)$, where $A_s = \\set{x \\given \\rv(P_i(x)) = s_i \\text{ for all } i}$ is a definable family of sets, to which the results of \\S~I.4 apply.\n\\item There are finitely many triples $(\\xi_i, \\epsilon_i, H_i)$, where $\\xi_i(x)$ and $\\epsilon_i(x, z)$ are $\\lan{}{RV}{}(\\varpi)$-formulas, with $z$ a tuple of variables of the sort $\\RV$, and $H_i : D_i \\fun D'_i$ is a bijection definable in $\\bb U$ over $\\bb S_\\varpi$ as in Proposition~\\ref{bij:decom}, with the following property. For every $L \\in \\gL$ with $p_L > N$ such that $\\chi_F(L)$ is the graph of a bijection $F_L : X_L \\fun Y_L$, the sets $X_{L,i} = \\xi_i(L)$ form a partition of $X_L$, the formula $\\epsilon_i$ defines a function $\\epsilon_{L,i}$ from $X_{L,i}$ into a power of $\\RV(L)$, and $H_i(x, \\epsilon_{L,i}(x)) = (F_L(x), \\epsilon_{L,i}(x))$ for all $x \\in X_{L,i}$.\n\\item In the situation of (2), let $J_L : X_L \\fun \\Q$ be the function given by $J_L(x) = J_{H_{i,e}}(x)$ for $x \\in X_{L,i}$ and $e = \\epsilon_{L,i}(x)$, where $H_{i,e}$ is the bijection induced by $H_i$ between the fibers of $D_i$ and $D'_i$ over $e$. Then for every definable function $\\sigma : \\VF^k \\fun \\Gamma$ there is an $N_\\sigma$ such that, for all such $L$ with $p_L > N_\\sigma$,\n\\[\n\\int_{Y_L} q_L^{-\\sigma(y)} \\, d\\mu_L(y) = \\int_{X_L} q_L^{-\\sigma(F_L(x)) - J_L(x)} \\, d\\mu_L(x).\n\\]\n\\end{enumerate}",
+  "proof": "For (1), by Lemma~\\ref{hen0:models} the theory $T^+_{\\bb S}$ for $\\bb S = \\la\\varpi\\ra$ is equivalent to $\\hen_0$, so Proposition~\\ref{def:sets} and compactness give the equivalence for large $p_L$, and Lemma~\\ref{borel} gives Borel measurability since $\\RVV(L)$ is countable. For (2), Proposition~\\ref{bij:decom} supplies a valid finite family of triples in every model of $\\hen_0$ where $\\chi_F$ defines a bijection; compactness (as in Lemma~\\ref{compact}) yields finitely many families covering all large $p_L$, combined into one family using mutually exclusive selector sentences. For (3), apply Proposition~\\ref{def:sets} to partition each $X_{L,i}$ into sets $A^i_s(L)$ on which $\\epsilon_{L,i}$ is constant, apply the preceding Jacobian morphism claim and Corollary~\\ref{change:var} to the definable families of isomorphic objects $(A^i_s \\cap D_{i,e}, \\sigma \\circ H_{i,e} + J_{H_{i,e}})$ and $(H_{i,e}(A^i_s \\cap D_{i,e}), \\sigma)$, and sum over the countable Borel partition.",
+  "uses": [
+   "setup-local",
+   "convention-4-2",
+   "ii-proposition-3-5",
+   "ii-claim-before-theorem-3-6"
+  ],
+  "proof_uses": [
+   "lemma-4-1",
+   "lemma-4-4",
+   "lemma-4-9",
+   "corollary-4-15",
+   "ii-proposition-3-2",
+   "input-compactness"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Formalized in family form (parameters (b, c) in a quantifier-free set B; the paper's statement is p = q = 0), with theorem_3_6 = ⟨theorem_3_6_1, theorem_3_6_2, theorem_3_6_3⟩: in (1) P_i ∈ ℤ[ϖ][b][x] and ψ is in the sort RV (IsRVFormula); in (2) each θ_i is a quantifier-free commuting bijection graph in ACVFpt and in L for p_L > N; in (3) quantifier-free presentations vv ∘ g_i of the fibre Jacobians exist and σ, J_L are finite for p_L > N_σ.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperII.theorem_3_6",
+   "file": "formalization/paper II/section 3/SpecializingHK/PaperII/Section3/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "ii-remark-3-7",
+  "label": "rem:jac",
+  "section": 203,
+  "number": "Remark 3.7",
+  "kind": "remark",
+  "title": "Analytic Jacobian and expansions on RV",
+  "statement": "\\begin{enumerate}\n\\item The function $q_L^{-J_L}$ plays the role of the absolute value of the Jacobian of $F_L$; it is the absolute value of the Jacobians of the maps $H_{i,e}$, computed in $\\bb U$. Outside a set of measure zero the pieces $A^i_s(L)$ are open in $L^k$ and $F_L$ agrees on them with the traces of the maps $H_{i,e}$, so one expects $q_L^{-J_L}$ to be the absolute value of the Jacobian of $F_L$ in the sense of analysis over $L$. We have not used this and do not prove it.\n\\item The same proof works for expansions of the structures $L$ by relations on $\\RV$ that are interpreted in each $L$, for example for the language of Denef and Pas, in which $\\RV$ is split by an angular component map. In Hrushovski--Kazhdan, Proposition~12.3, the integral is extended to such expansions at the level of Grothendieck semirings; we do not pursue this, since for local fields the numerical invariants suffice.\n\\end{enumerate}",
+  "proof": null,
+  "uses": [
+   "ii-theorem-3-6"
+  ],
+  "proof_uses": [],
+  "lean_status": "later",
+  "scope_note": "Not formalized: (1) is not proved in the paper; (2) needs expanded languages for the local fields with their own HEN_0 and transfer (the motivic side is already covered by Propositions 3.2 and 3.5 and Lemma 3.3 for an arbitrary expansion E on RV).",
+  "declarations": [],
+  "lean_target": null,
+  "cited": null
  }
 ]

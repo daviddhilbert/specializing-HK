@@ -1,0 +1,18 @@
+name = "specializing_hk_paper_ii_section3"
+version = "0.1.0"
+description = "Paper II, Section 3 (Definable sets over henselian fields) of specializing-HK"
+defaultTargets = ["SpecializingHKPaperIISection3"]
+
+# Section 3 of paper II builds on paper I, Section 6 (and, through it, on Sections 5, 4, 3 and 2 of
+# paper I) and inherits their pins (those of Fourier-ACVF release v1.1.1, commit c3afe73).
+# `.lake/packages` must be a clone of paper I Section 6's: two builds of the same revisions give
+# different .olean files, and Lake rejects a mix.
+
+[[require]]
+name = "specializing_hk_paper_i_section6"
+path = "../../paper I/section 6"
+
+[[lean_lib]]
+name = "SpecializingHKPaperIISection3"
+roots = ["SpecializingHK.PaperII.Section3"]
+globs = ["SpecializingHK.PaperII.Section3.*"]

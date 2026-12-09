@@ -4,7 +4,7 @@ The tables keep the paper's numbering. Quoted inputs have their own rows. The fu
 
 ## 1. Introduction
 
-This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovski–Kazhdan integral to local fields (Sections 2–6), and Section 3 of paper III, The motivic Fourier transform over local fields and over fields of Laurent series. Proposition III.5.1 is marked later; paper II and Section 4 of paper III belong to later stages. Provided entries refer to provider declarations that give a quoted input. An adapter translates an available result to the paper's interface. Cited results enter as explicit hypotheses. Planned entries need declarations in this package. The numbered entries keep the numbering of their paper.
+This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovski–Kazhdan integral to local fields (Sections 2–6), Section 3 of paper II, Uniform p-adic integration and Bernstein's theorem via the Hrushovski–Kazhdan integral, and Section 3 of paper III, The motivic Fourier transform over local fields and over fields of Laurent series. Remark II.3.7 and Proposition III.5.1 are marked later; the rest of paper II and Section 4 of paper III belong to later stages. Provided entries refer to provider declarations that give a quoted input. An adapter translates an available result to the paper's interface. Cited results enter as explicit hypotheses. Planned entries need declarations in this package. The numbered entries keep the numbering of their paper.
 
 ## I.2. Preliminaries
 
@@ -100,6 +100,19 @@ This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovsk
 | Theorem I.6.3 | Uniform specialization for families over the number-field base | formalized | `SpecializingHK.PaperI.theorem_6_3` | Hypotheses in (1)–(3) and theorem_6_3_jacobian are read over HenRealization with a root in the base (OnRootFibres); (3) accepts measured VF class equality. Fixed-root hypotheses in (4) and theorem_6_3_jacobian_single_model are moved to all roots by root-type transfer. The last sentence is formalized at the fixed root, as in the paper: relations over 𝕊_{E,ϖ}⟨c⟩ = dcl(ϖ, ϑ, c) for c ∈ C(𝕌) at one fixed root ϑ of one saturated, strongly homogeneous pointed model 𝕌 (PointedAmbient), assumed to be bases (automatic when C ⊆ VF^r), give the hypotheses of (1)–(3) in every realization at every root (theorem_6_3_hypotheses_of_fixed_root, _vf, theorem_6_3_fixed_root). Instead of the automorphism of Lemma 6.1(2), the proof realizes in 𝕌 the type of each realization's tuple over its root and moves the relation between the ambient models by first-order codes of measured VF isomorphisms, after reducing (1) and (2) to equality of measured VF classes through the lift. The per-realization reading of Section 4's Remark 4.14 is kept as well (theorem_6_3_hypotheses_of_over_bases). theorem_6_3_uniform_in_root records uniformity of N across all (L, ϖ_L, ϑ_L) ∈ 𝔏_E. |
 | Corollary I.6.4 | Ring homomorphisms over the number-field base | formalized | `SpecializingHK.PaperI.corollary_6_4` | corollary_6_4 bundles corollary_6_4_germ, corollary_6_4_bdd (with localization and nontrivial degree-zero component via largePE_neBot), corollary_6_4_diamond, and corollary_6_4_diamond_measured over rootPaperBase (using HenselizationInputFor (rootRatField ϖ θ)), with quantifier-free coding in the single VF parameter ϑ; as in Section 5, the diamond part obtains finiteness from the bounded VF lift rather than Γ(𝕊_{E,ϖ}) = ℤ vv(ϖ). |
 
+## II.3. Definable sets over henselian fields
+
+| Number | Title | Status | Lean target or provider declaration | Note |
+| --- | --- | --- | --- | --- |
+| Fact II.3.1 | Elimination of field quantifiers | adapter | `SpecializingHK.PaperII.fact_3_1` | fact_3_1 re-exports special-transformations' Section6.Paper.proposition_6_4 for well-sorted formulas of L_RV^+(𝕊) modulo HenselianTheory.named E 𝕊 (for any expansion E on RV). fact_3_1_raw extends it to arbitrary formulas of the one-sorted encoding on tuples of the declared sorts. |
+| Proposition II.3.2 | Definable sets as pullbacks from RV | formalized | `SpecializingHK.PaperII.proposition_3_2` | P_i are polynomial terms over VF(𝕊) (IsVFPoly), ψ is well sorted with free variables of sort RV and no VF quantifier, and χ may be any formula of the one-sorted encoding. proposition_3_2_pullback states the second sentence explicitly. |
+| Lemma II.3.3 | Definable closure in expanded henselian fields | formalized | `SpecializingHK.PaperII.lemma_3_3` | 𝕌 is any canonical model of ACVF(0,0) containing 𝕄 (no saturation needed), and e lies in RV(𝕄) = RV_∞(𝕄) \ {∞}. The Lean proof uses the normal form of Proposition 3.2, nontriviality of the valuation, finite coding in RV (special-transformations Lemma 3.9) and Fact I.3.2 instead of C-minimality and cofinality. |
+| Remark II.3.4 | Why the argument works one coordinate at a time | formalized | `SpecializingHK.PaperII.remark_3_4` | Formalizes the example: the only ℚ((t))-point of y₁² = 2 y₂² is the origin, and over ℝ((t)) ⊇ ℚ((t)) the nonzero points (√2 tᴺ, tᴺ) of every order N witness that the origin is not isolated. The rest of the remark is commentary on Hrushovski–Kazhdan Lemma 12.10. |
+| Proposition II.3.5 | Piecewise decomposition of definable bijections | formalized | `SpecializingHK.PaperII.proposition_3_5` | X and Y may have RV_∞ coordinates (more general than RV), ε_i maps into RV(𝕄), and each H_i is given by a graph definable in 𝕌 over 𝕊 commuting with the projections (IsCommutingBijGraph). Compactness and henselian envelopes replace the κ⁺-saturated extension. |
+| Claim before Theorem 3.6 | Jacobian morphism of a definable bijection | formalized | `SpecializingHK.PaperII.claim_before_theorem_3_6` | Formalized in diamond-integral's measured VF category over a GammaGroundContext as Section3.jacobian_morphism: gives nonzero Jacobian off a definable set of VF-dimension < k, and for every object (ran H, σ) an essential bijection agreeing with H satisfying the Jacobian balance, yielding a morphism and equal classes in μVF[k]. |
+| Theorem II.3.6 | Definable sets, bijections and change of variables over local fields | formalized | `SpecializingHK.PaperII.theorem_3_6` | Formalized in family form (parameters (b, c) in a quantifier-free set B; the paper's statement is p = q = 0), with theorem_3_6 = ⟨theorem_3_6_1, theorem_3_6_2, theorem_3_6_3⟩: in (1) P_i ∈ ℤ[ϖ][b][x] and ψ is in the sort RV (IsRVFormula); in (2) each θ_i is a quantifier-free commuting bijection graph in ACVFpt and in L for p_L > N; in (3) quantifier-free presentations vv ∘ g_i of the fibre Jacobians exist and σ, J_L are finite for p_L > N_σ. |
+| Remark II.3.7 | Analytic Jacobian and expansions on RV | later | — | Not formalized: (1) is not proved in the paper; (2) needs expanded languages for the local fields with their own HEN_0 and transfer (the motivic side is already covered by Propositions 3.2 and 3.5 and Lemma 3.3 for an arbitrary expansion E on RV). |
+
 ## III.3. The coefficient rings of the Fourier transform
 
 | Number | Title | Status | Lean target or provider declaration | Note |
@@ -152,10 +165,10 @@ This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovsk
 
 | Status | Nodes |
 | --- | ---: |
-| formalized | 63 |
+| formalized | 69 |
 | provided | 16 |
-| adapter | 10 |
+| adapter | 11 |
 | cited | 2 |
 | planned | 10 |
-| later | 1 |
-| **Total** | **102** |
+| later | 2 |
+| **Total** | **110** |
