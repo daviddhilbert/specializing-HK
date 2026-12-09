@@ -250,7 +250,8 @@ theorem vol_ev {p q k : ℕ}
 
 /-! ## Remark 4.14 -/
 
-private theorem baseGamma_mono (R : HenRealization) (S' : PaperBase R.M)
+/-- Inclusion of bases in the same ambient model induces inclusion of their value groups. -/
+theorem baseGamma_mono (R : HenRealization) (S' : PaperBase R.M)
     (hle : S'.base ≤ R.S.base) :
     S'.toGammaGroundContext.base.gamma ⊆ R.S.toGammaGroundContext.base.gamma := by
   rintro γ ⟨t, ht, rfl⟩
@@ -308,7 +309,8 @@ private def measuredVFClass_baseChange (R : HenRealization) (S' : PaperBase R.M)
     rw [hzero, add_zero]
     exact gammaGroundMeasuredVFClass_scissor _ _ _ _ _ _ _
 
-private theorem measuredVFClass_mono (R : HenRealization) (S' : PaperBase R.M)
+/-- Equality of measured VF classes is preserved by enlarging the base in the same ambient model. -/
+theorem measuredVFClass_mono (R : HenRealization) (S' : PaperBase R.M)
     (hle : S'.base ≤ R.S.base) {k : ℕ}
     {U V : GammaGroundMeasuredVFData R.hc S'.toGammaGroundContext.base k}
     (h : gammaGroundMeasuredVFClass S'.toGammaGroundContext.uncountable.le

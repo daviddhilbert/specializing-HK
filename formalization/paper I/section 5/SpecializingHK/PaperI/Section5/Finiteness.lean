@@ -11,7 +11,9 @@ The certificate says that the VF coordinates and the form are bounded below by `
 nonzero `c` of `𝕄`, and that the fibres over `VF^k` have at most `n₁` points; then
 `vol_L ≤ n₁ q_L^{-vv(c)} μ_L(c𝒪_L)^k < ∞`.
 
-Over `𝕊_ϖ`, bounded objects with a parameter-free code have finite volume for `p_L` large
+Over `dcl(ϖ, a)` for a VF tuple `a`, bounded objects with a quantifier-free code at `a` have
+finite volume at local tuples matching `a` along a filter (`bounded_eventually_finite_tuple`,
+under `TupleMatching`). Over `𝕊_ϖ`, the empty tuple gives finite volume for `p_L` large
 (`bounded_eventually_finite`).
 -/
 
@@ -37,7 +39,7 @@ open private holds_relabel holds_inf holds_imp holds_not holds_le holds_iInf qf_
 open private pointedDefinable from SpecializingHK.PaperI.Section4.Families
 open private isSorted_embedding_iff from SpecializingHK.PaperI.Section4.FormulaKit
 open private rvTermVal countableRV from SpecializingHK.PaperI.Section4.ResolutionCert
-open private singletonFormula pointedQE pointedRealization
+open private pointedRealization tupleRealization generatedBase_zero
   from SpecializingHK.PaperI.Section4.Germs
 
 private abbrev Params (p q : ℕ) := Fin p ⊕ Fin q
@@ -631,54 +633,79 @@ theorem bounded_finite_certified (R : HenRealization) {p q k : ℕ} (A : VFCode 
       · exact i.elim0
     rwa [hassign]
 
-section Pointed
-
-private theorem holds_sentence {K : Type} [LRV.Structure K] (pt : K)
-    (σ : LRVpt.Sentence) (s : Empty → K) : Holds pt σ s ↔ Models pt σ := by
-  unfold Holds Models Sentence.Realize
-  exact (congrArg (Formula.Realize (M := Pointed K pt) σ)
-    (Subsingleton.elim (show Empty → Pointed K pt from s) default)).to_iff
+section Tuple
 
 variable {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF]
   (hc : CanonicalStructure.IsCanonical (M := M)) [CharZero (VF M)]
   {G : Type} [LinearOrderedCommGroupWithZero G] [Valued (VF M) G]
   (hv : ∀ x y : VF M, VFValued.predV x y ↔ Valued.v x ≤ Valued.v y)
-  (ϖ : M) (hU : ModelsTheory ϖ ACVFpt) (S : PaperBase M) (hS : S.base = pointedBase hc ϖ)
+  (ϖ : M) (hU : ModelsTheory ϖ ACVFpt) (S : PaperBase M)
+  {r : ℕ} (a : Fin r → VF M)
+  (hS : S.base = generatedBase hc ϖ (fun j => (a j).val))
   (hhens : Section3.IsHenselian S.base)
+  {I : Type 1} (F : Filter I) (localField : I → PointedLocalField)
+  (aL : (i : I) → Fin r → (localField i).carrier)
 
-include hv hU hS hhens in
-/-- Over `𝕊_ϖ`, a bounded object with a parameter-free quantifier-free code `c` has
-`vol_L(c) < ∞` for `p_L` large. -/
-theorem bounded_eventually_finite {k : ℕ} (A : Obj hc S k) (hA : IsBounded hc S A)
-    (c : VFCode 0 0 k) (hcq : c.IsQF)
-    (hcA : c.RealizesIn hc S.toGammaGroundContext.base ϖ noParams A) :
-    ∀ᶠ L in largeP, c.volL L Fin.elim0 Fin.elim0 < ⊤ := by
-  let R := pointedRealization hc hv ϖ hU S hS hhens
-  let s : Params 0 0 → R.base := noParams
-  have hreal : c.Realizes R (Subtype.val ∘ s) A := by
-    rw [Subsingleton.elim (Subtype.val ∘ s) noParams]
+local notation "s" => (Sum.elim (Subtype.val ∘ a) Fin.elim0)
+
+variable (hMatch : TupleMatching ϖ (Sum.elim (Subtype.val ∘ a) Fin.elim0) F localField aL)
+
+include hv hU hS hhens hMatch in
+/-- Over `dcl(ϖ, a)` for a VF tuple `a`, a bounded object with a quantifier-free code `c` at `a`
+has `vol_L(c) < ∞` at the local tuples `aL i`, for `F`-almost every `i`, whenever these tuples
+match `a` along `F` (`TupleMatching`). The bound witness of `bound_witness` lies in `dcl(ϖ, a)`;
+it is defined by a singleton formula at `a`, and the resulting downward formula at `a` is
+transferred by the matching hypothesis. -/
+theorem bounded_eventually_finite_tuple {k : ℕ} (A : Obj hc S k) (hA : IsBounded hc S A)
+    (c : VFCode r 0 k) (hcq : c.IsQF)
+    (hcA : c.RealizesIn hc S.toGammaGroundContext.base ϖ s A) :
+    ∀ᶠ i in F, c.volL (localField i) (aL i) Fin.elim0 < ⊤ := by
+  let R := tupleRealization hc hv ϖ hU S (fun j => (a j).val) hS hhens
+  have hmem (j : Fin r) : (a j).val ∈ S.base := by
+    rw [hS]
+    exact subset_definableClosure _ (Set.mem_insert_of_mem _ ⟨j, rfl⟩)
+  let sb : Params r 0 → R.base := Sum.elim (fun j => ⟨(a j).val, hmem j⟩) Fin.elim0
+  have hsb : Subtype.val ∘ sb = s := by
+    funext i
+    rcases i with i | i
+    · rfl
+    · exact i.elim0
+  have hreal : c.Realizes R (Subtype.val ∘ sb) A := by
+    rw [hsb]
     exact hcA
-  obtain ⟨e, N, he, hbound⟩ := bound_witness R c s hreal hA
-  have hemem : e.val ∈ pointedBase hc ϖ := hS ▸ e.property
-  obtain ⟨ψ, hψ⟩ := singletonFormula R.hc (pt := R.ϖ) hemem
-  obtain ⟨δ, hδ, hδψ⟩ := pointedQE R.hc R.ϖ ψ
-  let D : LRVpt.Formula (Empty ⊕ BoundVar) := δ.relabel (fun _ => Sum.inr (Sum.inl 0))
-  let f : Params 0 0 ⊕ BoundVar → Empty ⊕ BoundVar := Sum.map isEmptyElim id
-  let Θ := (finiteVolumeFormula c N).relabel f
-  -- The unique definable VF witness survives passage to each henselian base.
-  let σ : LRVpt.Sentence := exUniqueT D ⊓ allT (D.imp Θ)
-  have hD : D.IsQF := isQF_relabel hδ _
+  obtain ⟨e, N, he, hbound⟩ := bound_witness R c sb hreal hA
+  rw [hsb] at hbound
+  have hemem : e.val ∈ generatedBase hc ϖ (fun j => (a j).val) := hS ▸ e.property
+  obtain ⟨ψ, hψq, hψ⟩ := singletonFormula_tuple hc (pt := ϖ) (fun j => (a j).val) hemem
+  let g : Fin r ⊕ Fin 1 → Params r 0 ⊕ BoundVar :=
+    Sum.elim (Sum.inl ∘ Sum.inl) (fun _ => Sum.inr (Sum.inl 0))
+  let D : LRVpt.Formula (Params r 0 ⊕ BoundVar) := ψ.relabel g
+  let Θ := finiteVolumeFormula c N
+  -- The unique definable VF witness at `a` survives passage to each henselian base.
+  let σ : LRVpt.Formula (Params r 0) := exUniqueT D ⊓ allT (D.imp Θ)
+  have hD : D.IsQF := isQF_relabel hψq _
   have hdown : Downward σ :=
     (downward_exUniqueT hD).inf
-      (Downward.imp_of_isQF hD (downward_relabel (finiteVolumeFormula_down hcq N) f)).allT
-  have hdef (u : BoundVar → R.M) :
-      Holds R.ϖ D (Sum.elim (default : Empty → R.M) u) ↔ u (Sum.inl 0) = e.val := by
-    change Holds R.ϖ (δ.relabel (fun _ => Sum.inr (Sum.inl 0))) _ ↔ _
-    rw [holds_relabel, hδψ, hψ]
-    rfl
-  have hholds : Models R.ϖ σ := by
-    apply (holds_sentence R.ϖ σ default).mp
-    change Holds R.ϖ (exUniqueT D ⊓ allT (D.imp Θ)) (default : Empty → R.M)
+      (Downward.imp_of_isQF hD (finiteVolumeFormula_down hcq N)).allT
+  have hdef (u : BoundVar → M) :
+      Holds ϖ D (Sum.elim s u) ↔ u (Sum.inl 0) = e.val := by
+    change Holds ϖ (ψ.relabel g) _ ↔ _
+    rw [holds_relabel]
+    have hcomp : Sum.elim s u ∘ g =
+        Sum.elim (fun j => (a j).val) (fun _ : Fin 1 => u (Sum.inl 0)) := by
+      funext i
+      rcases i with i | i
+      · rfl
+      · rfl
+    rw [hcomp, hψ]
+  have heq (u : BoundVar → M) (hu : u (Sum.inl 0) = e.val) : u = boundTuple e.val := by
+    funext i
+    rcases i with i | i
+    · rw [Fin.eq_zero i]
+      exact hu
+    · exact i.elim0
+  have hholds : Holds ϖ σ s := by
+    change Holds ϖ (exUniqueT D ⊓ allT (D.imp Θ)) s
     rw [holds_inf, holds_exUniqueT, holds_allT]
     have hes : IsSorted (boundTuple e.val) := by
       have hcomp : R.S.base.subtype ∘ boundTuple e = boundTuple e.val := by
@@ -688,49 +715,76 @@ theorem bounded_eventually_finite {k : ℕ} (A : Obj hc S k) (hA : IsBounded hc 
         · exact i.elim0
       rw [← hcomp]
       exact (isSorted_embedding_iff R.S.base.subtype (boundTuple e)).mpr he
-    have heq (u : BoundVar → R.M) (hu : u (Sum.inl 0) = e.val) : u = boundTuple e.val := by
-      funext i
-      rcases i with i | i
-      · rw [Fin.eq_zero i]
-        exact hu
-      · exact i.elim0
     refine ⟨⟨⟨boundTuple e.val, hes⟩, (hdef _).mpr rfl,
       fun u hu => Subtype.ext (heq u.val ((hdef _).mp hu))⟩, ?_⟩
     intro u _
     rw [holds_imp]
     intro hu
     rw [heq u ((hdef _).mp hu)]
-    change Holds R.ϖ ((finiteVolumeFormula c N).relabel f) _
-    rw [holds_relabel]
-    have hassign : Sum.elim (default : Empty → R.M) (boundTuple e.val) ∘ f =
-        Sum.elim (Subtype.val ∘ s) (boundTuple e.val) := by
-      funext i
-      rcases i with i | i
-      · exact isEmptyElim i
-      · rfl
-    rw [hassign]
     exact hbound
-  obtain ⟨P, hP⟩ := eventually_of_downward hdown hU hholds
-  apply (eventually_largeP_iff _).mpr
-  refine ⟨P, fun L hL => ?_⟩
-  have hσ : Holds L.pt (exUniqueT D ⊓ allT (D.imp Θ)) (default : Empty → L.K) :=
-    (holds_sentence L.pt σ default).mpr (hP L hL)
-  rw [holds_inf] at hσ
-  obtain ⟨x, hx, _⟩ := (PointedLocalField.holds_exUniqueT L D _).mp hσ.1
+  filter_upwards [hMatch σ hdown hholds] with i hi
+  let L := localField i
+  change Holds L.pt (exUniqueT D ⊓ allT (D.imp Θ)) (L.assign (aL i) Fin.elim0) at hi
+  rw [holds_inf] at hi
+  obtain ⟨x, hx, _⟩ := (PointedLocalField.holds_exUniqueT L D _).mp hi.1
   have hΘ := (holds_imp _ _ _ _).mp ((PointedLocalField.holds_allT L _ _).mp
-    hσ.2 x.1 x.2) hx
-  change Holds L.pt ((finiteVolumeFormula c N).relabel f) _ at hΘ
-  rw [holds_relabel] at hΘ
-  have hassign : Sum.elim (default : Empty → L.K) (L.assign x.1 x.2) ∘ f =
-      Sum.elim (L.assign Fin.elim0 Fin.elim0) (boundTuple (Sum.inl (x.1 0))) := by
-    funext i
-    rcases i with i | (i | i)
-    · exact isEmptyElim i
-    · rw [Fin.eq_zero i]
+    hi.2 x.1 x.2) hx
+  have htuple : L.assign x.1 x.2 = boundTuple (Sum.inl (x.1 0)) := by
+    funext j
+    rcases j with j | j
+    · rw [Fin.eq_zero j]
       rfl
-    · exact i.elim0
-  rw [hassign] at hΘ
-  exact finiteVolumeFormula_local c hcq L Fin.elim0 Fin.elim0 (x.1 0) N hΘ
+    · exact j.elim0
+  rw [htuple] at hΘ
+  exact finiteVolumeFormula_local c hcq L (aL i) Fin.elim0 (x.1 0) N hΘ
+
+end Tuple
+
+section Pointed
+
+variable {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF]
+  (hc : CanonicalStructure.IsCanonical (M := M)) [CharZero (VF M)]
+  {G : Type} [LinearOrderedCommGroupWithZero G] [Valued (VF M) G]
+  (hv : ∀ x y : VF M, VFValued.predV x y ↔ Valued.v x ≤ Valued.v y)
+  (ϖ : M) (hU : ModelsTheory ϖ ACVFpt) (S : PaperBase M) (hS : S.base = pointedBase hc ϖ)
+  (hhens : Section3.IsHenselian S.base)
+
+omit [M ⊨ Axioms.ACVF] [CharZero (VF M)] in
+/-- The empty VF tuple: its assignment is `noParams`. -/
+private theorem emptyTuple_assign :
+    Sum.elim (Subtype.val ∘ (Fin.elim0 : Fin 0 → VF M)) Fin.elim0 =
+      (noParams : Fin 0 ⊕ Fin 0 → M) :=
+  Subsingleton.elim _ _
+
+omit [CharZero (VF M)] in
+include hS in
+/-- `𝕊_ϖ = dcl(ϖ, ∅)`. -/
+private theorem pointedBase_generated :
+    S.base = generatedBase hc ϖ (fun j => ((Fin.elim0 : Fin 0 → VF M) j).val) :=
+  hS.trans (generatedBase_zero hc ϖ _).symm
+
+include hv hU hS hhens in
+/-- The empty local tuples match the empty VF tuple along `largeP`. -/
+private theorem pointed_tupleMatching :
+    TupleMatching ϖ (Sum.elim (Subtype.val ∘ (Fin.elim0 : Fin 0 → VF M)) Fin.elim0)
+      largeP id (fun _ => Fin.elim0) := by
+  rw [emptyTuple_assign]
+  exact tupleMatching_noParams (pointedRealization hc hv ϖ hU S hS hhens) hU
+
+include hv hU hS hhens in
+/-- Over `𝕊_ϖ`, a bounded object with a parameter-free quantifier-free code `c` has
+`vol_L(c) < ∞` for `p_L` large. -/
+theorem bounded_eventually_finite {k : ℕ} (A : Obj hc S k) (hA : IsBounded hc S A)
+    (c : VFCode 0 0 k) (hcq : c.IsQF)
+    (hcA : c.RealizesIn hc S.toGammaGroundContext.base ϖ noParams A) :
+    ∀ᶠ L in largeP, c.volL L Fin.elim0 Fin.elim0 < ⊤ := by
+  have hcA' : c.RealizesIn hc S.toGammaGroundContext.base ϖ
+      (Sum.elim (Subtype.val ∘ (Fin.elim0 : Fin 0 → VF M)) Fin.elim0) A := by
+    rw [emptyTuple_assign]
+    exact hcA
+  exact bounded_eventually_finite_tuple hc hv ϖ hU S Fin.elim0
+    (pointedBase_generated hc ϖ S hS) hhens largeP id (fun _ => Fin.elim0)
+    (pointed_tupleMatching hc hv ϖ hU S hS hhens) A hA c hcq hcA'
 
 end Pointed
 

@@ -76,19 +76,19 @@ theorem transfer_forall [Finite α] {M : Type} [LRV.Structure M] {ϖM : M}
     simp only [σ, holds_iAlls, holds_relabel, Sum.elim_comp_inr]
   exact (realize K ϖ).mp ((models_iff_of_ACVFpt hM hK σ).mp ((realize M ϖM).mpr h))
 
-private def vfSorts {n : ℕ} (idx : Fin n → α) : LRVpt.Formula α :=
+def vfSorts {n : ℕ} (idx : Fin n → α) : LRVpt.Formula α :=
   Formula.iInf fun i => PtTerm.isVF (Term.var (idx i))
 
-private def rvSorts {n : ℕ} (idx : Fin n → α) : LRVpt.Formula α :=
+def rvSorts {n : ℕ} (idx : Fin n → α) : LRVpt.Formula α :=
   Formula.iInf fun i => Relations.formula₁ (Sum.inl Rel.memRV) (Term.var (idx i))
 
-private theorem holds_vfSorts {n : ℕ} (idx : Fin n → α) (a : α → K) :
+theorem holds_vfSorts {n : ℕ} (idx : Fin n → α) (a : α → K) :
     Holds ϖ (vfSorts idx) a ↔ ∀ i, iVF (a (idx i)) := by
   rw [vfSorts, holds_iInf]
   exact forall_congr' fun i => Formula.realize_rel₁ (L := LRVpt) (M := Pointed K ϖ)
     (R := Sum.inl Rel.memVF) (t := Term.var (idx i)) (v := a)
 
-private theorem holds_rvSorts {n : ℕ} (idx : Fin n → α) (a : α → K) :
+theorem holds_rvSorts {n : ℕ} (idx : Fin n → α) (a : α → K) :
     Holds ϖ (rvSorts idx) a ↔ ∀ i, iRV (a (idx i)) := by
   rw [rvSorts, holds_iInf]
   exact forall_congr' fun i => Formula.realize_rel₁ (L := LRVpt) (M := Pointed K ϖ)
@@ -140,10 +140,10 @@ private theorem holds_rvEqZero (x : LRVpt.Term α) (a : α → K) :
       iRv (ptValue ϖ a x) = iRVZero := by
   rw [holds_eq, ptValue_rv, ptValue_rvZero]
 
-private def sortedFormula (p q : ℕ) : LRVpt.Formula (Fin p ⊕ Fin q) :=
+def sortedFormula (p q : ℕ) : LRVpt.Formula (Fin p ⊕ Fin q) :=
   vfSorts Sum.inl ⊓ rvSorts Sum.inr
 
-private theorem holds_sortedFormula {p q : ℕ} (a : Fin p ⊕ Fin q → K) :
+theorem holds_sortedFormula {p q : ℕ} (a : Fin p ⊕ Fin q → K) :
     Holds ϖ (sortedFormula p q) a ↔ IsSorted a := by
   rw [sortedFormula, holds_and, holds_vfSorts, holds_rvSorts, IsSorted]
 
@@ -156,13 +156,13 @@ private theorem holds_varEqRVZero (i : α) (a : α → K) :
   rw [holds_eq, ptValue_var, ptValue_rvZero]
 
 /-- A graph on a sorted domain has exactly one RV-sorted output, with finite RV coordinates. -/
-private def rvMapLaw {n : ℕ} (graph : LRVpt.Formula (α ⊕ Fin n)) : LRVpt.Formula α :=
+def rvMapLaw {n : ℕ} (graph : LRVpt.Formula (α ⊕ Fin n)) : LRVpt.Formula α :=
   let output := rvSorts Sum.inr ⊓ graph
   output.iExsUnique (Fin n) ⊓
     (output.imp (Formula.iInf fun i : Fin n =>
       ∼ ((Term.var (Sum.inr i)).equal PtTerm.rvZero))).iAlls (Fin n)
 
-private theorem holds_rvMapLaw {n : ℕ} (graph : LRVpt.Formula (α ⊕ Fin n)) (a : α → K) :
+theorem holds_rvMapLaw {n : ℕ} (graph : LRVpt.Formula (α ⊕ Fin n)) (a : α → K) :
     Holds ϖ (rvMapLaw graph) a ↔
       (∃! t : Fin n → K, (∀ i, iRV (t i)) ∧ Holds ϖ graph (Sum.elim a t)) ∧
       ∀ t : Fin n → K, (∀ i, iRV (t i)) → Holds ϖ graph (Sum.elim a t) →
@@ -170,7 +170,7 @@ private theorem holds_rvMapLaw {n : ℕ} (graph : LRVpt.Formula (α ⊕ Fin n)) 
   simp only [rvMapLaw, holds_and, holds_iExsUnique, holds_iAlls, holds_imp, holds_rvSorts,
     holds_iInf, holds_not, holds_varEqRVZero, Sum.elim_inr, and_imp]
 
-private theorem holds_presLaw (graph : LRVpt.Formula (α ⊕ Fin 1)) (a : α → K) :
+theorem holds_presLaw (graph : LRVpt.Formula (α ⊕ Fin 1)) (a : α → K) :
     Holds ϖ (rvMapLaw graph) a ↔
       (∃! t : K, iRV t ∧ Holds ϖ graph (Sum.elim a (fun _ => t))) ∧
       ∀ t : K, iRV t → Holds ϖ graph (Sum.elim a (fun _ => t)) → t ≠ iRVZero := by
@@ -180,11 +180,11 @@ private theorem holds_presLaw (graph : LRVpt.Formula (α ⊕ Fin 1)) (a : α →
   rw [← e.existsUnique_congr_right, ← e.forall_congr_right]
   simp only [he, forall_const]
 
-private def familyLaws [Finite β] (B : LRVpt.Formula α)
+def familyLaws [Finite β] (B : LRVpt.Formula α)
     (dom law : LRVpt.Formula (α ⊕ β)) : LRVpt.Formula α :=
   (dom.imp (B.relabel Sum.inl)).iAlls β ⊓ (B.imp ((dom.imp law).iAlls β))
 
-private theorem holds_familyLaws [Finite β] (B : LRVpt.Formula α)
+theorem holds_familyLaws [Finite β] (B : LRVpt.Formula α)
     (dom law : LRVpt.Formula (α ⊕ β)) (a : α → K) :
     Holds ϖ (familyLaws B dom law) a ↔
       (∀ x, Holds ϖ dom (Sum.elim a x) → Holds ϖ B a) ∧
@@ -201,7 +201,7 @@ variable {α β : Type} [Finite β]
 variable {K : Type} [LRV.Structure K] {ϖ : K}
 
 /-- The fibre given by `φ(a, -)` contains at least `n + 1` distinct tuples. -/
-private def hasMore (φ : LRVpt.Formula (α ⊕ β)) (n : ℕ) : LRVpt.Formula α :=
+def hasMore (φ : LRVpt.Formula (α ⊕ β)) (n : ℕ) : LRVpt.Formula α :=
   let coord (i : Fin (n + 1)) (j : β) : LRVpt.Term (α ⊕ (Fin (n + 1) × β)) :=
     Term.var (Sum.inr (i, j))
   ((Formula.iInf fun ij : {ij : Fin (n + 1) × Fin (n + 1) // ij.1 ≠ ij.2} =>
@@ -240,7 +240,7 @@ private theorem holds_hasMore (φ : LRVpt.Formula (α ⊕ β)) (n : ℕ) (a : α
         cases x <;> rfl
       exact he.symm ▸ hφ i
 
-private theorem holds_fibreBound (φ : LRVpt.Formula (α ⊕ β)) (n : ℕ) (a : α → K) :
+theorem holds_fibreBound (φ : LRVpt.Formula (α ⊕ β)) (n : ℕ) (a : α → K) :
     Holds ϖ (∼ (hasMore φ n)) a ↔
       {u | Holds ϖ φ (Sum.elim a u)}.Finite ∧ {u | Holds ϖ φ (Sum.elim a u)}.ncard ≤ n := by
   let S := {u | Holds ϖ φ (Sum.elim a u)}
@@ -329,19 +329,19 @@ theorem holds_familyBase (s : Fin p ⊕ Fin q → K) :
     Holds ϖ (familyBase B) s ↔ IsSorted s ∧ Holds ϖ B s := by
   rw [familyBase, holds_and, holds_sortedFormula]
 
-private def rvFamilyLaws (U : RVCode p q k) : LRVpt.Formula (Fin p ⊕ Fin q) :=
+def rvFamilyLaws (U : RVCode p q k) : LRVpt.Formula (Fin p ⊕ Fin q) :=
   (sortedFormula p q).imp (familyLaws B (rvSorts Sum.inr ⊓ U.dom)
     (rvMapLaw U.graph ⊓ Formula.iInf fun j => rvMapLaw (U.form.pres j).graph))
 
-private def rvFibreGuard : LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ Fin k) :=
+def rvFibreGuard : LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ Fin k) :=
   (familyBase B).relabel Sum.inl ⊓ rvSorts Sum.inr
 
-private def rvFibre (U : RVCode p q k) : LRVpt.Formula (((Fin p ⊕ Fin q) ⊕ Fin k) ⊕ Fin U.m) :=
+def rvFibre (U : RVCode p q k) : LRVpt.Formula (((Fin p ⊕ Fin q) ⊕ Fin k) ⊕ Fin U.m) :=
   let domIndex := Sum.map Sum.inl id
   let graphIndex := Sum.elim domIndex (Sum.inl ∘ Sum.inr)
   rvSorts Sum.inr ⊓ U.dom.relabel domIndex ⊓ U.graph.relabel graphIndex
 
-private theorem rvFamily_iff (U : RVCode p q k) :
+theorem rvFamily_iff (U : RVCode p q k) :
     U.IsFamily B ϖ ↔
       (∀ s, Holds ϖ (rvFamilyLaws B U) s) ∧
       (∀ a, Holds ϖ (rvFibreGuard B) a → {u | Holds ϖ (rvFibre U) (Sum.elim a u)}.Finite) := by
@@ -380,17 +380,17 @@ private theorem rvFamily_iff (U : RVCode p q k) :
       simpa only [fibre] using hfinite _ ((guard s t).mpr ⟨⟨hs, hB⟩, ht⟩)
     · exact fun j u hu hd => ((hlaws s hs).2 hB u hu hd).2 j
 
-private def vfFamilyLaws (A : VFCode p q k) : LRVpt.Formula (Fin p ⊕ Fin q) :=
+def vfFamilyLaws (A : VFCode p q k) : LRVpt.Formula (Fin p ⊕ Fin q) :=
   (sortedFormula p q).imp (familyLaws B ((sortedFormula k A.m).relabel Sum.inr ⊓ A.dom)
     (Formula.iInf fun j => rvMapLaw (A.form.pres j).graph))
 
-private def vfFibreGuard : LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ Fin k) :=
+def vfFibreGuard : LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ Fin k) :=
   (familyBase B).relabel Sum.inl ⊓ vfSorts Sum.inr
 
-private def vfFibre (A : VFCode p q k) : LRVpt.Formula (((Fin p ⊕ Fin q) ⊕ Fin k) ⊕ Fin A.m) :=
+def vfFibre (A : VFCode p q k) : LRVpt.Formula (((Fin p ⊕ Fin q) ⊕ Fin k) ⊕ Fin A.m) :=
   rvSorts Sum.inr ⊓ A.dom.relabel (Equiv.sumAssoc _ _ _).symm
 
-private theorem vfFamily_iff (A : VFCode p q k) :
+theorem vfFamily_iff (A : VFCode p q k) :
     A.IsFamily B ϖ ↔
       (∀ s, Holds ϖ (vfFamilyLaws B A) s) ∧
       (∀ a, Holds ϖ (vfFibreGuard B) a → {t | Holds ϖ (vfFibre A) (Sum.elim a t)}.Finite) := by
@@ -512,7 +512,7 @@ private theorem holds_radius (a : α → M) (i : α) (r : VF M) (hr : a i = r.va
   exact not_congr (CanonicalRV.encodedRv_zero_iff r)
 
 /-- Some RV fibre contains a polydisc with a VF centre and nonzero VF radius in each coordinate. -/
-private def hasFibrePolydisc (X : LRVpt.Formula (α ⊕ (Fin k ⊕ Fin m))) : LRVpt.Formula α :=
+def hasFibrePolydisc (X : LRVpt.Formula (α ⊕ (Fin k ⊕ Fin m))) : LRVpt.Formula α :=
   let I := α ⊕ (Fin m ⊕ (Fin k ⊕ Fin k))
   let label (i : Fin m) : I := Sum.inr (Sum.inl i)
   let centre (i : Fin k) : I := Sum.inr (Sum.inr (Sum.inl i))
@@ -585,7 +585,8 @@ private theorem vfDimension_le_arity (A : Set (Mixed M k m)) : vfDimension A ≤
   · exact WithBot.coe_le_coe.mpr (Nat.le_of_lt_succ i.isLt)
   · exact bot_le
 
-private theorem holds_noFibrePolydisc
+/-- The negated polydisc test expresses that the mixed fibre has VF dimension less than `k`. -/
+theorem holds_noFibrePolydisc
     (hv : ∀ x y : VF M, VFValued.predV x y ↔ Valued.v x ≤ Valued.v y)
     (X : LRVpt.Formula (α ⊕ (Fin k ⊕ Fin m))) (s : α → M) :
     Holds ϖ (∼ (hasFibrePolydisc X)) s ↔

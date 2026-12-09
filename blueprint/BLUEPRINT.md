@@ -4,7 +4,7 @@ The tables keep the paper's numbering. Quoted inputs have their own rows. The fu
 
 ## 1. Introduction
 
-This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovski–Kazhdan integral to local fields (Sections 2–5), and Section 3 of paper III, The motivic Fourier transform over local fields and over fields of Laurent series. Proposition III.5.1 is marked later; paper II and Section 4 of paper III belong to later stages. Provided entries refer to provider declarations that give a quoted input. An adapter translates an available result to the paper's interface. Cited results enter as explicit hypotheses. Planned entries need declarations in this package. The numbered entries keep the numbering of their paper.
+This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovski–Kazhdan integral to local fields (Sections 2–6), and Section 3 of paper III, The motivic Fourier transform over local fields and over fields of Laurent series. Proposition III.5.1 is marked later; paper II and Section 4 of paper III belong to later stages. Provided entries refer to provider declarations that give a quoted input. An adapter translates an available result to the paper's interface. Cited results enter as explicit hypotheses. Planned entries need declarations in this package. The numbered entries keep the numbering of their paper.
 
 ## I.2. Preliminaries
 
@@ -60,7 +60,7 @@ This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovsk
 | Lemma I.4.8 | Quantifier-free guards for certificates | formalized | `SpecializingHK.PaperI.lemma_4_8` | remark_4_certificates_bijection gives the preceding certificate source by restricting a coded bijection and quantifier-free conditions on its graph to henselian traces. Part (2) uses an ℵ₁-saturated pointed model of ACVF. |
 | Lemma I.4.9 | Borel quantifier-free VF fibres | formalized | `SpecializingHK.PaperI.lemma_4_9` | Every extended RV tuple is allowed, including coordinates equal to ∞. The normal form with VF variables occurring through rv of polynomials holds in every valued field with a point. |
 | Definition I.4.10 | Local RV evaluation and VF volume | formalized | `SpecializingHK.PaperI.definition_4_10` | The local maps take values in [0, ∞]. definition_4_10_borel proves Borel measurability of both the form and its q-power on VF fibres. Lean proves the point and cone values, the conditional lift identity, and additivity and multiplicativity for the constructed coproduct and product codes. |
-| Theorem I.4.11 | Specializing the positive RV congruence | formalized | `SpecializingHK.PaperI.theorem_4_11` | theorem_4_11_ambient_families checks the family conditions in one saturated pointed model. The RV congruence is required over each henselian realization at its rational parameters. |
+| Theorem I.4.11 | Specializing the positive RV congruence | formalized | `SpecializingHK.PaperI.theorem_4_11` | theorem_4_11_ambient_families checks the family conditions in one saturated pointed model. The RV congruence is required over each henselian realization at its rational parameters. Quantifying over L : PointedLocalField (and Filter.Germ largeP via intro_uniform_in_point in Section 6) makes one cutoff N serve every choice of ϖ_L ∈ 𝔪_L \ 0 simultaneously. |
 | Lemma I.4.12 | Certifying the volume of a resolution | formalized | `SpecializingHK.PaperI.lemma_4_12` | ResolutionCode.cert encodes the presentation agreement, resolution steps and labels, with the contraction form read from its presentation coordinate. The volume computation allows a general weight of the RV coordinates. |
 | Theorem I.4.13 | Specializing the positive HK integral | formalized | `SpecializingHK.PaperI.theorem_4_13` | theorem_4_13_ambient_families checks the family conditions in one saturated pointed model. The integral identity is required over each henselian realization at its rational parameters. |
 | Remark I.4.14 | Relations proved over smaller bases | formalized | `SpecializingHK.PaperI.remark_4_14` | Stated for any base 𝕊' ⊆ 𝕄 of the same ambient. |
@@ -88,6 +88,17 @@ This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovsk
 | Input | Forgetful maps from bounded measured categories | formalized | `SpecializingHK.PaperI.input_diamond_forgetful` | The VF side in full; the RV side through forgetMRV and lift compatibility. |
 | Input | Diamond objects have a base-valued bound | formalized | `SpecializingHK.PaperI.input_diamond_boundedness` | Forey–Yin, Bounded integral and motivic Milnor fiber, Corollary 6.23, with the proved Γ-linearity input. Fact I.2.14 moves the bound into Γ(𝕊), giving diamondToBdd. |
 | Input | Retractions in the unbounded RV ring | formalized | `SpecializingHK.PaperI.input_unbounded_retraction` | Forey–Yin, Bounded integral and motivic Milnor fiber, Proposition 4.7; also states that the measured residue quotient kills the residue affine line (torus plus point). |
+
+## I.6. Number-field bases
+
+| Number | Title | Status | Lean target or provider declaration | Note |
+| --- | --- | --- | --- | --- |
+| Number-field setup | Number-field bases and rooted local fields | formalized | `SpecializingHK.PaperI.setup_6_rootPaperBase` | E = ℚ(ϑ) is modeled by PrimitivePolynomial.NumberField (setup_6_primitivePolynomial, setup_6_numberField, setup_6_equivOfGenerator); setup_6_ofMinpoly builds P from a generator ϑ (the primitive multiple of its minimal polynomial with positive leading coefficient, unique). 𝕊_{E,ϖ} is setup_6_rootBase, containing E (setup_6_rootField_le_rootBase), and setup_6_rootPaperBase (via Section 4’s HenselizationInputFor at E(ϖ)); HEN_{0,E} is setup_6_HEN0E in L_RV(ϖ, ϑ). 𝔏_E is setup_6_rootedLocalField and 𝔉_E is setup_6_largePE. setup_6_rootsEquivAlgHom identifies characteristic-zero roots with embeddings E →ₐ[ℚ] L; setup_6_exists_rootedLocalField_gt and setup_6_largePE_neBot prove arbitrarily large residue characteristic and properness via Schur’s theorem and Hensel’s lemma in ℚ_p (the paper’s example of completions at finite places is not formalized). |
+| Lemma I.6.1 | Completeness, conjugacy, and the number-field base | formalized | `SpecializingHK.PaperI.lemma_6_1` | lemma_6_1_1 proves (1) both semantically (holds_iff_of_root) and as completeness of the theory ACVF ∪ {ϖ ∈ 𝔪 \ 0, P(ϑ) = 0} in L_RV(ϖ, ϑ) (acvfptRoot_isComplete), with the henselian embedding of models of HEN_{0,E} and HenRealization ambient replacement (including 𝕊_{E,ϖ} ≤ 𝕄). lemma_6_1_2 proves root conjugacy over ϖ, and lemma_6_1_3 identifies VF(𝕊_{E,ϖ}), Γ(𝕊_{E,ϖ}) = ℤ vv(ϖ), and E ≃+* k(𝕊_{E,ϖ}) under Section 4’s HenselizationInputFor (rootRatField ϖ θ). |
+| Number-field family base | Reducing families over the number-field base to the pointed base | formalized | `SpecializingHK.PaperI.setup_6_BC_correspondence` | Instead of duplicating codes in L_RV(ϖ, ϑ), the root is placed in VF parameter coordinate 0 of L_RV(ϖ) (Params (p + 1) q), giving B_C = familyBaseE D.P C over 𝕊_ϖ. setup_6_BC_correspondence bundles quantifier-freeness of B_C, the HEN_0 and local-field point correspondences, fibre and HenRealization equivalences, uniform-cutoff equivalence, and agreement of syntactic and semantic roots. setup_6_BC_families: a definable family over C at the fixed root becomes, with its domain guarded by P(y) = 0, a definable family over B_C (IsFamily/PaperFamily of Definition 4.3), by root-type transfer, and conversely. |
+| Lemma I.6.2 | Specializing the number-field base and coded functions | formalized | `SpecializingHK.PaperI.lemma_6_2` | LocalGermE is the dependent reduced product over 𝔏_E modulo 𝔉_E. lemma_6_2 bundles unique quantifier-free definitions, the injective valuation-preserving ring map VF(𝕊_{E,ϖ}) →+* LocalGermE D.P, residue specialization g(ϑ)/d ↦ g(ϑ_T)/d (using HenselizationInputFor (rootRatField ϖ θ) in lemma_6_2_residue_of_equiv), and family function/graph transfer from the fixed root ϑ. The primed forms (lemma_6_2') derive the canonical structure from 𝕌 ⊨ ACVF ∪ {ϖ ∈ 𝔪 \ 0}. |
+| Theorem I.6.3 | Uniform specialization for families over the number-field base | formalized | `SpecializingHK.PaperI.theorem_6_3` | Hypotheses in (1)–(3) and theorem_6_3_jacobian are read over HenRealization with a root in the base (OnRootFibres); (3) accepts measured VF class equality. Fixed-root hypotheses in (4) and theorem_6_3_jacobian_single_model are moved to all roots by root-type transfer. The last sentence is read per realization, as Section 4’s Remark 4.14: relations over 𝕊_ϖ⟨y, c⟩ (a PaperBase when it is a base, always when C ⊆ VF^r) at every root y of every realization give the hypotheses of (1)–(3) (theorem_6_3_hypotheses_of_over_bases); the paper’s conjugation step from the fixed root ϑ of 𝕌 is not formalized. theorem_6_3_uniform_in_root records uniformity of N across all (L, ϖ_L, ϑ_L) ∈ 𝔏_E. |
+| Corollary I.6.4 | Ring homomorphisms over the number-field base | formalized | `SpecializingHK.PaperI.corollary_6_4` | corollary_6_4 bundles corollary_6_4_germ, corollary_6_4_bdd (with localization and nontrivial degree-zero component via largePE_neBot), corollary_6_4_diamond, and corollary_6_4_diamond_measured over rootPaperBase (using HenselizationInputFor (rootRatField ϖ θ)), with quantifier-free coding in the single VF parameter ϑ; as in Section 5, the diamond part obtains finiteness from the bounded VF lift rather than Γ(𝕊_{E,ϖ}) = ℤ vv(ϖ). |
 
 ## III.3. The coefficient rings of the Fourier transform
 
@@ -141,10 +152,10 @@ This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovsk
 
 | Status | Nodes |
 | --- | ---: |
-| formalized | 57 |
+| formalized | 63 |
 | provided | 16 |
 | adapter | 10 |
 | cited | 2 |
 | planned | 10 |
 | later | 1 |
-| **Total** | **96** |
+| **Total** | **102** |

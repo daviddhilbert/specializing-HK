@@ -623,7 +623,8 @@ private theorem targetVars_assign {K : Type} {p q k m m' : ℕ}
 private def jacTerm {α : Type} : LRVpt.Term (α ⊕ (Fin 1 ⊕ Fin 0)) :=
   PtTerm.rv (Term.var (.inr (.inl 0)))
 
-private def pointwiseCert (C : JacobianCode p q k A.m A₂.m) : LRVpt.Formula (Fin p ⊕ Fin q) :=
+/-- The first-order certificate for the pointwise Jacobian law off the exceptional set. -/
+def pointwiseCert (C : JacobianCode p q k A.m A₂.m) : LRVpt.Formula (Fin p ⊕ Fin q) :=
   allT ((A.dom ⊓ ∼C.exceptional).imp
     (functionSpec C.mapGraph (A₂.dom.relabel targetVars ⊓
       functionSpec (C.jacobianGraph.relabel (Sum.map Sum.inl id)) (nonzeroRV jacTerm ⊓
@@ -728,7 +729,8 @@ private theorem pointwiseCert_model (C : JacobianCode p q k A.m A₂.m)
         rw [targetVars_assign]
         exact hv
 
-private theorem pointwiseCert_of_pointwiseM (C : JacobianCode p q k A.m A₂.m)
+/-- The ambient pointwise Jacobian hypothesis implies the first-order certificate. -/
+theorem pointwiseCert_of_pointwiseM (C : JacobianCode p q k A.m A₂.m)
     {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF]
     {G : Type} [LinearOrderedCommGroupWithZero G] [Valued (DiamondIntegral.Section2.VF M) G]
     (ϖ : M) (s : Fin p ⊕ Fin q → M) (h : C.PointwiseM (A := A) (A₂ := A₂) ϖ s) :
@@ -911,6 +913,44 @@ theorem change_of_variables_jacobian {p q k : ℕ}
   exact ⟨max N N', fun L hp b c hb =>
     ⟨hN L ((le_max_left _ _).trans_lt hp) b c hb, hN' L ((le_max_right _ _).trans_lt hp) b c hb⟩⟩
 
+/-- The pointwise certificate and the first-order exceptional dimension bound in one pointed
+ambient model suffice for the local Jacobian law and exceptional Haar-nullity. -/
+theorem change_of_variables_jacobian_single_model_of_cert {p q k : ℕ}
+    {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF]
+    {G : Type} [LinearOrderedCommGroupWithZero G] [Valued (DiamondIntegral.Section2.VF M) G]
+    {ϖ : M} (hM : ModelsTheory ϖ ACVFpt)
+    (hv : ∀ x y : DiamondIntegral.Section2.VF M, VFValued.predV x y ↔ Valued.v x ≤ Valued.v y)
+    (B : LRVpt.Formula (Fin p ⊕ Fin q)) (hB : B.IsQF) (A A₂ : VFCode p q k)
+    (hA : A.IsQF) (hA₂ : A₂.IsQF) (C : JacobianCode p q k A.m A₂.m) (hC : C.IsQF)
+    (h : ∀ s : Fin p ⊕ Fin q → M, IsSorted s → Holds ϖ B s →
+      Holds ϖ (JacobianCode.pointwiseCert (A := A) (A₂ := A₂) C ⊓
+        ∼ (hasFibrePolydisc C.exceptional)) s) :
+    ∃ N : ℕ, ∀ L : PointedLocalField, N < L.p → ∀ (b : Fin p → L.carrier) (c : Fin q → L.RV),
+      L.HoldsAt B b c → C.PointwiseL (A := A) (A₂ := A₂) L b c ∧
+        ∀ t : Fin A.m → L.RV, haarPi L.carrier k {x | L.HoldsAt₂ C.exceptional b c x t} = 0 := by
+  let θ : LRVpt.Formula (Fin p ⊕ Fin q) :=
+    (familyBase B).imp (JacobianCode.pointwiseCert (A := A) (A₂ := A₂) C)
+  have hθM : ∀ s : Fin p ⊕ Fin q → M, Holds ϖ θ s := by
+    intro s
+    apply Formula.realize_imp.mpr
+    intro hsB
+    obtain ⟨hs, hBs⟩ := (holds_familyBase B s).mp hsB
+    exact (Formula.realize_inf.mp (h s hs hBs)).1
+  obtain ⟨N, hN⟩ := certified_eventually_of_realizations (C.PointwiseL (A := A) (A₂ := A₂)) B (by
+    intro R s hs hb
+    have hθR := transfer_forall hM R.models_ACVFpt θ hθM (Subtype.val ∘ s)
+    have hcertR := Formula.realize_imp.mp hθR ((holds_familyBase B _).mpr
+      ⟨sorted_in_model R s hs, (holds_substructure_iff_of_isQF R.S.base R.mem hB s).mp hb⟩)
+    exact ⟨_, JacobianCode.pointwiseCert_local C,
+      R.holds_base_of_downward (JacobianCode.pointwiseCert_downward C hC hA hA₂) s hcertR⟩)
+  obtain ⟨N', hN'⟩ := exceptional_null_sets B hB C.exceptional hC.1 (by
+    intro R s hs _ hb
+    exact vfDimension_lt_transfer hM R.models_ACVFpt hv R.hv B C.exceptional
+      (fun t ht hBt => (holds_noFibrePolydisc hv C.exceptional t).mp
+        (Formula.realize_inf.mp (h t ht hBt)).2) s hs hb)
+  exact ⟨max N N', fun L hp b c hb =>
+    ⟨hN L ((le_max_left _ _).trans_lt hp) b c hb, hN' L ((le_max_right _ _).trans_lt hp) b c hb⟩⟩
+
 /-- **The sentence after Corollary 4.15**, single-ambient form: from the semantic hypotheses
 `C.PointwiseM` in one pointed ambient model `M ⊨ ACVFpt` (the fixed ambient `𝕌` of the paper),
 for sufficiently large residue characteristic the codes for `F_b` and `J_b` define functions on
@@ -928,27 +968,11 @@ theorem change_of_variables_jacobian_single_model {p q k : ℕ}
     ∃ N : ℕ, ∀ L : PointedLocalField, N < L.p → ∀ (b : Fin p → L.carrier) (c : Fin q → L.RV),
       L.HoldsAt B b c → C.PointwiseL (A := A) (A₂ := A₂) L b c ∧
         ∀ t : Fin A.m → L.RV, haarPi L.carrier k {x | L.HoldsAt₂ C.exceptional b c x t} = 0 := by
-  let θ : LRVpt.Formula (Fin p ⊕ Fin q) :=
-    (familyBase B).imp (JacobianCode.pointwiseCert (A := A) (A₂ := A₂) C)
-  have hθM : ∀ s : Fin p ⊕ Fin q → M, Holds ϖ θ s := by
-    intro s
-    apply Formula.realize_imp.mpr
-    intro hsB
-    obtain ⟨hs, hBs⟩ := (holds_familyBase B s).mp hsB
-    exact JacobianCode.pointwiseCert_of_pointwiseM C ϖ s (h s hs hBs)
-  obtain ⟨N, hN⟩ := certified_eventually_of_realizations (C.PointwiseL (A := A) (A₂ := A₂)) B (by
-    intro R s hs hb
-    have hθR := transfer_forall hM R.models_ACVFpt θ hθM (Subtype.val ∘ s)
-    have hcertR := Formula.realize_imp.mp hθR ((holds_familyBase B _).mpr
-      ⟨sorted_in_model R s hs, (holds_substructure_iff_of_isQF R.S.base R.mem hB s).mp hb⟩)
-    exact ⟨_, JacobianCode.pointwiseCert_local C,
-      R.holds_base_of_downward (JacobianCode.pointwiseCert_downward C hC hA hA₂) s hcertR⟩)
-  obtain ⟨N', hN'⟩ := exceptional_null_sets B hB C.exceptional hC.1 (by
-    intro R s hs _ hb
-    exact vfDimension_lt_transfer hM R.models_ACVFpt hv R.hv B C.exceptional
-      (fun t ht hBt => (h t ht hBt).2.1) s hs hb)
-  exact ⟨max N N', fun L hp b c hb =>
-    ⟨hN L ((le_max_left _ _).trans_lt hp) b c hb, hN' L ((le_max_right _ _).trans_lt hp) b c hb⟩⟩
+  apply change_of_variables_jacobian_single_model_of_cert hM hv B hB A A₂ hA hA₂ C hC
+  intro s hs hBs
+  have hh := h s hs hBs
+  exact Formula.realize_inf.mpr ⟨JacobianCode.pointwiseCert_of_pointwiseM C ϖ s hh,
+    (holds_noFibrePolydisc hv C.exceptional s).mpr hh.2.1⟩
 
 private theorem qpowQ_add_jacobian (L : PointedLocalField) (a b : WithTop ℚ) :
     qpowQ L.carrier (a + b) = qpowQ L.carrier a * qpowQ L.carrier b := by

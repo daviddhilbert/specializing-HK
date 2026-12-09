@@ -1,6 +1,6 @@
 # Stage-1 blueprint for specializing-HK
 
-This blueprint follows three papers by Yimu Yin, in [`../paper`](../paper): paper I, *Specialization of the Hrushovski–Kazhdan integral to local fields*; paper II, *Uniform p-adic integration and Bernstein's theorem via the Hrushovski–Kazhdan integral*; and paper III, *The motivic Fourier transform over local fields and over fields of Laurent series*. Stage 1 covers paper I (Sections 2–5) and Section 3 of paper III, from the positive HK integral and rational traces through specialization of the bounded Fourier rings, functions and distributions. Proposition III.5.1 is marked `later`. Paper II and Section 4 of paper III belong to later stages. Numbers are written with the paper in front, as in Lemma I.4.4 or Proposition III.3.8.
+This blueprint follows three papers by Yimu Yin, in [`../paper`](../paper): paper I, *Specialization of the Hrushovski–Kazhdan integral to local fields*; paper II, *Uniform p-adic integration and Bernstein's theorem via the Hrushovski–Kazhdan integral*; and paper III, *The motivic Fourier transform over local fields and over fields of Laurent series*. Stage 1 covers paper I (Sections 2–6) and Section 3 of paper III, from the positive HK integral and rational traces through specialization of the bounded Fourier rings, functions and distributions. Proposition III.5.1 is marked `later`. Paper II and Section 4 of paper III belong to later stages. Numbers are written with the paper in front, as in Lemma I.4.4 or Proposition III.3.8.
 
 ## Reading and regenerating the blueprint
 

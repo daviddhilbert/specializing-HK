@@ -8,6 +8,7 @@ Lean 4 formalization of paper I, [`paper/specializing-hk.tex`](../../paper/speci
 | [`section 3`](<section 3>) | Henselian substructures and rational points | formalized: every item 3.1–3.5; readings listed in its README |
 | [`section 4`](<section 4>) | Local fields | formalized: every item 4.1–4.17, the setup of §4.1 and the replacement of `𝕌`; one cited hypothesis (Engler–Prestel); readings listed in its README |
 | [`section 5`](<section 5>) | Rings of bounded objects | formalized: every item 5.1–5.7 and every input; no cited hypothesis of its own (the `*_pointed` forms use Section 4's); readings listed in its README |
+| [`section 6`](<section 6>) | Number-field bases | formalized: the setting, Lemmas 6.1–6.2, Theorem 6.3 with the sentences after it, Corollary 6.4, and the Introduction's sentence on uniformity in `ϖ_L`; the Engler–Prestel hypothesis of Section 4 at `E(ϖ)`; readings listed in its README |
 
 ## Packages and names
 
@@ -19,6 +20,7 @@ Each section folder is a Lake package (Lean 4.35.0), laid out as in `integration
 | 3 | `specializing_hk_paper_i_section3` | `SpecializingHKPaperISection3` | `SpecializingHK.PaperI.Section3` | `section 2`, by path |
 | 4 | `specializing_hk_paper_i_section4` | `SpecializingHKPaperISection4` | `SpecializingHK.PaperI.Section4` | `section 3`, by path |
 | 5 | `specializing_hk_paper_i_section5` | `SpecializingHKPaperISection5` | `SpecializingHK.PaperI.Section5` | `section 4`, by path |
+| 6 | `specializing_hk_paper_i_section6` | `SpecializingHKPaperISection6` | `SpecializingHK.PaperI.Section6` | `section 5`, by path |
 
 - Each library contains the root module and all of its submodules (`globs = ["SpecializingHK.PaperI.SectionN.*"]`).
 - Internal declarations go in the namespace of their module, for example `SpecializingHK.PaperI.Section2`.
@@ -52,8 +54,8 @@ downloaded and built: APFS clones (`cp -c -R`) take no extra disk space and Lake
 run `lake update` or `lake exe cache get` in these folders.
 
 All dependencies of a package must come from one build: two builds of the same revisions produce different `.olean`
-files (only Mathlib's, which come from its cache, agree), so Lake rejects a mixture. Since Sections 3–5 require the
-previous section by path, all four sections share one dependency build; the later sections clone Section 2's
+files (only Mathlib's, which come from its cache, agree), so Lake rejects a mixture. Since Sections 3–6 require the
+previous section by path, all five sections share one dependency build; the later sections clone Section 2's
 `.lake/packages`. Locally this is Fourier-ACVF's dependency build. Of the modules paper I uses, it lacked only
 diamond-integral's `«section 8».Remark87`, which is needed in Section 2 and was built there. (It also lacks 157
 modules of diamond-integral's section 6, which paper I does not need: Section 5 applies Corollary 6.23 to the
@@ -86,10 +88,14 @@ by an independent review, and the blueprint statuses are updated. Heavy results 
 3. **Section 4, Local fields** (the setup of 4.1, Lemmas 4.1–4.9, the specialization maps, Theorems 4.11 and 4.13,
    Corollaries 4.15–4.17). The cited input is the henselization of the pointed base (Engler–Prestel), as an explicit
    hypothesis. The saturated, strongly homogeneous ambient after Lemma 4.1 is not a cited input: fubini-theorems proves
-   its existence from Mathlib. Done: about 16,300 lines in 25 modules.
+   its existence from Mathlib. Done: about 16,900 lines in 25 modules.
 4. **Section 5, Rings of bounded objects** (Definition 5.1 – Corollary 5.7), with the bounded integral of Forey–Yin
-   (Theorem 5.6) from diamond-integral. Done: about 10,900 lines in 16 modules, with no cited hypothesis of its own (the forms from the
+   (Theorem 5.6) from diamond-integral. Done: about 11,200 lines in 16 modules, with no cited hypothesis of its own (the forms from the
    primitive pointed setting use Section 4's henselization input).
+5. **Section 6, Number-field bases** (the setting, Lemma 6.1 – Corollary 6.4): the results of Sections 4 and 5 over
+   `𝕊_{E,ϖ} = dcl(ϑ, ϖ)` for a number field `E = ℚ(ϑ)`, on the local fields with a root of `P`. The proofs generalize
+   the Section 4 and 5 constructions to codes in a fixed tuple of VF parameters. Done: about 7,900 lines in 14 modules,
+   with the Section 4 Engler–Prestel hypothesis applied at `E(ϖ)`.
 
 Before a section is reported done, its package is rebuilt, the axiom audit is run, and the paper-facing statements
 are compared with the paper, once directly and once in an independent review.

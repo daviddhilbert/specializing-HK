@@ -5,7 +5,7 @@ Lean 4 formalization of Section 4 of paper I, [`paper/specializing-hk.tex`](../.
 Definition 4.3), §4.2 (certificates: Lemma 4.4, Definition 4.5, Lemmas 4.6–4.8) and §4.3 (the specialization maps:
 Lemma 4.9, Definition 4.10, Theorem 4.11, Lemma 4.12, Theorem 4.13, Remark 4.14, Corollaries 4.15–4.17).
 
-**Status (2026-12-08).** `lake build` passes with no `sorry`; the axiom audit passes (2309 declarations in
+**Status (2026-12-08).** `lake build` passes with no `sorry`; the axiom audit passes (2368 declarations in
 25 modules use only `propext`, `Classical.choice`, `Quot.sound`). Every numbered item 4.1–4.17, the setup of §4.1,
 the replacement of `𝕌` and every §4 input of the blueprint has a declaration in `SpecializingHK.PaperI.Section4.Paper`,
 formalized in full; the readings and conventions to note are listed under "Deviations and notes".

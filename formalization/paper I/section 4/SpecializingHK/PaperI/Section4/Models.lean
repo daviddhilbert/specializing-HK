@@ -75,11 +75,14 @@ private theorem models_qf_embedding {K U : Type} [LRV.Structure K] [LRV.Structur
 
 /-! ## Lemma 4.1 (2) -/
 
-private theorem model_acvf_of_model00 {M : Type} [LRV.Structure M]
+/-- Every model of `ACVF(0,0)` is a model of `ACVF`. -/
+theorem model_acvf_of_model00 {M : Type} [LRV.Structure M]
     (h : M ⊨ Axioms.ACVF00) : M ⊨ Axioms.ACVF :=
   h.mono (fun _ hσ => Or.inl (Or.inl hσ))
 
-private theorem canonical_of_native {M : Type} [LRV.Structure M]
+/-- The first-order canonical normalization `HenselianTheory.canonicalNative` implies
+`CanonicalStructure.IsCanonical`. -/
+theorem canonical_of_native {M : Type} [LRV.Structure M]
     (h : M ⊨ HenselianTheory.canonicalNative) : CanonicalStructure.IsCanonical (M := M) := by
   constructor
   · intro n f
@@ -91,7 +94,8 @@ private theorem canonical_of_native {M : Type} [LRV.Structure M]
       BoundedFormula.realize_alls, BoundedFormula.realize_imp, sortedHyps_realize] at hsort
     exact hx (hsort x hr)
 
-private theorem native_of_canonical {M : Type} [LRV.Structure M] [hM : M ⊨ Axioms.ACVF]
+/-- In a model of `ACVF`, `CanonicalStructure.IsCanonical` implies `HenselianTheory.canonicalNative`. -/
+theorem native_of_canonical {M : Type} [LRV.Structure M] [hM : M ⊨ Axioms.ACVF]
     (hc : CanonicalStructure.IsCanonical (M := M)) : M ⊨ HenselianTheory.canonicalNative := by
   constructor
   rintro σ (⟨n, f, rfl⟩ | ⟨n, r, rfl⟩)
@@ -127,7 +131,8 @@ private theorem native_of_canonical {M : Type} [LRV.Structure M] [hM : M ⊨ Axi
       by_contra hs
       exact hc.2 x hs hx
 
-private theorem map_iVF {K U : Type} [LRV.Structure K] [LRV.Structure U]
+/-- An `L_RV`-embedding preserves and reflects membership in the `VF` sort. -/
+theorem map_iVF {K U : Type} [LRV.Structure K] [LRV.Structure U]
     (f : K ↪[LRV] U) (x : K) : iVF (f x) ↔ iVF x := by
   have h : f ∘ ![x] = ![f x] := by
     funext i
@@ -158,7 +163,41 @@ private theorem map_iLe {K U : Type} [LRV.Structure K] [LRV.Structure U]
     fin_cases i <;> rfl
   simpa only [iLe, h] using f.map_rel Rel.rvLe ![x, y]
 
-private def nativeVFMap {K U : Type} [LRV.Structure K] [LRV.Structure U]
+/-- The ring homomorphism on the native `VF` sorts induced by an `L_RV`-embedding between models
+of `HenselianTheory.valuedField`. -/
+def nativeVFHom {K U : Type} [LRV.Structure K] [LRV.Structure U]
+    [K ⊨ SpecialTransformations.Section6.HenselianTheory.valuedField]
+    [U ⊨ SpecialTransformations.Section6.HenselianTheory.valuedField]
+    (f : K ↪[LRV] U) : NativeField.VF K →+* NativeField.VF U where
+  toFun x := ⟨f x.val, (map_iVF f x.val).mpr x.property⟩
+  map_zero' := by
+    apply Subtype.ext
+    change f iVFZero = iVFZero
+    simpa only [iVFZero, show f ∘ (Fin.elim0 : Fin 0 → K) = Fin.elim0 from
+      Subsingleton.elim _ _] using f.map_fun Fn.vfZero Fin.elim0
+  map_one' := by
+    apply Subtype.ext
+    change f iVFOne = iVFOne
+    simpa only [iVFOne, show f ∘ (Fin.elim0 : Fin 0 → K) = Fin.elim0 from
+      Subsingleton.elim _ _] using f.map_fun Fn.vfOne Fin.elim0
+  map_add' x y := by
+    apply Subtype.ext
+    change f (iVFAdd x.val y.val) = iVFAdd (f x.val) (f y.val)
+    have h : f ∘ ![x.val, y.val] = ![f x.val, f y.val] := by
+      funext i
+      fin_cases i <;> rfl
+    simpa only [iVFAdd, h] using f.map_fun Fn.vfAdd ![x.val, y.val]
+  map_mul' x y := by
+    apply Subtype.ext
+    change f (iVFMul x.val y.val) = iVFMul (f x.val) (f y.val)
+    have h : f ∘ ![x.val, y.val] = ![f x.val, f y.val] := by
+      funext i
+      fin_cases i <;> rfl
+    simpa only [iVFMul, h] using f.map_fun Fn.vfMul ![x.val, y.val]
+
+/-- The ring homomorphism from the native `VF` field of `K` into `VFType (M := U)` induced by
+an `L_RV`-embedding `f : K ↪[LRV] U`. -/
+def nativeVFMap {K U : Type} [LRV.Structure K] [LRV.Structure U]
     [K ⊨ SpecialTransformations.Section6.HenselianTheory.valuedField] [U ⊨ Axioms.ACVF]
     (f : K ↪[LRV] U) : NativeField.VF K →+* VFType (M := U) where
   toFun x := ⟨f x.val, (map_iVF f x.val).mpr x.property⟩
@@ -186,6 +225,28 @@ private def nativeVFMap {K U : Type} [LRV.Structure K] [LRV.Structure U]
       funext i
       fin_cases i <;> rfl
     simpa only [iVFMul, h] using f.map_fun Fn.vfMul ![x.val, y.val]
+
+/-- The ring isomorphism identifying `NativeField.VF M` and `VFType (M := M)` on underlying
+elements in a model of `ACVF`. -/
+def nativeVFEquiv (M : Type) [LRV.Structure M]
+    [M ⊨ SpecialTransformations.Section6.HenselianTheory.valuedField] [M ⊨ Axioms.ACVF] :
+    NativeField.VF M ≃+* VFType (M := M) :=
+  RingEquiv.ofBijective (nativeVFMap (Embedding.refl LRV M))
+    ⟨(nativeVFMap (Embedding.refl LRV M)).injective,
+      fun x => ⟨⟨x.val, x.property⟩, Subtype.ext rfl⟩⟩
+
+theorem nativeVFEquiv_val {M : Type} [LRV.Structure M]
+    [M ⊨ SpecialTransformations.Section6.HenselianTheory.valuedField] [M ⊨ Axioms.ACVF]
+    (x : NativeField.VF M) : (nativeVFEquiv M x).val = x.val := rfl
+
+theorem nativeVFEquiv_symm_val {M : Type} [LRV.Structure M]
+    [M ⊨ SpecialTransformations.Section6.HenselianTheory.valuedField] [M ⊨ Axioms.ACVF]
+    (x : VFType (M := M)) : ((nativeVFEquiv M).symm x).val = x.val := by
+  have h : (nativeVFEquiv M).symm x = ⟨x.val, x.property⟩ :=
+    (nativeVFEquiv M).injective (by
+      rw [RingEquiv.apply_symm_apply]
+      exact Subtype.ext rfl)
+  exact congrArg Subtype.val h
 
 private theorem isHenselian_range {K U : Type} [LRV.Structure K] [LRV.Structure U]
     [U ⊨ Axioms.ACVF] (hK : K ⊨ HenselianTheory.canonicalHen00) (f : K ↪[LRV] U) :
@@ -366,7 +427,8 @@ theorem holds_equiv {K₁ K₂ : Type} [LRV.Structure K₁] [LRV.Structure K₂]
 
 /-! ## Lemma 4.1 (1) -/
 
-private theorem valuedField_of_acvf {M : Type} [LRV.Structure M] [hM : M ⊨ Axioms.ACVF] :
+/-- Every model of `ACVF` satisfies the valued-field core `HenselianTheory.valuedField`. -/
+theorem valuedField_of_acvf {M : Type} [LRV.Structure M] [hM : M ⊨ Axioms.ACVF] :
     M ⊨ HenselianTheory.valuedField := by
   apply hM.mono
   intro σ hσ
@@ -374,7 +436,9 @@ private theorem valuedField_of_acvf {M : Type} [LRV.Structure M] [hM : M ⊨ Axi
   simp only [Axioms.ACVF, Axioms.ACVFpaper, Axioms.rvGroup, Set.mem_union]
   tauto
 
-private theorem models_point_iff_native {M Γ : Type} [LRV.Structure M]
+/-- In a model of `HenselianTheory.valuedField` with compatible valuation `v`, the point axiom
+`ϖ ∈ 𝔪 \ 0` holds iff `ϖ` is a nonzero element of `NativeField.VF M` of value `< 1`. -/
+theorem models_point_iff_native {M Γ : Type} [LRV.Structure M]
     [M ⊨ HenselianTheory.valuedField] [LinearOrderedCommGroupWithZero Γ]
     (v : Valuation (NativeField.VF M) Γ)
     (hv : ∀ a b, NativeValuation.predV a b ↔ v a ≤ v b) (ϖ : M) :
@@ -420,17 +484,103 @@ private theorem models_point_iff_native {M Γ : Type} [LRV.Structure M]
   · rintro ⟨a, rfl, ha, hl⟩
     exact ⟨⟨a.property, (h a).mpr ha⟩, (hle a).mpr hl⟩
 
+/-- A nonzero algebraic element over `F` has a positive power of its value in the value group
+of `F`. -/
+theorem valuation_pow_eq_base_of_isAlgebraic {F K Γ : Type*} [Field F] [Field K] [Algebra F K]
+    [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) {x : K}
+    (hx : x ≠ 0) (halg : IsAlgebraic F x) :
+    ∃ n : ℕ, n ≠ 0 ∧ ∃ c : F, v x ^ n = v (algebraMap F K c) := by
+  classical
+  obtain ⟨P, hP, hroot⟩ := halg
+  let t (i : ℕ) := algebraMap F K (P.coeff i) * x ^ i
+  have hsum : ∑ i ∈ P.support, t i = 0 := by
+    simpa only [Polynomial.aeval_def, Polynomial.eval₂_eq_sum, Polynomial.sum] using hroot
+  obtain ⟨j, hj, hmax⟩ := Finset.exists_max_image P.support (fun i => v (t i))
+    (Polynomial.support_nonempty.mpr hP)
+  have hne (i : ℕ) (hi : i ∈ P.support) : v (t i) ≠ 0 := v.ne_zero_iff.mpr
+    (mul_ne_zero ((map_ne_zero (algebraMap F K)).mpr (Polynomial.mem_support_iff.mp hi))
+      (pow_ne_zero _ hx))
+  have hpair : ∃ i ∈ P.support \ {j}, v (t i) = v (t j) := by
+    by_contra! h
+    have he := v.map_sum_eq_of_lt hj (fun i hi =>
+      lt_of_le_of_ne (hmax i (Finset.mem_sdiff.mp hi).1) (h i hi))
+    rw [hsum, map_zero] at he
+    exact hne j hj he.symm
+  obtain ⟨i, hi, hij⟩ := hpair
+  have and_of_lt (a b : ℕ) (ha : a ∈ P.support) (hab : a < b)
+      (he : v (t a) = v (t b)) :
+      ∃ n : ℕ, n ≠ 0 ∧ ∃ c : F, v x ^ n = v (algebraMap F K c) := by
+    refine ⟨b - a, Nat.sub_ne_zero_of_lt hab, P.coeff a / P.coeff b, ?_⟩
+    have hb : b ∈ P.support := by
+      apply Polynomial.mem_support_iff.mpr
+      intro hz
+      exact hne a ha (by simpa only [t, hz, map_zero, zero_mul] using he)
+    have hbv : v (algebraMap F K (P.coeff b)) ≠ 0 :=
+      v.ne_zero_iff.mpr ((map_ne_zero _).mpr (Polynomial.mem_support_iff.mp hb))
+    rw [map_div₀, map_div₀, eq_div_iff hbv]
+    apply mul_right_cancel₀ (pow_ne_zero a (v.ne_zero_iff.mpr hx))
+    calc
+      v x ^ (b - a) * v (algebraMap F K (P.coeff b)) * v x ^ a =
+          v (algebraMap F K (P.coeff b)) * (v x ^ (b - a) * v x ^ a) := by ac_rfl
+      _ = v (t b) := by
+        simp only [t, map_mul, map_pow, ← pow_add, Nat.sub_add_cancel hab.le]
+      _ = v (t a) := he.symm
+      _ = _ := by simp only [t, map_mul, map_pow]
+  rcases lt_or_gt_of_ne (Finset.notMem_singleton.mp (Finset.mem_sdiff.mp hi).2) with h | h
+  · exact and_of_lt i j (Finset.mem_sdiff.mp hi).1 h hij
+  · exact and_of_lt j i hj h hij.symm
+
+/-- If a valuation `v` on `K` is trivial on `F`, then every nonzero element of `K` algebraic
+over `F` has value `1`. -/
+theorem valuation_eq_one_of_isAlgebraic {F K Γ : Type*} [Field F] [Field K] [Algebra F K]
+    [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) [hv : v.IsTrivialOn F]
+    {x : K} (hx : x ≠ 0) (halg : IsAlgebraic F x) :
+    v x = 1 := by
+  obtain ⟨n, hn, c, hc⟩ := valuation_pow_eq_base_of_isAlgebraic v hx halg
+  have hc0 : c ≠ 0 := by
+    intro h0
+    have hxn : v x ^ n ≠ 0 := pow_ne_zero n (v.ne_zero_iff.mpr hx)
+    rw [hc, h0, map_zero, map_zero] at hxn
+    exact hxn rfl
+  have h1 : v x ^ n = 1 ^ n := by
+    rw [hc, hv.eq_one c hc0, one_pow]
+  exact (pow_left_inj₀ zero_le zero_le hn).mp h1
+
+/-- A valuation on `K` trivial on `F` is trivial on every algebraic extension `E` of `F`
+embedded in `K`. -/
+theorem isTrivialOn_of_isAlgebraic {F E K Γ : Type*} [Field F] [Field E] [Field K]
+    [Algebra F E] [Algebra E K] [Algebra F K] [IsScalarTower F E K]
+    [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) [v.IsTrivialOn F]
+    [Algebra.IsAlgebraic F E] :
+    v.IsTrivialOn E :=
+  ⟨fun x hx => by
+    obtain ⟨p, hp, hroot⟩ := Algebra.IsAlgebraic.isAlgebraic (R := F) x
+    refine valuation_eq_one_of_isAlgebraic (F := F) v ((map_ne_zero _).mpr hx) ⟨p, hp, ?_⟩
+    change Polynomial.aeval ((IsScalarTower.toAlgHom F E K) x) p = 0
+    rw [Polynomial.aeval_algHom_apply, hroot, map_zero]⟩
+
+/-- A valuation on `K` trivial on `F` is trivial on every finite extension `E` of `F` embedded
+in `K` (in particular, a valuation trivial on `ℚ` is trivial on any number field). -/
+theorem isTrivialOn_of_finite {F E K Γ : Type*} [Field F] [Field E] [Field K]
+    [Algebra F E] [Algebra E K] [Algebra F K] [IsScalarTower F E K]
+    [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) [v.IsTrivialOn F]
+    [Module.Finite F E] :
+    v.IsTrivialOn E :=
+  isTrivialOn_of_isAlgebraic (F := F) v
+
 /-- Sending `X` to an element of value greater than one preserves the valuation at infinity
-when the target valuation is trivial on the coefficients. -/
-private theorem ratFunc_valued_extension {K Γ : Type} [Field K] [Algebra ℚ K]
-    [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) [v.IsTrivialOn ℚ]
+when the target valuation is trivial on the coefficient field `F`, and agrees with
+`algebraMap F K` on constants `RatFunc.C c`. -/
+theorem ratFunc_valued_extension_over {F K Γ : Type*} [Field F] [Field K] [Algebra F K]
+    [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) [v.IsTrivialOn F]
     {a : K} (ha : 1 < v a) :
-    ∃ (f : RatFunc ℚ →+* K), f RatFunc.X = a ∧
-      (RatFunc.inftyValuation ℚ).IsEquiv (v.comap f) := by
-  let pEval := (Polynomial.aeval a : Polynomial ℚ →ₐ[ℚ] K).toRingHom
-  have hval {p : Polynomial ℚ} (hp : p ≠ 0) : v (pEval p) = v a ^ p.natDegree :=
+    ∃ (f : RatFunc F →+* K), f RatFunc.X = a ∧
+      (∀ c : F, f (RatFunc.C c) = algebraMap F K c) ∧
+      (RatFunc.inftyValuation F).IsEquiv (v.comap f) := by
+  let pEval := (Polynomial.aeval a : Polynomial F →ₐ[F] K).toRingHom
+  have hval {p : Polynomial F} (hp : p ≠ 0) : v (pEval p) = v a ^ p.natDegree :=
     Polynomial.valuation_aeval_eq_valuation_X_pow_natDegree_of_one_lt_valuation_X a ha hp
-  have hf₀ : (Polynomial ℚ)⁰ ≤ K⁰.comap pEval := by
+  have hf₀ : (Polynomial F)⁰ ≤ K⁰.comap pEval := by
     intro p hp
     apply mem_nonZeroDivisors_iff_ne_zero.mpr
     intro hp₀
@@ -438,21 +588,24 @@ private theorem ratFunc_valued_extension {K Γ : Type} [Field K] [Algebra ℚ K]
     rw [hp₀, map_zero] at he
     exact (pow_ne_zero _ (ne_of_gt (zero_le_one.trans_lt ha))) he.symm
   let f := RatFunc.liftRingHom pEval hf₀
-  have hf (p : Polynomial ℚ) : f (algebraMap (Polynomial ℚ) (RatFunc ℚ) p) = pEval p :=
+  have hf (p : Polynomial F) : f (algebraMap (Polynomial F) (RatFunc F) p) = pEval p :=
     RatFunc.liftRingHom_algebraMap pEval hf₀ p
   have hfX : f RatFunc.X = a := by
     rw [← RatFunc.algebraMap_X, hf]
     exact Polynomial.aeval_X a
-  refine ⟨f, hfX, ?_⟩
-  let w := RatFunc.inftyValuation ℚ
+  have hfC (c : F) : f (RatFunc.C c) = algebraMap F K c := by
+    rw [RatFunc.liftRingHom_C]
+    exact Polynomial.aeval_C a c
+  refine ⟨f, hfX, hfC, ?_⟩
+  let w := RatFunc.inftyValuation F
   have hwX : 1 < w RatFunc.X := by
-    change 1 < RatFunc.inftyValuation ℚ RatFunc.X
+    change 1 < RatFunc.inftyValuation F RatFunc.X
     rw [RatFunc.inftyValuation.X]
     simp
-  have hpoly {p : Polynomial ℚ} (hp : p ≠ 0) :
-      w (algebraMap (Polynomial ℚ) (RatFunc ℚ) p) = w RatFunc.X ^ p.natDegree :=
-    Polynomial.valuation_eq_valuation_X_pow_natDegree_of_one_lt_valuation_X ℚ hwX hp
-  have hvals (r : RatFunc ℚ) (hr : r ≠ 0) :
+  have hpoly {p : Polynomial F} (hp : p ≠ 0) :
+      w (algebraMap (Polynomial F) (RatFunc F) p) = w RatFunc.X ^ p.natDegree :=
+    Polynomial.valuation_eq_valuation_X_pow_natDegree_of_one_lt_valuation_X F hwX hp
+  have hvals (r : RatFunc F) (hr : r ≠ 0) :
       ∃ n : ℤ, w r = w RatFunc.X ^ n ∧ v (f r) = v a ^ n := by
     induction r using RatFunc.induction_on with
     | _ p q hq =>
@@ -475,25 +628,39 @@ private theorem ratFunc_valued_extension {K Γ : Type} [Field K] [Algebra ℚ K]
   obtain ⟨n, hn, hn'⟩ := hvals s hs
   rw [hm, hn, hm', hn', zpow_le_zpow_iff_right₀ hwX, zpow_le_zpow_iff_right₀ ha]
 
-/-- The rational function field with `X⁻¹` named embeds in every pointed model. -/
-private theorem exists_ratFunc_embedding {M : Type} [LRV.Structure M] {ϖ : M}
-    (hM : ModelsTheory ϖ ACVFpt) :
-    ∃ f : VFRV (RatFunc.inftyValuation ℚ) ↪[LRV] M, f (Sum.inl (RatFunc.X⁻¹)) = ϖ := by
+/-- Sending `X` to an element of value greater than one preserves the valuation at infinity
+when the target valuation is trivial on `ℚ`. -/
+theorem ratFunc_valued_extension {K Γ : Type} [Field K] [Algebra ℚ K]
+    [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) [v.IsTrivialOn ℚ]
+    {a : K} (ha : 1 < v a) :
+    ∃ (f : RatFunc ℚ →+* K), f RatFunc.X = a ∧
+      (RatFunc.inftyValuation ℚ).IsEquiv (v.comap f) := by
+  obtain ⟨f, hfX, _, hf⟩ := ratFunc_valued_extension_over (F := ℚ) v ha
+  exact ⟨f, hfX, hf⟩
+
+/-- For any algebraic extension `F` of `ℚ` equipped with a ring homomorphism `ι` into
+`VFType (M := M)` of a model `(M, ϖ)` of `ACVFpt`, the valued rational function field `F(X)` with
+the valuation at infinity embeds into `M`, sending `X⁻¹` to `ϖ` and each constant `c ∈ F` to
+`(ι c).val`. -/
+theorem exists_ratFunc_embedding_over {F M : Type} [Field F] [Algebra ℚ F]
+    [Algebra.IsAlgebraic ℚ F] [LRV.Structure M] [M ⊨ Axioms.ACVF] {ϖ : M}
+    (hM : ModelsTheory ϖ ACVFpt) (ι : F →+* VFType (M := M)) :
+    ∃ f : VFRV (RatFunc.inftyValuation F) ↪[LRV] M,
+      f (Sum.inl (RatFunc.X⁻¹)) = ϖ ∧ ∀ c : F, f (Sum.inl (RatFunc.C c)) = (ι c).val := by
   obtain ⟨h00, hcan, hpt⟩ := (modelsTheory_ACVFpt_iff ϖ).mp hM
-  have := model_acvf_of_model00 h00
   have := valuedField_of_acvf (M := M)
-  let F := nativeVFMap (Embedding.refl LRV M)
-  let v := (Values.presentationValuation (M := M)).comap F
+  let Φ := nativeVFMap (Embedding.refl LRV M)
+  let v := (Values.presentationValuation (M := M)).comap Φ
   have hv (x y : NativeField.VF M) : NativeValuation.predV x y ↔ v x ≤ v y :=
-    Values.presentation_compatible (F x) (F y)
+    Values.presentation_compatible (Φ x) (Φ y)
   have := DiamondIntegral.Section6.vf_charZero_of_model00 h00
   have : CharZero (NativeField.VF M) := by
     apply charZero_of_inj_zero
     intro n hn
-    have hz := (map_natCast F n).symm.trans ((congrArg F hn).trans F.map_zero)
+    have hz := (map_natCast Φ n).symm.trans ((congrArg Φ hn).trans Φ.map_zero)
     exact Nat.cast_eq_zero.mp hz
   have : v.IsTrivialOn ℚ := ⟨fun r hr => by
-    change Values.presentationValuation (F (r : NativeField.VF M)) = 1
+    change Values.presentationValuation (Φ (r : NativeField.VF M)) = 1
     rw [map_ratCast, Rat.cast_def, map_div₀]
     have hnum : r.num ≠ 0 := Rat.num_ne_zero.mpr hr
     have hint (n : ℤ) (hn : n ≠ 0) :
@@ -509,19 +676,48 @@ private theorem exists_ratFunc_embedding {M : Type} [LRV.Structure M] {ϖ : M}
     rw [hint r.num hnum,
       Barycentre.natCast_value_one _ Values.presentation_compatible h00 r.den r.den_nz,
       div_one]⟩
+  let ι' : F →+* NativeField.VF M := (nativeVFEquiv M).symm.toRingHom.comp ι
+  let : Algebra F (NativeField.VF M) := ι'.toAlgebra
+  have : IsScalarTower ℚ F (NativeField.VF M) := IsScalarTower.of_algebraMap_eq fun q => by
+    change (q : NativeField.VF M) = ι' (algebraMap ℚ F q)
+    have hqF : algebraMap ℚ F q = (q : F) := by
+      simpa only [Rat.cast_eq_id, id_eq] using map_ratCast (algebraMap ℚ F) q
+    rw [hqF, map_ratCast]
+  have : v.IsTrivialOn F := isTrivialOn_of_isAlgebraic (F := ℚ) v
   obtain ⟨a, rfl, ha, hsmall⟩ := (models_point_iff_native v hv ϖ).mp hpt
   have hlarge : 1 < v a⁻¹ := by
     have h : v (a⁻¹) = (v a)⁻¹ := map_inv₀ v a
     exact h.symm ▸ (one_lt_inv₀ (pos_iff_ne_zero.mpr (v.ne_zero_iff.mpr ha))).mpr hsmall
-  obtain ⟨f, hfX, hf⟩ := ratFunc_valued_extension v hlarge
-  let : Algebra (RatFunc ℚ) (NativeField.VF M) := f.toAlgebra
-  have : (RatFunc.inftyValuation ℚ).HasExtension v := ⟨hf⟩
-  let e := ACVFQE.Models.ConcreteValued.extension (RatFunc.inftyValuation ℚ) v
+  obtain ⟨f, hfX, hfC, hf⟩ := ratFunc_valued_extension_over (F := F) v hlarge
+  let : Algebra (RatFunc F) (NativeField.VF M) := f.toAlgebra
+  have : (RatFunc.inftyValuation F).HasExtension v := ⟨hf⟩
+  let e := ACVFQE.Models.ConcreteValued.extension (RatFunc.inftyValuation F) v
   let p := NativePresentation.presentation v hv hcan
-  refine ⟨p.toEmbedding.comp e, ?_⟩
-  change (p (Sum.inl (f (RatFunc.X⁻¹))) : M) = a.val
-  rw [map_inv₀, hfX]
-  exact congrArg (fun x => p (Sum.inl x)) (inv_inv a)
+  refine ⟨p.toEmbedding.comp e, ?_, ?_⟩
+  · change (p (Sum.inl (f (RatFunc.X⁻¹))) : M) = a.val
+    rw [map_inv₀, hfX]
+    exact congrArg (fun x => p (Sum.inl x)) (inv_inv a)
+  · intro c
+    change (p (Sum.inl (f (RatFunc.C c))) : M) = (ι c).val
+    rw [hfC c]
+    exact nativeVFEquiv_symm_val (ι c)
+
+/-- The rational function field with `X⁻¹` named embeds in every pointed model. -/
+theorem exists_ratFunc_embedding {M : Type} [LRV.Structure M] {ϖ : M}
+    (hM : ModelsTheory ϖ ACVFpt) :
+    ∃ f : VFRV (RatFunc.inftyValuation ℚ) ↪[LRV] M, f (Sum.inl (RatFunc.X⁻¹)) = ϖ := by
+  obtain ⟨h00, _, _⟩ := (modelsTheory_ACVFpt_iff ϖ).mp hM
+  have := model_acvf_of_model00 h00
+  have := DiamondIntegral.Section6.vf_charZero_of_model00 h00
+  obtain ⟨f, hf, _⟩ := exists_ratFunc_embedding_over (F := ℚ) hM (Rat.castHom (VFType (M := M)))
+  exact ⟨f, hf⟩
+
+/-- Every pointed model of `ACVFpt` has canonical `ACVF` reduct. -/
+theorem canonicalACVF_of_ACVFpt {M : Type} [LRV.Structure M] {ϖ : M}
+    (h : ModelsTheory ϖ ACVFpt) : M ⊨ CanonicalTheory.CanonicalACVF := by
+  obtain ⟨h00, hcan, _⟩ := (modelsTheory_ACVFpt_iff ϖ).mp h
+  exact CanonicalTheory.model_CanonicalACVF_iff.mpr
+    ⟨model_acvf_of_model00 h00, canonical_of_native hcan⟩
 
 private theorem realize_point_constants {M : Type} [LRV.Structure M] (ϖ : M)
     (σ : LRVpt.Sentence) :
@@ -544,18 +740,13 @@ theorem models_iff_of_ACVFpt {K₁ K₂ : Type} [LRV.Structure K₁] [LRV.Struct
     Models ϖ₁ σ ↔ Models ϖ₂ σ := by
   obtain ⟨f₁, hf₁⟩ := exists_ratFunc_embedding h₁
   obtain ⟨f₂, hf₂⟩ := exists_ratFunc_embedding h₂
-  have canonical {M : Type} [LRV.Structure M] {ϖ : M} (h : ModelsTheory ϖ ACVFpt) :
-      M ⊨ CanonicalTheory.CanonicalACVF := by
-    obtain ⟨h00, hcan, _⟩ := (modelsTheory_ACVFpt_iff ϖ).mp h
-    exact CanonicalTheory.model_CanonicalACVF_iff.mpr
-      ⟨model_acvf_of_model00 h00, canonical_of_native hcan⟩
   let φ : LRV.Formula (Unit ⊕ Empty) := BoundedFormula.constantsVarsEquiv σ
   obtain ⟨ψ, hψ, he⟩ := LocalAssembly.fullQE _ 0 φ
   let s : Unit ⊕ Empty → VFRV (RatFunc.inftyValuation ℚ) := fun _ => Sum.inl (RatFunc.X⁻¹)
   have hq {M : Type} [LRV.Structure M] {ϖ : M} (h : ModelsTheory ϖ ACVFpt)
       (f : VFRV (RatFunc.inftyValuation ℚ) ↪[LRV] M) (hf : f (Sum.inl (RatFunc.X⁻¹)) = ϖ) :
       Models ϖ σ ↔ ψ.Realize s default := by
-    rw [← realize_point_constants, he M (canonical h)]
+    rw [← realize_point_constants, he M (canonicalACVF_of_ACVFpt h)]
     have h := hψ.realize_embedding f (v := s) (xs := default)
     simpa only [s, Function.comp_def, hf, Unique.eq_default] using h
   exact (hq h₁ f₁ hf₁).trans (hq h₂ f₂ hf₂).symm

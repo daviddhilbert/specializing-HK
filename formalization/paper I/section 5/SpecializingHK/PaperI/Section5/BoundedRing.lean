@@ -15,6 +15,14 @@ extends (uniquely) to the localization at this class (`bddVolLoc`) and in partic
 a ring homomorphism on the degree-zero component (`bddVolDegZero`, on
 `HomogeneousLocalization.Away`), which is therefore not the zero ring.
 
+Over `dcl(ϖ, a)` for a VF tuple `a` (`S.base = generatedBase hc ϖ a`, henselian), the same
+construction takes values in `Filter.Germ F ℝ` for local tuples `aL i` in `localField i` matching
+`a` along a filter `F` on an index type `I` (`TupleMatching`, as in `Section4.germ_hom_tuple`):
+`bdd_ring_hom_tuple` gives the ring homomorphism, its value law for quantifier-free codes at `a`,
+`vol [(𝔪, 0)] = 1` (through `codeMParams`) and the unique extension to the localization; the
+nontriviality of the degree-zero component (`bdd_ring_hom_tuple_nontrivial`) assumes `F.NeBot`.
+`bdd_ring_hom` is the case of the empty tuple, `F = largeP`.
+
 For every ultrafilter `𝔉'` on `𝔏` containing `𝔉` (`(𝔉' : Filter PointedLocalField) ≤ largeP`),
 which exists by `Ultrafilter.of` since `largeP.NeBot`, the ultraproduct `ℝ^𝔏 / 𝔉'` is a field
 (`Filter.Germ.instField`), and composing with `germToUltrafilter` gives ring homomorphisms into
@@ -42,6 +50,9 @@ open DiamondIntegral.Section2 (VF vfValue)
 namespace SpecializingHK.PaperI.Section5
 
 open SpecializingHK.PaperI.Section2 SpecializingHK.PaperI.Section4
+
+open private emptyTuple_assign pointedBase_generated pointed_tupleMatching
+  from SpecializingHK.PaperI.Section5.Finiteness
 
 /-- For every `N`, there is a pointed local field with residue characteristic `> N`
 (namely `ℚ_[p]` with distinguished point `p`, for a prime `p > N`). -/
@@ -122,34 +133,166 @@ theorem germToUltrafilter_coe (F : Ultrafilter PointedLocalField)
       (f : Filter.Germ (F : Filter PointedLocalField) ℝ) :=
   rfl
 
-private def germToReal : Filter.Germ largeP ℝ≥0∞ → Filter.Germ largeP ℝ :=
+private def germToReal {I : Type*} {F : Filter I} : Filter.Germ F ℝ≥0∞ → Filter.Germ F ℝ :=
   Filter.Germ.map ENNReal.toReal
 
-private theorem germToReal_zero : germToReal 0 = 0 := by
-  change ((fun _ : PointedLocalField => (0 : ℝ≥0∞).toReal) : Filter.Germ largeP ℝ) = 0
+private theorem germToReal_zero {I : Type*} {F : Filter I} : germToReal (F := F) 0 = 0 := by
+  change ((fun _ : I => (0 : ℝ≥0∞).toReal) : Filter.Germ F ℝ) = 0
   simp only [ENNReal.toReal_zero]
   rfl
 
-private theorem germToReal_one : germToReal 1 = 1 := by
-  change ((fun _ : PointedLocalField => (1 : ℝ≥0∞).toReal) : Filter.Germ largeP ℝ) = 1
+private theorem germToReal_one {I : Type*} {F : Filter I} : germToReal (F := F) 1 = 1 := by
+  change ((fun _ : I => (1 : ℝ≥0∞).toReal) : Filter.Germ F ℝ) = 1
   simp only [ENNReal.toReal_one]
   rfl
 
-private theorem germToReal_mul (x y : Filter.Germ largeP ℝ≥0∞) :
+private theorem germToReal_mul {I : Type*} {F : Filter I} (x y : Filter.Germ F ℝ≥0∞) :
     germToReal (x * y) = germToReal x * germToReal y := by
   refine Filter.Germ.inductionOn₂ x y fun f g => ?_
   apply Filter.Germ.coe_eq.mpr
   exact Filter.Eventually.of_forall fun _ => ENNReal.toReal_mul
 
-private theorem germToReal_add {x y : Filter.Germ largeP ℝ≥0∞}
-    {f g : PointedLocalField → ℝ≥0∞}
-    (hx : x = (f : Filter.Germ largeP ℝ≥0∞)) (hf : ∀ᶠ L in largeP, f L < ⊤)
-    (hy : y = (g : Filter.Germ largeP ℝ≥0∞)) (hg : ∀ᶠ L in largeP, g L < ⊤) :
+private theorem germToReal_add {I : Type*} {F : Filter I} {x y : Filter.Germ F ℝ≥0∞}
+    {f g : I → ℝ≥0∞}
+    (hx : x = (f : Filter.Germ F ℝ≥0∞)) (hf : ∀ᶠ i in F, f i < ⊤)
+    (hy : y = (g : Filter.Germ F ℝ≥0∞)) (hg : ∀ᶠ i in F, g i < ⊤) :
     germToReal (x + y) = germToReal x + germToReal y := by
   rw [hx, hy]
   apply Filter.Germ.coe_eq.mpr
-  filter_upwards [hf, hg] with L hL₁ hL₂
-  exact ENNReal.toReal_add hL₁.ne hL₂.ne
+  filter_upwards [hf, hg] with i hi₁ hi₂
+  exact ENNReal.toReal_add hi₁.ne hi₂.ne
+
+section TupleBase
+
+variable {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF]
+  (hc : CanonicalStructure.IsCanonical (M := M)) [CharZero (VF M)]
+  {G : Type} [LinearOrderedCommGroupWithZero G] [Valued (VF M) G]
+  (hv : ∀ x y : VF M, VFValued.predV x y ↔ Valued.v x ≤ Valued.v y)
+  (ϖ : M) (hU : ModelsTheory ϖ ACVFpt) (S : PaperBase M)
+  {r : ℕ} (a : Fin r → VF M)
+  (hS : S.base = generatedBase hc ϖ (fun j => (a j).val))
+  (hhens : Section3.IsHenselian S.base)
+  {I : Type 1} (F : Filter I) (localField : I → PointedLocalField)
+  (aL : (i : I) → Fin r → (localField i).carrier)
+
+local notation "s" => (Sum.elim (Subtype.val ∘ a) Fin.elim0)
+
+variable (hMatch : TupleMatching ϖ (Sum.elim (Subtype.val ∘ a) Fin.elim0) F localField aL)
+
+include hU hS hhens hMatch in
+/-- **Corollary 5.4 over a VF tuple.** Over `dcl(ϖ, a)` (henselian), for local tuples `aL i`
+in `localField i` matching `a` along the filter `F` (`TupleMatching`), the maps `vol_L` at
+`aL i` induce a ring homomorphism `vol : K^bdd μVF[*] → ℝ^I / F` (`Filter.Germ F ℝ`). The class
+of a bounded object with a quantifier-free code `c` at `a` goes to the germ of
+`i ↦ vol_{L_i}(c)(aL i)`, which is finite for `F`-almost every `i`. It sends the class of
+`(𝔪, 0)` to `1`, hence extends uniquely to the localization at this class.
+No properness of `F` is assumed; see `bdd_ring_hom_tuple_nontrivial`. -/
+theorem bdd_ring_hom_tuple :
+    ∃ vol : BddRing hc hv S →+* Filter.Germ F ℝ,
+      (∀ {k : ℕ} (A : BddObj hc S k) (c : VFCode r 0 k), c.IsQF →
+        c.RealizesIn hc S.toGammaGroundContext.base ϖ s A.1 →
+        (∀ᶠ i in F, c.volL (localField i) (aL i) Fin.elim0 < ⊤) ∧
+          vol (bddClass hc hv S A) =
+            ((fun i : I => (c.volL (localField i) (aL i) Fin.elim0).toReal : I → ℝ) :
+              Filter.Germ F ℝ)) ∧
+      vol (bddClass hc hv S (bddM hc S)) = 1 ∧
+      (∃! vol' : Localization.Away (bddClass hc hv S (bddM hc S)) →+* Filter.Germ F ℝ,
+        vol'.comp (algebraMap (BddRing hc hv S) _) = vol) := by
+  obtain ⟨_, volPlus, _, hvolPlus, _⟩ :=
+    germ_hom_tuple hc hv ϖ hU S a hS hhens F localField aL hMatch
+  have hfinite : ∀ {k : ℕ} (A : BddObj hc S k) (c : VFCode r 0 k), c.IsQF →
+      c.RealizesIn hc S.toGammaGroundContext.base ϖ s A.1 →
+      ∀ᶠ i in F, c.volL (localField i) (aL i) Fin.elim0 < ⊤ :=
+    fun A c hcq hcA => bounded_eventually_finite_tuple hc hv ϖ hU S a hS hhens F localField aL
+      hMatch A.1 A.2 c hcq hcA
+  let vBdd : BddPositive hc hv S →+* Filter.Germ F ℝ≥0∞ :=
+    volPlus.comp (forgetPositive hc hv S)
+  have hvBdd_code : ∀ {k : ℕ} (A : BddObj hc S k) (c : VFCode r 0 k), c.IsQF →
+      c.RealizesIn hc S.toGammaGroundContext.base ϖ s A.1 →
+      vBdd (bddPositiveClass hc hv S A) =
+        ((fun i : I => c.volL (localField i) (aL i) Fin.elim0 : I → ℝ≥0∞) :
+          Filter.Germ F ℝ≥0∞) := by
+    intro k A c hcq hcA
+    change volPlus (forgetPositive hc hv S (bddPositiveClass hc hv S A)) = _
+    rw [forgetPositive_class]
+    exact hvolPlus A.1 c hcq hcA
+  have hfin : ∀ x : GradedBddObj hc S,
+      ∃ f : I → ℝ≥0∞,
+        vBdd (PositiveGrothendieck.of (bddSemiringPresentation hc hv S) x) =
+          (f : Filter.Germ F ℝ≥0∞) ∧
+        ∀ᶠ i in F, f i < ⊤ := by
+    rintro ⟨k, A⟩
+    obtain ⟨c, hcq, hcA⟩ := exists_vfCode_tuple hc ϖ S a hS A.1
+    exact ⟨fun i => c.volL (localField i) (aL i) Fin.elim0,
+      hvBdd_code A c hcq hcA, hfinite A c hcq hcA⟩
+  let inv : PositiveGrothendieck.Invariant (bddSemiringPresentation hc hv S)
+      (R := Filter.Germ F ℝ) :=
+    { toFun x := germToReal (vBdd (PositiveGrothendieck.of (bddSemiringPresentation hc hv S) x))
+      iso h := by rw [PositiveGrothendieck.of_iso _ h]
+      empty := by rw [PositiveGrothendieck.of_empty, vBdd.map_zero, germToReal_zero]
+      unit := by rw [PositiveGrothendieck.of_unit, vBdd.map_one, germToReal_one]
+      product a b := by rw [PositiveGrothendieck.of_product, vBdd.map_mul, germToReal_mul]
+      scissor {a b c d} h := by
+        obtain ⟨fa, ha, hfa⟩ := hfin a
+        obtain ⟨fb, hb, hfb⟩ := hfin b
+        obtain ⟨fc, hc', hfc⟩ := hfin c
+        obtain ⟨fd, hd, hfd⟩ := hfin d
+        rw [← germToReal_add ha hfa hb hfb, ← germToReal_add hc' hfc hd hfd,
+          ← vBdd.map_add, ← vBdd.map_add, PositiveGrothendieck.of_scissor _ h] }
+  let volPos : BddPositive hc hv S →+* Filter.Germ F ℝ :=
+    PositiveGrothendieck.lift (bddSemiringPresentation hc hv S) inv
+  let vol : BddRing hc hv S →+* Filter.Germ F ℝ :=
+    Algebra.GrothendieckAddGroup.liftRingHom volPos
+  have hvol_code : ∀ {k : ℕ} (A : BddObj hc S k) (c : VFCode r 0 k), c.IsQF →
+      c.RealizesIn hc S.toGammaGroundContext.base ϖ s A.1 →
+      (∀ᶠ i in F, c.volL (localField i) (aL i) Fin.elim0 < ⊤) ∧
+        vol (bddClass hc hv S A) =
+          ((fun i : I => (c.volL (localField i) (aL i) Fin.elim0).toReal : I → ℝ) :
+            Filter.Germ F ℝ) := by
+    intro k A c hcq hcA
+    refine ⟨hfinite A c hcq hcA, ?_⟩
+    rw [bddClass, Algebra.GrothendieckAddGroup.liftRingHom_apply_of]
+    change PositiveGrothendieck.lift (bddSemiringPresentation hc hv S) inv
+      (PositiveGrothendieck.of (bddSemiringPresentation hc hv S) ⟨k, A⟩) = _
+    rw [PositiveGrothendieck.lift_of]
+    change germToReal (vBdd (bddPositiveClass hc hv S A)) = _
+    rw [hvBdd_code A c hcq hcA]
+    rfl
+  have hvolM : vol (bddClass hc hv S (bddM hc S)) = 1 := by
+    rw [(hvol_code (bddM hc S) (codeMParams r 0) (codeMParams_isQF r 0)
+      (codeMParams_realizes hc S ϖ s)).2]
+    apply Filter.Germ.coe_eq.mpr
+    exact Filter.Eventually.of_forall fun i => by
+      change ((codeMParams r 0).volL (localField i) (aL i) Fin.elim0).toReal = 1
+      rw [codeMParams_volL, ENNReal.toReal_one]
+  have hunit : IsUnit (vol (bddClass hc hv S (bddM hc S))) := by
+    rw [hvolM]
+    exact isUnit_one
+  let vol' : Localization.Away (bddClass hc hv S (bddM hc S)) →+* Filter.Germ F ℝ :=
+    IsLocalization.Away.lift (bddClass hc hv S (bddM hc S)) hunit
+  have hvol'_comp : vol'.comp (algebraMap (BddRing hc hv S) _) = vol :=
+    IsLocalization.Away.lift_comp (bddClass hc hv S (bddM hc S)) hunit
+  have hvol'_uniq : ∀ g : Localization.Away (bddClass hc hv S (bddM hc S)) →+*
+      Filter.Germ F ℝ,
+      g.comp (algebraMap (BddRing hc hv S) _) = vol → g = vol' := by
+    intro g hg
+    exact IsLocalization.ringHom_ext (Submonoid.powers (bddClass hc hv S (bddM hc S)))
+      (hg.trans hvol'_comp.symm)
+  exact ⟨vol, hvol_code, hvolM, ⟨vol', hvol'_comp, hvol'_uniq⟩⟩
+
+include hU hS hhens hMatch in
+/-- **Corollary 5.4 over a VF tuple** (nontriviality): if the filter `F` is proper, the
+degree-zero component of the localization of `K^bdd μVF[*]` at `[(𝔪, 0)]` is not the zero ring,
+since the extension of `vol` from `bdd_ring_hom_tuple` restricts to a unital ring homomorphism
+from it into the nonzero ring `ℝ^I / F`. -/
+theorem bdd_ring_hom_tuple_nontrivial [F.NeBot] :
+    Nontrivial (HomogeneousLocalization.Away (piece hc hv S) (bddClass hc hv S (bddM hc S))) := by
+  obtain ⟨_, _, _, vol', _, _⟩ := bdd_ring_hom_tuple hc hv ϖ hU S a hS hhens F localField aL hMatch
+  exact (vol'.comp (algebraMap
+    (HomogeneousLocalization.Away (piece hc hv S) (bddClass hc hv S (bddM hc S)))
+    (Localization.Away (bddClass hc hv S (bddM hc S))))).domain_nontrivial
+
+end TupleBase
 
 section PointedBase
 
@@ -184,88 +327,16 @@ theorem bdd_ring_hom :
       (∃! vol' : Localization.Away (bddClass hc hv S (bddM hc S)) →+* Filter.Germ largeP ℝ,
         vol'.comp (algebraMap (BddRing hc hv S) _) = vol) ∧
       Nontrivial (HomogeneousLocalization.Away (piece hc hv S) (bddClass hc hv S (bddM hc S))) := by
-  obtain ⟨_, volPlus, _, hvolPlus, _⟩ := Section4.germ_hom hc hv ϖ hU S hS hhens
-  let vBdd : BddPositive hc hv S →+* Filter.Germ largeP ℝ≥0∞ :=
-    volPlus.comp (forgetPositive hc hv S)
-  have hvBdd_code : ∀ {k : ℕ} (A : BddObj hc S k) (c : VFCode 0 0 k), c.IsQF →
-      c.RealizesIn hc S.toGammaGroundContext.base ϖ noParams A.1 →
-      vBdd (bddPositiveClass hc hv S A) =
-        ((fun L : PointedLocalField => c.volL L Fin.elim0 Fin.elim0 :
-          PointedLocalField → ℝ≥0∞) : Filter.Germ largeP ℝ≥0∞) := by
-    intro k A c hcq hcA
-    change volPlus (forgetPositive hc hv S (bddPositiveClass hc hv S A)) = _
-    rw [forgetPositive_class]
-    exact hvolPlus A.1 c hcq hcA
-  have hfin : ∀ x : GradedBddObj hc S,
-      ∃ f : PointedLocalField → ℝ≥0∞,
-        vBdd (PositiveGrothendieck.of (bddSemiringPresentation hc hv S) x) =
-          (f : Filter.Germ largeP ℝ≥0∞) ∧
-        ∀ᶠ L in largeP, f L < ⊤ := by
-    rintro ⟨k, A⟩
-    obtain ⟨c, hcq, hcA⟩ := exists_vfCode_paramFree hc ϖ hU S hS A.1
-    exact ⟨fun L => c.volL L Fin.elim0 Fin.elim0,
-      hvBdd_code A c hcq hcA,
-      bounded_eventually_finite hc hv ϖ hU S hS hhens A.1 A.2 c hcq hcA⟩
-  let inv : PositiveGrothendieck.Invariant (bddSemiringPresentation hc hv S)
-      (R := Filter.Germ largeP ℝ) :=
-    { toFun x := germToReal (vBdd (PositiveGrothendieck.of (bddSemiringPresentation hc hv S) x))
-      iso h := by rw [PositiveGrothendieck.of_iso _ h]
-      empty := by rw [PositiveGrothendieck.of_empty, vBdd.map_zero, germToReal_zero]
-      unit := by rw [PositiveGrothendieck.of_unit, vBdd.map_one, germToReal_one]
-      product a b := by rw [PositiveGrothendieck.of_product, vBdd.map_mul, germToReal_mul]
-      scissor {a b c d} h := by
-        obtain ⟨fa, ha, hfa⟩ := hfin a
-        obtain ⟨fb, hb, hfb⟩ := hfin b
-        obtain ⟨fc, hc', hfc⟩ := hfin c
-        obtain ⟨fd, hd, hfd⟩ := hfin d
-        rw [← germToReal_add ha hfa hb hfb, ← germToReal_add hc' hfc hd hfd,
-          ← vBdd.map_add, ← vBdd.map_add, PositiveGrothendieck.of_scissor _ h] }
-  let volPos : BddPositive hc hv S →+* Filter.Germ largeP ℝ :=
-    PositiveGrothendieck.lift (bddSemiringPresentation hc hv S) inv
-  let vol : BddRing hc hv S →+* Filter.Germ largeP ℝ :=
-    Algebra.GrothendieckAddGroup.liftRingHom volPos
-  have hvol_code : ∀ {k : ℕ} (A : BddObj hc S k) (c : VFCode 0 0 k), c.IsQF →
-      c.RealizesIn hc S.toGammaGroundContext.base ϖ noParams A.1 →
-      (∀ᶠ L in largeP, c.volL L Fin.elim0 Fin.elim0 < ⊤) ∧
-        vol (bddClass hc hv S A) =
-          ((fun L : PointedLocalField => (c.volL L Fin.elim0 Fin.elim0).toReal :
-            PointedLocalField → ℝ) : Filter.Germ largeP ℝ) := by
-    intro k A c hcq hcA
-    refine ⟨bounded_eventually_finite hc hv ϖ hU S hS hhens A.1 A.2 c hcq hcA, ?_⟩
-    rw [bddClass, Algebra.GrothendieckAddGroup.liftRingHom_apply_of]
-    change PositiveGrothendieck.lift (bddSemiringPresentation hc hv S) inv
-      (PositiveGrothendieck.of (bddSemiringPresentation hc hv S) ⟨k, A⟩) = _
-    rw [PositiveGrothendieck.lift_of]
-    change germToReal (vBdd (bddPositiveClass hc hv S A)) = _
-    rw [hvBdd_code A c hcq hcA]
-    rfl
-  have hvolM : vol (bddClass hc hv S (bddM hc S)) = 1 := by
-    rw [(hvol_code (bddM hc S) codeM codeM_isQF (codeM_realizes hc S ϖ)).2]
-    apply Filter.Germ.coe_eq.mpr
-    exact Filter.Eventually.of_forall fun L => by
-      change (codeM.volL L Fin.elim0 Fin.elim0).toReal = 1
-      rw [codeM_volL, ENNReal.toReal_one]
-  have hunit : IsUnit (vol (bddClass hc hv S (bddM hc S))) := by
-    rw [hvolM]
-    exact isUnit_one
-  let vol' : Localization.Away (bddClass hc hv S (bddM hc S)) →+* Filter.Germ largeP ℝ :=
-    IsLocalization.Away.lift (bddClass hc hv S (bddM hc S)) hunit
-  have hvol'_comp : vol'.comp (algebraMap (BddRing hc hv S) _) = vol :=
-    IsLocalization.Away.lift_comp (bddClass hc hv S (bddM hc S)) hunit
-  have hvol'_uniq : ∀ g : Localization.Away (bddClass hc hv S (bddM hc S)) →+*
-      Filter.Germ largeP ℝ,
-      g.comp (algebraMap (BddRing hc hv S) _) = vol → g = vol' := by
-    intro g hg
-    exact IsLocalization.ringHom_ext (Submonoid.powers (bddClass hc hv S (bddM hc S)))
-      (hg.trans hvol'_comp.symm)
-  let vol0 : HomogeneousLocalization.Away (piece hc hv S) (bddClass hc hv S (bddM hc S)) →+*
-      Filter.Germ largeP ℝ :=
-    vol'.comp (algebraMap _ _)
-  have hnt : Nontrivial (HomogeneousLocalization.Away (piece hc hv S)
-      (bddClass hc hv S (bddM hc S))) := by
-    have : largeP.NeBot := largeP_neBot
-    exact vol0.domain_nontrivial
-  exact ⟨vol, hvol_code, hvolM, ⟨vol', hvol'_comp, hvol'_uniq⟩, hnt⟩
+  have hbase := pointedBase_generated hc ϖ S hS
+  have hMatch := pointed_tupleMatching hc hv ϖ hU S hS hhens
+  obtain ⟨vol, hvol, hM, hloc⟩ := bdd_ring_hom_tuple hc hv ϖ hU S Fin.elim0 hbase hhens
+    largeP id (fun _ => Fin.elim0) hMatch
+  have : largeP.NeBot := largeP_neBot
+  refine ⟨vol, fun A c hcq hcA => hvol A c hcq ?_, hM, hloc,
+    bdd_ring_hom_tuple_nontrivial hc hv ϖ hU S Fin.elim0 hbase hhens largeP id
+      (fun _ => Fin.elim0) hMatch⟩
+  rw [emptyTuple_assign]
+  exact hcA
 
 /-! ## The specialization maps on `K^bdd μVF[*]`, its localization, and its degree-zero part -/
 

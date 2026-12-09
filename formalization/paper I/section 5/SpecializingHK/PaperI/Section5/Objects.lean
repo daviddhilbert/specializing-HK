@@ -493,6 +493,58 @@ theorem codeM_volL (L : PointedLocalField) : codeM.volL L Fin.elim0 Fin.elim0 = 
   intro t x
   exact (holds_plain L.pt _ _).trans (local_maxFormula L unaryVar _ (x 0) rfl)
 
+/-! ### The code of `𝐌` with ignored parameters -/
+
+private def paramVar (p q : ℕ) : (Fin p ⊕ Fin q) ⊕ (Fin 1 ⊕ Fin 0) := Sum.inr (Sum.inl 0)
+
+/-- The code `codeM` with `p` VF and `q` RV parameters that it does not use. It defines `𝐌` at
+every parameter tuple (`codeMParams_realizes`), with `vol_L = 1` (`codeMParams_volL`). -/
+def codeMParams (p q : ℕ) : VFCode p q 1 :=
+  ⟨0, incl.onFormula (maxFormula (paramVar p q)), FormCode.zero⟩
+
+theorem codeMParams_isQF (p q : ℕ) : (codeMParams p q).IsQF :=
+  ⟨pointed_max_qf _, fun i => i.elim0⟩
+
+/-- `codeMParams p q` defines `𝐌` at every parameter tuple, in the ambient model with any
+point `ϖ`. -/
+theorem codeMParams_realizes {p q : ℕ} (ϖ : M) (s : Fin p ⊕ Fin q → M) :
+    (codeMParams p q).RealizesIn hc S.toGammaGroundContext.base ϖ s (objM hc S) := by
+  refine ⟨rfl, fun x t => ?_, fun w => ⟨Fin.elim0, fun j => j.elim0, ?_⟩⟩
+  · exact (objM_mem hc S _).trans
+      ((holds_plain ϖ _ _).trans (realize_maxFormula (paramVar p q) _ (x 0) rfl)).symm
+  · rw [objM_form]
+    exact (show (∏ j : Fin 0, Fin.elim0 j : Γ M) = 1 from Finset.prod_of_isEmpty _).symm
+
+private theorem zero_form_volL_params {p q : ℕ} (L : PointedLocalField) (A : VFCode p q 1)
+    (b : Fin p → L.carrier) (c : Fin q → L.RV)
+    (hm : A.m = 0) (hf : A.form.r = 0) (E : Set L.carrier) (hE : MeasurableSet E)
+    (hdom : ∀ t x, x ∈ A.fibreL L b c t ↔ x 0 ∈ E) :
+    A.volL L b c = haar L.carrier E := by
+  let : Unique (Fin A.m → L.RV) := by
+    rw [hm]
+    infer_instance
+  rw [VFCode.volL, tsum_fintype, Finset.univ_unique, Finset.sum_singleton]
+  have he (t : Fin A.m → L.RV) :
+      A.fibreL L b c t = (fun x => x 0) ⁻¹' E :=
+    Set.ext (hdom t)
+  have hw (x : Fin 1 → L.carrier) (t : Fin A.m → L.RV) :
+      A.formL L b c x t = 0 := by
+    let : IsEmpty (Fin A.form.r) := by rw [hf]; infer_instance
+    change (∑ j, (A.form.pres j).valueL L _) = 0
+    exact Finset.sum_of_isEmpty _
+  have hq : qpowQ L.carrier 0 = 1 :=
+    (qpowQ_coe_int (L := L.carrier) 0).trans qpow_zero
+  simp only [he, hw, hq, setLIntegral_one]
+  exact haarPi_eval_zero L E hE
+
+/-- `vol_L(𝐌) = μ_L(𝔪_L) = 1` at every parameter tuple. -/
+theorem codeMParams_volL {p q : ℕ} (L : PointedLocalField) (b : Fin p → L.carrier)
+    (c : Fin q → L.RV) : (codeMParams p q).volL L b c = 1 := by
+  rw [zero_form_volL_params L (codeMParams p q) b c rfl rfl _ (measurableSet_maxIdeal L.carrier),
+    haar_maxIdeal]
+  intro t x
+  exact (holds_plain L.pt _ _).trans (local_maxFormula L (paramVar p q) _ (x 0) rfl)
+
 /-- `vol_L(𝐎 × 𝐌) = q_L`. -/
 theorem codeOM_volL (L : PointedLocalField) :
     (codeO.prod codeM).volL L Fin.elim0 Fin.elim0 = (L.q : ℝ≥0∞) := by

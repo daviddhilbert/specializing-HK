@@ -76,6 +76,15 @@ digraph specializing_hk_stage_1 {
     "input-diamond-boundedness" [label="Input\nDiamond objects have a base-valued bound", fillcolor="#8fd19e", tooltip="formalized"];
     "input-unbounded-retraction" [label="Input\nRetractions in the unbounded RV ring", fillcolor="#8fd19e", tooltip="formalized"];
   }
+  subgraph cluster_6 {
+    label="I.6. Number-field bases";
+    "setup-numfield" [label="Number-field setup\nNumber-field bases and rooted local fields", fillcolor="#8fd19e", tooltip="formalized"];
+    "lemma-6-1" [label="Lemma I.6.1\nCompleteness, conjugacy, and the number-field base", fillcolor="#8fd19e", tooltip="formalized"];
+    "setup-numfield-bc" [label="Number-field family base\nReducing families over the number-field base to the pointed base", fillcolor="#8fd19e", tooltip="formalized"];
+    "lemma-6-2" [label="Lemma I.6.2\nSpecializing the number-field base and coded functions", fillcolor="#8fd19e", tooltip="formalized"];
+    "theorem-6-3" [label="Theorem I.6.3\nUniform specialization for families over the number-field base", fillcolor="#8fd19e", tooltip="formalized"];
+    "corollary-6-4" [label="Corollary I.6.4\nRing homomorphisms over the number-field base", fillcolor="#8fd19e", tooltip="formalized"];
+  }
   subgraph cluster_103 {
     label="III.3. The coefficient rings of the Fourier transform";
     "defn-F-rings" [label="Fourier coefficient rings\nCoefficient rings, functions and representatives", fillcolor="#fce3a9", tooltip="adapter"];
@@ -295,6 +304,45 @@ digraph specializing_hk_stage_1 {
   "input-diamond-boundedness" -> "input-diamond-forgetful" [style=solid];
   "input-diamond-boundedness" -> "fact-2-14" [style=solid];
   "input-unbounded-retraction" -> "definition-2-4" [style=solid];
+  "setup-numfield" -> "setup-local" [style=solid];
+  "lemma-6-1" -> "setup-numfield" [style=solid];
+  "lemma-6-1" -> "input-henselization" [style=solid];
+  "lemma-6-1" -> "lemma-4-1" [style=dashed];
+  "lemma-6-1" -> "fact-3-2" [style=dashed];
+  "lemma-6-1" -> "input-acvf-qe" [style=dashed];
+  "lemma-6-1" -> "input-henselization" [style=dashed];
+  "lemma-6-1" -> "input-monster-models" [style=dashed];
+  "setup-numfield-bc" -> "setup-numfield" [style=solid];
+  "setup-numfield-bc" -> "convention-4-2" [style=solid];
+  "setup-numfield-bc" -> "definition-4-10" [style=solid];
+  "lemma-6-2" -> "setup-numfield" [style=solid];
+  "lemma-6-2" -> "lemma-4-7" [style=solid];
+  "lemma-6-2" -> "input-henselization" [style=solid];
+  "lemma-6-2" -> "lemma-6-1" [style=dashed];
+  "lemma-6-2" -> "lemma-4-7" [style=dashed];
+  "theorem-6-3" -> "setup-numfield" [style=solid];
+  "theorem-6-3" -> "setup-numfield-bc" [style=solid];
+  "theorem-6-3" -> "definition-4-10" [style=solid];
+  "theorem-6-3" -> "corollary-4-15" [style=solid];
+  "theorem-6-3" -> "theorem-4-11" [style=dashed];
+  "theorem-6-3" -> "theorem-4-13" [style=dashed];
+  "theorem-6-3" -> "corollary-4-15" [style=dashed];
+  "theorem-6-3" -> "corollary-4-16" [style=dashed];
+  "theorem-6-3" -> "remark-4-14" [style=dashed];
+  "theorem-6-3" -> "lemma-6-1" [style=dashed];
+  "corollary-6-4" -> "setup-numfield" [style=solid];
+  "corollary-6-4" -> "corollary-4-17" [style=solid];
+  "corollary-6-4" -> "corollary-5-4" [style=solid];
+  "corollary-6-4" -> "corollary-5-7" [style=solid];
+  "corollary-6-4" -> "input-henselization" [style=solid];
+  "corollary-6-4" -> "lemma-4-4" [style=dashed];
+  "corollary-6-4" -> "lemma-4-6" [style=dashed];
+  "corollary-6-4" -> "lemma-5-3" [style=dashed];
+  "corollary-6-4" -> "lemma-6-1" [style=dashed];
+  "corollary-6-4" -> "theorem-6-3" [style=dashed];
+  "corollary-6-4" -> "corollary-4-17" [style=dashed];
+  "corollary-6-4" -> "corollary-5-4" [style=dashed];
+  "corollary-6-4" -> "corollary-5-7" [style=dashed];
   "defn-F-rings" -> "theorem-5-6" [style=solid];
   "defn-F-rings" -> "input-diamond-boundedness" [style=solid];
   "defn-F-rings" -> "fact-2-14" [style=solid];

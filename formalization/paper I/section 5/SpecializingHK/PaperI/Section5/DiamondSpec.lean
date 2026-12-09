@@ -18,6 +18,12 @@ bounded domain in its original coordinates and every quantifier-free code realiz
 (`diamondEv_spec`, `diamondEv_spec_chart`), obtained by transporting across `StrictCharts.strictIso`
 via the invariance of `ev_L` (Corollary 4.17).
 
+Over `dcl(ϖ, a)` for a VF tuple `a`, the same maps take values in `Filter.Germ F ℝ` for local
+tuples matching `a` along a filter `F` (`TupleMatching`): `diamond_spec_tuple` and
+`diamond_spec_measured_tuple`, with value laws for quantifier-free codes at `a`. As in the pointed
+case, finiteness of the RV evaluations comes from the bounded VF lift (Step 1's cyclicity of the
+value group is not used). `diamond_spec` is the case of the empty tuple, `F = largeP`.
+
 From the unital specialization `vol^◇` and its extensions to localizations, `K μVF^◇[*]` is
 nontrivial and so are its localizations at classes (or submonoids of classes) whose images under
 `vol^◇` are units (`diamondRing_nontrivial`, `diamondRing_loc_nontrivial`,
@@ -56,6 +62,9 @@ open DiamondIntegral.Section7.LiftClasses (BT)
 namespace SpecializingHK.PaperI.Section5
 
 open SpecializingHK.PaperI.Section2 SpecializingHK.PaperI.Section4
+
+open private emptyTuple_assign pointedBase_generated pointed_tupleMatching
+  from SpecializingHK.PaperI.Section5.Finiteness
 
 section ForgetMRV
 
@@ -162,6 +171,221 @@ def diamondLiftMeasured {k : ℕ}
 
 end DoublyBoundedLift
 
+section TupleBase
+
+variable {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF]
+  (hc : CanonicalStructure.IsCanonical (M := M)) [CharZero (VF M)]
+  {G : Type} [LinearOrderedCommGroupWithZero G] [Valued (VF M) G]
+  (hv : ∀ x y : VF M, VFValued.predV x y ↔ Valued.v x ≤ Valued.v y)
+  (ϖ : M) (hU : ModelsTheory ϖ ACVFpt) (S : PaperBase M)
+  {r : ℕ} (a : Fin r → VF M)
+  (hS : S.base = generatedBase hc ϖ (fun j => (a j).val))
+  (hhens : Section3.IsHenselian S.base)
+  {I : Type 1} (F : Filter I) (localField : I → PointedLocalField)
+  (aL : (i : I) → Fin r → (localField i).carrier)
+
+local notation "s" => (Sum.elim (Subtype.val ∘ a) Fin.elim0)
+
+variable (hMatch : TupleMatching ϖ (Sum.elim (Subtype.val ∘ a) Fin.elim0) F localField aL)
+
+include hv hU hS hhens hMatch in
+/-- Corollary 4.17 over a VF tuple, on the measured lift across a measured RV isomorphism
+`U ≅ V`, before passing to real-valued germs. -/
+private theorem eventually_evL_eq_volL_lift_iso_tuple {k : ℕ}
+    {U V : DiamondIntegral.Section6.MeasuredRVObject (S.base : Set M) k}
+    (e : DiamondIntegral.Section6.MeasuredRVIso U V)
+    (c : RVCode r 0 k) (d : VFCode r 0 k)
+    (hcq : c.IsQF) (hdq : d.IsQF)
+    (hcU : c.RealizesIn hc S.toGammaGroundContext.base ϖ s
+      (Corollary727.forgetMRV S.toGammaGroundContext hc U))
+    (hdV : d.RealizesIn hc S.toGammaGroundContext.base ϖ s
+      (gammaGroundMeasuredObjectLift (Corollary727.forgetMRV S.toGammaGroundContext hc V))) :
+    ∀ᶠ i in F, c.evL (localField i) (aL i) Fin.elim0 = d.volL (localField i) (aL i) Fin.elim0 := by
+  obtain ⟨ev, vol, hev, hvol, hcomp⟩ :=
+    germ_hom_tuple hc hv ϖ hU S a hS hhens F localField aL hMatch
+  have h := hcomp (gammaGroundMeasuredVFSemiringClass S.toGammaGroundContext hc hv
+    (gammaGroundMeasuredObjectLift (Corollary727.forgetMRV S.toGammaGroundContext hc V)))
+  rw [gammaGroundMeasuredPositiveIntegral_lift_class, ← forgetMRV_class_iso hc S e,
+    hev (Corollary727.forgetMRV S.toGammaGroundContext hc U) c hcq hcU,
+    hvol _ d hdq hdV] at h
+  exact Filter.Germ.coe_eq.mp h.symm
+
+include hU hS hhens hMatch in
+/-- The RV value law of Corollary 5.7 over a VF tuple, for the evaluation map induced by any
+`vol` on `K^bdd μVF[*]` with the value law of `bdd_ring_hom_tuple`, transported across a measured
+RV isomorphism `U ≅ (dbObj b).1`. Finiteness comes from the bounded VF lift `μ𝕃(b)`. -/
+private theorem diamondEv_law_of_iso_tuple (vol : BddRing hc hv S →+* Filter.Germ F ℝ)
+    (hvol : ∀ {k : ℕ} (A : BddObj hc S k) (c : VFCode r 0 k), c.IsQF →
+      c.RealizesIn hc S.toGammaGroundContext.base ϖ s A.1 →
+      (∀ᶠ i in F, c.volL (localField i) (aL i) Fin.elim0 < ⊤) ∧
+        vol (bddClass hc hv S A) =
+          ((fun i : I => (c.volL (localField i) (aL i) Fin.elim0).toReal : I → ℝ) :
+            Filter.Germ F ℝ))
+    {k : ℕ} (b : BoundedClasses.Obj (BT S.base) k)
+    (U : DiamondIntegral.Section6.MeasuredRVObject (S.base : Set M) k)
+    (e : DiamondIntegral.Section6.MeasuredRVIso U
+      (LiftClasses.dbObj hc S.model00 S.uncountable S.saturated S.base S.small
+        S.nontrivialDefinableGamma b).1)
+    (c : RVCode r 0 k) (hcq : c.IsQF)
+    (hcU : c.RealizesIn hc S.toGammaGroundContext.base ϖ s
+      (Corollary727.forgetMRV S.toGammaGroundContext hc U)) :
+    (∀ᶠ i in F, c.evL (localField i) (aL i) Fin.elim0 < ⊤) ∧
+      ((vol.comp (diamondToBdd hc hv S)).comp (diamondIntegral hc hv S).symm.toRingHom)
+          (Ideal.Quotient.mk _ (RVBoundedRing.objectClass b)) =
+        ((fun i : I => (c.evL (localField i) (aL i) Fin.elim0).toReal : I → ℝ) :
+          Filter.Germ F ℝ) := by
+  let A := diamondLiftObject hc hv S b
+  obtain ⟨d, hdq, hdA⟩ := exists_vfCode_tuple hc ϖ S a hS
+    (Corollary727.forgetMVF S.toGammaGroundContext hc A)
+  obtain ⟨hFin, hVal⟩ := hvol (diamondBddObj hc hv S A) d hdq hdA
+  have hdV : d.RealizesIn hc S.toGammaGroundContext.base ϖ s
+      (gammaGroundMeasuredObjectLift (Corollary727.forgetMRV S.toGammaGroundContext hc
+        (LiftClasses.dbObj hc S.model00 S.uncountable S.saturated S.base S.small
+          S.nontrivialDefinableGamma b).1)) :=
+    (forgetMVF_chartLift hc hv S b) ▸ hdA
+  have heq := eventually_evL_eq_volL_lift_iso_tuple hc hv ϖ hU S a hS hhens F localField aL
+    hMatch e c d hcq hdq hcU hdV
+  refine ⟨?_, ?_⟩
+  · filter_upwards [heq, hFin] with i he hi
+    exact he.symm ▸ hi
+  · have hClass : (diamondIntegral hc hv S).symm
+        (Ideal.Quotient.mk _ (RVBoundedRing.objectClass b)) =
+          DiamondRing.ringClass G hc (diamondUnit hc hv S) A :=
+      Theorem726.liftQuot_mk G S.model00 hc S.uncountable S.saturated hv S.base S.small
+        S.nontrivialDefinableGamma S.fieldBase (S.fieldBase_nontrivial hv)
+        (Theorem726.liftProductHyp G S.model00 hc S.uncountable S.saturated hv S.base S.small
+          S.nontrivialDefinableGamma) b
+    change vol (diamondToBdd hc hv S ((diamondIntegral hc hv S).symm
+      (Ideal.Quotient.mk _ (RVBoundedRing.objectClass b)))) = _
+    rw [hClass, diamondToBdd_ringClass, hVal]
+    exact Filter.Germ.coe_eq.mpr (heq.mono fun _ he => congrArg ENNReal.toReal he.symm)
+
+include hU hS hhens hMatch in
+/-- The construction behind Corollary 5.7 over a VF tuple: `vol^◇ := vol ∘ (K μVF^◇ → K^bdd)`
+and `ev^db := vol^◇ ∘ (∫^◇)⁻¹`, with the VF value law and the RV value law across any measured
+RV isomorphism with `(dbObj b).1`. -/
+private theorem diamond_core_tuple :
+    ∃ (volD : Theorem726.KVF G S.model00 hc S.uncountable S.saturated hv S.base S.small
+          S.nontrivialDefinableGamma →+* Filter.Germ F ℝ)
+      (evD : Theorem726.QRV S.base →+* Filter.Germ F ℝ),
+      (∀ {k : ℕ} (A : DiamondCategory.VFObject (S.base : Set M) k) (c : VFCode r 0 k),
+        c.IsQF → c.RealizesIn hc S.toGammaGroundContext.base ϖ s
+          (Corollary727.forgetMVF S.toGammaGroundContext hc A) →
+        (∀ᶠ i in F, c.volL (localField i) (aL i) Fin.elim0 < ⊤) ∧
+          volD (DiamondRing.ringClass G hc (diamondUnit hc hv S) A) =
+            ((fun i : I => (c.volL (localField i) (aL i) Fin.elim0).toReal : I → ℝ) :
+              Filter.Germ F ℝ)) ∧
+      (∀ {k : ℕ} (b : BoundedClasses.Obj (BT S.base) k)
+        (U : DiamondIntegral.Section6.MeasuredRVObject (S.base : Set M) k),
+        DiamondIntegral.Section6.MeasuredRVIso U
+          (LiftClasses.dbObj hc S.model00 S.uncountable S.saturated S.base S.small
+            S.nontrivialDefinableGamma b).1 →
+        ∀ c : RVCode r 0 k, c.IsQF → c.RealizesIn hc S.toGammaGroundContext.base ϖ s
+          (Corollary727.forgetMRV S.toGammaGroundContext hc U) →
+        (∀ᶠ i in F, c.evL (localField i) (aL i) Fin.elim0 < ⊤) ∧
+          evD (Ideal.Quotient.mk _ (RVBoundedRing.objectClass b)) =
+            ((fun i : I => (c.evL (localField i) (aL i) Fin.elim0).toReal : I → ℝ) :
+              Filter.Germ F ℝ)) ∧
+      volD = evD.comp (diamondIntegral hc hv S).toRingHom := by
+  obtain ⟨vol, hvol, _⟩ := bdd_ring_hom_tuple hc hv ϖ hU S a hS hhens F localField aL hMatch
+  let volD := vol.comp (diamondToBdd hc hv S)
+  let evD := volD.comp (diamondIntegral hc hv S).symm.toRingHom
+  refine ⟨volD, evD, ?_, ?_, ?_⟩
+  · intro k A c hcq hcA
+    obtain ⟨hFin, hVal⟩ := hvol (diamondBddObj hc hv S A) c hcq hcA
+    refine ⟨hFin, ?_⟩
+    change vol (diamondToBdd hc hv S (DiamondRing.ringClass G hc (diamondUnit hc hv S) A)) = _
+    rw [diamondToBdd_ringClass, hVal]
+  · intro k b U e c hcq hcU
+    exact diamondEv_law_of_iso_tuple hc hv ϖ hU S a hS hhens F localField aL hMatch vol hvol
+      b U e c hcq hcU
+  · ext x
+    change volD x = volD ((diamondIntegral hc hv S).symm ((diamondIntegral hc hv S) x))
+    rw [RingEquiv.symm_apply_apply]
+
+include hU hS hhens hMatch in
+/-- **Corollary 5.7 over a VF tuple.** Over `dcl(ϖ, a)` (henselian), for local tuples `aL i`
+matching `a` along the filter `F` (`TupleMatching`), volume on the diamond ring and evaluation
+on the doubly bounded RV quotient specialize to germs in `ℝ^I / F`. Each quantifier-free code at
+`a` has finite volume or evaluation at `aL i` for `F`-almost every `i`, and the two ring maps
+commute with the bounded integral. Finiteness of the RV evaluations comes from the bounded VF
+lift (as in `diamond_spec`); no cyclicity of the value group is assumed. -/
+theorem diamond_spec_tuple :
+    ∃ (volD : Theorem726.KVF G S.model00 hc S.uncountable S.saturated hv S.base S.small
+          S.nontrivialDefinableGamma →+* Filter.Germ F ℝ)
+      (evD : Theorem726.QRV S.base →+* Filter.Germ F ℝ),
+      (∀ {k : ℕ} (A : DiamondCategory.VFObject (S.base : Set M) k) (c : VFCode r 0 k),
+        c.IsQF → c.RealizesIn hc S.toGammaGroundContext.base ϖ s
+          (Corollary727.forgetMVF S.toGammaGroundContext hc A) →
+        (∀ᶠ i in F, c.volL (localField i) (aL i) Fin.elim0 < ⊤) ∧
+          volD (DiamondRing.ringClass G hc (diamondUnit hc hv S) A) =
+            ((fun i : I => (c.volL (localField i) (aL i) Fin.elim0).toReal : I → ℝ) :
+              Filter.Germ F ℝ)) ∧
+      (∀ {k : ℕ} (b : BoundedClasses.Obj (BT S.base) k) (c : RVCode r 0 k),
+        c.IsQF → c.RealizesIn hc S.toGammaGroundContext.base ϖ s
+          (Corollary727.forgetMRV S.toGammaGroundContext hc
+            (LiftClasses.dbObj hc S.model00 S.uncountable S.saturated S.base S.small
+              S.nontrivialDefinableGamma b).1) →
+        (∀ᶠ i in F, c.evL (localField i) (aL i) Fin.elim0 < ⊤) ∧
+          evD (Ideal.Quotient.mk _ (RVBoundedRing.objectClass b)) =
+            ((fun i : I => (c.evL (localField i) (aL i) Fin.elim0).toReal : I → ℝ) :
+              Filter.Germ F ℝ)) ∧
+      volD = evD.comp (diamondIntegral hc hv S).toRingHom := by
+  obtain ⟨volD, evD, hvol, hev, hcomp⟩ :=
+    diamond_core_tuple hc hv ϖ hU S a hS hhens F localField aL hMatch
+  exact ⟨volD, evD, hvol,
+    fun b c hcq hcU => hev b _ (DiamondIntegral.Section6.MeasuredRVIso.identity _) c hcq hcU,
+    hcomp⟩
+
+include hU hS hhens hMatch in
+/-- **Corollary 5.7 over a VF tuple (with original-coordinate RV clauses)**: the form of
+`diamond_spec_tuple` whose RV clauses accept any quantifier-free code at `a` realizing a measured
+RV object `U` with doubly bounded domain (or a bounded chart `b`) in its original coordinates. -/
+theorem diamond_spec_measured_tuple :
+    ∃ (volD : Theorem726.KVF G S.model00 hc S.uncountable S.saturated hv S.base S.small
+          S.nontrivialDefinableGamma →+* Filter.Germ F ℝ)
+      (evD : Theorem726.QRV S.base →+* Filter.Germ F ℝ),
+      (∀ {k : ℕ} (A : DiamondCategory.VFObject (S.base : Set M) k) (c : VFCode r 0 k),
+        c.IsQF → c.RealizesIn hc S.toGammaGroundContext.base ϖ s
+          (Corollary727.forgetMVF S.toGammaGroundContext hc A) →
+        (∀ᶠ i in F, c.volL (localField i) (aL i) Fin.elim0 < ⊤) ∧
+          volD (DiamondRing.ringClass G hc (diamondUnit hc hv S) A) =
+            ((fun i : I => (c.volL (localField i) (aL i) Fin.elim0).toReal : I → ℝ) :
+              Filter.Germ F ℝ)) ∧
+      (∀ {k : ℕ} (U : DiamondIntegral.Section6.MeasuredRVObject (S.base : Set M) k)
+        (hdb : DiamondIntegral.Section2.RVValueDoublyBounded U.object.domain.carrier)
+        (c : RVCode r 0 k),
+        c.IsQF → c.RealizesIn hc S.toGammaGroundContext.base ϖ s
+          (Corollary727.forgetMRV S.toGammaGroundContext hc U) →
+        (∀ᶠ i in F, c.evL (localField i) (aL i) Fin.elim0 < ⊤) ∧
+          evD (Ideal.Quotient.mk _
+              (RVBoundedRing.objectClass
+                (ChartOfMeasured.objOf hc S.base U
+                  ((measuredRV_doublyBounded_iff hc S U).mpr hdb)))) =
+            ((fun i : I => (c.evL (localField i) (aL i) Fin.elim0).toReal : I → ℝ) :
+              Filter.Germ F ℝ)) ∧
+      (∀ {k : ℕ} (b : BoundedClasses.Obj (BT S.base) k) (c : RVCode r 0 k),
+        c.IsQF → c.RealizesIn hc S.toGammaGroundContext.base ϖ s
+          (Corollary727.forgetMRV S.toGammaGroundContext hc
+            (MeasuredRVBridge.toMeasured hc b.toChart)) →
+        (∀ᶠ i in F, c.evL (localField i) (aL i) Fin.elim0 < ⊤) ∧
+          evD (Ideal.Quotient.mk _ (RVBoundedRing.objectClass b)) =
+            ((fun i : I => (c.evL (localField i) (aL i) Fin.elim0).toReal : I → ℝ) :
+              Filter.Germ F ℝ)) ∧
+      volD = evD.comp (diamondIntegral hc hv S).toRingHom := by
+  obtain ⟨volD, evD, hvol, hev, hcomp⟩ :=
+    diamond_core_tuple hc hv ϖ hU S a hS hhens F localField aL hMatch
+  refine ⟨volD, evD, hvol, fun U hdb c hcq hcU => ?_, fun b c hcq hcU => ?_, hcomp⟩
+  · exact hev (ChartOfMeasured.objOf hc S.base U ((measuredRV_doublyBounded_iff hc S U).mpr hdb))
+      U ((ChartOfMeasured.measuredIso_chartOf hc U).symm.comp
+        (MeasuredRVBridge.measuredIso hc
+          (StrictCharts.strictIso S.model00 (ChartOfMeasured.chartOf hc U))))
+      c hcq hcU
+  · exact hev b (MeasuredRVBridge.toMeasured hc b.toChart)
+      (MeasuredRVBridge.measuredIso hc (StrictCharts.strictIso S.model00 b.toChart)) c hcq hcU
+
+end TupleBase
+
 section PointedBase
 
 variable {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF]
@@ -170,23 +394,6 @@ variable {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF]
   (hv : ∀ x y : VF M, VFValued.predV x y ↔ Valued.v x ≤ Valued.v y)
   (ϖ : M) (hU : ModelsTheory ϖ ACVFpt) (S : PaperBase M) (hS : S.base = pointedBase hc ϖ)
   (hhens : Section3.IsHenselian S.base)
-
-include hv hU hS hhens in
-/-- Corollary 4.17 on the measured lift, before passing to real-valued germs. -/
-private theorem eventually_evL_eq_volL_lift {k : ℕ}
-    (U : GammaGroundMeasuredRVObject hc S.toGammaGroundContext.base k)
-    (c : RVCode 0 0 k) (d : VFCode 0 0 k)
-    (hcq : c.IsQF) (hdq : d.IsQF)
-    (hcU : c.RealizesIn hc S.toGammaGroundContext.base ϖ noParams U)
-    (hdU : d.RealizesIn hc S.toGammaGroundContext.base ϖ noParams
-      (gammaGroundMeasuredObjectLift U)) :
-    ∀ᶠ L in largeP, c.evL L Fin.elim0 Fin.elim0 = d.volL L Fin.elim0 Fin.elim0 := by
-  obtain ⟨ev, vol, hev, hvol, hcomp⟩ := germ_hom hc hv ϖ hU S hS hhens
-  have h := hcomp (gammaGroundMeasuredVFSemiringClass S.toGammaGroundContext hc hv
-    (gammaGroundMeasuredObjectLift U))
-  rw [gammaGroundMeasuredPositiveIntegral_lift_class, hev U c hcq hcU,
-    hvol (gammaGroundMeasuredObjectLift U) d hdq hdU] at h
-  exact Filter.Germ.coe_eq.mp h.symm
 
 include hv hU hS hhens in
 /-- Transporting local evaluation across a measured RV isomorphism `U ≅ V` via Corollary 4.17. -/
@@ -200,13 +407,10 @@ private theorem eventually_evL_eq_volL_lift_iso {k : ℕ}
     (hdV : d.RealizesIn hc S.toGammaGroundContext.base ϖ noParams
       (gammaGroundMeasuredObjectLift (Corollary727.forgetMRV S.toGammaGroundContext hc V))) :
     ∀ᶠ L in largeP, c.evL L Fin.elim0 Fin.elim0 = d.volL L Fin.elim0 Fin.elim0 := by
-  obtain ⟨ev, vol, hev, hvol, hcomp⟩ := germ_hom hc hv ϖ hU S hS hhens
-  have h := hcomp (gammaGroundMeasuredVFSemiringClass S.toGammaGroundContext hc hv
-    (gammaGroundMeasuredObjectLift (Corollary727.forgetMRV S.toGammaGroundContext hc V)))
-  rw [gammaGroundMeasuredPositiveIntegral_lift_class, ← forgetMRV_class_iso hc S e,
-    hev (Corollary727.forgetMRV S.toGammaGroundContext hc U) c hcq hcU,
-    hvol _ d hdq hdV] at h
-  exact Filter.Germ.coe_eq.mp h.symm
+  rw [← emptyTuple_assign] at hcU hdV
+  exact eventually_evL_eq_volL_lift_iso_tuple hc hv ϖ hU S Fin.elim0
+    (pointedBase_generated hc ϖ S hS) hhens largeP id (fun _ => Fin.elim0)
+    (pointed_tupleMatching hc hv ϖ hU S hS hhens) e c d hcq hdq hcU hdV
 
 include hU hS hhens in
 /-- **Corollary 5.7.** Volume on the diamond ring and evaluation on the doubly bounded
@@ -234,44 +438,15 @@ theorem diamond_spec :
             ((fun L : PointedLocalField => (c.evL L Fin.elim0 Fin.elim0).toReal :
               PointedLocalField → ℝ) : Filter.Germ largeP ℝ)) ∧
       volD = evD.comp (diamondIntegral hc hv S).toRingHom := by
-  obtain ⟨vol, hvol, _⟩ := bdd_ring_hom hc hv ϖ hU S hS hhens
-  let volD := vol.comp (diamondToBdd hc hv S)
-  let evD := volD.comp (diamondIntegral hc hv S).symm.toRingHom
-  refine ⟨volD, evD, ?_, ?_, ?_⟩
-  · intro k A c hcq hcA
-    obtain ⟨hFin, hVal⟩ := hvol (diamondBddObj hc hv S A) c hcq hcA
-    refine ⟨hFin, ?_⟩
-    change vol (diamondToBdd hc hv S (DiamondRing.ringClass G hc (diamondUnit hc hv S) A)) = _
-    rw [diamondToBdd_ringClass, hVal]
-  · intro k a c hcq hcU
-    let A := diamondLiftObject hc hv S a
-    let U := Corollary727.forgetMRV S.toGammaGroundContext hc
-      (LiftClasses.dbObj hc S.model00 S.uncountable S.saturated S.base S.small
-        S.nontrivialDefinableGamma a).1
-    obtain ⟨d, hdq, hdA⟩ := exists_vfCode_paramFree hc ϖ hU S hS
-      (Corollary727.forgetMVF S.toGammaGroundContext hc A)
-    obtain ⟨hFin, hVal⟩ := hvol (diamondBddObj hc hv S A) d hdq hdA
-    have hdU : d.RealizesIn hc S.toGammaGroundContext.base ϖ noParams
-        (gammaGroundMeasuredObjectLift U) :=
-      (forgetMVF_chartLift hc hv S a) ▸ hdA
-    have heq := eventually_evL_eq_volL_lift hc hv ϖ hU S hS hhens U c d hcq hdq hcU hdU
-    refine ⟨?_, ?_⟩
-    · filter_upwards [heq, hFin] with L he hL
-      exact he.symm ▸ hL
-    · have hClass : (diamondIntegral hc hv S).symm
-          (Ideal.Quotient.mk _ (RVBoundedRing.objectClass a)) =
-            DiamondRing.ringClass G hc (diamondUnit hc hv S) A :=
-        Theorem726.liftQuot_mk G S.model00 hc S.uncountable S.saturated hv S.base S.small
-          S.nontrivialDefinableGamma S.fieldBase (S.fieldBase_nontrivial hv)
-          (Theorem726.liftProductHyp G S.model00 hc S.uncountable S.saturated hv S.base S.small
-            S.nontrivialDefinableGamma) a
-      change vol (diamondToBdd hc hv S ((diamondIntegral hc hv S).symm
-        (Ideal.Quotient.mk _ (RVBoundedRing.objectClass a)))) = _
-      rw [hClass, diamondToBdd_ringClass, hVal]
-      exact Filter.Germ.coe_eq.mpr (heq.mono fun _ he => congrArg ENNReal.toReal he.symm)
-  · ext x
-    change volD x = volD ((diamondIntegral hc hv S).symm ((diamondIntegral hc hv S) x))
-    rw [RingEquiv.symm_apply_apply]
+  obtain ⟨volD, evD, hvol, hev, hcomp⟩ := diamond_spec_tuple hc hv ϖ hU S Fin.elim0
+    (pointedBase_generated hc ϖ S hS) hhens largeP id (fun _ => Fin.elim0)
+    (pointed_tupleMatching hc hv ϖ hU S hS hhens)
+  refine ⟨volD, evD, fun A c hcq hcA => hvol A c hcq ?_, fun b c hcq hcU => hev b c hcq ?_,
+    hcomp⟩
+  · rw [emptyTuple_assign]
+    exact hcA
+  · rw [emptyTuple_assign]
+    exact hcU
 
 /-! ## Named specialization maps and original-coordinate RV value laws -/
 
