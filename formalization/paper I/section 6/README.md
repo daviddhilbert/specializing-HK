@@ -93,7 +93,8 @@ Status: **proved** (proved here), **definition**, **cited hypothesis**.
 ## Cited hypotheses
 
 No `axiom` is used and no new literature input enters beyond Section 4's Engler–Prestel henselization hypothesis:
-Lemma 6.1(3), `lemma_6_2_residue_of_equiv`, and Corollary 6.4 take `HenselizationInputFor (rootRatField ϖ θ)`
+Lemma 6.1(3), the base `setup_6_rootPaperBase`, `lemma_6_2_residue_of_equiv`, and Corollary 6.4 take
+`HenselizationInputFor (rootRatField ϖ θ)`
 (Engler–Prestel, *Valued Fields*, Theorems 5.2.2, 5.2.5 and §3.2) as an explicit hypothesis, the same structure as
 Section 4's `HenselizationInput` instantiated at `E(ϖ)` instead of `ℚ(ϖ)`.
 
@@ -101,9 +102,19 @@ Section 4's `HenselizationInput` instantiated at `E(ϖ)` instead of `ℚ(ϖ)`.
 
 - **Results-only scope.** Only the paper's stated results and running-text claims receive paper-facing declarations;
   claims made inside proofs are not given separate declarations and are covered by the Lean proofs of the results.
+- **Second paragraph of the Introduction after Theorem A** ("In §6 the base is enlarged by a number field …"). It has
+  no `intro_*` declaration of its own: it summarizes Theorem 6.3 and Corollary 6.4, which formalize it (with the
+  characteristic-zero identification of roots with embeddings `setup_6_rootsEquivAlgHom`, and the uniformity of the
+  bound in the root `theorem_6_3_uniform_in_root`). Only the first paragraph after Theorem A, on the choice of `ϖ_L`,
+  has its own declaration (`intro_uniform_in_point`).
 - **Root as VF parameter `0` and `B_C`.** Rather than duplicating the Section 4 code machinery in an expanded language
   `L_RV(ϖ, ϑ)`, the root is placed in VF parameter coordinate `0` of `L_RV(ϖ)` (`Params (p + 1) q`), and families over
   a definable set `C` over `𝕊_{E,ϖ}` are treated directly as families over `B_C = familyBaseE D.P C` over `𝕊_ϖ`.
+- **Root guard in the `B_C` encoding.** Definition 4.3 asks the domain of a family over `B_C` to lie over `B_C`, but a
+  code given at the fixed root `ϑ` need not constrain VF parameter `0` at other values. So `setup_6_BC_families` guards
+  the domain with the root formula: `guardRootRV` and `guardRootVF` (`FamiliesBC.lean`) conjoin `rootFormula P` to
+  `dom`, so that `dom` projects into `B_C` away from the roots of `P`. The guard does not change the local evaluations
+  on rooted local fields (`guardRootRV_evL`, `guardRootVF_volL`).
 - **Henselian realizations with a root.** As in Section 4, hypotheses "for every `𝕄 ⊨ HEN_{0,E}` and every
   `c ∈ C(𝕄)`" in Theorem 6.3(1)–(3) and `theorem_6_3_jacobian` are read over henselian realizations (`HenRealization`)
   equipped with a root of `P` in the base (`OnRootFibres`); Lemma 6.1(1) (`exists_henRealization_root`) shows that every
@@ -136,8 +147,13 @@ Section 4's `HenselizationInput` instantiated at `E(ϖ)` instead of `ℚ(ϖ)`.
   comparing unary `L_RV(ϖ)`-formulas at arbitrary VF roots of `P` in models of `ACVFpt`) and as completeness of the
   theory `ACVFptRoot D.P = ACVF ∪ {ϖ ∈ 𝔪 \ 0, P(ϑ) = 0}` in the expanded language `LRVptRoot = LRVpt[[Unit]]`
   (`acvfptRoot_isComplete`, with the sentence `rootAxiom P`); `HEN0E P` is the theory `HEN_{0,E}`.
-- **Lemma 6.1(3).** Uses the cited Engler–Prestel input `HenselizationInputFor (rootRatField ϖ θ)`, the same input as
-  Section 4's `HenselizationInput` applied to the field `E(ϖ)` in place of `ℚ(ϖ)`.
+- **Scope of `HenselizationInputFor`.** The cited Engler–Prestel input `HenselizationInputFor (rootRatField ϖ θ)` is
+  the same input as Section 4's `HenselizationInput`, applied to the field `E(ϖ)` in place of `ℚ(ϖ)`. It bundles the
+  conjugacy of extensions of valuations (Engler–Prestel §3.2) with the uniqueness of the embedding of the
+  henselization (Theorem 5.2.2) and its immediacy (Theorem 5.2.5). It is taken by Lemma 6.1(3) (`lemma_6_1_3`), by
+  the base `setup_6_rootPaperBase` (`rootPaperBase`), by `lemma_6_2_residue_of_equiv` (a conjunct of `lemma_6_2` and
+  `lemma_6_2'`, in both forms), and by Corollary 6.4 (`corollary_6_4` and its parts), as "Cited hypotheses" says. The
+  other statements of Section 6, Theorem 6.3 in all its forms included, do not take it.
 - **Properness of `𝔉_E`.** The paper gives the completions of `E` at its finite places as examples of members of
   `𝔏_E`; Lean does not formalize these examples, and proves
   `exists_rootedLocalField_gt` and `largePE_neBot` directly by Schur's theorem (`exists_prime_dvd_eval`), an integer
