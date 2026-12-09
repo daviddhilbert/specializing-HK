@@ -9,6 +9,7 @@ import SpecializingHK.PaperI.Section6.Families
 import SpecializingHK.PaperI.Section6.Germs
 import SpecializingHK.PaperI.Section6.Rings
 import SpecializingHK.PaperI.Section6.FamiliesBC
+import SpecializingHK.PaperI.Section6.FixedRoot
 
 /-!
 # Paper I, Section 6: the statements in the paper's numbering
@@ -31,7 +32,11 @@ the Introduction after Theorem A). The encodings are those of the modules
   (`HenRealization`) equipped with a root of `D.P` in the base (`OnRootFibres`);
 * `𝕊_{E,ϖ} = dcl(ϖ, ϑ)` is `rootBase` / `rootPaperBase`, constructed from the primitive data and
   the Engler–Prestel henselization input `HenselizationInputFor (rootRatField ϖ θ)` (the same input
-  as Section 4's `HenselizationInput`, at the field `E(ϖ)`).
+  as Section 4's `HenselizationInput`, at the field `E(ϖ)`);
+* the fixed model `𝕌` of the last sentence of Theorem 6.3 is a `PointedAmbient` (one canonical
+  model of `ACVF(0,0)` that is `κ`-saturated and strongly `κ`-homogeneous, `κ` uncountable, with
+  `ϖ ∈ 𝔪 \ 0`), and `𝕊_{E,ϖ}⟨c⟩ = dcl(ϖ, ϑ, c)` in it is `ambientParamBase` /
+  `ambientParamPaperBase` (`ambientGeneratedPaperBase` for `C ⊆ VF^r`).
 -/
 
 set_option autoImplicit false
@@ -416,6 +421,64 @@ theorem theorem_6_3_over_bases :
       (type_of% @Section6.onRootFibresOverBases_of_vf) :=
   ⟨@Section6.theorem_6_3_1_over_bases, @Section6.theorem_6_3_2_over_bases,
     @Section6.theorem_6_3_3_over_bases, @Section6.onRootFibresOverBases_of_vf⟩
+
+/-- **Theorem 6.3, last sentence, at the fixed root** (part (1)): the RV congruence modulo `μI_sp`
+over `𝕊_{E,ϖ}⟨c⟩ = dcl(ϖ, ϑ, c)` for every `c ∈ C(𝕌)` at the fixed root `ϑ` of the fixed model `𝕌`
+gives the hypothesis of (1) in every henselian realization at every root. -/
+alias theorem_6_3_1_hypotheses_of_fixed_root := Section6.hypotheses_6_3_1_of_fixed_root
+
+/-- **Theorem 6.3, last sentence, at the fixed root** (part (2)): the measured integral relation over
+`𝕊_{E,ϖ}⟨c⟩` at the fixed root gives the hypothesis of (2) in every realization. -/
+alias theorem_6_3_2_hypotheses_of_fixed_root := Section6.hypotheses_6_3_2_of_fixed_root
+
+/-- **Theorem 6.3, last sentence, at the fixed root** (part (3)): equality of measured VF classes
+over `𝕊_{E,ϖ}⟨c⟩` at the fixed root gives the hypothesis of (3) in every realization. -/
+alias theorem_6_3_3_hypotheses_of_fixed_root := Section6.hypotheses_6_3_3_of_fixed_root
+
+/-- **Theorem 6.3, last sentence, at the fixed root**, in the paper's reading. "If `𝕊_{E,ϖ}⟨c⟩` is a
+base for every `c ∈ C`, for instance if `C ⊆ VF^r`, then the hypotheses of (1)–(3) hold if the
+respective relations hold over these bases." The relations are checked in one saturated, strongly
+homogeneous pointed model `𝕌` (`PointedAmbient`), at one fixed root `ϑ` of `P`, over
+`𝕊_{E,ϖ}⟨c⟩ = dcl(ϖ, ϑ, c)` for the `c ∈ C(𝕌)` (assumed to be bases); the conclusion is the
+hypothesis of (1), (2), (3) in every henselian realization at every root of `P`. Instead of the
+paper's automorphism of `𝕌` (Lemma 6.1(2)), the proof realizes in `𝕌` the type of each
+realization's tuple over the root (Lemma 6.1(1) and saturation), and moves the relation between
+the two ambient models by first-order codes of the measured isomorphisms. -/
+theorem theorem_6_3_hypotheses_of_fixed_root :
+    (type_of% @Section6.hypotheses_6_3_1_of_fixed_root) ∧
+      (type_of% @Section6.hypotheses_6_3_2_of_fixed_root) ∧
+      (type_of% @Section6.hypotheses_6_3_3_of_fixed_root) :=
+  ⟨@Section6.hypotheses_6_3_1_of_fixed_root, @Section6.hypotheses_6_3_2_of_fixed_root,
+    @Section6.hypotheses_6_3_3_of_fixed_root⟩
+
+/-- **Theorem 6.3, last sentence, at the fixed root, for `C ⊆ VF^r`**: the bases `𝕊_{E,ϖ}⟨c⟩` are
+bases with no hypothesis (`ambientGeneratedPaperBase`). -/
+theorem theorem_6_3_hypotheses_of_fixed_root_vf :
+    (type_of% @Section6.hypotheses_6_3_1_of_fixed_root_vf) ∧
+      (type_of% @Section6.hypotheses_6_3_2_of_fixed_root_vf) ∧
+      (type_of% @Section6.hypotheses_6_3_3_of_fixed_root_vf) :=
+  ⟨@Section6.hypotheses_6_3_1_of_fixed_root_vf, @Section6.hypotheses_6_3_2_of_fixed_root_vf,
+    @Section6.hypotheses_6_3_3_of_fixed_root_vf⟩
+
+/-- **Theorem 6.3 (1)–(3) from the fixed root**: the fixed-root relations of the last sentence
+composed with (1), (2), (3), for general `C` and for `C ⊆ VF^r`. -/
+theorem theorem_6_3_fixed_root :
+    (type_of% @Section6.theorem_6_3_1_fixed_root) ∧
+      (type_of% @Section6.theorem_6_3_2_fixed_root) ∧
+      (type_of% @Section6.theorem_6_3_3_fixed_root) ∧
+      (type_of% @Section6.theorem_6_3_1_fixed_root_vf) ∧
+      (type_of% @Section6.theorem_6_3_2_fixed_root_vf) ∧
+      (type_of% @Section6.theorem_6_3_3_fixed_root_vf) :=
+  ⟨@Section6.theorem_6_3_1_fixed_root, @Section6.theorem_6_3_2_fixed_root,
+    @Section6.theorem_6_3_3_fixed_root, @Section6.theorem_6_3_1_fixed_root_vf,
+    @Section6.theorem_6_3_2_fixed_root_vf, @Section6.theorem_6_3_3_fixed_root_vf⟩
+
+/-- **Theorem 6.3, last sentence**: the fixed model `𝕌`, a canonical model of `ACVF(0,0)`, `κ`-saturated
+and strongly `κ`-homogeneous (`κ` uncountable), with the point `ϖ ∈ 𝔪 \ 0`. -/
+abbrev theorem_6_3_fixedModel := Section6.PointedAmbient
+
+/-- **Theorem 6.3, last sentence**: `𝕊_{E,ϖ}⟨c⟩ = dcl(ϖ, ϑ, c)` in the fixed model. -/
+alias theorem_6_3_fixedRootBase := Section6.ambientParamBase
 
 /-- **Paragraph after Theorem 6.3.** "In each assertion the number `N` serves all
 `(L, ϖ_L, ϑ_L) ∈ 𝔏_E` with `p_L > N` at once. In particular it does not depend on the choice of

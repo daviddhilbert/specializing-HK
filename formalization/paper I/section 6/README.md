@@ -4,11 +4,12 @@ Lean 4 formalization of Section 6 of paper I, [`paper/specializing-hk.tex`](../.
 the number-field setting (`E = ℚ(ϑ)`, `P`, `𝕊_{E,ϖ}`, `𝔏_E`, `𝔉_E`), Lemma 6.1, the `B_C` correspondence, Lemma 6.2,
 Theorem 6.3 and the sentences after it, Corollary 6.4, and the uniformity remark of the Introduction after Theorem A.
 
-**Status (2026-12-08).** `lake build` passes with no `sorry`; the axiom audit passes (849 declarations in 14 modules use
-only `propext`, `Classical.choice`, `Quot.sound`). Every statement of Section 6 (the setting, Lemma 6.1, the `B_C`
+**Status (2026-12-08).** `lake build` passes with no `sorry`; the axiom audit passes (1,189 declarations in 20 modules
+use only `propext`, `Classical.choice`, `Quot.sound`). Every statement of Section 6 (the setting, Lemma 6.1, the `B_C`
 correspondence, Lemma 6.2, Theorem 6.3 and the sentences after it, Corollary 6.4) and the Introduction's sentence on
-uniformity in `ϖ_L` has a declaration in `SpecializingHK.PaperI.Section6.Paper`, formalized in full; the readings to
-note are listed under "Deviations and notes". This section adds no new literature input: Lemma 6.1(3) and Corollary 6.4
+uniformity in `ϖ_L` has a declaration in `SpecializingHK.PaperI.Section6.Paper`, formalized in full, the last
+sentence of Theorem 6.3 at the fixed root of the fixed model `𝕌` as in the paper; the readings to note are listed
+under "Deviations and notes". This section adds no new literature input: Lemma 6.1(3) and Corollary 6.4
 use the same Engler–Prestel henselization hypothesis as Section 4 (`HenselizationInputFor`), applied at `E(ϖ)`.
 
 ## Building
@@ -43,6 +44,12 @@ To compile a single file, use `lake lean <file>`, not `lake env lean <file>` (Se
 | `Families` | `EventuallyOnRoots`, `OnRootFibres`, `onRootFibres_realization_iff`, Theorem 6.3(1)–(4) (`theorem_6_3_1`–`_4`, `_4_allRoots`), Jacobian sentence (`theorem_6_3_jacobian`, `_single_model`, `_single_model_allRoots`, `_weight_ae`), and relations over smaller bases (`OnRootFibresOverBases`, `theorem_6_3_1_over_bases`–`_3_over_bases`, `hypotheses_6_3_{1,2,3}_of_over_bases`, `rootParamBase`, `rootParamPaperBase`, `generatedPaperBase`, `onRootFibresOverBases_of_isBase`, `onRootFibresOverBases_of_vf`) |
 | `Germs` | `tupleMatching_root`, `rootBase_eq_generatedBase`, `exists_rvCode_root`, `exists_vfCode_root`, and Corollary 6.4's Corollary 4.17 part (`germ_hom_root`, `corollary_6_4_germ`) |
 | `Rings` | Corollary 6.4's Corollary 5.4 part (`bdd_ring_hom_root`, `corollary_6_4_bdd`), Corollary 5.7 part (`diamond_spec_root`, `corollary_6_4_diamond`, `diamond_spec_measured_root`, `corollary_6_4_diamond_measured`), and the bundled Corollary 6.4 (`corollary_6_4`) |
+| `FixedRootAmbient` | The fixed model `𝕌` (`PointedAmbient`: one canonical `κ`-saturated, strongly `κ`-homogeneous model of `ACVF(0,0)` with `ϖ ∈ 𝔪 \ 0`; from a realization by `HenRealization.toPointedAmbient`, or from model data by `PointedAmbient.ofModel00`), `𝕊_{E,ϖ}⟨c⟩ = dcl(ϖ, ϑ, c)` in it (`ambientParamBase`, `ambientParamPaperBase`, `ambientGeneratedPaperBase` for `C ⊆ VF^r`), equality of complete types across ambients (`SamePointedType`), and realization in `𝕌` of the type of a realization's tuple over a root (`exists_param_samePointedType`, `exists_param_samePointedType_of_holds`) |
+| `FixedRootLift` | First-order validity of codes (`rvObjectValid`, `vfObjectValid`; uniform fibre bounds by saturation), objects realized by valid codes in any ambient (`rvCode_realizes_of_samePointedType`, `vfCode_realizes_of_samePointedType`), and the reduction of the relations of (1) and (2) to equality of measured VF classes through the lift `𝕃` (`realizesIn_lift`, `fixedSpecialCongruence_iff_lift_vfClass_eq`, `positiveIntegral_eq_iff_lift_vfClass_eq`, `vfSemiringClass_eq_iff_vfClass_eq`) |
+| `FixedRootWeight` | Quantifier-free definitions over `dcl(ϖ, a)` in the parameters `a` alone (`exists_qfFormula_of_gammaGroundDefSet`), coded definable bijections (`isMixedBijectionFormula`, `holds_isMixedBijectionFormula_of_bijection`, `exists_bijection_of_isMixedBijectionFormula`), and the coded volume-form law (`formWeightSpec`, `holds_formWeightSpec_iff`) |
+| `FixedRootDerivative` | First-order derivative of a coded map at a point (`mixedDerivativeFormula`, `holds_mixedDerivativeFormula_iff`), determinant term (`matrixDetTerm`), and smooth representatives of measured VF isomorphisms on sets of small complement (`exists_smooth_essential_representative`) |
+| `FixedRootTransfer` | Codes of measured VF isomorphisms (`zeroVFIsoFormula` in degree `0`, `posVFIsoFormula` in positive degree), both directions, and the transfer of measured VF class equality between ambients of the same type (`transfer_measuredVFClass_eq`) |
+| `FixedRoot` | The last sentence of Theorem 6.3 at the fixed root: `hypotheses_6_3_{1,2,3}_of_fixed_root`, `theorem_6_3_{1,2,3}_fixed_root`, and the `_vf` forms for `C ⊆ VF^r` |
 | `Paper` | the paper-facing statements in `SpecializingHK.PaperI` |
 
 ## Encodings
@@ -79,7 +86,7 @@ Status: **proved** (proved here), **definition**, **cited hypothesis**.
 | Lemma 6.2 | `lemma_6_2`, `lemma_6_2'`, `lemma_6_2_localGerm`, `lemma_6_2_1`, `lemma_6_2_1'`, `lemma_6_2_2`, `lemma_6_2_2'`, `lemma_6_2_residue`, `lemma_6_2_residue_of_equiv`, `lemma_6_2_3`, `lemma_6_2_graph` | definition, proved | Unique quantifier-free definitions over `HEN_{0,E}` and `𝔏_E`, independence of defining formula, injective ring map `VF(𝕊_{E,ϖ}) →+* LocalGermE D.P`, valuation preservation, residue presentations `g(ϑ)/d` and specialization to `g(ϑ_L)/d`, and definable family function/graph transfer from the fixed root `ϑ`; the primed forms derive the canonical structure from `𝕌 ⊨ ACVF ∪ {ϖ ∈ 𝔪 \ 0}`. |
 | Theorem 6.3 (1)–(4) | `theorem_6_3`, `theorem_6_3_1`, `theorem_6_3_2`, `theorem_6_3_3`, `theorem_6_3_4`, `theorem_6_3_4_allRoots` | proved | (1)–(3) transfer Section 4's Theorems 4.11, 4.13 and Corollary 4.15 via `B_C` over henselian realizations with a root in the base (taking measured VF class equality in (3)); (4) moves the fixed-root VF-dimension bound to every root by root-type transfer. |
 | Theorem 6.3 (first sentence after (1)–(4): Jacobian) | `theorem_6_3_jacobian`, `theorem_6_3_jacobian_single_model`, `theorem_6_3_jacobian_single_model_allRoots`, `theorem_6_3_jacobian_weight_ae` | proved | Both the realization form and the fixed-root single-model form (transferred to all roots by root-type transfer), together with the almost-everywhere local weight identity. |
-| Theorem 6.3 (last sentence: smaller bases) | `theorem_6_3_hypotheses_of_over_bases`, `theorem_6_3_over_bases`, `theorem_6_3_1_over_bases`, `theorem_6_3_2_over_bases`, `theorem_6_3_3_over_bases`, `theorem_6_3_over_bases_vf`, `theorem_6_3_over_bases_of_isBase` | proved | Relations of (1)–(3) over a smaller base inside `R.S.base` give the hypotheses of (1)–(3) (`theorem_6_3_hypotheses_of_over_bases`, by base change as in Section 4's Remark 4.14). The base `𝕊_ϖ⟨y, c⟩` generated by the point, a root `y` and the parameters is such a base when it is a base (`theorem_6_3_over_bases_of_isBase`), in particular when `C ⊆ VF^r` (`theorem_6_3_over_bases_vf`, no henselization input). Read per realization; see the notes. |
+| Theorem 6.3 (last sentence: smaller bases) | `theorem_6_3_hypotheses_of_fixed_root` (`theorem_6_3_{1,2,3}_hypotheses_of_fixed_root`), `theorem_6_3_hypotheses_of_fixed_root_vf`, `theorem_6_3_fixed_root`, `theorem_6_3_fixedModel`, `theorem_6_3_fixedRootBase`; per realization: `theorem_6_3_hypotheses_of_over_bases`, `theorem_6_3_over_bases`, `theorem_6_3_1_over_bases`, `theorem_6_3_2_over_bases`, `theorem_6_3_3_over_bases`, `theorem_6_3_over_bases_vf`, `theorem_6_3_over_bases_of_isBase` | proved | **At the fixed root, as in the paper:** in one saturated, strongly homogeneous pointed model `𝕌` (`PointedAmbient`) with a fixed root `ϑ` of `P`, if `𝕊_{E,ϖ}⟨c⟩ = dcl(ϖ, ϑ, c)` is a base for every `c ∈ C(𝕌)` and the relation of (1), (2) or (3) holds over it, then the hypothesis of (1), (2) or (3) holds in every henselian realization at every root (`theorem_6_3_hypotheses_of_fixed_root`); for `C ⊆ VF^r` the bases need no hypothesis (`_vf`); `theorem_6_3_fixed_root` composes these with (1)–(3). **Per realization, as Section 4's Remark 4.14:** relations over a smaller base inside `R.S.base` give the hypotheses (`theorem_6_3_hypotheses_of_over_bases`); `𝕊_ϖ⟨y, c⟩` is such a base when it is a base (`theorem_6_3_over_bases_of_isBase`), in particular when `C ⊆ VF^r` (`theorem_6_3_over_bases_vf`). See the notes for the route. |
 | Paragraph after Theorem 6.3 (`N` serves all of `𝔏_E`) | `theorem_6_3_eventuallyOnRoots`, `theorem_6_3_uniform_in_root` | definition, proved | `EventuallyOnRoots` and `eventually_largePE_iff` place `∃ N : ℕ` outside `∀ T : RootedLocalField P, N < T.toPointedLocalField.p → …`, so one `N` serves every choice of `ϖ_L` and root `ϑ_L` (in characteristic zero, every embedding `E → L`). |
 | Corollary 6.4 | `corollary_6_4`, `corollary_6_4_germ`, `corollary_6_4_bdd`, `corollary_6_4_diamond`, `corollary_6_4_diamond_measured` | proved | Over `𝕊_{E,ϖ}` (`rootPaperBase`), the Corollary 4.17 semiring homomorphisms `ev`, `vol` (`vol = ev ∘ ∫₊^μ`), the Corollary 5.4 ring homomorphism `vol` (`[(𝔪, 0)] ↦ 1`, unique localization extension, nontrivial degree-zero component via `largePE_neBot`), and the Corollary 5.7 ring homomorphisms `vol^◇`, `ev^db` (`vol^◇ = ev^db ∘ ∫^◇`, in both strict-chart and original-coordinate measured forms), with quantifier-free coding in the single VF parameter `ϑ`. |
 
@@ -103,13 +110,23 @@ Section 4's `HenselizationInput` instantiated at `E(ϖ)` instead of `ℚ(ϖ)`.
   model of `HEN_{0,E}` is isomorphic to such a realization.
 - **Theorem 6.3(3).** As in Section 4's Corollary 4.15, the hypothesis accepts equality of measured VF semiring classes
   over `𝕄`, which is implied by isomorphism in `μVF[k]`.
-- **Theorem 6.3, last sentence.** As in Section 4's Remark 4.14, the statement is read per realization: if in each
-  `HenRealization`, at each root `y` of `P` in its base and each `c ∈ C`, the relation of (1), (2), or (3) holds over
-  the base `𝕊_ϖ⟨y, c⟩` generated by the point, `y` and `c` (or any smaller base contained in `R.S.base`), then it holds
-  over `R.S.base`, which is the hypothesis of (1)–(3). The paper states the relations over `𝕊_{E,ϖ}⟨c⟩` at the fixed
-  root `ϑ` of `𝕌` and moves them to the other roots by an automorphism of `𝕌` (Lemma 6.1(2)); the Lean form asks for
-  them at every root of every realization, so it does not formalize that conjugation step. Formalizing it would need
-  the transport of objects and isomorphisms between the ambient models of different realizations.
+- **Theorem 6.3, last sentence.** Formalized in the paper's reading (`FixedRoot.lean`): the relations are checked
+  in one fixed model `𝕌` (`PointedAmbient`), at one fixed root `ϑ` of `P`, over `𝕊_{E,ϖ}⟨c⟩ = dcl(ϖ, ϑ, c)` for the
+  sorted `c ∈ C(𝕌)`, assumed to be bases (`hbase`; automatic for `C ⊆ VF^r`), and the conclusion is the hypothesis of
+  (1), (2), (3) in every henselian realization at every root. The route differs from the paper's proof, which moves
+  the relations from `ϑ` to the other roots of `𝕌` by an automorphism of `𝕌` (Lemma 6.1(2)). In Lean each
+  realization has its own ambient model. For a realization `R`, a root `y` and `s` with `C(y, s)`, the type of `s`
+  over `(ϖ_R, y)` is realized in `𝕌` over `(ϖ, ϑ)` (Lemma 6.1(1) and saturation;
+  `exists_param_samePointedType_of_holds`), so no conjugation is needed. The relation is then moved
+  between the two ambient models by first-order codes. (1) and (2) are first reduced to equality of measured VF
+  classes through the lift `𝕃`. Such an equality is the existence of a measured isomorphism
+  (`gammaGroundMeasuredVFClass_eq_iff_iso`), which over `dcl(ϖ, ϑ, c)` is defined by formulas in `(ϖ, ϑ, c)`. These
+  are a bijection on sets of small complement, with its derivative and the volume-form law at every point
+  (`posVFIsoFormula`; `zeroVFIsoFormula` in degree `0`), and they define a measured isomorphism over `R.S.base` in the
+  realization (`transfer_measuredVFClass_eq`). `C` is quantifier-free, as in Convention 4.2 and `theorem_6_3_*`. The
+  per-realization form of Section 4's Remark 4.14 is kept as well (`OnRootFibresOverBases`,
+  `hypotheses_6_3_{1,2,3}_of_over_bases`): relations over `𝕊_ϖ⟨y, c⟩`, or any base inside `R.S.base`, at every root
+  of every realization.
 - **Fixed-root hypotheses.** In Lemma 6.2(3), Theorem 6.3(4), and the single-model Jacobian sentence
   (`theorem_6_3_jacobian_single_model`), the paper states the hypothesis at the fixed root `ϑ` in `𝕌`. Lean takes that
   fixed-root hypothesis directly and moves the corresponding first-order condition (function/graph law, `dim_VF < k` via

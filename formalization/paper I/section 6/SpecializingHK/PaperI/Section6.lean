@@ -11,4 +11,5 @@ import SpecializingHK.PaperI.Section6.Base
 import SpecializingHK.PaperI.Section6.Elements
 import SpecializingHK.PaperI.Section6.Germs
 import SpecializingHK.PaperI.Section6.Rings
+import SpecializingHK.PaperI.Section6.FixedRoot
 import SpecializingHK.PaperI.Section6.Paper
