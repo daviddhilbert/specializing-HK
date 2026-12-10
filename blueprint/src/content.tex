@@ -6,7 +6,7 @@
 \setcounter{section}{0}
 \section{Introduction}
 \label{section-1}
-This stage-1 blueprint covers paper I, Yimu Yin, \emph{Specialization of the Hrushovski--Kazhdan integral to local fields} (Sections~2--6), Section~3 of paper II, \emph{Uniform p-adic integration and Bernstein's theorem via the Hrushovski--Kazhdan integral}, and Section~3 of paper III, \emph{The motivic Fourier transform over local fields and over fields of Laurent series}. Remark~II.3.7 and Proposition~III.5.1 are marked \emph{later}; the rest of paper II and Section~4 of paper III belong to later stages. \emph{Provided} entries refer to provider declarations that give a quoted input. An \emph{adapter} translates an available result to the paper's interface. \emph{Cited} results enter as explicit hypotheses. \emph{Planned} entries need declarations in this package. The numbered entries keep the numbering of their paper.
+This stage-1 blueprint covers paper I, Yimu Yin, \emph{Specialization of the Hrushovski--Kazhdan integral to local fields} (Sections~2--6), Sections~3 and~4 of paper II, \emph{Uniform p-adic integration and Bernstein's theorem via the Hrushovski--Kazhdan integral}, and Section~3 of paper III, \emph{The motivic Fourier transform over local fields and over fields of Laurent series}. Remark~II.3.7 and Proposition~III.5.1 are marked \emph{later}; the rest of paper II and Section~4 of paper III belong to later stages. \emph{Provided} entries refer to provider declarations that give a quoted input. An \emph{adapter} translates an available result to the paper's interface. \emph{Cited} results enter as explicit hypotheses. \emph{Planned} entries need declarations in this package. The numbered entries keep the numbering of their paper.
 
 \setcounter{section}{1}
 \section{Preliminaries (paper I)}
@@ -1110,6 +1110,202 @@ For (1), by Lemma~\ref{hen0:models} the theory $T^+_{\bb S}$ for $\bb S = \la\va
 
 \emph{Formalization.} Not formalized: (1) is not proved in the paper; (2) needs expanded languages for the local fields with their own HEN\_0 and transfer (the motivic side is already covered by Propositions 3.2 and 3.5 and Lemma 3.3 for an arbitrary expansion E on RV).
 \end{remark}
+
+\setcounter{section}{3}
+\section{Uniform integration and rationality (paper II)}
+\label{sec:unif}
+Local evaluation of the measured tensor presentation factors products into residue and value-group contributions, and resolutions together with adapted monomial decompositions yield a uniform formula for definable families of local-field integrals weighted by powers of absolute values. Combined with the semilinear decomposition of integral points in rational polyhedra, this gives uniform rationality and pole bounds for local Igusa zeta functions over local fields of large residue characteristic.
+
+\begin{blueprintentry}[{Local value-group evaluation and tensor product}]
+\label{ii-definitions-4}
+\uses{defn:cats, red:D:iso, setup-local, conv:formulas}
+\lean{SpecializingHK.PaperII.definitions_before_proposition_4_1}
+\leanok
+For an object $(I, \sigma)$ of $\mG[m]$ and $L \in \gL$ let $I(L) = \vrv(I^\sharp(L)) \sub \Z^m$. If $I$ is a disjoint union of sets $I_1, \ldots, I_e \sub \Gamma^m$ (Definition~I.2.4(4)), then $I(L)$ stands for the disjoint union of the sets $I_j(L)$, that is, for the set of the pairs $(j, \gamma)$ with $\gamma \in I_j(L)$, and sums over $I(L)$ are taken accordingly. For $\gamma \in I(L)$ let $\sigma(\gamma)$ be the value at any $u \in I^\sharp(L)$ with $\vrv(u) = \gamma$ of the function $\sigma \circ \vrv$ on $I^\sharp$, which is given with a presentation as in Convention~I.4.2. This does not depend on $u$ when $p_L$ is large. Let
+\[
+\ev^\Gamma_L(I, \sigma) = \sum_{\gamma \in I(L)} q_L^{-\sigma_I(\gamma)}, \qquad \sigma_I(\gamma) = \sigma(\gamma) + \textstyle\sum_i \gamma_i.
+\]
+For $\bm X = (X, f, \omega) \in \mgRES[r]$ write $\bm X \otimes (I, \sigma)$ for the object on the right-hand side of (I.2.2).
+
+\emph{Formalization.} Defines I(L), σ(γ), ev\textasciicircum{}Γ\_L(I, σ) and 𝐗 ⊗ (I, σ) via Section4.GammaCode.pointsL, sigmaL, evGammaL and Section4.tensor, with tags indexing the pieces of the disjoint union. The well-definedness sentence (independence of u when p\_L is large) is proved as definitions\_before\_proposition\_4\_1 (Section4.GammaWellDefined).
+\end{blueprintentry}
+\begin{proof}[Proof outline]
+\leanok
+\uses{compact}
+The first-order sentence asserting that the presentation of $\sigma \circ \vrv$ takes a single value on each $\vrv$-fibre of $I^\sharp$ holds in every model of $\hen_0$. By Lemma~\ref{compact}, it holds in every $L \in \gL$ with $p_L$ large, so $\sigma(\gamma)$ does not depend on the choice of $u \in I^\sharp(L)$.
+\end{proof}
+
+\setcounter{theorem}{0}
+\begin{proposition}[{Local evaluation of the tensor product}]
+\label{ev:tensor}
+\uses{ii-definitions-4, defn:ev, red:D:iso}
+\lean{SpecializingHK.PaperII.proposition_4_1}
+\leanok
+Work over the base $\bb S_\varpi$. Let $\bm X \in \mgRES[r]$ and $(I, \sigma) \in \mG[m]$.
+\begin{enumerate}
+\item There is an $N$ such that, for all $L \in \gL$ with $p_L > N$,
+\[
+\ev_L(\bm X \otimes (I, \sigma)) = \ev_L(\bm X) \cdot (q_L - 1)^m \ev^\Gamma_L(I, \sigma).
+\]
+\item If $(I, \sigma)$ and $(J, \rho)$ are isomorphic in $\mG[m]$ then there is an $N$ such that $\ev^\Gamma_L(I, \sigma) = \ev^\Gamma_L(J, \rho)$ for all $L \in \gL$ with $p_L > N$.
+\item Let $\delta \in \Gamma$ be a definable element such that there is a definable function $X \fun \delta^\sharp$. Then there is an $N$ such that, for all $L \in \gL$ with $p_L > N$, either $X(L) = \emptyset$, or $\delta^\sharp(L) \neq \emptyset$ and $\ev^\Gamma_L(I + \delta e_i, \sigma_\delta) = \ev^\Gamma_L(I, \sigma)$.
+\end{enumerate}
+
+\emph{Formalization.} proposition\_4\_1 bundles proposition\_4\_1\_1 (for 𝐗 ∈ μRV[r], more general than μRES[r]), proposition\_4\_1\_2 (with the isomorphism given by a quantifier-free graph IsGammaIso, proved directly in L without Theorem I.4.11) and proposition\_4\_1\_3 (for a translate code satisfying IsTranslate). The non-invariance example after the proposition (I = \{0\}, σ = 0, δ = vv(ϖ)/2, where ev\textasciicircum{}Γ\_L(I, σ) = 1 and ev\textasciicircum{}Γ\_L(I + δ, σ\_δ) = 0 when ϖ\_L is a uniformizer) is formalized as proposition\_4\_1\_not\_invariant; the sentence restating (1) and (3) for ev ∘ μΨ and C\_μ has no separate declaration.
+\end{proposition}
+\begin{proof}[Proof outline]
+\leanok
+\uses{compact, ev:isp}
+For (1), the sentences asserting that $X \times I^\sharp$ is the product, that $I^\sharp$ is a union of $\vrv$-fibres on which $\sigma \circ \vrv$ is constant, and that the combined weight splits additively hold in every model of $\hen_0$, hence for all $L \in \gL$ with $p_L$ large by Lemma~\ref{compact}; each $\gamma \in I(L)$ has $(q_L - 1)^m$ preimages in $I^\sharp(L)$, giving the identity. For (2), a morphism $(I, \sigma) \fun (J, \rho)$ lifts to an isomorphism $(I^\sharp, \id, \sigma \circ \vrv) \fun (J^\sharp, \id, \rho \circ \vrv)$ in $\mgRV[m]$, so Theorem~\ref{ev:isp} and (1) yield equality for $p_L$ large. For (3), the formula for $X \fun \delta^\sharp$ defines a function $X(L) \fun \delta^\sharp(L)$ for $p_L$ large, so if $X(L) \neq \emptyset$ then $\delta \in \Gamma(L)$ and $\gamma \efun \gamma + \delta e_i$ is a weight-preserving bijection $I(L) \fun (I + \delta e_i)(L)$.
+\end{proof}
+
+\setcounter{theorem}{1}
+\begin{theorem}[{Uniform integration formula}]
+\label{unif:int}
+\uses{setup-local, conv:formulas, definition-4-3, defn:ev, gam:struc}
+\lean{SpecializingHK.PaperII.theorem_4_2}
+\leanok
+Let $B \sub \VF^{n_0}$ be a definable set, $\bm A = (A, \omega)$ a definable family of objects of $\mgVF[k]$ over $B$, and $G = (G_1, \ldots, G_l) : A \fun (\VF^\times)^l$ a definable function. Then there are an integer $N$ and finitely many tuples
+\[
+(\beta_i, V_i, \ell_i, c_i, \Delta_i, h_i, g_i), \qquad 1 \leq i \leq r,
+\]
+where
+\begin{itemize}
+\item $\beta_i(y)$ is a quantifier-free $\lan{}{RV}{}(\varpi)$-formula,
+\item $V_i \sub B \times \RV^{m_i}$ is a definable set such that $\vrv$ is constant on $V_{i,b}$ for every $b \in B$,
+\item $\ell_i \geq 0$ is an integer and $c_i : B \fun (\VF^\times)^{r_i}$ is a definable function,
+\item $\Delta_i \sub \Gamma^{\ell_i} \times \Gamma^{r_i}$ is definable without parameters in $(\Gamma, +, <)$, $h_i$ is a linear form on $\Q^{\ell_i + r_i}$ with rational coefficients and $g_i = (g_{i,1}, \ldots, g_{i,l})$ is a tuple of $l$ such forms,
+\end{itemize}
+such that for all $L \in \gL$ with $p_L > N$, all $b \in B(L)$ and all $s \in \R^l_{\geq 0}$,
+\begin{equation}\label{unif:formula}
+\int_{A_b(L)} q_L^{-\omega(x)} \prod_{j \leq l} \abs{G_j(x)}_L^{s_j} \, d\mu_L(x) = \sum_{i \,:\, L \models \beta_i(b)} \abs{V_{i,b}(L)}\, (q_L - 1)^{\ell_i} \sum_{\gamma \in \Delta_i(L, b)} q_L^{- h_i(\gamma, e_i) - s \cdot g_i(\gamma, e_i)},
+\end{equation}
+where $e_i = \vv(c_i(b)) \in \Z^{r_i}$ and $\Delta_i(L, b) = \set{\gamma \in \Z^{\ell_i} \given (\gamma, e_i) \in \Delta_i}$. Both sides are elements of $[0, \infty]$, and $0 \cdot \infty = 0$.
+
+\emph{Formalization.} Formalized in family form over a quantifier-free B ⊆ VF\textasciicircum{}p (Section4.Thm42), with parameter-free subsets of Γ\textasciicircum{}n given in homogeneous normal form (gamma\_normalForm = SpecializingHK.PaperI.fact\_2\_14\_normalForm). States a strong form that also gives well-defined nonzero c\_i(b) and G\_j on A\_b(L), constant vrv on V\_\{i,b\}(L), and the exponent-witness clause ExpWitness used in Corollary 4.6 and Remark 4.4(2).
+\end{theorem}
+\begin{proof}[Proof outline]
+\leanok
+\uses{ii-claim-4-2, qf:guard}
+For each $b \in B$, the Claim below supplies a finite set $\mdl D_b$ of tuples (without the formulas $\beta_i$) and a certificate $\Theta_b(y)$ for $\mdl P_{\mdl D_b}$ that holds at every tuple $b'$ in any $\bb M \models \hen_0$ with the same quantifier-free type as $b$. By Lemma~\ref{qf:guard}(1) there is a quantifier-free formula $\phi_b(y)$ holding at $b$ with $\hen_0 \models \forall y\,(\phi_b(y) \limplies \Theta_b(y))$, and Lemma~\ref{qf:guard}(2) gives an $N$ and finitely many $b_1, \ldots, b_e \in B$ such that the $\phi_{b_j}$ cover $B(L)$ and imply $\Theta_{b_j}$ for all $L \in \gL$ with $p_L > N$. Setting $\beta^j = \phi_{b_j} \wedge \neg \phi_{b_1} \wedge \ldots \wedge \neg \phi_{b_{j-1}}$ makes the guards mutually exclusive, and attaching $\beta^j$ to each tuple of $\mdl D_{b_j}$ yields (\ref{unif:formula}).
+\end{proof}
+
+\begin{blueprintentry}[{Certified uniform formula at a point}]
+\label{ii-claim-4-2}
+\uses{setup-local, conv:formulas, definition-4-3, defn:cert, defn:ev}
+\lean{SpecializingHK.PaperII.theorem_4_2_claim}
+\leanok
+In the setting of Theorem~\ref{unif:int}, for a finite set $\mdl D$ of tuples $(V_i, \ell_i, c_i, \Delta_i, h_i, g_i)$ as in the theorem, without the formulas $\beta_i$, let $\mdl P_{\mdl D}(L, b)$ be the property that the formulas for the functions $c_i$ define tuples of nonzero elements of $L$ at $b$ and that (\ref{unif:formula}) holds for all $s \in \R^l_{\geq 0}$, with the sum on the right-hand side taken over all the tuples of $\mdl D$. For every $b \in B$ there are a set $\mdl D$ as above and a certificate $\Theta(y)$ for $\mdl P_{\mdl D}$ such that $\bb M \models \Theta(b')$ for every $\bb M \models \hen_0$ and every tuple $b'$ in $\bb M$ that satisfies the same quantifier-free $\lan{}{RV}{}(\varpi)$-formulas as $b$.
+
+\emph{Formalization.} Formalizes the Claim in the proof of Theorem 4.2 (Section4.Claim42). The certified property 𝒫\_𝒟 (Section4.PD) is a strong form of the paper's that also certifies nonzero G\_j, constant vrv on V\_\{i,b\}(L), and the exponent-witness clause ExpWitness.
+\end{blueprintentry}
+\begin{proof}[Proof outline]
+\leanok
+\uses{special:exists, nota:contr, adapt:decom, gam:struc, func:closed, hen:basic, special:cert, input-acvf-qe}
+Fix $b \in B$ and work over the base $\bb S_\varpi \la b \ra$. Using Fact~\ref{special:exists} and Notation~\ref{nota:contr}, choose a resolution of $\bm A_b$ carrying the extra coordinates $\rv(G_j(x))$, delete $\infty$-coordinates on each piece of the contraction $U^\circ$, and apply Lemma~\ref{adapt:decom} and Fact~\ref{gam:struc} to partition $U^\circ$ into sets $U_i$ mapped by $h_{M_i}$ onto $V_i \times I_i^\sharp$ with $I_i$ and the weights $(w, \bar g)$ given by parameter-free sets $\Delta_i$, rational linear forms $(h_i, g_i)$, and $e_i = \vv(c_i(b))$. Collect these tuples into $\mdl D$ and build a formula $\Theta(y)$ encoding the resolution clauses of Lemma~\ref{special:cert}, the partition $U_i$, and the cleared-denominator linear identities; quantifier-elimination invariance with Fact~\ref{func:closed} and Lemma~\ref{hen:basic} shows $\bb M \models \Theta(b')$ for every $\bb M \models \hen_0$ and $b'$ of the same quantifier-free type, while Lemma~\ref{special:cert} and the $(q_L - 1)^{\ell_i}$ fibre count show that $\Theta$ certifies $\mdl P_{\mdl D}$.
+\end{proof}
+
+\setcounter{theorem}{2}
+\begin{corollary}[{Uniform formula for polynomial integrals}]
+\label{igusa}
+\uses{unif:int}
+\lean{SpecializingHK.PaperII.corollary_4_3}
+\leanok
+Let $F_1, \ldots, F_l \in \Z[y_1, \ldots, y_{n_0}, x_1, \ldots, x_k]$. There are an integer $N$ and finitely many tuples $(\beta_i, V_i, \ell_i, c_i, \Delta_i, h_i, g_i)$ as in Theorem~\ref{unif:int}, with $B = \VF^{n_0}$, such that for every $L \in \gL$ with $p_L > N$, every $b \in L^{n_0}$ and every $s \in \R^l_{\geq 0}$, the integral
+\[
+\int_{\set{x \in \OO_L^k \given F_j(b, x) \neq 0 \text{ for all } j}} \,\, \prod_{j \leq l} \abs{F_j(b, x)}_L^{s_j} \, d\mu_L(x)
+\]
+is equal to the right-hand side of (\ref{unif:formula}).
+
+\emph{Formalization.} Proved from theorem\_4\_2 via a compiler of integer polynomials (MvPolynomial) into L\_RV(ϖ)-terms (Section4.Cor43). Includes the strong-form integrality and valuation-witness clause used in Corollary 4.6.
+\end{corollary}
+\begin{proof}[Proof outline]
+\leanok
+\uses{unif:int}
+Apply Theorem~\ref{unif:int} to $B = \VF^{n_0}$, the definable family $A = \set{(b, x) \given x \in \OO^k \text{ and } F_j(b, x) \neq 0 \text{ for all } j}$ with $\omega = 0$, and $G_j = F_j$. The left-hand integral does not depend on $\varpi_L$, and the identity holds for every choice of $\varpi_L$, for instance a uniformizer.
+\end{proof}
+
+\setcounter{theorem}{3}
+\begin{remark}[{Finite extensions, fractional exponents and comparison with HK}]
+\label{rem:HK13}
+\uses{unif:int, igusa, gam:present, rem:1010, main:prop:HK}
+\lean{SpecializingHK.PaperII.remark_4_4_1}
+\leanok
+\begin{enumerate}
+\item Let $F$ be a local field with $p_F > N$, let $b$ be a tuple in $F$, and let $L$ range over the finite extensions of $F$, with $\varpi_L = \varpi_F$. The inclusion of $F$ in $L$ is an embedding of $\lan{}{RV}{}(\varpi)$-structures. So the quantifier-free formulas $\beta_i$ have the same truth values at $b$ in $L$ as in $F$, and the same indices $i$ occur in (\ref{unif:formula}) for all $L$. For the same reason the tuple $c_i(b)$ is the same in $L$ as in $F$, so $\vv_L(c_i(b))$ is the product of $\vv_F(c_i(b))$ with the ramification index of $L$ over $F$, and the sets $\Delta_i(L, b)$ depend only on this index. The sets $V_{i,b}$ are definable sets in $\RV$ over $b$ on which $\vrv$ is constant. Such a set is constructible, not necessarily closed, in the corresponding product of fibers of $\vrv$; for example $\set{u \given \vrv(u) = 0, \, u \neq 1}$. Decompose it into finitely many disjoint locally closed pieces, defined over $b$, and replace each condition $H \neq 0$ in a piece by the equation $H z = 1$ in a new variable $z$, which lies in the fiber of $\vrv$ of the opposite valuation if $H$ takes values in a nonzero valuation fiber. This gives generalized algebraic varieties over the residue field in the sense of Hrushovski--Kazhdan, \S~1.4, defined by equations, whose numbers of rational points add up to $\abs{V_{i,b}(L)}$ for every finite extension $L$ of $F$, with the same pieces for all $L$. With these remarks, Corollary~\ref{igusa} is a version of Hrushovski--Kazhdan, Theorem~1.3, with the same normalization of the Haar measure, uniform in the coefficients, and including local fields of positive characteristic.
+\item The forms $h_i$ and $g_i$ have rational coefficients, and exponents that are not integers do occur. For example, if $B$ is a point, $A = 1 + \MM$, $l = 0$, $\omega$ is the constant function with value $\vv(\varpi)/2$, which is allowed by Lemma~I.2.2, and $\varpi_L$ is a uniformizer, then the integral is $q_L^{-1/2}$. If $\omega = 0$ then the exponents in the terms with $V_{i,b}(L) \neq \emptyset$ are integers; see the proof of Corollary~\ref{denef}.
+\item In the proof of Hrushovski--Kazhdan, Theorem~1.3, the set to be measured is decomposed into products of a residue part and a value group part by Hrushovski--Kazhdan, Proposition~10.10, and the contribution of the value group part at a point $\gamma$ is $q_L$ raised to the sum of the coordinates of $\gamma$. This is the decomposition in the categories without volume forms, which is not available (Remark~I.2.12). For example, the integral of $\abs{x}_L$ over $\MM_L$ is the specialization of $(\MM \mi 0, \vv)$, whose contraction is $(\RV^{\ccirc}, \id, \vrv)$; without the volume form this is the object $(\RV^{\ccirc}, u \efun u^2)$, which is of the kind that is not in the image of the map of Hrushovski--Kazhdan, Proposition~10.10(2). In (\ref{unif:formula}) the weight on the value group part is an arbitrary linear form $h_i$, in the example $2\gamma$. The statement of Hrushovski--Kazhdan, Theorem~1.3, allows such forms; it is the argument that had to be changed. Note also that the proof above does not use Theorem~I.2.6, but only the existence of special bijections, as is pointed out in Hrushovski--Kazhdan, \S~1.12, for the original argument.
+\end{enumerate}
+
+\emph{Formalization.} remark\_4\_4\_1 (Rem44Embedding, Rem44Data) formalizes the L\_RV(ϖ)-embedding for continuous pointed-field extensions and the consequences for β\_i, c\_i(b), val\_L = e · val\_F and Δ\_i(L, b), and remark\_4\_4\_2 (Rem44Example) formalizes the example (1 + 𝔪, vv(ϖ)/2) with integral q\_L\textasciicircum{}\{-1/2\} (with the ω = 0 integrality sentence covered by ExpWitness in theorem\_4\_2 and corollary\_4\_3). The sentence in (1) on generalized algebraic varieties (HK §1.4, Theorem 1.3) has no declaration, and (3) is commentary.
+\end{remark}
+\begin{proof}[Proof outline]
+\leanok
+\uses{setup-local}
+For (1), a continuous field embedding $F \hookrightarrow L$ with $\varpi_L = \varpi_F$ preserves valuation rings and maximal ideals, inducing an embedding of $\lan{}{RV}{}(\varpi)$-structures with $\vv_L = e \cdot \vv_F$; quantifier-free formulas therefore keep their truth values, so the active indices $\beta_i(b)$ and tuples $c_i(b)$ are unchanged and $\Delta_i(L, b)$ depends only on the ramification index $e$. For (2), $A = 1 + \MM$ has Haar measure $\mu_L(1 + \MM_L) = \mu_L(\MM_L) = 1$, and $\omega = \vv(\varpi)/2$ evaluates to $1/2$ when $\varpi_L$ is a uniformizer, giving integral $q_L^{-1/2}$; when $\omega = 0$, integrality of the exponents follows from the resolution witness in Theorem~\ref{unif:int}.
+\end{proof}
+
+\setcounter{theorem}{4}
+\begin{fact}[{Semilinear decomposition of integral points in rational polyhedra}]
+\label{semilin}
+\lean{SpecializingHK.PaperII.fact_4_5}
+\leanok
+Let $P \sub \Z^\ell$ be the set of the integral solutions of a finite system of linear equations and inequalities with integer coefficients and integer constant terms. Then $P$ is a finite disjoint union of sets of the form
+\[
+v + \N w_1 + \cdots + \N w_d = \set{v + \textstyle\sum_{\nu \leq d} k_\nu w_\nu \given k_1, \ldots, k_d \in \N},
+\]
+where $v, w_1, \ldots, w_d \in \Z^\ell$ and $w_1, \ldots, w_d$ are linearly independent; here $d = 0$ is allowed.
+
+\emph{Formalization.} Proved in full (Section4.Fact45), including disjointness, from Mathlib's semilinear sets, with no cited hypothesis.
+\end{fact}
+\begin{proof}[Proof outline]
+\leanok
+In Ginsburg--Spanier (1966) it is shown that the subsets of $\N^\ell$ definable in Presburger arithmetic are the semilinear sets, and in Eilenberg--Sch\"utzenberger (1969) that every semilinear subset of $\N^\ell$ is a finite disjoint union of linear sets with linearly independent periods. For a subset $P \sub \Z^\ell$, partition $\Z^\ell$ into the $2^\ell$ orthants on which the signs of the coordinates are prescribed, reflect negative coordinates into $\N^\ell$, and apply the decomposition to each piece.
+\end{proof}
+
+\setcounter{theorem}{5}
+\begin{corollary}[{Uniform rationality of local Igusa zeta functions}]
+\label{denef}
+\uses{setup-local, conv:formulas}
+\lean{SpecializingHK.PaperII.corollary_4_6}
+\leanok
+Let $F_1, \ldots, F_l \in \Z[x_1, \ldots, x_k]$ be nonzero polynomials. There are an integer $N$, finitely many sets $V_i \sub \RV^{m_i}$ that are definable over $\bb S_\varpi$ and on each of which $\vrv$ is constant, integers $\ell_i \geq 0$, and rational functions $R_i \in \Q(X, T_1, \ldots, T_l)$, each of which is a finite sum of terms
+\begin{equation}\label{denef:term}
+X^{a_0} \, T^{\beta_0} \prod_{\nu \leq d} \bigl(1 - X^{-a_\nu} T^{\beta_\nu}\bigr)^{-1} \quad \text{with } a_0 \in \Z, \,\,\, a_1, \ldots, a_d \in \Z_{\geq 1}, \,\,\, \beta_0, \ldots, \beta_d \in \N^l,
+\end{equation}
+where $T^\beta = \prod_j T_j^{\beta_j}$, such that
+\[
+\int_{\OO_L^k} \prod_{j \leq l} \abs{F_j(x)}_L^{s_j} \, d\mu_L(x) = \sum_i \abs{V_i(L)} \, (q_L - 1)^{\ell_i} \, R_i(q_L, q_L^{-s_1}, \ldots, q_L^{-s_l})
+\]
+for every $L \in \gL$ such that $p_L > N$ and $\varpi_L$ is a uniformizer, and for every $s \in \R^l_{>0}$. In particular, for each such $L$ the integral is a rational function of $q_L^{-s_1}, \ldots, q_L^{-s_l}$ with rational coefficients.
+
+\emph{Formalization.} Proved as corollary\_4\_6 (Section4.Cor46) from the family form corollary\_4\_6\_family (Section4.Cor46Family, for Remark 6.1(3), over a quantifier-free B ⊆ VF\textasciicircum{}p satisfying ValuesInZPi and IntegralParams) together with valuesInZPi\_pointedBase, which proves Γ(𝕊\_ϖ) = ℤ vv(ϖ) for quantifier-free definable elements without paper I's henselization input.
+\end{corollary}
+\begin{proof}[Proof outline]
+\leanok
+\uses{igusa, semilin, gam:struc, hen0:models, compact}
+Apply Corollary~\ref{igusa} with $n_0 = 0$; for $s \in \R^l_{>0}$ the integrand vanishes where any $F_j$ vanishes. By Lemma~\ref{hen0:models} and Lemma~\ref{compact} each sentence $\beta_i$ has a constant truth value for large $p_L$, and since $\Gamma(\bb S_\varpi) = \Z \vv(\varpi)$ we have $\vv(c_i) = n_i \in \Z^{r_i}$ whenever $\varpi_L$ is a uniformizer, making $P_i = \set{\gamma \in \Z^{\ell_i} \given (\gamma, n_i) \in \Delta_i}$ independent of $L$. For each $i$ with some $V_i(L_0) \neq \emptyset$, the exponent witness and finiteness at $s = 0$ give $\lambda_i(\gamma) \in \Z$, $\mu_i(\gamma) \in \N^l$ and $\sum_{\gamma \in P_i} q_{L_0}^{-\lambda_i(\gamma)} < \infty$; decomposing $P_i$ via Fact~\ref{semilin} into disjoint linear sets with linearly independent periods evaluates each inner sum as a convergent product of geometric series of the form (\ref{denef:term}).
+\end{proof}
+
+\setcounter{theorem}{6}
+\begin{remark}[{Local Igusa zeta functions, measure normalization and poles}]
+\label{rem:denef}
+\uses{denef, unif:int, semilin}
+\lean{SpecializingHK.PaperII.remark_4_7_3}
+\leanok
+\begin{enumerate}
+\item For $l = 1$ the integrals in Corollary~\ref{denef} are the local zeta functions of Igusa. Their rationality over $\Q_p$ was proved by the method of cell decomposition in Denef (1984), and uniformly in $p$ for large $p$ in Pas (1989). Here the same statement, for all local fields of large residue characteristic including those of positive characteristic, is a consequence of Theorem~\ref{unif:int} and Fact~\ref{semilin}.
+\item The Haar measure is normalized so that $\mu_L(\MM_L) = 1$. For the normalization in which $\OO_L$ has measure $1$ the integral is to be divided by $q_L^k$.
+\item The exponents $a_\nu$, $\beta_\nu$ in the denominators do not depend on $L$. So for $l = 1$ the integral extends to a meromorphic function of the complex variable $s$, and the real parts of its poles lie in the finite set of the rational numbers $-a_\nu/\beta_\nu$ with $\beta_\nu > 0$, taken over all the terms (\ref{denef:term}), which does not depend on $L$. A factor with $\beta_\nu = 0$ is the nonzero constant $1 - q_L^{-a_\nu}$ and gives no pole, and cancellations may make the set of poles smaller; for example, for $F_1 = 1$ the integral is the constant $q_L^k$.
+\end{enumerate}
+
+\emph{Formalization.} Parts (2) and (3) are formalized: remark\_4\_7\_2 (Rem47Normalization) proves μ\_L(𝒪\_L\textasciicircum{}k) = q\_L\textasciicircum{}k, and remark\_4\_7\_3 (Rem47Poles) proves for l = 1 that the integral extends to a meromorphic function on ℂ agreeing with it for real s > 0 and analytic wherever Re(s) lies outside the finite L-independent set of -a\_ν/β\_ν with β\_ν > 0. Part (1) is literature commentary and has no declaration.
+\end{remark}
+\begin{proof}[Proof outline]
+\leanok
+\uses{setup-local}
+For (2), $\OO_L$ is the disjoint union of $q_L$ translates of $\MM_L$, so $\mu_L(\OO_L^k) = q_L^k$ under the normalization $\mu_L(\MM_L) = 1$. For (3), substituting $T = q_L^{-s}$ into the finite sum of terms (\ref{denef:term}) from Corollary~\ref{denef} gives a meromorphic function on $\C$ agreeing with the integral for real $s > 0$, whose denominator factors $1 - q_L^{-a_\nu - \beta_\nu s}$ vanish only when $\beta_\nu > 0$ and the real part of $s$ equals $-a_\nu/\beta_\nu$.
+\end{proof}
 
 \setcounter{section}{2}
 \section{The coefficient rings of the Fourier transform (paper III)}

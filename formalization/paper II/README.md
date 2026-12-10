@@ -7,6 +7,6 @@ package that requires the previous one by path; Section 3 requires paper I's Sec
 | Section | Title | Status |
 | --- | --- | --- |
 | [`section 3`](<section 3>) | Definable sets over henselian fields | formalized: every result proved, no cited hypothesis |
-| [`section 4`](<section 4>) | Uniform integration and rationality | not started |
+| [`section 4`](<section 4>) | Uniform integration and rationality | formalized: every result proved, no cited hypothesis |
 | [`section 5`](<section 5>) | Integration with an additive character | not started |
 | [`section 6`](<section 6>) | Number-field bases | not started |

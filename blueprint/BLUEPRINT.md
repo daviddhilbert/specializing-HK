@@ -4,7 +4,7 @@ The tables keep the paper's numbering. Quoted inputs have their own rows. The fu
 
 ## 1. Introduction
 
-This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovski–Kazhdan integral to local fields (Sections 2–6), Section 3 of paper II, Uniform p-adic integration and Bernstein's theorem via the Hrushovski–Kazhdan integral, and Section 3 of paper III, The motivic Fourier transform over local fields and over fields of Laurent series. Remark II.3.7 and Proposition III.5.1 are marked later; the rest of paper II and Section 4 of paper III belong to later stages. Provided entries refer to provider declarations that give a quoted input. An adapter translates an available result to the paper's interface. Cited results enter as explicit hypotheses. Planned entries need declarations in this package. The numbered entries keep the numbering of their paper.
+This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovski–Kazhdan integral to local fields (Sections 2–6), Sections 3 and 4 of paper II, Uniform p-adic integration and Bernstein's theorem via the Hrushovski–Kazhdan integral, and Section 3 of paper III, The motivic Fourier transform over local fields and over fields of Laurent series. Remark II.3.7 and Proposition III.5.1 are marked later; the rest of paper II and Section 4 of paper III belong to later stages. Provided entries refer to provider declarations that give a quoted input. An adapter translates an available result to the paper's interface. Cited results enter as explicit hypotheses. Planned entries need declarations in this package. The numbered entries keep the numbering of their paper.
 
 ## I.2. Preliminaries
 
@@ -113,6 +113,20 @@ This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovsk
 | Theorem II.3.6 | Definable sets, bijections and change of variables over local fields | formalized | `SpecializingHK.PaperII.theorem_3_6` | Formalized in family form (parameters (b, c) in a quantifier-free set B; the paper's statement is p = q = 0), with theorem_3_6 = ⟨theorem_3_6_1, theorem_3_6_2, theorem_3_6_3⟩: in (1) P_i ∈ ℤ[ϖ][b][x] and ψ is in the sort RV (IsRVFormula); in (2) each θ_i is a quantifier-free commuting bijection graph in ACVFpt and in L for p_L > N; in (3) quantifier-free presentations vv ∘ g_i of the fibre Jacobians exist and σ, J_L are finite for p_L > N_σ. |
 | Remark II.3.7 | Analytic Jacobian and expansions on RV | later | — | Not formalized: (1) is not proved in the paper; (2) needs expanded languages for the local fields with their own HEN_0 and transfer (the motivic side is already covered by Propositions 3.2 and 3.5 and Lemma 3.3 for an arbitrary expansion E on RV). |
 
+## II.4. Uniform integration and rationality
+
+| Number | Title | Status | Lean target or provider declaration | Note |
+| --- | --- | --- | --- | --- |
+| Definitions before Proposition 4.1 | Local value-group evaluation and tensor product | formalized | `SpecializingHK.PaperII.definitions_before_proposition_4_1` | Defines I(L), σ(γ), ev^Γ_L(I, σ) and 𝐗 ⊗ (I, σ) via Section4.GammaCode.pointsL, sigmaL, evGammaL and Section4.tensor, with tags indexing the pieces of the disjoint union. The well-definedness sentence (independence of u when p_L is large) is proved as definitions_before_proposition_4_1 (Section4.GammaWellDefined). |
+| Proposition II.4.1 | Local evaluation of the tensor product | formalized | `SpecializingHK.PaperII.proposition_4_1` | proposition_4_1 bundles proposition_4_1_1 (for 𝐗 ∈ μRV[r], more general than μRES[r]), proposition_4_1_2 (with the isomorphism given by a quantifier-free graph IsGammaIso, proved directly in L without Theorem I.4.11) and proposition_4_1_3 (for a translate code satisfying IsTranslate). The non-invariance example after the proposition (I = {0}, σ = 0, δ = vv(ϖ)/2, where ev^Γ_L(I, σ) = 1 and ev^Γ_L(I + δ, σ_δ) = 0 when ϖ_L is a uniformizer) is formalized as proposition_4_1_not_invariant; the sentence restating (1) and (3) for ev ∘ μΨ and C_μ has no separate declaration. |
+| Theorem II.4.2 | Uniform integration formula | formalized | `SpecializingHK.PaperII.theorem_4_2` | Formalized in family form over a quantifier-free B ⊆ VF^p (Section4.Thm42), with parameter-free subsets of Γ^n given in homogeneous normal form (gamma_normalForm = SpecializingHK.PaperI.fact_2_14_normalForm). States a strong form that also gives well-defined nonzero c_i(b) and G_j on A_b(L), constant vrv on V_{i,b}(L), and the exponent-witness clause ExpWitness used in Corollary 4.6 and Remark 4.4(2). |
+| Claim in the proof of Theorem 4.2 | Certified uniform formula at a point | formalized | `SpecializingHK.PaperII.theorem_4_2_claim` | Formalizes the Claim in the proof of Theorem 4.2 (Section4.Claim42). The certified property 𝒫_𝒟 (Section4.PD) is a strong form of the paper's that also certifies nonzero G_j, constant vrv on V_{i,b}(L), and the exponent-witness clause ExpWitness. |
+| Corollary II.4.3 | Uniform formula for polynomial integrals | formalized | `SpecializingHK.PaperII.corollary_4_3` | Proved from theorem_4_2 via a compiler of integer polynomials (MvPolynomial) into L_RV(ϖ)-terms (Section4.Cor43). Includes the strong-form integrality and valuation-witness clause used in Corollary 4.6. |
+| Remark II.4.4 | Finite extensions, fractional exponents and comparison with HK | formalized | `SpecializingHK.PaperII.remark_4_4_1` | remark_4_4_1 (Rem44Embedding, Rem44Data) formalizes the L_RV(ϖ)-embedding for continuous pointed-field extensions and the consequences for β_i, c_i(b), val_L = e · val_F and Δ_i(L, b), and remark_4_4_2 (Rem44Example) formalizes the example (1 + 𝔪, vv(ϖ)/2) with integral q_L^{-1/2} (with the ω = 0 integrality sentence covered by ExpWitness in theorem_4_2 and corollary_4_3). The sentence in (1) on generalized algebraic varieties (HK §1.4, Theorem 1.3) has no declaration, and (3) is commentary. |
+| Fact II.4.5 | Semilinear decomposition of integral points in rational polyhedra | formalized | `SpecializingHK.PaperII.fact_4_5` | Proved in full (Section4.Fact45), including disjointness, from Mathlib's semilinear sets, with no cited hypothesis. |
+| Corollary II.4.6 | Uniform rationality of local Igusa zeta functions | formalized | `SpecializingHK.PaperII.corollary_4_6` | Proved as corollary_4_6 (Section4.Cor46) from the family form corollary_4_6_family (Section4.Cor46Family, for Remark 6.1(3), over a quantifier-free B ⊆ VF^p satisfying ValuesInZPi and IntegralParams) together with valuesInZPi_pointedBase, which proves Γ(𝕊_ϖ) = ℤ vv(ϖ) for quantifier-free definable elements without paper I's henselization input. |
+| Remark II.4.7 | Local Igusa zeta functions, measure normalization and poles | formalized | `SpecializingHK.PaperII.remark_4_7_3` | Parts (2) and (3) are formalized: remark_4_7_2 (Rem47Normalization) proves μ_L(𝒪_L^k) = q_L^k, and remark_4_7_3 (Rem47Poles) proves for l = 1 that the integral extends to a meromorphic function on ℂ agreeing with it for real s > 0 and analytic wherever Re(s) lies outside the finite L-independent set of -a_ν/β_ν with β_ν > 0. Part (1) is literature commentary and has no declaration. |
+
 ## III.3. The coefficient rings of the Fourier transform
 
 | Number | Title | Status | Lean target or provider declaration | Note |
@@ -165,10 +179,10 @@ This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovsk
 
 | Status | Nodes |
 | --- | ---: |
-| formalized | 69 |
+| formalized | 78 |
 | provided | 16 |
 | adapter | 11 |
 | cited | 2 |
 | planned | 10 |
 | later | 2 |
-| **Total** | **110** |
+| **Total** | **119** |

@@ -96,6 +96,18 @@ digraph specializing_hk_stage_1 {
     "ii-theorem-3-6" [label="Theorem II.3.6\nDefinable sets, bijections and change of variables over local fields", fillcolor="#8fd19e", tooltip="formalized"];
     "ii-remark-3-7" [label="Remark II.3.7\nAnalytic Jacobian and expansions on RV", fillcolor="#e7e7e7", tooltip="later"];
   }
+  subgraph cluster_204 {
+    label="II.4. Uniform integration and rationality";
+    "ii-definitions-4" [label="Definitions before Proposition 4.1\nLocal value-group evaluation and tensor product", fillcolor="#8fd19e", tooltip="formalized"];
+    "ii-proposition-4-1" [label="Proposition II.4.1\nLocal evaluation of the tensor product", fillcolor="#8fd19e", tooltip="formalized"];
+    "ii-theorem-4-2" [label="Theorem II.4.2\nUniform integration formula", fillcolor="#8fd19e", tooltip="formalized"];
+    "ii-claim-4-2" [label="Claim in the proof of Theorem 4.2\nCertified uniform formula at a point", fillcolor="#8fd19e", tooltip="formalized"];
+    "ii-corollary-4-3" [label="Corollary II.4.3\nUniform formula for polynomial integrals", fillcolor="#8fd19e", tooltip="formalized"];
+    "ii-remark-4-4" [label="Remark II.4.4\nFinite extensions, fractional exponents and comparison with HK", fillcolor="#8fd19e", tooltip="formalized"];
+    "ii-fact-4-5" [label="Fact II.4.5\nSemilinear decomposition of integral points in rational polyhedra", fillcolor="#8fd19e", tooltip="formalized"];
+    "ii-corollary-4-6" [label="Corollary II.4.6\nUniform rationality of local Igusa zeta functions", fillcolor="#8fd19e", tooltip="formalized"];
+    "ii-remark-4-7" [label="Remark II.4.7\nLocal Igusa zeta functions, measure normalization and poles", fillcolor="#8fd19e", tooltip="formalized"];
+  }
   subgraph cluster_103 {
     label="III.3. The coefficient rings of the Fourier transform";
     "defn-F-rings" [label="Fourier coefficient rings\nCoefficient rings, functions and representatives", fillcolor="#fce3a9", tooltip="adapter"];
@@ -503,4 +515,53 @@ digraph specializing_hk_stage_1 {
   "ii-theorem-3-6" -> "ii-proposition-3-2" [style=dashed];
   "ii-theorem-3-6" -> "input-compactness" [style=dashed];
   "ii-remark-3-7" -> "ii-theorem-3-6" [style=solid];
+  "ii-definitions-4" -> "definition-2-4" [style=solid];
+  "ii-definitions-4" -> "proposition-2-11" [style=solid];
+  "ii-definitions-4" -> "setup-local" [style=solid];
+  "ii-definitions-4" -> "convention-4-2" [style=solid];
+  "ii-definitions-4" -> "lemma-4-4" [style=dashed];
+  "ii-proposition-4-1" -> "ii-definitions-4" [style=solid];
+  "ii-proposition-4-1" -> "definition-4-10" [style=solid];
+  "ii-proposition-4-1" -> "proposition-2-11" [style=solid];
+  "ii-proposition-4-1" -> "lemma-4-4" [style=dashed];
+  "ii-proposition-4-1" -> "theorem-4-11" [style=dashed];
+  "ii-theorem-4-2" -> "setup-local" [style=solid];
+  "ii-theorem-4-2" -> "convention-4-2" [style=solid];
+  "ii-theorem-4-2" -> "definition-4-3" [style=solid];
+  "ii-theorem-4-2" -> "definition-4-10" [style=solid];
+  "ii-theorem-4-2" -> "fact-2-14" [style=solid];
+  "ii-theorem-4-2" -> "ii-claim-4-2" [style=dashed];
+  "ii-theorem-4-2" -> "lemma-4-8" [style=dashed];
+  "ii-claim-4-2" -> "setup-local" [style=solid];
+  "ii-claim-4-2" -> "convention-4-2" [style=solid];
+  "ii-claim-4-2" -> "definition-4-3" [style=solid];
+  "ii-claim-4-2" -> "definition-4-5" [style=solid];
+  "ii-claim-4-2" -> "definition-4-10" [style=solid];
+  "ii-claim-4-2" -> "fact-2-8" [style=dashed];
+  "ii-claim-4-2" -> "notation-2-9" [style=dashed];
+  "ii-claim-4-2" -> "lemma-2-15" [style=dashed];
+  "ii-claim-4-2" -> "fact-2-14" [style=dashed];
+  "ii-claim-4-2" -> "fact-3-2" [style=dashed];
+  "ii-claim-4-2" -> "lemma-3-3" [style=dashed];
+  "ii-claim-4-2" -> "lemma-4-12" [style=dashed];
+  "ii-claim-4-2" -> "input-acvf-qe" [style=dashed];
+  "ii-corollary-4-3" -> "ii-theorem-4-2" [style=solid];
+  "ii-corollary-4-3" -> "ii-theorem-4-2" [style=dashed];
+  "ii-remark-4-4" -> "ii-theorem-4-2" [style=solid];
+  "ii-remark-4-4" -> "ii-corollary-4-3" [style=solid];
+  "ii-remark-4-4" -> "lemma-2-2" [style=solid];
+  "ii-remark-4-4" -> "remark-2-12" [style=solid];
+  "ii-remark-4-4" -> "theorem-2-6" [style=solid];
+  "ii-remark-4-4" -> "setup-local" [style=dashed];
+  "ii-corollary-4-6" -> "setup-local" [style=solid];
+  "ii-corollary-4-6" -> "convention-4-2" [style=solid];
+  "ii-corollary-4-6" -> "ii-corollary-4-3" [style=dashed];
+  "ii-corollary-4-6" -> "ii-fact-4-5" [style=dashed];
+  "ii-corollary-4-6" -> "fact-2-14" [style=dashed];
+  "ii-corollary-4-6" -> "lemma-4-1" [style=dashed];
+  "ii-corollary-4-6" -> "lemma-4-4" [style=dashed];
+  "ii-remark-4-7" -> "ii-corollary-4-6" [style=solid];
+  "ii-remark-4-7" -> "ii-theorem-4-2" [style=solid];
+  "ii-remark-4-7" -> "ii-fact-4-5" [style=solid];
+  "ii-remark-4-7" -> "setup-local" [style=dashed];
 }

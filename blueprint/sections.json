@@ -3,7 +3,7 @@
   "number": 1,
   "title": "Introduction",
   "label": "section-1",
-  "intro": "This stage-1 blueprint covers paper I, Yimu Yin, \\emph{Specialization of the Hrushovski--Kazhdan integral to local fields} (Sections~2--6), Section~3 of paper II, \\emph{Uniform p-adic integration and Bernstein's theorem via the Hrushovski--Kazhdan integral}, and Section~3 of paper III, \\emph{The motivic Fourier transform over local fields and over fields of Laurent series}. Remark~II.3.7 and Proposition~III.5.1 are marked \\emph{later}; the rest of paper II and Section~4 of paper III belong to later stages. \\emph{Provided} entries refer to provider declarations that give a quoted input. An \\emph{adapter} translates an available result to the paper's interface. \\emph{Cited} results enter as explicit hypotheses. \\emph{Planned} entries need declarations in this package. The numbered entries keep the numbering of their paper.",
+  "intro": "This stage-1 blueprint covers paper I, Yimu Yin, \\emph{Specialization of the Hrushovski--Kazhdan integral to local fields} (Sections~2--6), Sections~3 and~4 of paper II, \\emph{Uniform p-adic integration and Bernstein's theorem via the Hrushovski--Kazhdan integral}, and Section~3 of paper III, \\emph{The motivic Fourier transform over local fields and over fields of Laurent series}. Remark~II.3.7 and Proposition~III.5.1 are marked \\emph{later}; the rest of paper II and Section~4 of paper III belong to later stages. \\emph{Provided} entries refer to provider declarations that give a quoted input. An \\emph{adapter} translates an available result to the paper's interface. \\emph{Cited} results enter as explicit hypotheses. \\emph{Planned} entries need declarations in this package. The numbered entries keep the numbering of their paper.",
   "paper": "",
   "paper_section": 1
  },
@@ -54,6 +54,14 @@
   "title": "Definable sets over henselian fields",
   "label": "sec:def",
   "intro": "Elimination of field quantifiers in expansions of henselian valued fields by relations on RV expresses every definable set as a pullback from RV along polynomials, and decomposes every definable bijection piecewise into traces of ACVF-definable bijections over RV-parameters. Over nonarchimedean local fields of large residue characteristic, this yields uniform Borel decompositions, piecewise quantifier-free presentations of definable bijections, and change of variables for Haar integrals."
+ },
+ {
+  "number": 204,
+  "paper": "II",
+  "paper_section": 4,
+  "title": "Uniform integration and rationality",
+  "label": "sec:unif",
+  "intro": "Local evaluation of the measured tensor presentation factors products into residue and value-group contributions, and resolutions together with adapted monomial decompositions yield a uniform formula for definable families of local-field integrals weighted by powers of absolute values. Combined with the semilinear decomposition of integral points in rational polyhedra, this gives uniform rationality and pole bounds for local Igusa zeta functions over local fields of large residue characteristic."
  },
  {
   "number": 103,
