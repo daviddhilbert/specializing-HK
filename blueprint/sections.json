@@ -3,7 +3,7 @@
   "number": 1,
   "title": "Introduction",
   "label": "section-1",
-  "intro": "This stage-1 blueprint covers paper I, Yimu Yin, \\emph{Specialization of the Hrushovski--Kazhdan integral to local fields} (Sections~2--6), Sections~3 and~4 of paper II, \\emph{Uniform p-adic integration and Bernstein's theorem via the Hrushovski--Kazhdan integral}, and Section~3 of paper III, \\emph{The motivic Fourier transform over local fields and over fields of Laurent series}. Remark~II.3.7 and Proposition~III.5.1 are marked \\emph{later}; the rest of paper II and Section~4 of paper III belong to later stages. \\emph{Provided} entries refer to provider declarations that give a quoted input. An \\emph{adapter} translates an available result to the paper's interface. \\emph{Cited} results enter as explicit hypotheses. \\emph{Planned} entries need declarations in this package. The numbered entries keep the numbering of their paper.",
+  "intro": "This stage-1 blueprint covers paper I, Yimu Yin, \\emph{Specialization of the Hrushovski--Kazhdan integral to local fields} (Sections~2--6), Sections~3--5 of paper II, \\emph{Uniform p-adic integration and Bernstein's theorem via the Hrushovski--Kazhdan integral}, and Section~3 of paper III, \\emph{The motivic Fourier transform over local fields and over fields of Laurent series}. Remarks~II.3.7, II.5.2 and~II.5.12 and Proposition~III.5.1 are marked \\emph{later}; the rest of paper II and Section~4 of paper III belong to later stages. \\emph{Provided} entries refer to provider declarations that give a quoted input. An \\emph{adapter} translates an available result to the paper's interface. \\emph{Cited} results enter as explicit hypotheses. \\emph{Planned} entries need declarations in this package. The numbered entries keep the numbering of their paper.",
   "paper": "",
   "paper_section": 1
  },
@@ -62,6 +62,14 @@
   "title": "Uniform integration and rationality",
   "label": "sec:unif",
   "intro": "Local evaluation of the measured tensor presentation factors products into residue and value-group contributions, and resolutions together with adapted monomial decompositions yield a uniform formula for definable families of local-field integrals weighted by powers of absolute values. Combined with the semilinear decomposition of integral points in rational polyhedra, this gives uniform rationality and pole bounds for local Igusa zeta functions over local fields of large residue characteristic."
+ },
+ {
+  "number": 205,
+  "paper": "II",
+  "paper_section": 5,
+  "title": "Integration with an additive character",
+  "label": "sec:add",
+  "intro": "Stably negligible combinations of exponential data specialize to vanishing linear combinations of local-field integrals against additive characters trivial on the maximal ideal and nontrivial on the valuation ring, uniformly over local fields of large residue characteristic. Applied to the Fourier transform of the absolute value of a polynomial, a motivic stability theorem proved from RV-controlled resolutions, uniform constancy on cubes and an averaging identity specializes to Bernstein's theorem over nonarchimedean local fields of large residue characteristic."
  },
  {
   "number": 103,

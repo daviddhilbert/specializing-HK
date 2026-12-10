@@ -1,0 +1,25 @@
+name = "specializing_hk_paper_ii_section5"
+version = "0.1.0"
+description = "Paper II, Section 5 (Integration with an additive character) of specializing-HK"
+defaultTargets = ["SpecializingHKPaperIISection5"]
+
+# Section 5 of paper II builds on paper II, Section 4 (and, through it, on Section 3 of paper II and
+# Sections 6, 5, 4, 3 and 2 of paper I) and inherits their pins (those of Fourier-ACVF release v1.1.1,
+# commit c3afe73). It also requires Fourier-ACVF itself at that release, for Lemma 5.10; the release
+# has the same pins as paper I. `.lake/packages` must be a clone of paper II Section 4's plus a build of
+# Fourier-ACVF made against the same dependency build: two builds of the same revisions give
+# different .olean files, and Lake rejects a mix.
+
+[[require]]
+name = "specializing_hk_paper_ii_section4"
+path = "../section 4"
+
+[[require]]
+name = "fourier_acvf"
+git = "https://github.com/daviddhilbert/Fourier-ACVF.git"
+rev = "c3afe73eca49bbbb3998ec30045553792d5333d3"
+
+[[lean_lib]]
+name = "SpecializingHKPaperIISection5"
+roots = ["SpecializingHK.PaperII.Section5"]
+globs = ["SpecializingHK.PaperII.Section5.*"]

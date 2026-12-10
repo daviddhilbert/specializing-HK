@@ -4,7 +4,7 @@ The tables keep the paper's numbering. Quoted inputs have their own rows. The fu
 
 ## 1. Introduction
 
-This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovski–Kazhdan integral to local fields (Sections 2–6), Sections 3 and 4 of paper II, Uniform p-adic integration and Bernstein's theorem via the Hrushovski–Kazhdan integral, and Section 3 of paper III, The motivic Fourier transform over local fields and over fields of Laurent series. Remark II.3.7 and Proposition III.5.1 are marked later; the rest of paper II and Section 4 of paper III belong to later stages. Provided entries refer to provider declarations that give a quoted input. An adapter translates an available result to the paper's interface. Cited results enter as explicit hypotheses. Planned entries need declarations in this package. The numbered entries keep the numbering of their paper.
+This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovski–Kazhdan integral to local fields (Sections 2–6), Sections 3–5 of paper II, Uniform p-adic integration and Bernstein's theorem via the Hrushovski–Kazhdan integral, and Section 3 of paper III, The motivic Fourier transform over local fields and over fields of Laurent series. Remarks II.3.7, II.5.2 and II.5.12 and Proposition III.5.1 are marked later; the rest of paper II and Section 4 of paper III belong to later stages. Provided entries refer to provider declarations that give a quoted input. An adapter translates an available result to the paper's interface. Cited results enter as explicit hypotheses. Planned entries need declarations in this package. The numbered entries keep the numbering of their paper.
 
 ## I.2. Preliminaries
 
@@ -127,6 +127,25 @@ This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovsk
 | Corollary II.4.6 | Uniform rationality of local Igusa zeta functions | formalized | `SpecializingHK.PaperII.corollary_4_6` | Proved as corollary_4_6 (Section4.Cor46) from the family form corollary_4_6_family (Section4.Cor46Family, for Remark 6.1(3), over a quantifier-free B ⊆ VF^p satisfying ValuesInZPi and IntegralParams) together with valuesInZPi_pointedBase, which proves Γ(𝕊_ϖ) = ℤ vv(ϖ) for quantifier-free definable elements without paper I's henselization input. |
 | Remark II.4.7 | Local Igusa zeta functions, measure normalization and poles | formalized | `SpecializingHK.PaperII.remark_4_7_3` | Parts (2) and (3) are formalized: remark_4_7_2 (Rem47Normalization) proves μ_L(𝒪_L^k) = q_L^k, and remark_4_7_3 (Rem47Poles) proves for l = 1 that the integral extends to a meromorphic function on ℂ agreeing with it for real s > 0 and analytic wherever Re(s) lies outside the finite L-independent set of -a_ν/β_ν with β_ν > 0. Part (1) is literature commentary and has no declaration. |
 
+## II.5. Integration with an additive character
+
+| Number | Title | Status | Lean target or provider declaration | Note |
+| --- | --- | --- | --- | --- |
+| Definition II.5.1 | Exponential data and stable negligibility | formalized | `SpecializingHK.PaperII.definition_5_1_shift` | definition_5_1_shift (Section5.Def51Shift) proves existence and boundedness of 𝐄[c] over every base containing 𝕊 and c, and definition_5_1_shift_code (Section5.Def51ShiftCode) gives its formula code and local points; the notions themselves are ExpDatum, Cond51, Negligible and StablyNegligible. definition_5_1_base_change (Section5.StableBaseChange) proves that stable negligibility passes to larger bases. |
+| Remark II.5.2 | Comparison with HK exponential integration | later | — | Commentary comparing Definition 5.1 with Hrushovski–Kazhdan §11; no Lean declaration. |
+| Example II.5.3 | Phase-preserving morphisms and the cancellation rule | formalized | `SpecializingHK.PaperII.example_5_3_1` | Formalized as example_5_3_1 (Section5.Exam53_1, with the morphism represented by an essential bijection satisfying (I.2.1) that restricts to an isomorphism 𝐄[c] ≅ 𝐄'[c] over 𝕊⟨c⟩) and example_5_3_2 (Section5.Exam53_2, proving existence of 𝐄⁺ and its negligibility). |
+| Definitions before Theorem 5.4 | Local additive characters and exponential integrals | formalized | `SpecializingHK.PaperII.theorem_5_4_well_defined` | Defines Ψ_L (Section5.Psi) and 𝐄_L(ψ) as a sum of Bochner integrals (Section5.ExpCode.expIntL, with WellDefinedL giving measurability and finite volume). theorem_5_4_well_defined (Section5.ExpWellDefined) proves that 𝐄_L(ψ) is well defined for p_L large. |
+| Theorem II.5.4 | Specialization of stably negligible exponential combinations | formalized | `SpecializingHK.PaperII.theorem_5_4` | Proved in family form over a quantifier-free B ⊆ VF^p × RV_∞^q as theorem_5_4 (Section5.Thm54), also asserting that each (𝐄_{i,b})_L(ψ) is well defined. ExpCode.IsFamily asks for boundedness over every 𝕄 ⊨ HEN_0 at b ∈ B(𝕄) (implied by boundedness over 𝕊_ϖ⟨b⟩), and the proof splits into certificates of (P1)–(P3) and the local-field computation. |
+| Definitions before Lemma 5.5 | Schwartz-Bruhat space, Fourier transform and polynomial distributions | formalized | `SpecializingHK.PaperII.section_5_2_fourier_mem` | Defines 𝒮(L^n) (Section5.schwartzBruhat, reusable by paper III), the Fourier transform (Section5.fourier), 𝓕(abs(G)_L) (Section5.fourierAbs), AgreesOn and cube for an arbitrary nonarchimedean local field with the Borel σ-algebra. Proves stability of 𝒮(L^n) under the Fourier transform (section_5_2_fourier_mem), local boundedness of abs(G)_L (section_5_2_abs_locally_bounded) and the cube measure q_L^{-nγ} (section_5_2_cube). |
+| Lemma II.5.5 | Fourier transform of the characteristic function of a cube | formalized | `SpecializingHK.PaperII.lemma_5_5` | Formalizes Lemma 5.5 as lemma_5_5 (Section5.Lemma55), the exponential datum 𝐃_{a,γ} as section_5_2_bern_datum (Section5.BernDatum, with ρ definable over 𝕊 when γ = ρ(a)), and equation (5.2) as equation_5_2 (Section5.Eq52) and equation_5_2_code (Section5.BernCode, identifying expIntL with bernDL). |
+| Theorem II.5.6 | Motivic Bernstein theorem | formalized | `SpecializingHK.PaperII.theorem_5_6` | Proved as theorem_5_6 (Section5.Thm56) from Lemmas 5.9–5.11, stating (5.1) with j = n over 𝕊⟨a, a', r'⟩⟨c, t⟩ and stable negligibility over 𝕊⟨a, a', r'⟩ for 𝐃_{a', vv(r')} − 𝐃_{a, ρ(a)}. Uses fubini-theorems' DiamondIntegral.Section2.lemma_2_17 for the full-dimension open polydisc fact. |
+| Theorem II.5.7 | Bernstein's theorem for local fields | formalized | `SpecializingHK.PaperII.theorem_5_7` | Proved as theorem_5_7 (Section5.Thm57) for every nonarchimedean local field with the Borel σ-algebra (a point ϖ_L is chosen in the proof; the property does not depend on it), splitting into certificates from Theorem 5.6 and the local-field computation. |
+| Remark II.5.8 | Literature, general additive characters and other motivic identities | formalized | `SpecializingHK.PaperII.remark_5_8_2c` | Part (2) is formalized for continuous characters as remark_5_8_2a (representing any nontrivial continuous character as x ↦ ψ(ex) with ψ ∈ Ψ_L and e ∈ L^×), remark_5_8_2b (scaling y ↦ ey preserves degree ≤ d) and remark_5_8_2c (Theorem 5.7 for every nontrivial continuous character); continuity is required because discontinuous characters do not have the form x ↦ ψ(ex). Parts (1) and (3) and the last sentence of (2) are commentary and have no declaration. |
+| Lemma II.5.9 | RV-control of definable families of measured objects | formalized | `SpecializingHK.PaperII.lemma_5_9` | Proved as lemma_5_9 (Section5.Lemma59), where the family F_{p,p'} is encoded as a single 𝕊-definable set Φ whose fibre over each pair (p, p') with equal rv(R_i) is the graph on its source of an isomorphism 𝐗(p) → 𝐗(p') in μVF[k] over 𝕊⟨p, p'⟩. |
+| Lemma II.5.10 | Uniform constancy of RV-values on cubes after a phase shift | adapter | `SpecializingHK.PaperII.lemma_5_10` | Adapted as lemma_5_10 (Section5.Lemma510) from Fourier-ACVF v1.1.1's FourierSection5.SpecHK.specHK_lemma810 by transporting a paper-I base into Fourier-ACVF's setting, with polynomials in K[x_1, …, x_n, z] and definable functions given by their graphs over V (DefinableFunOn). |
+| Lemma II.5.11 | Averaging identity for cube subdivision | formalized | `SpecializingHK.PaperII.lemma_5_11` | Proved as lemma_5_11 (Section5.Lemma511), establishing both (a) existence and boundedness of 𝐀_ζ (IsAvg) and (b) the class identity in K^b μVF[2n]_{𝕊⟨b, r, s, c, t⟩}. |
+| Remark II.5.12 | Comparison with HK Section 11.2 | later | — | Commentary comparing the proof of Theorem 5.6 with Hrushovski–Kazhdan §11.2 and recording the provenance of the argument; no Lean declaration. |
+
 ## III.3. The coefficient rings of the Fourier transform
 
 | Number | Title | Status | Lean target or provider declaration | Note |
@@ -179,10 +198,10 @@ This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovsk
 
 | Status | Nodes |
 | --- | ---: |
-| formalized | 78 |
+| formalized | 89 |
 | provided | 16 |
-| adapter | 11 |
+| adapter | 12 |
 | cited | 2 |
 | planned | 10 |
-| later | 2 |
-| **Total** | **119** |
+| later | 4 |
+| **Total** | **133** |

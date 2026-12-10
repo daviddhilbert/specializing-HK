@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the blueprint registries (stage 1 plus Sections 3 and 4 of paper II, with the rest of paper II to follow) and render the TeX, Markdown, and DOT views.
+"""Validate the blueprint registries (stage 1 plus Sections 3–5 of paper II, with the rest of paper II to follow) and render the TeX, Markdown, and DOT views.
 
 A section of the registry belongs to one of the papers (field "paper", e.g. "I", "II" or "III") and has
 its number in that paper ("paper_section"); its "number" is an internal identifier.

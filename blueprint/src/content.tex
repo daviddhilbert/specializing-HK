@@ -6,7 +6,7 @@
 \setcounter{section}{0}
 \section{Introduction}
 \label{section-1}
-This stage-1 blueprint covers paper I, Yimu Yin, \emph{Specialization of the Hrushovski--Kazhdan integral to local fields} (Sections~2--6), Sections~3 and~4 of paper II, \emph{Uniform p-adic integration and Bernstein's theorem via the Hrushovski--Kazhdan integral}, and Section~3 of paper III, \emph{The motivic Fourier transform over local fields and over fields of Laurent series}. Remark~II.3.7 and Proposition~III.5.1 are marked \emph{later}; the rest of paper II and Section~4 of paper III belong to later stages. \emph{Provided} entries refer to provider declarations that give a quoted input. An \emph{adapter} translates an available result to the paper's interface. \emph{Cited} results enter as explicit hypotheses. \emph{Planned} entries need declarations in this package. The numbered entries keep the numbering of their paper.
+This stage-1 blueprint covers paper I, Yimu Yin, \emph{Specialization of the Hrushovski--Kazhdan integral to local fields} (Sections~2--6), Sections~3--5 of paper II, \emph{Uniform p-adic integration and Bernstein's theorem via the Hrushovski--Kazhdan integral}, and Section~3 of paper III, \emph{The motivic Fourier transform over local fields and over fields of Laurent series}. Remarks~II.3.7, II.5.2 and~II.5.12 and Proposition~III.5.1 are marked \emph{later}; the rest of paper II and Section~4 of paper III belong to later stages. \emph{Provided} entries refer to provider declarations that give a quoted input. An \emph{adapter} translates an available result to the paper's interface. \emph{Cited} results enter as explicit hypotheses. \emph{Planned} entries need declarations in this package. The numbered entries keep the numbering of their paper.
 
 \setcounter{section}{1}
 \section{Preliminaries (paper I)}
@@ -1306,6 +1306,290 @@ Apply Corollary~\ref{igusa} with $n_0 = 0$; for $s \in \R^l_{>0}$ the integrand 
 \uses{setup-local}
 For (2), $\OO_L$ is the disjoint union of $q_L$ translates of $\MM_L$, so $\mu_L(\OO_L^k) = q_L^k$ under the normalization $\mu_L(\MM_L) = 1$. For (3), substituting $T = q_L^{-s}$ into the finite sum of terms (\ref{denef:term}) from Corollary~\ref{denef} gives a meromorphic function on $\C$ agreeing with the integral for real $s > 0$, whose denominator factors $1 - q_L^{-a_\nu - \beta_\nu s}$ vanish only when $\beta_\nu > 0$ and the real part of $s$ equals $-a_\nu/\beta_\nu$.
 \end{proof}
+
+\setcounter{section}{4}
+\section{Integration with an additive character (paper II)}
+\label{sec:add}
+Stably negligible combinations of exponential data specialize to vanishing linear combinations of local-field integrals against additive characters trivial on the maximal ideal and nontrivial on the valuation ring, uniformly over local fields of large residue characteristic. Applied to the Fourier transform of the absolute value of a polynomial, a motivic stability theorem proved from RV-controlled resolutions, uniform constancy on cubes and an averaging identity specializes to Bernstein's theorem over nonarchimedean local fields of large residue characteristic.
+
+\setcounter{theorem}{0}
+\begin{definition}[{Exponential data and stable negligibility}]
+\label{defn:exp}
+\uses{notation-2-1, defn:cats, defn:bdd, conv:formulas}
+\lean{SpecializingHK.PaperII.definition_5_1_shift}
+\leanok
+Let $\bb S$ be a base. An \memph{exponential datum} of dimension $k$ over $\bb S$ is a definable triple $\bm E = (A, \omega, \xi)$, where $(A, \omega)$ is a bounded object of $\mgVF[k]$ and $\xi : A \fun \VF$ is a function. For $c \in \VF$ let
+\[
+\bm E[c] = (\set{x \in A \given \xi(x) - c \in \MM}, \, \omega),
+\]
+which is a bounded object of $\mgVF[k]$ over $\bb S \la c \ra$. If $\bm E$ is given by formulas then $\bm E[c]$ is given by the evident formulas, as in Convention~I.4.2. We write $\MM^j$ for the object $(\MM^j, 0)$ of $\mgVF[j]$.
+
+Let $\bm E_1, \ldots, \bm E_r$ be exponential data of dimension $k$ over $\bb S$ and $n_1, \ldots, n_r$ integers. For $c \in \VF$, $t \in \OO$ and an integer $j \geq 0$ consider the condition
+\begin{equation}\label{negl}
+\sum_i n_i \, [\MM^j \times \bm E_i[c]] = \sum_i n_i \, [\MM^j \times \bm E_i[c + t]] \quad \text{in } \ggk^{\bdd} \mgVF[k + j]_{\bb S \la c, t \ra}.
+\end{equation}
+The formal combination $\sum_i n_i \bm E_i$ is \memph{negligible} (over $\bb S$) if (\ref{negl}) holds with $j = 0$ for all $c \in \VF$ and all $t \in \OO$. It is \memph{stably negligible} (over $\bb S$) if for all $c \in \VF$ and all $t \in \OO$ there is a $j \geq 0$, which may depend on $c$ and $t$, such that (\ref{negl}) holds.
+
+If a combination is stably negligible over $\bb S$ then it is stably negligible over every base that contains $\bb S$, since an isomorphism over a base is an isomorphism over every larger base.
+
+\emph{Formalization.} definition\_5\_1\_shift (Section5.Def51Shift) proves existence and boundedness of 𝐄[c] over every base containing 𝕊 and c, and definition\_5\_1\_shift\_code (Section5.Def51ShiftCode) gives its formula code and local points; the notions themselves are ExpDatum, Cond51, Negligible and StablyNegligible. definition\_5\_1\_base\_change (Section5.StableBaseChange) proves that stable negligibility passes to larger bases.
+\end{definition}
+\begin{proof}[Proof outline]
+\leanok
+\uses{defn:bdd}
+The object $\bm E[c]$ restricts a bounded object of $\mgVF[k]$ to an $\bb S \la c \ra$-definable subset, so it is a bounded object over $\bb S \la c \ra$ given by the evident formulas when $\bm E$ is coded. If a combination is stably negligible over $\bb S$, then for any base $\bb T \supseteq \bb S$, any $c \in \VF$ and any $t \in \OO$, base change along $\bb S \la c, t \ra \sub \bb T \la c, t \ra$ carries an isomorphism witnessing (\ref{negl}) over $\bb S \la c, t \ra$ to one over $\bb T \la c, t \ra$.
+\end{proof}
+
+\setcounter{theorem}{1}
+\begin{remark}[{Comparison with HK exponential integration}]
+\label{rem:HK11}
+\uses{defn:exp}
+In Hrushovski--Kazhdan, \S~11, the integral $\int_A f(x) \psi(\xi(x))$ of a function against the generic additive character $\psi : \VF \fun \VF / \MM$ is defined as the class of the function $c \efun \int_{\xi^{-1}(c + \MM)} f$ in the quotient of the group of $\MM$-invariant functions on $\VF$ by the subgroup of $\OO$-invariant functions, where a function is invariant under a subgroup $W$ if its values at $c$ and at $c + t$ are equal over the base generated by $c$ and $t$, for all $c$ and all $t \in W$ (Hrushovski--Kazhdan, Definition~11.1). Thus $\sum_i n_i \bm E_i$ is negligible if and only if the corresponding combination of integrals vanishes there. It is stably negligible if and only if this combination vanishes when the values of the functions are taken in the dimension-free version of the ring, in which the class of $\MM$ is inverted: an element of a localization is zero if and only if it is annihilated by a power of the element that is inverted, and this is why the exponent $j$ is allowed to depend on $c$ and $t$.
+
+\emph{Formalization.} Commentary comparing Definition 5.1 with Hrushovski–Kazhdan §11; no Lean declaration.
+\end{remark}
+
+\setcounter{theorem}{2}
+\begin{example}[{Phase-preserving morphisms and the cancellation rule}]
+\label{exam:negl}
+\uses{defn:exp, defn:cats, input-vf-dimension}
+\lean{SpecializingHK.PaperII.example_5_3_1}
+\leanok
+(1) Let $\bm E = (A, \omega, \xi)$ and $\bm E' = (A', \omega', \xi')$ be exponential data and $F : (A, \omega) \fun (A', \omega')$ a morphism of $\mgVF[k]$ such that $\xi'(F(x)) - \xi(x) \in \MM$ for all $x$ outside a definable set of $\VF$-dimension less than $k$. Then $F$ restricts to an isomorphism between $\bm E[c]$ and $\bm E'[c]$ for every $c$, so $\bm E - \bm E'$ is negligible.
+
+(2) Let $\bm E = (A, \omega, \xi)$ be an exponential datum and $\bm E^+ = (A \times \OO, \omega, \xi + z)$, where $z$ is the coordinate in $\OO$. For $c \in \VF$ and $t \in \OO$ the translation $z \efun z + t$ induces an isomorphism between $\bm E^+[c]$ and $\bm E^+[c + t]$. So $\bm E^+$ is negligible. This is the cancellation rule: the integral of a nontrivial character over a subgroup vanishes.
+
+\emph{Formalization.} Formalized as example\_5\_3\_1 (Section5.Exam53\_1, with the morphism represented by an essential bijection satisfying (I.2.1) that restricts to an isomorphism 𝐄[c] ≅ 𝐄'[c] over 𝕊⟨c⟩) and example\_5\_3\_2 (Section5.Exam53\_2, proving existence of 𝐄⁺ and its negligibility).
+\end{example}
+\begin{proof}[Proof outline]
+\leanok
+\uses{defn:exp, defn:cats, defn:bdd}
+In (1), a representative of $F$ is an essential bijection preserving volume forms and preserving $\xi$ modulo $\MM$ off a definable set of $\VF$-dimension less than $k$, so it restricts to an isomorphism $\bm E[c] \fun \bm E'[c]$ over $\bb S \la c \ra$ for every $c \in \VF$ and hence $\bm E - \bm E'$ is negligible. In (2), $\bm E^+$ is a bounded exponential datum of dimension $k + 1$, and for $c \in \VF$ and $t \in \OO$ the translation $(x, z) \efun (x, z + t)$ has unit Jacobian and maps $\bm E^+[c]$ isomorphically onto $\bm E^+[c + t]$ over $\bb S \la c, t \ra$, making $\bm E^+$ negligible.
+\end{proof}
+
+\begin{blueprintentry}[{Local additive characters and exponential integrals}]
+\label{ii-definitions-5-a}
+\uses{setup-local, conv:formulas, defn:ev, defn:exp}
+\lean{SpecializingHK.PaperII.theorem_5_4_well_defined}
+\leanok
+For $L \in \gL$ let $\Psi_L$ be the set of the additive characters $\psi : L \fun \C^\times$ that are trivial on $\MM_L$ and nontrivial on $\OO_L$. For an exponential datum $\bm E = (A, \omega, \xi)$, given by formulas, with $A \sub \VF^k \times \RVV^m$, and $\psi \in \Psi_L$ let
+\[
+\bm E_L(\psi) = \sum_{t \in \RVV(L)^m} \int_{A_t(L)} q_L^{-\omega(x, t)} \psi(\xi(x, t)) \, d\mu_L(x),
+\]
+whenever the integrand is measurable and $\vol_L(A, \omega) < \infty$; this is the case for $p_L$ large, by the proof of Theorem~\ref{exp:spec}.
+
+\emph{Formalization.} Defines Ψ\_L (Section5.Psi) and 𝐄\_L(ψ) as a sum of Bochner integrals (Section5.ExpCode.expIntL, with WellDefinedL giving measurability and finite volume). theorem\_5\_4\_well\_defined (Section5.ExpWellDefined) proves that 𝐄\_L(ψ) is well defined for p\_L large.
+\end{blueprintentry}
+\begin{proof}[Proof outline]
+\leanok
+\uses{cert:ops, borel, bdd:cert, func:closed}
+Properties (P1) and (P2) in the proof of Theorem~\ref{exp:spec} are certified at every $\aleph_1$-saturated $\bb M \models \hen_0$ by Lemma~\ref{bdd:cert} and Fact~\ref{func:closed}. By Lemma~\ref{cert:ops} and Lemma~\ref{borel}, for $p_L$ large we have $\vol_L(A, \omega) < \infty$ and the fibres $\bm E[c](L)$ form a countable Borel partition of each $A_t(L)$ on which $\psi \circ \xi$ is constant, so the integrand is measurable.
+\end{proof}
+
+\setcounter{theorem}{3}
+\begin{theorem}[{Specialization of stably negligible exponential combinations}]
+\label{exp:spec}
+\uses{setup-local, conv:formulas, definition-4-3, defn:exp, ii-definitions-5-a}
+\lean{SpecializingHK.PaperII.theorem_5_4}
+\leanok
+Let $B$ be a definable set and let $\bm E_1, \ldots, \bm E_r$ be definable families of exponential data of dimension $k$ over $B$, and $n_1, \ldots, n_r$ integers. Suppose that, for every $\bb M \models \hen_0$ and every $b \in B(\bb M)$, the combination $\sum_i n_i \bm E_{i,b}$ is stably negligible over $\bb M$. Then there is an $N$ such that
+\[
+\sum_i n_i \, (\bm E_{i,b})_L(\psi) = 0
+\]
+for all $L \in \gL$ with $p_L > N$, all $b \in B(L)$ and all $\psi \in \Psi_L$.
+
+\emph{Formalization.} Proved in family form over a quantifier-free B ⊆ VF\textasciicircum{}p × RV\_∞\textasciicircum{}q as theorem\_5\_4 (Section5.Thm54), also asserting that each (𝐄\_\{i,b\})\_L(ψ) is well defined. ExpCode.IsFamily asks for boundedness over every 𝕄 ⊨ HEN\_0 at b ∈ B(𝕄) (implied by boundedness over 𝕊\_ϖ⟨b⟩), and the proof splits into certificates of (P1)–(P3) and the local-field computation.
+\end{theorem}
+\begin{proof}[Proof outline]
+\leanok
+\uses{cert:ops, borel, bdd:cert, func:closed}
+Setting $\phi_i(c) = \vol_L(\bm E_{i,b}[c])$, consider for $(L, b)$ the properties: (P1) $\vol_L(A_{i,b}, \omega_i) < \infty$, (P2) $\xi_i$ defines a function on $A_{i,b}(L)$ with $(c + \MM_L)$-fibres $\bm E_{i,b}[c](L)$, and (P3) $\sum_i n_i \phi_i(c) = \sum_i n_i \phi_i(c + t)$ for all $c \in L$ and $t \in \OO_L$. At every $\aleph_1$-saturated $\bb M \models \hen_0$ and $b \in B(\bb M)$, Lemma~\ref{bdd:cert}, Fact~\ref{func:closed}, $\mu_L(\MM_L) = 1$, and Lemma~\ref{cert:ops}(4) certify (P1)--(P3) from (\ref{negl}), so by Lemma~\ref{cert:ops} all three hold for $p_L$ large. For such $(L, b)$ and $\psi \in \Psi_L$, Lemma~\ref{borel} gives $(\bm E_{i,b})_L(\psi) = \sum_{c \in L / \MM_L} \psi(c) \phi_i(c)$, and grouping $\phi = \sum_i n_i \phi_i$ by cosets of $\OO_L$ yields $\sum_{c' \in L / \OO_L} \phi(c') \psi(c') \sum_{t \in \OO_L / \MM_L} \psi(t) = 0$ since $\psi$ is nontrivial on $\OO_L / \MM_L$.
+\end{proof}
+
+\begin{blueprintentry}[{Schwartz-Bruhat space, Fourier transform and polynomial distributions}]
+\label{ii-definitions-5-b}
+\uses{setup-local, notation-2-1, ii-definitions-5-a}
+\lean{SpecializingHK.PaperII.section_5_2_fourier_mem}
+\leanok
+Let $L$ be a nonarchimedean local field and $\psi \in \Psi_L$. Let $\mdl S(L^n)$ be the space of the locally constant functions $\varphi : L^n \fun \C$ with compact support. The Fourier transform of $\varphi \in \mdl S(L^n)$ is the function
+\[
+\hat \varphi(y) = \int_{L^n} \varphi(x) \psi(x \cdot y) \, d\mu_L(x), \qquad x \cdot y = \textstyle\sum_i x_i y_i,
+\]
+which is again in $\mdl S(L^n)$. Let $G \in L[y_1, \ldots, y_n]$ be a nonzero polynomial. The function $\abs{G}_L$ is locally bounded, so it defines a distribution $\varphi \efun \int \varphi \abs{G}_L \, d\mu_L$ on $L^n$, whose Fourier transform is the distribution
+\[
+\mdl F(\abs{G}_L)(\varphi) = \int_{L^n} \hat \varphi(y) \abs{G(y)}_L \, d\mu_L(y).
+\]
+Let $W \sub L^n$ be an open set and $g : W \fun \C$ a locally constant function. We say that $\mdl F(\abs{G}_L)$ \memph{agrees with $g$ on $W$} if $\mdl F(\abs{G}_L)(\varphi) = \int_W g \varphi \, d\mu_L$ for all $\varphi \in \mdl S(L^n)$ whose support is contained in $W$.
+
+For $a \in L^n$ and $\gamma \in \Z$ the cube $\go(a, \gamma)(L)$ is a translate of $(\MM_L^{\gamma + 1})^n$ and has measure $q_L^{-n \gamma}$.
+
+\emph{Formalization.} Defines 𝒮(L\textasciicircum{}n) (Section5.schwartzBruhat, reusable by paper III), the Fourier transform (Section5.fourier), 𝓕(abs(G)\_L) (Section5.fourierAbs), AgreesOn and cube for an arbitrary nonarchimedean local field with the Borel σ-algebra. Proves stability of 𝒮(L\textasciicircum{}n) under the Fourier transform (section\_5\_2\_fourier\_mem), local boundedness of abs(G)\_L (section\_5\_2\_abs\_locally\_bounded) and the cube measure q\_L\textasciicircum{}\{-nγ\} (section\_5\_2\_cube).
+\end{blueprintentry}
+\begin{proof}[Proof outline]
+\leanok
+\uses{setup-local, input-haar-translation}
+Every $\varphi \in \mdl S(L^n)$ is a finite linear combination of characteristic functions of cubes, whose Fourier transforms are locally constant with compact support, so $\hat\varphi \in \mdl S(L^n)$. Continuity of $G$ makes $\abs{G}_L$ bounded on compact sets, so $\abs{G}_L$ defines a distribution. Translation invariance and scaling of Haar measure with $\mu_L(\MM_L) = 1$ yield $\mu_L(\go(a, \gamma)(L)) = \mu_L((\MM_L^{\gamma + 1})^n) = q_L^{-n\gamma}$.
+\end{proof}
+
+\setcounter{theorem}{4}
+\begin{lemma}[{Fourier transform of the characteristic function of a cube}]
+\label{cube}
+\uses{setup-local, notation-2-1, defn:exp, ii-definitions-5-a, ii-definitions-5-b}
+\lean{SpecializingHK.PaperII.lemma_5_5}
+\leanok
+Let $a \in L^n$ and $\gamma \in \Z$, and let $\varphi$ be the characteristic function of $\go(a, \gamma)(L)$. Then $\hat \varphi(y) = q_L^{-n \gamma} \psi(a \cdot y)$ if $\vv(y_i) \geq - \gamma$ for all $i$, and $\hat \varphi(y) = 0$ otherwise.
+
+Now let $\bb S$ be a base, $G \in \VF(\bb S)[y_1, \ldots, y_n]$ a nonzero polynomial, $a \in \VF^n$ and $\gamma \in \Gamma$. Let
+\[
+\bm D_{a, \gamma} = (Y_\gamma, \, \vv \circ G, \, \xi_a), \qquad \xi_a(y) = a \cdot y,
+\]
+where $Y_\gamma = \set{y \in \VF^n \given G(y) \neq 0 \text{ and } \vv(y_i) \geq - \gamma \text{ for all } i}$. This is an exponential datum of dimension $n$ over any base that contains $\bb S$, $a$ and an element of valuation $\gamma$, or, if $\gamma$ is of the form $\rho(a)$ for a definable function $\rho$, over $\bb S \la a \ra$; it is bounded since $\vv \circ G$ is bounded from below on a bounded set. The object $\bm D_{a,\gamma}[c]$ is given by the formula which says that $y \in Y_\gamma$ and $\vv(a \cdot y - c) > 0$. If $L \in \gL$, $G$ is a polynomial over $L$, $a \in L^n$ and $\gamma \in \Z$ then, by Lemma~\ref{cube} and since the zero set of $G$ has measure zero,
+\begin{equation}\label{fourier:cube}
+\mdl F(\abs{G}_L)(\varphi) = q_L^{-n \gamma} \, (\bm D_{a, \gamma})_L(\psi) \quad \text{for the characteristic function $\varphi$ of } \go(a, \gamma)(L).
+\end{equation}
+
+\emph{Formalization.} Formalizes Lemma 5.5 as lemma\_5\_5 (Section5.Lemma55), the exponential datum 𝐃\_\{a,γ\} as section\_5\_2\_bern\_datum (Section5.BernDatum, with ρ definable over 𝕊 when γ = ρ(a)), and equation (5.2) as equation\_5\_2 (Section5.Eq52) and equation\_5\_2\_code (Section5.BernCode, identifying expIntL with bernDL).
+\end{lemma}
+\begin{proof}[Proof outline]
+\leanok
+\uses{setup-local, input-haar-translation, input-tonelli, ii-definitions-5-b}
+Translating by $a$ factors the integral as $\hat\varphi(y) = \psi(a \cdot y) \prod_i \int_{\MM_L^{\gamma + 1}} \psi(x_i y_i) \, d\mu_L(x_i)$. The character $x_i \efun \psi(x_i y_i)$ of the compact group $\MM_L^{\gamma + 1}$ is trivial precisely when $y_i \MM_L^{\gamma + 1} \sub \MM_L$, i.e., $\vv(y_i) \geq -\gamma$, giving mass $q_L^{-\gamma}$ per factor; otherwise $y_i \MM_L^{\gamma + 1} \supseteq \OO_L$ and the integral vanishes. Substituting into $\mdl F(\abs{G}_L)(\varphi)$ and removing the measure-zero locus $G(y) = 0$ yields (\ref{fourier:cube}), and $\vv \circ G$ is bounded below on $Y_\gamma$ so $\bm D_{a, \gamma}$ is a bounded exponential datum.
+\end{proof}
+
+\setcounter{theorem}{5}
+\begin{theorem}[{Motivic Bernstein theorem}]
+\label{HK:bern}
+\uses{notation-2-1, defn:exp, cube}
+\lean{SpecializingHK.PaperII.theorem_5_6}
+\leanok
+Let $\bb S$ be a base and $G \in \VF(\bb S)[y_1, \ldots, y_n]$ a nonzero polynomial. There are a nonzero polynomial $P_G \in \VF(\bb S)[x_1, \ldots, x_n]$ and a definable function $e : V \fun \VF^\times$ on the open set $V = \set{a \in \VF^n \given P_G(a) \neq 0}$ such that, with $\rho(a) = \vv(e(a))$, for all $a \in V$:
+\begin{enumerate}
+\item $\go(a, \rho(a)) \sub V$;
+\item for all $a' \in \go(a, \rho(a))$, all $r' \in \VF^\times$ with $\vv(r') \geq \rho(a)$, all $c \in \VF$ and all $t \in \OO$, the condition (\ref{negl}) holds with $j = n$ for the combination $\bm D_{a', \vv(r')} - \bm D_{a, \rho(a)}$ over the base $\bb S \la a, a', r' \ra$. In particular this combination is stably negligible over $\bb S \la a, a', r' \ra$.
+\end{enumerate}
+
+\emph{Formalization.} Proved as theorem\_5\_6 (Section5.Thm56) from Lemmas 5.9–5.11, stating (5.1) with j = n over 𝕊⟨a, a', r'⟩⟨c, t⟩ and stable negligibility over 𝕊⟨a, a', r'⟩ for 𝐃\_\{a', vv(r')\} − 𝐃\_\{a, ρ(a)\}. Uses fubini-theorems' DiamondIntegral.Section2.lemma\_2\_17 for the full-dimension open polydisc fact.
+\end{theorem}
+\begin{proof}[Proof outline]
+\leanok
+\uses{rv:dep, unif:const, avg, input-vf-dimension, input-vf-jacobian}
+Apply Lemma~\ref{rv:dep} to the family $\bm X(u, z, s) = \bm D_{u, \vv(s)}[z]$ to obtain polynomials $R_i(x, z, s) = \sum_k Q_{ik}(x, z) s^k$, and apply Lemma~\ref{unif:const} to the nonzero $Q_{ik}$ (and $1$) to obtain $P_G = \prod_j L_j$, $V$ and $e$, giving (1). For (2), given $a \in V$, $a' \in \go(a, \rho(a))$, $r'$ with $\vv(r') \geq \rho(a)$, $c \in \VF$ and $t \in \OO$, shift $\zeta \in \{c, c + t\}$ to $\zeta^* = \zeta + i_\zeta \pi$ via Lemma~\ref{unif:const}(2) and choose $s \in \VF(\bb T)^\times$ (for $\bb T = \bb S \la a, a', r', c, t \ra$) with $\vv(s) \geq \vv(r')$ large enough that the lowest $s$-term dominates each $R_i(u, \zeta^*, s)$, yielding a $\bb T$-definable family of isomorphisms $F_u : \bm D_{u, \vv(s)}[\zeta] \fun \bm D_{a, \vv(s)}[\zeta]$ for $u \in \go(a, \rho(a))$. For $(b, r) \in \{(a, e(a)), (a', r')\}$, the map $(h, y) \efun (h, F_{b + rh}(y))$ gives $[\bm A_\zeta] = [\MM^n \times \bm D_{a, \vv(s)}[\zeta]]$ over $\bb T$ (using that a definable set in $\VF^{2n}$ whose fibres have $\VF$-dimension less than $n$ has $\VF$-dimension less than $2n$), and equating the two instances of Lemma~\ref{avg} gives (\ref{negl}) with $j = n$.
+\end{proof}
+
+\setcounter{theorem}{6}
+\begin{theorem}[{Bernstein's theorem for local fields}]
+\label{bern:local}
+\uses{ii-definitions-5-a, ii-definitions-5-b}
+\lean{SpecializingHK.PaperII.theorem_5_7}
+\leanok
+Let $n, d \geq 1$ be integers. Then there is an integer $N$ such that, for every nonarchimedean local field $L$ with $p_L > N$, every $\psi \in \Psi_L$ and every nonzero polynomial $G \in L[y_1, \ldots, y_n]$ of degree at most $d$, there are a nonzero polynomial $P \in L[x_1, \ldots, x_n]$ and a locally constant function $g$ on $W = \set{x \in L^n \given P(x) \neq 0}$ such that $\mdl F(\abs{G}_L)$ agrees with $g$ on $W$.
+
+\emph{Formalization.} Proved as theorem\_5\_7 (Section5.Thm57) for every nonarchimedean local field with the Borel σ-algebra (a point ϖ\_L is chosen in the proof; the property does not depend on it), splitting into certificates from Theorem 5.6 and the local-field computation.
+\end{theorem}
+\begin{proof}[Proof outline]
+\leanok
+\uses{HK:bern, exp:spec, cube, cert:ops, bdd:cert, func:closed}
+Parametrize nonzero polynomials $G_b$ of degree at most $d$ by their coefficient tuples $b \in B$; for each $\aleph_1$-saturated $\bb M \models \hen_0$ and $b \in B(\bb M)$, apply Theorem~\ref{HK:bern} over the base $\bb M$ (Fact~\ref{func:closed}) to obtain $P$, $V$ and $\rho$ defined over a tuple $m$ in $\bb M$. As in Theorem~\ref{exp:spec}, Lemma~\ref{bdd:cert} and Lemma~\ref{cert:ops}(4) certify the finiteness and difference identities of the volumes of $\bm D_{a', \vv(r')}[\zeta]$ and $\bm D_{a, \rho(a)}[\zeta]$ at $(\bb M, (b, m))$, so by Lemma~\ref{cert:ops}(2)--(3) it suffices to deduce the conclusion when these identities and the first-order conditions $\Theta_0(b, m)$ hold in $L$. For such $L$ and $\psi \in \Psi_L$, the computation of Theorem~\ref{exp:spec} gives
+\begin{equation}\label{bern:stab}
+(\bm D_{a', \gamma'})_L(\psi) = (\bm D_{a, \rho(a)})_L(\psi)
+\end{equation}
+for all $a \in V(L)$, $a' \in \go(a, \rho(a))(L)$ and $\gamma' \geq \rho(a)$, whence $g(a) = (\bm D_{a, \rho(a)})_L(\psi)$ is locally constant on $V(L)$ and, by (\ref{fourier:cube}) and partitioning the compact support of any $\varphi \in \mdl S(L^n)$ supported in $W$ into maximal constancy cubes, $\mdl F(\abs{G}_L)$ agrees with $g$ on $W$.
+\end{proof}
+
+\setcounter{theorem}{7}
+\begin{remark}[{Literature, general additive characters and other motivic identities}]
+\label{ii-remark-5-8}
+\uses{bern:local, HK:bern, exp:spec}
+\lean{SpecializingHK.PaperII.remark_5_8_2c}
+\leanok
+\begin{enumerate}
+\item The conclusion of Theorem~\ref{bern:local} is the statement of Hrushovski--Kazhdan, Corollary~11.10. The real and complex case is due to Bernstein (1972). For a fixed local field of characteristic zero, without a bound on the residue characteristic, the conclusion is proved by Aizenbud and Drinfeld with a resolution of singularities (Aizenbud--Drinfeld, Theorem~A). For constructible exponential functions and distributions, which behave uniformly in the local field, see Cluckers--Loeser (2010), Cluckers--Halupczok--Loeser--Raibaut (2018), and Aizenbud--Cluckers. Theorem~\ref{bern:local} is obtained here by specialization from the motivic statement, Theorem~\ref{HK:bern}, which uses neither resolution nor wave front sets.
+\item The restriction to characters in $\Psi_L$ is harmless: every nontrivial additive character of $L$ is of the form $x \efun \psi(ex)$ with $\psi \in \Psi_L$ and $e \in L^\times$, and the substitution $y \efun ey$ preserves the class of polynomials of degree at most $d$. The theorem asserts the existence of $P$ and $g$ for each $G$; we do not claim that they depend definably on the coefficients of $G$.
+\item Theorem~\ref{exp:spec} and the proof above apply in the same way to any other identity between motivic exponential integrals of bounded objects, once it is expressed as the stable negligibility of a combination of exponential data.
+\end{enumerate}
+
+\emph{Formalization.} Part (2) is formalized for continuous characters as remark\_5\_8\_2a (representing any nontrivial continuous character as x ↦ ψ(ex) with ψ ∈ Ψ\_L and e ∈ L\textasciicircum{}×), remark\_5\_8\_2b (scaling y ↦ ey preserves degree ≤ d) and remark\_5\_8\_2c (Theorem 5.7 for every nontrivial continuous character); continuity is required because discontinuous characters do not have the form x ↦ ψ(ex). Parts (1) and (3) and the last sentence of (2) are commentary and have no declaration.
+\end{remark}
+\begin{proof}[Proof outline]
+\leanok
+\uses{bern:local}
+For (2), any nontrivial continuous additive character $\chi$ of $L$ is trivial on some $\MM_L^k$ and nontrivial on $\MM_L^{k - 1}$, so scaling by an element $e \in L^\times$ of valuation $-k$ expresses $\chi(x) = \psi(ex)$ with $\psi \in \Psi_L$. Since the substitution $y \efun ey$ preserves polynomials of degree at most $d$, applying Theorem~\ref{bern:local} to $G(ey)$ and rescaling $P$ and $g$ gives the conclusion for $\chi$.
+\end{proof}
+
+\setcounter{theorem}{8}
+\begin{lemma}[{RV-control of definable families of measured objects}]
+\label{rv:dep}
+\uses{notation-2-1, defn:cats}
+\lean{SpecializingHK.PaperII.lemma_5_9}
+\leanok
+Let $\bb S$ be a base, $W \sub \VF^l$ a definable set, and $X \sub W \times \VF^k \times \RVV^m$ and $\omega : X \fun \Gamma$ definable sets and functions such that, for every $p \in W$, $\bm X(p) = (X_p, \omega(p, \cdot))$ is an object of $\mgVF[k]$. Then there are finitely many polynomials $R_1, \ldots, R_N \in \VF(\bb S)[z_1, \ldots, z_l]$ and a definable family of isomorphisms $F_{p, p'} : \bm X(p) \fun \bm X(p')$ in $\mgVF[k]$, indexed by the pairs $(p, p') \in W^2$ such that $\rv(R_i(p)) = \rv(R_i(p'))$ for all $i$. In particular $F_{p, p'}$ is defined over $\bb S \la p, p' \ra$.
+
+\emph{Formalization.} Proved as lemma\_5\_9 (Section5.Lemma59), where the family F\_\{p,p'\} is encoded as a single 𝕊-definable set Φ whose fibre over each pair (p, p') with equal rv(R\_i) is the graph on its source of an isomorphism 𝐗(p) → 𝐗(p') in μVF[k] over 𝕊⟨p, p'⟩.
+\end{lemma}
+\begin{proof}[Proof outline]
+\leanok
+\uses{gam:present, defn:special:bijection, nota:contr, special:int, borel, input-acvf-qe, input-compactness}
+Choose a presentation $(n_0, \tau)$ of $\omega$ via Lemma~\ref{gam:present}; by Fact~\ref{special:int}, each $\bm X(p)$ admits a resolution $T_p$ over $\bb S \la p \ra$ described by a finite recipe $\theta(p)$ of $\bb S$-formulas, and compactness yields finitely many recipes partitioning $W$ into definable pieces $W_\nu$. By $\ACVF$ quantifier elimination, the formulas defining $W_\nu$ and the contraction $\bm U_{T_p}$ of Notation~\ref{nota:contr} can be taken quantifier-free, so $p$ enters only through finitely many terms $\rv(R_i(p))$ with $R_i \in \VF(\bb S)[z_1, \ldots, z_l]$ (as in Lemma~\ref{borel}). Whenever $\rv(R_i(p)) = \rv(R_i(p'))$ for all $i$, both points lie in the same $W_\nu$ with $\bm U_{T_p} = \bm U_{T_{p'}}$, so composing the induced isomorphisms onto $\mgL \bm U_{T_p}$ from Fact~\ref{special:int} gives a definable family of isomorphisms $F_{p, p'} = T_{p'}^{-1} \circ T_p : \bm X(p) \fun \bm X(p')$.
+\end{proof}
+
+\setcounter{theorem}{9}
+\begin{lemma}[{Uniform constancy of RV-values on cubes after a phase shift}]
+\label{unif:const}
+\uses{notation-2-1}
+\lean{SpecializingHK.PaperII.lemma_5_10, FourierSection5.SpecHK.specHK_lemma810}
+Let $K = \VF(\bb S)$ and $\pi \in K^\times$ with $\vv(\pi) > 0$. Let $Q_1, \ldots, Q_m \in K[x_1, \ldots, x_n, z]$ be nonzero polynomials, $d_j = \deg_z Q_j$, $D = \sum_j d_j$, let $L_j \in K[x]$ be the coefficient of $z^{d_j}$ in $Q_j$, and let $V = \set{a \given \prod_j L_j(a) \neq 0}$. There is a definable function $e : V \fun \VF^\times$ such that, with $\rho(a) = \vv(e(a))$, for every $a \in V$:
+\begin{enumerate}
+\item $\go(a, \rho(a)) \sub V$;
+\item for every $z_0 \in \VF$ there is an integer $i$ with $0 \leq i \leq D$ such that, with $z^* = z_0 + i \pi$,
+\[
+\rv(Q_j(u, z^*)) = \rv(Q_j(a, z^*)) \neq \infty \quad \text{for all } u \in \go(a, \rho(a)) \text{ and all } j.
+\]
+\end{enumerate}
+
+\emph{Formalization.} Adapted as lemma\_5\_10 (Section5.Lemma510) from Fourier-ACVF v1.1.1's FourierSection5.SpecHK.specHK\_lemma810 by transporting a paper-I base into Fourier-ACVF's setting, with polynomials in K[x\_1, …, x\_n, z] and definable functions given by their graphs over V (DefinableFunOn).
+\end{lemma}
+\begin{proof}[Proof outline]
+Expanding $Q_j(a + H, z) = \sum_{\alpha, k} c_{j \alpha k}(a) H^\alpha z^k$, let $\beta(a) = \vv(g(a)) > 0$ be the maximum of $\vv(\pi)$ and $\abs{\vv(c_{j \alpha k}(a))}$ over nonzero $c_{j \alpha k}(a)$, and set $e(a) = g(a)^{5D + 2m + 3}$ so $\rho(a) = (5D + 2m + 3)\beta(a)$; then for $u \in \go(a, \rho(a))$ with $h = \min_i \vv(u_i - a_i) > \rho(a)$,
+\begin{equation}\label{unif:diff}
+\vv\bigl(Q_j(u, w) - Q_j(a, w)\bigr) \geq h - \beta + d_j \min(0, \vv(w)) \quad \text{for all } w \in \VF.
+\end{equation}
+Part (1) follows because $\vv(L_j(u) - L_j(a)) \geq h - \beta > \beta \geq \vv(L_j(a))$. For (2), if $\vv(z_0) < -2\beta$ then the leading term $L_j(a) z_0^{d_j}$ dominates and $i = 0$ works; otherwise $\vv(z_0) \geq -2\beta$, and the $D$th finite difference of $Q(z) = \prod_j Q_j(a, z)$ with step $\pi$ equals $D! \, \pi^D \prod_j L_j(a)$ of valuation at most $(D + m)\beta$, yielding $z^* = z_0 + i\pi$ ($0 \leq i \leq D$) with $\vv(Q_j(a, z^*)) \leq (3D + 2m)\beta < h - (1 + 2D)\beta$, so the difference bound gives $\rv(Q_j(u, z^*)) = \rv(Q_j(a, z^*)) \neq \infty$.
+\end{proof}
+
+\setcounter{theorem}{10}
+\begin{lemma}[{Averaging identity for cube subdivision}]
+\label{avg}
+\uses{notation-2-1, defn:bdd, defn:exp, cube}
+\lean{SpecializingHK.PaperII.lemma_5_11}
+\leanok
+Let $b \in \VF^n$ and $r, s \in \VF^\times$ with $\gamma = \vv(r) \leq \vv(s)$. For $\zeta \in \VF$ let
+\[
+\bm A_\zeta = \bigl( \set{(h, y) \in \MM^n \times Y_{\vv(s)} \given (b + r h) \cdot y - \zeta \in \MM}, \ \vv \circ G \bigr),
+\]
+where the form depends only on $y$. Then $\bm A_\zeta$ is a bounded object of $\mgVF[2n]$ over $\bb S \la b, r, s, \zeta \ra$, and for all $c \in \VF$ and $t \in \OO$,
+\[
+[\bm A_c] - [\bm A_{c + t}] = [\MM^n \times \bm D_{b, \gamma}[c]] - [\MM^n \times \bm D_{b, \gamma}[c + t]] \quad \text{in } \ggk^{\bdd} \mgVF[2n]_{\bb S \la b, r, s, c, t \ra}.
+\]
+
+\emph{Formalization.} Proved as lemma\_5\_11 (Section5.Lemma511), establishing both (a) existence and boundedness of 𝐀\_ζ (IsAvg) and (b) the class identity in K\textasciicircum{}b μVF[2n]\_\{𝕊⟨b, r, s, c, t⟩\}.
+\end{lemma}
+\begin{proof}[Proof outline]
+\leanok
+\uses{defn:cats, defn:bdd, defn:exp}
+Since coordinates are bounded below by $\min(0, -\vv(s))$ and $\vv \circ G$ is bounded below on $Y_{\vv(s)}$, $\bm A_\zeta$ is bounded, and its part with $y \in Y_\gamma \sub Y_{\vv(s)}$ equals $\MM^n \times \bm D_{b, \gamma}[\zeta]$ because $\vv(r h_i y_i) > 0$ for $h \in \MM^n$. On the remaining part $\bm R_\zeta$ where $y \in Y_{\vv(s)} \mi Y_\gamma$, let $i(y)$ be the least index with $\vv(y_i) < -\gamma$; then $(h, y) \efun (h + \tfrac{t}{r y_{i(y)}} e_{i(y)}, \, y)$ preserves $\MM^n$, shifts $(b + r h) \cdot y$ by $t$, fixes $y$ and has Jacobian $1$. This yields an isomorphism $\bm R_c \fun \bm R_{c + t}$ over $\bb S \la b, r, s, c, t \ra$, so $[\bm R_c]$ and $[\bm R_{c + t}]$ cancel in $[\bm A_c] - [\bm A_{c + t}]$.
+\end{proof}
+
+\setcounter{theorem}{11}
+\begin{remark}[{Comparison with HK Section 11.2}]
+\label{rem:bern:HK}
+\uses{rem:HK11, HK:bern, rv:dep, unif:const, avg}
+\begin{enumerate}
+\item In Hrushovski--Kazhdan, \S~11.2, the corresponding statement is derived from Lemma~11.9 there, by which the Fourier transform of $\abs{G}$ is a definable distribution, and Proposition~11.8, by which a definable distribution agrees with a function away from a set of smaller dimension. The proof of Proposition~11.8 first reduces to distributions with values in the dimension-free ring $R_{\mathrm{df}}$, and then attaches to each point $a$ a code in $\RV \cup \Gamma$ of the function $\rho \efun d(\go(a, \rho))$, which is constant on a polydisc around a generic point. The values of the Fourier transform are integrals with an additive character, that is, classes in the quotient of Remark~\ref{rem:HK11}, to which neither the reduction nor the coding applies as it stands. The proof above does not use distributions. Lemma~\ref{rv:dep} replaces the coding: it controls the classes of the phase fibers $\bm D_{u, \gamma}[z]$, which are ordinary bounded objects, by finitely many values of $\rv$. Lemma~\ref{unif:const} gives a cube around a point of $V$, which does not depend on $z$, such that for every $z$ some representative $z^*$ of $z + \MM$ makes these values constant in $u$ on the cube; the cutoff $\vv(s)$ is chosen afterwards. Lemma~\ref{avg} is the defining property of a distribution (Hrushovski--Kazhdan, Definition~11.5), written out for the objects $\bm D_{b, \gamma}$.
+\item The argument of this subsection was found in an independent attempt on the problem made with the Codex model gpt-6.2-astra; we have checked it and arranged it into the lemmas above.
+\end{enumerate}
+
+\emph{Formalization.} Commentary comparing the proof of Theorem 5.6 with Hrushovski–Kazhdan §11.2 and recording the provenance of the argument; no Lean declaration.
+\end{remark}
 
 \setcounter{section}{2}
 \section{The coefficient rings of the Fourier transform (paper III)}
