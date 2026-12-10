@@ -42,9 +42,10 @@ PY
 )
 if [ -n "$dep" ]; then
   case "$dep" in
-    /*) src="$dep/.lake/packages" ;;
-    *) src="$pkg/$dep/.lake/packages" ;;
+    /*) depdir="$dep" ;;
+    *) depdir="$pkg/$dep" ;;
   esac
+  src="$depdir/.lake/packages"
   if [ ! -d "$src/mathlib" ]; then
     echo "$pkg requires $dep by path, whose dependencies are not seeded; seed and build it first."
     exit 1
@@ -58,8 +59,11 @@ else
   exit 0
 fi
 
-# Every git dependency of the manifest must be in the source at the pinned revision.
-if ! python3 - "$pkg/lake-manifest.json" "$src" "$mode" "$seed" <<'PY'
+# Every git dependency of the manifest must be in the source at the pinned revision. In package
+# mode, a git dependency that the required package does not have (a new direct requirement, such as
+# Fourier-ACVF in paper II's Section 5) is not copied: Lake clones it and builds what is imported of it
+# against the copied build, once, since .lake is kept between runs.
+if ! python3 - "$pkg/lake-manifest.json" "$src" "$mode" "$seed" "${depdir:+$depdir/lake-manifest.json}" <<'PY'
 import json
 import subprocess
 import sys
@@ -67,11 +71,18 @@ from pathlib import Path
 
 manifest = json.load(open(sys.argv[1]))
 src, mode, seed = Path(sys.argv[2]), sys.argv[3], Path(sys.argv[4])
+inherited = None
+if mode == "package" and len(sys.argv) > 5 and sys.argv[5]:
+    inherited = {e["name"].strip("«»") for e in json.load(open(sys.argv[5]))["packages"]
+                 if e["type"] == "git"}
 bad = []
 for entry in manifest["packages"]:
     if entry["type"] != "git":
         continue
     name = entry["name"].strip("«»")
+    if inherited is not None and name not in inherited:
+        print(f"{name} is not in the required package's build; Lake will fetch and build it.")
+        continue
     folder = seed if mode == "diamond" and name == "diamond_integral" else src / name
     rev = subprocess.run(["git", "-c", "safe.directory=*", "-C", str(folder), "rev-parse", "HEAD"],
                          capture_output=True, text=True).stdout.strip()
