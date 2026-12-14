@@ -4,7 +4,7 @@ The tables keep the paper's numbering. Quoted inputs have their own rows. The fu
 
 ## 1. Introduction
 
-This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovski–Kazhdan integral to local fields (Sections 2–6), Sections 3–5 of paper II, Uniform p-adic integration and Bernstein's theorem via the Hrushovski–Kazhdan integral, and Section 3 of paper III, The motivic Fourier transform over local fields and over fields of Laurent series. Remarks II.3.7, II.5.2 and II.5.12 and Proposition III.5.1 are marked later; the rest of paper II and Section 4 of paper III belong to later stages. Provided entries refer to provider declarations that give a quoted input. An adapter translates an available result to the paper's interface. Cited results enter as explicit hypotheses. Planned entries need declarations in this package. The numbered entries keep the numbering of their paper.
+This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovski–Kazhdan integral to local fields (Sections 2–6), Sections 3–6 of paper II, Uniform p-adic integration and Bernstein's theorem via the Hrushovski–Kazhdan integral, and Section 3 of paper III, The motivic Fourier transform over local fields and over fields of Laurent series. Remarks II.3.7, II.5.2 and II.5.12 and Proposition III.5.1 are marked later; paper II is covered and Section 4 of paper III belongs to later stages. Provided entries refer to provider declarations that give a quoted input. An adapter translates an available result to the paper's interface. Cited results enter as explicit hypotheses. Planned entries need declarations in this package. The numbered entries keep the numbering of their paper.
 
 ## I.2. Preliminaries
 
@@ -146,6 +146,12 @@ This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovsk
 | Lemma II.5.11 | Averaging identity for cube subdivision | formalized | `SpecializingHK.PaperII.lemma_5_11` | Proved as lemma_5_11 (Section5.Lemma511), establishing both (a) existence and boundedness of 𝐀_ζ (IsAvg) and (b) the class identity in K^b μVF[2n]_{𝕊⟨b, r, s, c, t⟩}. |
 | Remark II.5.12 | Comparison with HK Section 11.2 | later | — | Commentary comparing the proof of Theorem 5.6 with Hrushovski–Kazhdan §11.2 and recording the provenance of the argument; no Lean declaration. |
 
+## II.6. Number-field bases
+
+| Number | Title | Status | Lean target or provider declaration | Note |
+| --- | --- | --- | --- | --- |
+| Remark II.6.1 | Results over number-field bases and rooted local fields | formalized | `SpecializingHK.PaperII.remark_6_1` | Formalized in full with no cited hypothesis: remark_6_1 bundles the local-field statements of Sections 3–5 over 𝕊_{E,ϖ} and 𝔏_E (including Theorem 3.6 in family form, Proposition 4.1, Remark 4.7 (3) and Theorem 5.7), while items (1)–(6) have their own declarations remark_6_1_1, remark_6_1_2 (remark_6_1_2_theorem_4_2, remark_6_1_2_corollary_4_3), remark_6_1_3, remark_6_1_4, remark_6_1_5, remark_6_1_6_theorem_5_6 and remark_6_1_6_theorem_5_7. Polynomials over E are read as G(ϑ, x)/d (EPoly, with faithfulness proved in remark_6_1_polynomials), and Corollary 4.6's root-parameter hypotheses are proved directly without paper I's henselization input. |
+
 ## III.3. The coefficient rings of the Fourier transform
 
 | Number | Title | Status | Lean target or provider declaration | Note |
@@ -198,10 +204,10 @@ This stage-1 blueprint covers paper I, Yimu Yin, Specialization of the Hrushovsk
 
 | Status | Nodes |
 | --- | ---: |
-| formalized | 89 |
+| formalized | 90 |
 | provided | 16 |
 | adapter | 12 |
 | cited | 2 |
 | planned | 10 |
 | later | 4 |
-| **Total** | **133** |
+| **Total** | **134** |

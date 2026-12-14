@@ -4514,5 +4514,52 @@
   "declarations": [],
   "lean_target": null,
   "cited": null
+ },
+ {
+  "id": "ii-remark-6-1",
+  "label": "rem:numfield",
+  "section": 206,
+  "number": "Remark 6.1",
+  "kind": "remark",
+  "title": "Results over number-field bases and rooted local fields",
+  "statement": "Let $E = \\Q(\\vartheta)$ be a number field, and let $P$, $\\bb S_{E, \\varpi} = \\dcl(\\vartheta, \\varpi)$, $\\hen_{0,E}$, $\\gL_E$ and $\\gF_E$ be as in \\S~I.6. The results of \\S\\S~\\ref{sec:def}--\\ref{sec:add} hold over the base $\\bb S_{E, \\varpi}$ and for the members of $\\gL_E$, with $\\lan{}{RV}{}(\\varpi, \\vartheta)$ and $\\hen_{0,E}$ in place of $\\lan{}{RV}{}(\\varpi)$ and $\\hen_0$. The proofs are the same, with Lemmas~I.6.1 and I.6.2, Theorem~I.6.3 and Corollary~I.6.4 in place of Lemmas~I.4.1 and I.4.7, the results of \\S~I.4 and Corollaries~I.4.17, I.5.4 and I.5.7; the certificate Lemmas~I.4.4, I.4.6, I.4.8 and I.5.3 are used as before, with $\\vartheta$ among the parameters. For families one may equivalently apply the results as stated to the family over the set $\\set{(y, b) \\given P(y) = 0, \\ b \\in B_y}$, where $B_y$ is $B$ with $\\vartheta$ replaced by $y$, as in \\S~I.6. In each of them the number $N$ serves all $(L, \\varpi_L, \\vartheta_L) \\in \\gL_E$ with $p_L > N$, so it does not depend on the choice of the root $\\vartheta_L$. In particular:\n\\begin{enumerate}\n\\item in Theorem~\\ref{def:local}(1) the polynomials $P_i$ lie in $\\Z[\\vartheta, \\varpi][x]$;\n\\item Theorem~\\ref{unif:int} and Corollary~\\ref{igusa} hold for families over sets $B \\sub \\VF^{n_0}$ definable over $\\bb S_{E, \\varpi}$, and for polynomials $F_j$ with coefficients in $E$, with data $\\beta_i$, $V_i$, $c_i$ that are definable over $\\bb S_{E, \\varpi}$ and evaluated at $\\vartheta_L$;\n\\item Corollary~\\ref{denef} holds for nonzero $F_1, \\ldots, F_l \\in E[x_1, \\ldots, x_k]$, with sets $V_i$ definable over $\\bb S_{E, \\varpi}$ and rational functions $R_i \\in \\Q(X, T_1, \\ldots, T_l)$ of the same form, for all $L \\in \\gL_E$ with $p_L > N$ in which $\\varpi_L$ is a uniformizer;\n\\item Theorem~\\ref{exp:spec} holds for families of exponential data over sets definable over $\\bb S_{E, \\varpi}$, with the hypothesis required for every $\\bb M \\models \\hen_{0,E}$;\n\\item in Remark~\\ref{rem:HK13}(1) the root chosen in $L$ is the image of the root chosen in $F$, as $\\varpi_L = \\varpi_F$ there;\n\\item Theorem~\\ref{HK:bern} is stated over an arbitrary base, and Theorem~\\ref{bern:local} already concerns all polynomials over the fields $L$, so they need no change.\n\\end{enumerate}",
+  "proof": "Apply the family forms of the results of \\S\\S~\\ref{sec:def}--\\ref{sec:add} (Theorems~\\ref{def:local}, \\ref{unif:int} and~\\ref{exp:spec}, Proposition~\\ref{ev:tensor}, Corollaries~\\ref{igusa} and~\\ref{denef}, and Remarks~\\ref{rem:HK13} and~\\ref{rem:denef}) to the set $B_C = \\set{(y, b, c) \\given P(y) = 0, \\ (b, c) \\in C_y}$ of \\S~I.6, regarding the root $y$ of $P$ as an additional $\\VF$-parameter. By Lemmas~\\ref{num:models} and~\\ref{num:elements}, Theorem~\\ref{num:family} and Corollary~\\ref{num:rings}, the resulting large-residue-characteristic cutoffs are uniform across all rooted local fields $(L, \\varpi_L, \\vartheta_L) \\in \\gL_E$ with $p_L > N$, independent of $\\vartheta_L$. For Corollary~\\ref{denef}, polynomials over $E$ are presented as $G(\\vartheta, x)/d$ (whose denominators $d$ are units for $p_L > |d|$) and the root-parameter integrality and value-group hypotheses hold over $B_C$; Theorems~\\ref{HK:bern} and~\\ref{bern:local} apply directly.",
+  "uses": [
+   "setup-numfield",
+   "setup-numfield-bc",
+   "ii-theorem-3-6",
+   "ii-theorem-4-2",
+   "ii-corollary-4-3",
+   "ii-remark-4-4",
+   "ii-corollary-4-6",
+   "ii-theorem-5-4",
+   "ii-theorem-5-6",
+   "ii-theorem-5-7"
+  ],
+  "proof_uses": [
+   "setup-numfield-bc",
+   "lemma-6-1",
+   "lemma-6-2",
+   "theorem-6-3",
+   "corollary-6-4",
+   "ii-theorem-3-6",
+   "ii-proposition-4-1",
+   "ii-theorem-4-2",
+   "ii-corollary-4-3",
+   "ii-remark-4-4",
+   "ii-corollary-4-6",
+   "ii-remark-4-7",
+   "ii-theorem-5-4",
+   "ii-theorem-5-6",
+   "ii-theorem-5-7"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Formalized in full with no cited hypothesis: remark_6_1 bundles the local-field statements of Sections 3–5 over 𝕊_{E,ϖ} and 𝔏_E (including Theorem 3.6 in family form, Proposition 4.1, Remark 4.7 (3) and Theorem 5.7), while items (1)–(6) have their own declarations remark_6_1_1, remark_6_1_2 (remark_6_1_2_theorem_4_2, remark_6_1_2_corollary_4_3), remark_6_1_3, remark_6_1_4, remark_6_1_5, remark_6_1_6_theorem_5_6 and remark_6_1_6_theorem_5_7. Polynomials over E are read as G(ϑ, x)/d (EPoly, with faithfulness proved in remark_6_1_polynomials), and Corollary 4.6's root-parameter hypotheses are proved directly without paper I's henselization input.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperII.remark_6_1",
+   "file": "formalization/paper II/section 6/SpecializingHK/PaperII/Section6/Paper.lean"
+  },
+  "cited": null
  }
 ]
