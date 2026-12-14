@@ -431,9 +431,10 @@ def Thm36_2 : Prop :=
 
 `J_H(x) = vv(Jac H(x))` if the Jacobian of `H` is defined and nonzero at `x`, and `0` otherwise. For
 the bijections `H_{i,z}` induced by `H_i` between the fibres over `z`, the function
-`(x, z) ↦ J_{H_{i,z}}(x)` is presented, in the sense of Convention I.4.2, by `vv ∘ g_i` for a
-quantifier-free graph `g_i(b, c; x, z; d)` of a function into `VF^×`: `g_i(x, z)` is the Jacobian of
-`H_{i,z}` at `x` when it is defined and nonzero, and `1` otherwise. The Jacobian is
+`(x, z) ↦ J_{H_{i,z}}(x)` is `vv ∘ g_i` for a quantifier-free graph `g_i(b, c; x, z; d)` of a
+function into `VF^×` (the canonical presentation `(1, rv ∘ g_i)` in the sense of Lemma I.2.2):
+`g_i(x, z)` is the Jacobian of `H_{i,z}` at `x` when it is defined and nonzero, and `1` otherwise.
+Arbitrary presentations are treated in the next section. The Jacobian is
 special-transformations' `HasVFJacobianAt` (determinant of the partial derivatives), applied to a
 local function that agrees with `H_{i,z}` on a ball around `x` contained in the fibre of `D_i`. -/
 
@@ -505,14 +506,20 @@ def jacobianL (L : PointedLocalField) {p q k r : ℕ} {l : Fin r → ℕ}
     else ⊤
   else ⊤
 
-/-- **Theorem 3.6 (3)**, family form, for any data `(ξ_i, ε_i, H_i)` as in (2):
-(a) the functions `(x, z) ↦ J_{H_{i,z}}(x)` have quantifier-free presentations `vv ∘ g_i`;
-(b) for such presentations and every definable function `σ : VF^k → Γ` (a quantifier-free form
-code that defines a function in `𝕌` at every point of `B`) there is `N_σ` such that for all
-`L ∈ 𝔏` with `p_L > N_σ`, all `(b, c) ∈ B(L)` and every bijection `F_L : X_L → Y_L` with graph
-`χ_F(L)`, `σ` is a function `L^k → ℚ` and `J_L` a function `X_L → ℚ` (no value `∞`), and
-`∫_{Y_L} q_L^{-σ(y)} dμ_L(y) = ∫_{X_L} q_L^{-σ(F_L(x)) - J_L(x)} dμ_L(x)`. -/
-def Thm36_3 : Prop :=
+/-- **Theorem 3.6 (3)** with the canonical presentations (the form proved first), family form, for
+any data `(ξ_i, ε_i, H_i)` as in (2):
+* the functions `(x, z) ↦ J_{H_{i,z}}(x)` have quantifier-free presentations `vv ∘ g_i`, where
+  `g_i` is the graph of the function `(x, z) ↦` the Jacobian of `H_{i,z}` at `x` if it is defined
+  and nonzero, and `1` otherwise (`PresentsFibreJacobian`);
+* for such graphs and every definable function `σ : VF^k → Γ` (a quantifier-free form code that
+  defines a function in `𝕌` at every point of `B`) there is `N_σ` such that for all `L ∈ 𝔏` with
+  `p_L > N_σ`, all `(b, c) ∈ B(L)` and every bijection `F_L : X_L → Y_L` with graph `χ_F(L)`:
+  `σ` is a function `L^k → ℚ`, `J_L` is a function `X_L → ℚ` (no value `∞`), and
+  ```
+  ∫_{Y_L} q_L^{-σ(y)} dμ_L(y) = ∫_{X_L} q_L^{-σ(F_L(x)) - J_L(x)} dμ_L(x).
+  ```
+The statement for arbitrary presentations, as in the paper, is `Thm36_3`. -/
+def Thm36_3Graph : Prop :=
   ∀ {p q k : ℕ} (B : LRVpt.Formula (Fin p ⊕ Fin q)), B.IsQF →
   ∀ (χX χY : LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin k ⊕ Fin 0)))
     (χF : LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin (k + k) ⊕ Fin 0)))
@@ -547,6 +554,149 @@ def Thm36_3 : Prop :=
         ∫⁻ x in {x : Fin k → L.carrier | L.HoldsAt₂ χX b c x Fin.elim0},
           qpowQ L.carrier (σ.valueL L (Sum.elim (L.assign b c) (L.assign (F x) Fin.elim0)) +
             jacobianL L ξ ε g b c x) ∂(haarPi L.carrier k)
+
+/-! ## Theorem 3.6 (3) for arbitrary presentations
+
+The paper fixes a presentation of the function `(x, z) ↦ J_{H_{i,z}}(x)` on `D_i` in the sense of
+Lemma I.2.2: an integer `n ≥ 1` and a definable function `τ : D_i → RV` with
+```
+n · J_{H_{i,z}}(x) = vrv(τ(x, z)).
+```
+In Lean such a presentation is a `PresCode` (the integer `n` and a quantifier-free graph of `τ`),
+and `J_L(x)` is its value at `(x, ε_{L,i}(x))` in `L` in the sense of Convention I.4.2
+(`PresCode.valueL`). -/
+
+section JacobianPresentations
+
+open SpecialTransformations.Milestone0.Transfer SpecialTransformations.Section3
+  SpecialTransformations.Section8
+
+/-- In `K`, at the parameters `s`, the presentation `τ = (n, τ)` presents the function
+`(x, z) ↦ J_{H_z}(x)` on the domain `D` of the graph `θ` (Lemma I.2.2). That is, for every
+`(x, z) ∈ D`:
+* there is a unique `t ∈ RV` with `τ(s; x, z; t)` (and `τ` holds at no other point of `RV_∞`);
+* `vrv(t) = n · J_{H_z}(x)`, where `J_{H_z}(x) = vv(d)`, with `d` the Jacobian of `H_z` at `x` if it
+  is defined and nonzero, and `d = 1` otherwise.
+
+The value group is written multiplicatively: the last two conditions say `γ = vv(d)` and
+`γ^n = vrv(t)`. -/
+def PresentsFibreJacobianVal {K : Type} [LRV.Structure K] [K ⊨ Axioms.ACVF] (ϖ : K) {α : Type}
+    (s : α → K) {k l : ℕ} (θ : LRVpt.Formula (α ⊕ (Fin (k + k) ⊕ Fin (l + l))))
+    (τ : PresCode (α ⊕ (Fin k ⊕ Fin l))) : Prop :=
+  ∀ (x : Fin k → VFType (M := K)) (z : Fin l → K),
+    (∃ y : Fin k → K, Holds ϖ θ (Sum.elim s (Sum.elim (Fin.append (fun i => (x i).val) y)
+      (Fin.append z z)))) →
+    ∃ (t : DiamondIntegral.Section2.RV K) (d : VFType (M := K)) (γ : Section2.Γ K),
+      (∀ t' : K, iRV t' →
+        (Holds ϖ τ.graph (Sum.elim (Sum.elim s (Sum.elim (fun i => (x i).val) z))
+          (fun _ => t')) ↔ t' = t.val.val)) ∧
+      d ≠ 0 ∧
+      ((∃ j, j ≠ 0 ∧ HasFibreJacobian ϖ s θ z x j) → HasFibreJacobian ϖ s θ z x d) ∧
+      ((¬ ∃ j, j ≠ 0 ∧ HasFibreJacobian ϖ s θ z x j) → d = 1) ∧
+      γ.val = Values.vfValueHom d ∧
+      γ ^ τ.n = DiamondIntegral.Section2.rvFiniteValue t
+
+end JacobianPresentations
+
+/-- The presentations `τ_i` of the functions `(x, z) ↦ J_{H_{i,z}}(x)`, for the graphs `θ_i` of
+the bijections `H_i`, are valid over `B`:
+* every `τ_i` is quantifier-free (Convention I.4.2);
+* in every model of `ACVFpt` and at every point of `B`, `τ_i` presents `(x, z) ↦ J_{H_{i,z}}(x)` on
+  the domain of `θ_i` (`PresentsFibreJacobianVal`). -/
+def JacPresValid {p q k r : ℕ} (B : LRVpt.Formula (Fin p ⊕ Fin q)) {l : Fin r → ℕ}
+    (θ : (i : Fin r) → LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin (k + k) ⊕ Fin (l i + l i))))
+    (τ : (i : Fin r) → PresCode ((Fin p ⊕ Fin q) ⊕ (Fin k ⊕ Fin (l i)))) : Prop :=
+  (∀ i, (τ i).IsQF) ∧
+  ∀ (K : Type) [LRV.Structure K] [K ⊨ Axioms.ACVF] (ϖ : K), ModelsTheory ϖ ACVFpt →
+    ∀ s : Fin p ⊕ Fin q → K, IsSorted s → Holds ϖ B s →
+      ∀ i, PresentsFibreJacobianVal ϖ s (θ i) (τ i)
+
+open Classical in
+/-- `J_L(x)` for presentations `τ_i` of `(x, z) ↦ J_{H_{i,z}}(x)`: for the piece `X_{L,i}` containing
+`x` and `z = ε_{L,i}(x)`, the value of `τ_i` at `(x, z)` in `L` in the sense of Convention I.4.2
+(`PresCode.valueL`: `vrv(t)/n` for the unique `t ∈ RV(L)` with `L ⊨ τ_i(b, c; x, z; t)`, and `∞`
+if there is no such `t` or more than one). It is `∞` if `x` lies in no piece or in several, or if
+`ε_i` does not define a unique value at `x`. -/
+def jacobianPresL (L : PointedLocalField) {p q k r : ℕ} {l : Fin r → ℕ}
+    (ξ : Fin r → LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin k ⊕ Fin 0)))
+    (ε : (i : Fin r) → LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin k ⊕ Fin (l i))))
+    (τ : (i : Fin r) → PresCode ((Fin p ⊕ Fin q) ⊕ (Fin k ⊕ Fin (l i))))
+    (b : Fin p → L.carrier) (c : Fin q → L.RV) (x : Fin k → L.carrier) : WithTop ℚ :=
+  if hi : ∃! i, L.HoldsAt₂ (ξ i) b c x Fin.elim0 then
+    if hz : ∃! z : Fin (l hi.choose) → L.RV, L.HoldsAt₂ (ε hi.choose) b c x z then
+      (τ hi.choose).valueL L (Sum.elim (L.assign b c) (L.assign x hz.choose))
+    else ⊤
+  else ⊤
+
+/-- **Theorem 3.6 (3)**, family form, for any data `(ξ_i, ε_i, H_i)` as in (2).
+* The functions `(x, z) ↦ J_{H_{i,z}}(x)` on `D_i` are definable over `𝕊_ϖ`: they have valid
+  presentations (Lemma I.2.2, `JacPresValid`).
+* Fix valid presentations `τ_i`, and let `J_L` be their value (`jacobianPresL`). For every function
+  `σ : VF^k → Γ` definable over `𝕊_ϖ` and given with a presentation as in Convention I.4.2 (a
+  quantifier-free form code that defines a function in `𝕌` at every point of `B`) there is
+  `N_σ ≥ N` such that for all `L ∈ 𝔏` with `p_L > N_σ`, all `(b, c) ∈ B(L)` and every bijection
+  `F_L : X_L → Y_L` with graph `χ_F(L)`:
+  (a) `σ` takes values in `ℚ` on `L^k`, and `J_L` takes values in `ℚ` on `X_L`;
+  (b) the change of variables formula holds:
+  ```
+  ∫_{Y_L} q_L^{-σ(y)} dμ_L(y) = ∫_{X_L} q_L^{-σ(F_L(x)) - J_L(x)} dμ_L(x).
+  ```
+The last sentence of (3), on another choice of the presentations, is `Thm36_3Indep`. -/
+def Thm36_3 : Prop :=
+  ∀ {p q k : ℕ} (B : LRVpt.Formula (Fin p ⊕ Fin q)), B.IsQF →
+  ∀ (χX χY : LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin k ⊕ Fin 0)))
+    (χF : LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin (k + k) ⊕ Fin 0)))
+    (N r : ℕ) (l : Fin r → ℕ) (ξ : Fin r → LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin k ⊕ Fin 0)))
+    (ε : (i : Fin r) → LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin k ⊕ Fin (l i))))
+    (θ : (i : Fin r) → LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin (k + k) ⊕ Fin (l i + l i)))),
+    Thm36Data B χX χY χF N r l ξ ε θ →
+    (∃ τ : (i : Fin r) → PresCode ((Fin p ⊕ Fin q) ⊕ (Fin k ⊕ Fin (l i))),
+      JacPresValid B θ τ) ∧
+    ∀ τ : (i : Fin r) → PresCode ((Fin p ⊕ Fin q) ⊕ (Fin k ⊕ Fin (l i))),
+      JacPresValid B θ τ →
+    ∀ σ : FormCode ((Fin p ⊕ Fin q) ⊕ (Fin k ⊕ Fin 0)), σ.IsQF →
+      (∀ (K : Type) [LRV.Structure K] (ϖ : K), ModelsTheory ϖ ACVFpt →
+        ∀ s : Fin p ⊕ Fin q → K, IsSorted s → Holds ϖ B s → FormCode.IsTotalIn ϖ s σ) →
+    ∃ Nσ : ℕ, N ≤ Nσ ∧ ∀ L : PointedLocalField, Nσ < L.p →
+    ∀ (b : Fin p → L.carrier) (c : Fin q → L.RV), L.HoldsAt B b c →
+    ∀ F : (Fin k → L.carrier) → (Fin k → L.carrier), IsBijGraphL L χX χY χF b c F →
+      ((∀ y : Fin k → L.carrier,
+          σ.valueL L (Sum.elim (L.assign b c) (L.assign y Fin.elim0)) ≠ ⊤) ∧
+        (∀ x, L.HoldsAt₂ χX b c x Fin.elim0 → jacobianPresL L ξ ε τ b c x ≠ ⊤)) ∧
+      ∫⁻ y in {y : Fin k → L.carrier | L.HoldsAt₂ χY b c y Fin.elim0},
+          qpowQ L.carrier (σ.valueL L (Sum.elim (L.assign b c) (L.assign y Fin.elim0)))
+            ∂(haarPi L.carrier k) =
+        ∫⁻ x in {x : Fin k → L.carrier | L.HoldsAt₂ χX b c x Fin.elim0},
+          qpowQ L.carrier (σ.valueL L (Sum.elim (L.assign b c) (L.assign (F x) Fin.elim0)) +
+            jacobianPresL L ξ ε τ b c x) ∂(haarPi L.carrier k)
+
+/-- **Theorem 3.6 (3)**, last sentence, family form: another choice of the presentations changes
+`J_L` only for finitely many values of `p_L`. For data `(ξ_i, ε_i, H_i)` as in (2) and two valid
+families of presentations `τ¹`, `τ²` there is `N'` such that for all `L ∈ 𝔏` with `p_L > N'` and all
+`(b, c) ∈ B(L)`:
+* for every `i` and every `(x, z) ∈ D_i(L)` (that is, `L ⊨ θ_i(b, c; x, y; z, z)` for some
+  `y ∈ L^k`), the two presentations take the same value at `(x, z)` in `L`;
+* in particular, for every bijection `F_L : X_L → Y_L` with graph `χ_F(L)`, the two functions
+  `J_L` agree on `X_L`. -/
+def Thm36_3Indep : Prop :=
+  ∀ {p q k : ℕ} (B : LRVpt.Formula (Fin p ⊕ Fin q)), B.IsQF →
+  ∀ (χX χY : LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin k ⊕ Fin 0)))
+    (χF : LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin (k + k) ⊕ Fin 0)))
+    (N r : ℕ) (l : Fin r → ℕ) (ξ : Fin r → LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin k ⊕ Fin 0)))
+    (ε : (i : Fin r) → LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin k ⊕ Fin (l i))))
+    (θ : (i : Fin r) → LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin (k + k) ⊕ Fin (l i + l i)))),
+    Thm36Data B χX χY χF N r l ξ ε θ →
+    ∀ τ₁ τ₂ : (i : Fin r) → PresCode ((Fin p ⊕ Fin q) ⊕ (Fin k ⊕ Fin (l i))),
+      JacPresValid B θ τ₁ → JacPresValid B θ τ₂ →
+    ∃ N' : ℕ, ∀ L : PointedLocalField, N' < L.p →
+    ∀ (b : Fin p → L.carrier) (c : Fin q → L.RV), L.HoldsAt B b c →
+      (∀ i (x y : Fin k → L.carrier) (z : Fin (l i) → L.RV),
+        L.HoldsAt₂ (θ i) b c (Fin.append x y) (Fin.append z z) →
+        (τ₁ i).valueL L (Sum.elim (L.assign b c) (L.assign x z)) =
+          (τ₂ i).valueL L (Sum.elim (L.assign b c) (L.assign x z))) ∧
+      ∀ F : (Fin k → L.carrier) → (Fin k → L.carrier), IsBijGraphL L χX χY χF b c F →
+        ∀ x, L.HoldsAt₂ χX b c x Fin.elim0 →
+          jacobianPresL L ξ ε τ₁ b c x = jacobianPresL L ξ ε τ₂ b c x
 
 /-! ## Remark 3.4 -/
 

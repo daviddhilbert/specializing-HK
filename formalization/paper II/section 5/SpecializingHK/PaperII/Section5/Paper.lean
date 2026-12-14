@@ -1,7 +1,12 @@
 import SpecializingHK.PaperII.Section5.Cube
 import SpecializingHK.PaperII.Section5.Schwartz
+import SpecializingHK.PaperII.Section5.Distributions
+import SpecializingHK.PaperII.Section5.ZeroSet
 import SpecializingHK.PaperII.Section5.ExpData
+import SpecializingHK.PaperII.Section5.Exam53Maps
 import SpecializingHK.PaperII.Section5.Codes
+import SpecializingHK.PaperII.Section5.Def51QF
+import SpecializingHK.PaperII.Section5.Rem52
 import SpecializingHK.PaperII.Section5.Thm54
 import SpecializingHK.PaperII.Section5.Thm54Comp
 import SpecializingHK.PaperII.Section5.Thm54Cert
@@ -17,7 +22,9 @@ import SpecializingHK.PaperII.Section5.Thm57
 `paper/uniform-integration.tex`, §5 "Integration with an additive character". The propositions are
 defined in `SpecializingHK.PaperII.Section5.Analysis` (local fields) and
 `SpecializingHK.PaperII.Section5.Statements` (motivic objects and codes), with the encodings in
-their docstrings, and proved in the other modules of this package.
+their docstrings, and in `Def51QF` (the quantifier-free code of `𝐄[c]`), `Rem52` (Remark 5.2),
+`Exam53Maps` (the maps of Example 5.3), `Distributions` (the distributions of §5.2) and `ZeroSet`
+(the zero set of a polynomial); they are proved in the other modules of this package.
 -/
 
 set_option autoImplicit false
@@ -47,14 +54,32 @@ theorem definition_5_1_shift : Def51Shift hc := def51Shift hc
 /-- **Definition 5.1, for data given by formulas**: `𝐄[c]` is given by the evident formulas. -/
 theorem definition_5_1_shift_code : Def51ShiftCode := def51ShiftCode
 
+/-- **Definition 5.1, quantifier-free code**: `𝐄[c]` is given by quantifier-free formulas, as in
+Convention I.4.2. -/
+theorem definition_5_1_shift_code_qf : Def51ShiftCodeQF := def51ShiftCodeQF
+
 /-- **The text after Definition 5.1**: stable negligibility passes to larger bases. -/
 theorem definition_5_1_base_change : StableBaseChange hc hv := stableBaseChange hc hv
 
-/-- **Example 5.3 (1).** -/
-theorem example_5_3_1 : Exam53_1 hc hv := exam53_1 hc hv
+/-- **Remark 5.2**: negligibility and stable negligibility as the vanishing of the class of
+`c ↦ ∑_i n_i [𝐄_i[c]]` in the Hrushovski–Kazhdan quotient of the `𝔪`-invariant functions by the
+`𝒪`-invariant functions, with values in `K^b μVF[k]` and in the localized rings
+`K^b μVF[*][[𝔪]⁻¹]` (whose degree-`0` parts are the dimension-free rings) respectively. -/
+theorem remark_5_2 : Rem52 hc hv := rem52 hc hv
 
-/-- **Example 5.3 (2)** (the cancellation rule). -/
-theorem example_5_3_2 : Exam53_2 hc hv := exam53_2 hc hv
+/-- **Example 5.3 (1)** (`F` restricts to an isomorphism `𝐄[c] ≅ 𝐄'[c]`, and `𝐄 - 𝐄'` is
+negligible). -/
+theorem example_5_3_1 : Exam53_1Restrict hc hv := exam53_1Restrict hc hv
+
+/-- **Example 5.3 (1)** (existence of `BddIso` and negligibility). -/
+theorem example_5_3_1_iso : Exam53_1 hc hv := exam53_1 hc hv
+
+/-- **Example 5.3 (2)** (the translation `z ↦ z + t` induces an isomorphism
+`𝐄⁺[c] ≅ 𝐄⁺[c + t]`, and `𝐄⁺` is negligible). -/
+theorem example_5_3_2 : Exam53_2Translate hc hv := exam53_2Translate hc hv
+
+/-- **Example 5.3 (2)** (existence and negligibility of `𝐄⁺`). -/
+theorem example_5_3_2_negligible : Exam53_2 hc hv := exam53_2 hc hv
 
 /-! ## §5.2 The data `𝐃_{a,γ}` -/
 
@@ -105,9 +130,19 @@ variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchim
 `Section5.fourier`). -/
 theorem section_5_2_fourier_mem : FourierMem K := fourierMem K
 
-/-- **§5.2**: `abs(G)_L` is locally bounded and defines a distribution (`Section5.fourierAbs` is
-`𝓕(abs(G)_L)`, `Section5.AgreesOn` is "agrees with `g` on `W`"). -/
+/-- **§5.2**: `abs(G)_L` is locally bounded: it is bounded on every compact set, and `φ abs(G)_L` is
+integrable for every `φ ∈ 𝒮(L^n)` (`Section5.fourierAbs` is `𝓕(abs(G)_L)`, `Section5.AgreesOn` is
+"agrees with `g` on `W`"). That `abs(G)_L` and `𝓕(abs(G)_L)` are distributions is
+`section_5_2_distributions`. -/
 theorem section_5_2_abs_locally_bounded : AbsLocallyBounded K := absLocallyBounded K
+
+/-- **§5.2**: `abs(G)_L` and its Fourier transform `𝓕(abs(G)_L)` define `ℂ`-linear distributions
+on `𝒮(L^n)`, with `𝓕(abs(G)_L) = abs(G)_L ∘ 𝓕`. -/
+theorem section_5_2_distributions : Distr52 K := distr52 K
+
+/-- **§5.2** (before (5.2)): the zero set of a nonzero polynomial `G ∈ L[y_1, …, y_n]` has Haar
+measure zero. -/
+theorem section_5_2_zero_set : ZeroSetNull K := zeroSetNull K
 
 /-- **§5.2**: the cube `𝔬(a, γ)(L)` is a translate of `(𝔪_L^{γ+1})^n` of measure `q_L^{-nγ}`. -/
 theorem section_5_2_cube : CubeFacts K := cubeFacts K

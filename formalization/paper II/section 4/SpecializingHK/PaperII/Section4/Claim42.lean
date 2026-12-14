@@ -34,8 +34,7 @@ local elab "open_claim_volume_lemmas" : command => do
       `SpecializingHK.PaperI.Section4),
     (mkPrivateNameCore `SpecializingHK.PaperI.Section4.ResolutionCert
       `SpecializingHK.PaperI.Section4.ResolutionCode)]
-  let pointed := mkPrivateNameCore `SpecializingHK.PaperII.Section3.Thm36Three
-    `SpecializingHK.PaperII.Section3.Thm36Three.pointedQE
+  let pointed := `SpecializingHK.PaperII.Section3.Thm36Three.pointedQE
   modifyScope fun scope =>
     {scope with openDecls := .explicit `pointedQE pointed ::
       (names.map (fun n => .simple n []) ++ scope.openDecls)}

@@ -4,10 +4,11 @@ Lean 4 formalization of Section 3 of paper II, [`paper/uniform-integration.tex`]
 §3.1 (elimination of field quantifiers: Fact 3.1, Proposition 3.2), §3.2 (definable bijections: Lemma 3.3,
 Remark 3.4, Proposition 3.5) and §3.3 (local fields: the claim before Theorem 3.6, Theorem 3.6, Remark 3.7).
 
-**Status (2026-12-09).** `lake build` passes with no `sorry`; the axiom audit passes (987 declarations in 14
+**Status (2026-12-14).** `lake build` passes with no `sorry`; the axiom audit passes (1042 declarations in 15
 modules use only `propext`, `Classical.choice`, `Quot.sound`) and so does the light check. Every result of the section has
-a declaration in `SpecializingHK.PaperII.Section3.Paper`, formalized in full, with no cited hypothesis; the
-statements were reviewed against the paper (see the notes).
+a declaration in `SpecializingHK.PaperII.Section3.Paper`, formalized in full, with no cited hypothesis; Theorem 3.6 (3) is
+stated for arbitrary presentations of the fibre Jacobians, with the independence of the presentation. The statements
+were reviewed against the paper (see the notes).
 
 ## Building
 
@@ -28,7 +29,7 @@ sections share the module root `SpecializingHK`). The axiom audit is
 
 | Module (`SpecializingHK.PaperII.Section3.…`) | Content |
 | --- | --- |
-| `Statements` | the encodings and every statement of the section as a proposition (`Fact31Raw`, `NormalFormVFQF`, `Prop32`, `Lemma33`, `Prop35`, `Thm36_1`, `Thm36Data`, `Thm36_2`, `Thm36_3`, `Rem34`) |
+| `Statements` | the encodings and every statement of the section as a proposition (`Fact31Raw`, `NormalFormVFQF`, `Prop32`, `Lemma33`, `Prop35`, `Thm36_1`, `Thm36Data`, `Thm36_2`, `Thm36_3Graph`, `Thm36_3`, `Thm36_3Indep`, `Rem34`) |
 | `FieldQE` | Fact 3.1 for raw formulas of the one-sorted encoding with named constants (`fact31Raw`) |
 | `NormalForm` | the syntactic normal form behind Proposition 3.2 (`normalFormVFQF`) |
 | `Prop32` | Proposition 3.2 (`prop32_of_normalForm`) |
@@ -39,7 +40,8 @@ sections share the module root `SpecializingHK`). The axiom audit is
 | `Thm36Two` | Theorem 3.6 (2), family form (`thm36_2_of_prop35`) |
 | `Prop32Pullback` | the second sentence of Proposition 3.2 (`prop32Pullback_of_prop32`) |
 | `JacobianMorphism` | the claim before Theorem 3.6 (`jacobian_morphism`) |
-| `Thm36Three` | Theorem 3.6 (3), family form (`thm36_3`) |
+| `Thm36Three` | Theorem 3.6 (3), family form, with the canonical presentations of the fibre Jacobians (`thm36_3Graph`) |
+| `Thm36Pres` | Theorem 3.6 (3) for arbitrary presentations (`thm36_3`) and the independence of the presentation (`thm36_3Indep`) |
 | `Paper` | the statements in the paper's numbering, `SpecializingHK.PaperII.<kind>_3_<n>` |
 
 ## Encodings
@@ -81,11 +83,20 @@ and the Haar measure `haarPi` with `μ_L(𝔪_L) = 1`.
   at `(b, c)`. The paper's statement is the case `p = q = 0`, where `B` is a point.
 - **`J_L`** (Theorem 3.6 (3)). `J_H(x) = vv(Jac H(x))` if the Jacobian is defined and nonzero, `0` otherwise, with
   special-transformations' Jacobian (`HasVFJacobianAt`, the determinant of the partial derivatives) of a local function
-  agreeing with the fibre map `H_{i,z}` on a ball (`HasFibreJacobian`). The function `(x, z) ↦ J_{H_{i,z}}(x)` is
-  presented (Convention I.4.2) as `vv ∘ g_i` for a quantifier-free graph `g_i` of a function into `VF^×`
-  (`PresentsFibreJacobian`); `J_L` (`jacobianL`) is the normalized valuation of the value of `g_i` at
-  `(x, ε_{L,i}(x))` in `L`, `∞` where undefined. `σ` ranges over quantifier-free form codes that define a function
-  `VF^k → Γ` in `𝕌` (`FormCode.IsTotalIn`).
+  agreeing with the fibre map `H_{i,z}` on a ball (`HasFibreJacobian`). As in the paper, `J_L` is defined from a
+  presentation of `(x, z) ↦ J_{H_{i,z}}(x)` in the sense of Lemma I.2.2: a `PresCode` `τ_i`, that is, an integer
+  `n ≥ 1` and a quantifier-free graph of a function `τ_i : D_i → RV` with
+  ```
+  n · J_{H_{i,z}}(x) = vrv(τ_i(x, z))
+  ```
+  in every model of `ACVFpt` at every point of `B` (`PresentsFibreJacobianVal`, `JacPresValid`). Then `J_L`
+  (`jacobianPresL`) is the value of `τ_i` at `(x, ε_{L,i}(x))` in `L` in the sense of Convention I.4.2
+  (`PresCode.valueL`), `∞` where undefined. The proof goes through the canonical presentations `vv ∘ g_i`, with `g_i`
+  a quantifier-free graph of the function into `VF^×` whose value is the Jacobian where it is defined and nonzero and
+  `1` elsewhere (`PresentsFibreJacobian`, `jacobianL`, `Thm36_3Graph`); any valid presentation takes the same values
+  as the canonical one on `D_i(L)` for `p_L` large. `σ` ranges over quantifier-free form codes that define a function
+  `VF^k → Γ` in `𝕌` (`FormCode.IsTotalIn`), the paper's "function definable over `𝕊_ϖ`, given with a presentation
+  as in Convention I.4.2".
 
 ## Coverage
 
@@ -105,9 +116,9 @@ Status: **provided** (a pinned package proves it), **proved** (proved here), **r
 | Claim before Theorem 3.6 | `claim_before_theorem_3_6` (= `Section3.jacobian_morphism`) | proved | in diamond-integral's measured VF category over a `GammaGroundContext` (paper I's bases): (a) nonzero Jacobian off a definable set of VF-dimension `< k`; (b) for every object `(ran H, σ)` an object `(dom H, ω)` with `ω(p) = σ(H p) · J_H(p)` at every point (`J_H` the value of the nonzero Jacobian, the neutral element where there is none), an essential bijection agreeing with `H` satisfying (2.1), a morphism and equal classes. |
 | Theorem 3.6 (1) | `theorem_3_6_1` (`Section3.Thm36_1`) | proved | family form; `P_i ∈ ℤ[ϖ][b][x]`; `ψ` in the sort `RV` (`IsRVFormula`); Borel, disjoint union over `s ∈ RV_∞(L)^r`; the family `A_{b,s}` is given by a quantifier-free `α` that defines `{rv(P_i) = s_i}` in every valued field with a point. |
 | Theorem 3.6 (2) | `theorem_3_6_2` (`Section3.Thm36_2`, `Thm36Data`) | proved | family form; `θ_i` quantifier free, the graph of a bijection commuting with the projections in every model of `ACVFpt` at every parameter of `B`, and in every `L` with `p_L > N`; `ε_i` into `RV(L)`. |
-| Theorem 3.6 (3) | `theorem_3_6_3` (`Section3.Thm36_3`) | proved | family form, for every datum satisfying (2): quantifier-free presentations `vv ∘ g_i` of `(x, z) ↦ J_{H_{i,z}}(x)` exist, and for every such presentation and every quantifier-free `σ` that defines a function `VF^k → Γ` in `𝕌` there is `N_σ` with `σ` finite on `L^k`, `J_L` finite on `X_L` and the integral identity for `p_L > N_σ`. |
+| Theorem 3.6 (3) | `theorem_3_6_3` (`Section3.Thm36_3`), `theorem_3_6_3_independent` (`Section3.Thm36_3Indep`), `theorem_3_6_3_graph` (`Section3.Thm36_3Graph`) | proved | family form, for every datum satisfying (2): presentations of `(x, z) ↦ J_{H_{i,z}}(x)` in the sense of Lemma I.2.2 exist; for any such presentations and every quantifier-free `σ` that defines a function `VF^k → Γ` in `𝕌` there is `N_σ ≥ N` such that for `p_L > N_σ` (a) `σ` is finite on `L^k` and `J_L` is finite on `X_L`, and (b) the change of variables formula holds. The last sentence: for two valid presentations there is `N'` such that they take the same values on `D_i(L)`, and give the same `J_L` on `X_L`, for `p_L > N'`. `theorem_3_6_3_graph` is the same statement for the canonical presentations, from which the other two are derived. |
 | Remark 3.7 (1) | — | remark | the paper says it does not prove it. |
-| Remark 3.7 (2) | — | remark | the same proof for expansions of the `L` by relations on `RV` (Denef–Pas) is not formalized: it would need a new language for the local fields with its own `HEN₀` and transfer. The motivic side is covered, since Propositions 3.2, 3.3 and 3.5 are stated for an arbitrary expansion `E` of `L_RV` by symbols on `RV`. |
+| Remark 3.7 (2) | — | remark | the paper states it as an expectation, not as a result: Theorem 3.6 for expansions of the `L` by relations on `RV` (Denef–Pas). The motivic side is covered, since Propositions 3.2 and 3.5 and Lemma 3.3 are stated for an arbitrary expansion `E` of `L_RV` by symbols on `RV`. |
 
 ## Cited hypotheses
 
@@ -121,32 +132,31 @@ needed (compactness is used instead); the Jacobian facts come from special-trans
 
 - **Reading of `RV(𝕄)`.** The paper's `RV(𝕄) = RV_∞(𝕄) \ {∞}` is kept in Lemma 3.3 (`e`), Proposition 3.5 (`ε_i`) and
   Theorem 3.6 (2) (`ε_{L,i}`). The proof of Lemma 3.3 in the paper produces `e_j = (rv(P_i(a, b_j)))_i`, which may
-  contain `∞`; the Lean proof drops the coordinates equal to `∞` (definable without parameters). The paper's proof
-  is to be corrected accordingly.
+  contain `∞`; the coordinates equal to `∞` are dropped (definable without parameters), as in the paper's proof.
 - **Lemma 3.3, another route.** The Lean proof does not use `C`-minimality or the cofinality of `Γ(𝕄)`: by the normal
   form, if no nonzero `P_i(a, ·)` vanished at `b_j`, every `rv(P_i(a, ·))` would be constant near `b_j`, and points of
   `VF(𝕄)` near `b_j` (the valuation of `𝕄` is nontrivial) would lie in `D(𝕄) = {b_j}`. So `b_j` is a root of a nonzero
   polynomial over `(𝕊, a)`, and `b` lies in a finite set definable over `(𝕊, a)`, which finite coding in `RV`
-  (special-transformations' Lemma 3.9) and Fact I.3.2 turn into `e`.
+  (special-transformations' Lemma 3.9) and Fact I.3.2 turn into `e`. The cofinality of `Γ(𝕄)` in the divisible hull,
+  which the paper uses only inside its proof of Lemma 3.3, is a claim inside a proof and has no declaration.
 - **Proposition 3.5** uses compactness (`Theory.isSatisfiable_iff_isFinitelySatisfiable`) and henselian envelopes
   (special-transformations' native envelopes) instead of a `κ⁺`-saturated extension; the graphs of the `H_i` are made
   quantifier free by quantifier elimination in ACVF. `X` and `Y` may have `RV_∞` coordinates.
 - **Expansions.** `E` may have function symbols on `RV` as well as relation symbols; the paper's case is `E`
   relational. `T^+_𝕊` contains the canonical normalization of off-sort values of the one-sorted encoding (as paper I's
   `HEN` does); it does not restrict the class of valued fields.
-- **§3.3, "We now take `L_RV^+ = L_RV(ϖ)`."** Read literally this contradicts §3.1, where `L_RV^+` adds relation
-  symbols on `RV` only, since `ϖ` is a constant of sort `VF`; the proof of Theorem 3.6 (1) lets `ϖ` enter through the
-  base. The Lean statements take no expansion and let `ϖ` enter as the constant of `L_RV(ϖ)` (paper I's `LRVpt`); in
-  the proof of Theorem 3.6 (1), `ϖ` becomes a free variable of sort `VF` for the elimination.
+- **§3.3.** As in the paper, `L_RV^+` is `L_RV` with no new symbols, and `ϖ` enters through the base generated by
+  it, so that the formulas over that base are the `L_RV(ϖ)`-formulas (paper I's `LRVpt`). In the proof of
+  Theorem 3.6 (1), `ϖ` becomes a free variable of sort `VF` for the elimination.
 - **Theorem 3.6 in family form.** The data are formulas (syntax) interpreted in each `L`. The paper's statement is
-  the case `p = q = 0`. `theorem_3_6` is the conjunction of (1)–(3). In (3), `σ` ranges over quantifier-free form
-  codes that define a function `VF^k → Γ` in `𝕌`, and `J` is presented by a quantifier-free graph of a function into
-  `VF^×` (Convention I.4.2, with `J = vv ∘ g`); the Jacobian of `H_{i,z}` at `x` is taken for a local function
-  agreeing with `H_{i,z}` on a ball in the fibre of `D_i`.
+  the case `p = q = 0`. `theorem_3_6` is the conjunction of (1)–(3) and of the last sentence of (3). In (3), `σ`
+  ranges over quantifier-free form codes that define a function `VF^k → Γ` in `𝕌`, and the presentations of the
+  fibre Jacobians are arbitrary presentations in the sense of Lemma I.2.2 (see Encodings); the Jacobian of `H_{i,z}`
+  at `x` is taken for a local function agreeing with `H_{i,z}` on a ball in the fibre of `D_i`.
 - **Strong forms.** `α` in (1) defines the sets `A_{b,s}` in every valued field with a point (not only in the `L`);
   in (2) each `θ_i` is also a commuting bijection in `L` for `p_L > N`; the second sentence of Proposition 3.2 has its
-  own declaration; in (3) `J_L` takes no value `∞` on `X_L`, and `σ` takes no value `∞` in `L` (otherwise both sides
-  could vanish trivially).
+  own declaration; in (3) the values of two valid presentations agree on all of `D_i(L)`, not only on `X_L`. The
+  finiteness of `σ` and `J_L` in (3) is part of the paper's statement, (3)(a).
 - **The claim before Theorem 3.6.** The statement gives an essential bijection that agrees with `H` and satisfies
   (2.1) on a source with small complement, which is the definition of a morphism of `μVF[k]`; the groupoid morphism
   `W → V` is its germ.

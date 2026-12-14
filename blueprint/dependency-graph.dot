@@ -111,7 +111,7 @@ digraph specializing_hk_stage_1 {
   subgraph cluster_205 {
     label="II.5. Integration with an additive character";
     "ii-definition-5-1" [label="Definition II.5.1\nExponential data and stable negligibility", fillcolor="#8fd19e", tooltip="formalized"];
-    "ii-remark-5-2" [label="Remark II.5.2\nComparison with HK exponential integration", fillcolor="#e7e7e7", tooltip="later"];
+    "ii-remark-5-2" [label="Remark II.5.2\nComparison with HK exponential integration", fillcolor="#8fd19e", tooltip="formalized"];
     "ii-example-5-3" [label="Example II.5.3\nPhase-preserving morphisms and the cancellation rule", fillcolor="#8fd19e", tooltip="formalized"];
     "ii-definitions-5-a" [label="Definitions before Theorem 5.4\nLocal additive characters and exponential integrals", fillcolor="#8fd19e", tooltip="formalized"];
     "ii-theorem-5-4" [label="Theorem II.5.4\nSpecialization of stably negligible exponential combinations", fillcolor="#8fd19e", tooltip="formalized"];

@@ -196,9 +196,7 @@ def Thm57 : Prop :=
 /-! ## Remark 5.8 (2) -/
 
 /-- **Remark 5.8 (2)**, first part: every nontrivial continuous additive character `ψ'` of `L` is
-`x ↦ ψ(e x)` for some `ψ ∈ Ψ_L` and `e ∈ L^×`. (The paper says "every nontrivial additive
-character"; characters of a local field are taken continuous, and without continuity the statement
-fails.) -/
+`x ↦ ψ(e x)` for some `ψ ∈ Ψ_L` and `e ∈ L^×`. (Without continuity the statement fails.) -/
 def Rem58_2a : Prop :=
   ∀ (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     (ψ' : AddChar K ℂ), Continuous ψ' → ψ' ≠ 1 →

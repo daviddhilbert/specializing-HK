@@ -6,10 +6,11 @@ Theorem 5.4), §5.2 (the Fourier transform of `abs(G)`: `𝒮(L^n)`, the Fourier
 Lemma 5.5, the data `𝐃_{a,γ}`, equation (5.2)), §5.3 (the motivic statement, Theorem 5.6), §5.4
 (Theorem 5.7, Remark 5.8) and §5.5 (Lemmas 5.9–5.11 and the proof of Theorem 5.6).
 
-**Status (2026-12-09).** `lake build` passes with no `sorry`; the axiom audit passes (1523 declarations in 22 modules
+**Status (2026-12-14).** `lake build` passes with no `sorry`; the axiom audit passes (1715 declarations in 27 modules
 use only `propext`, `Classical.choice`, `Quot.sound`) and so does the light check. Every result of the section has a
-declaration in `SpecializingHK.PaperII.Section5.Paper`, formalized in full, with no cited hypothesis; Lemma 5.10 is
-Fourier-ACVF's. The statements were reviewed against the paper (see the notes).
+declaration in `SpecializingHK.PaperII.Section5.Paper`, formalized in full, with no cited hypothesis, including Remark 5.2,
+the quantifier-free code of Definition 5.1, the maps of Example 5.3, the distributions of §5.2 and the zero set of a
+polynomial; Lemma 5.10 is Fourier-ACVF's. The statements were reviewed against the paper (see the notes).
 
 ## Building
 
@@ -45,6 +46,11 @@ root.
 | `Schwartz` | `𝒮(L^n)` is stable under the Fourier transform, local boundedness of `abs(G)_L`, Remark 5.8 (2) (`fourierMem`, `absLocallyBounded`, `rem58_2a`, `rem58_2b`, `rem58_2c_of_thm57`) |
 | `ExpData` | Definition 5.1 (`def51Shift`), the text after it (`stableBaseChange`), Example 5.3 (`exam53_1`, `exam53_2`), the data `𝐃_{a,γ}` (`bernDatum`) |
 | `Codes` | the codes of `𝐄[c]` and of `𝐃_{a,γ}` (`def51ShiftCode`, `bernCode`) |
+| `Def51QF` | a quantifier-free code of `𝐄[c]` (`Def51ShiftCodeQF`, `def51ShiftCodeQF`) |
+| `Rem52` | Remark 5.2: functions with values in the bounded Grothendieck groups and in the localized rings, their invariant subgroups, and the two equivalences (`Rem52`, `rem52`) |
+| `Exam53Maps` | Example 5.3 with the maps: the restriction of `F` and the translation `z ↦ z + t` (`Exam53_1Restrict`, `Exam53_2Translate`) |
+| `Distributions` | `abs(G)_L` and `𝓕(abs(G)_L)` as `ℂ`-linear maps on `𝒮(L^n)`, and the Fourier transform as a linear map of `𝒮(L^n)` (`Distr52`) |
+| `ZeroSet` | the zero set of a nonzero polynomial has Haar measure zero (`ZeroSetNull`) |
 | `Thm54Comp`, `Thm54CertConstructions`, `Thm54Cert`, `Thm54` | Theorem 5.4: the computation in `L`, the certificates (Lemmas I.4.6, I.5.3), the assembly and the sentence before the theorem (`thm54Comp`, `thm54Cert`, `thm54_of`, `expWellDefined_of_thm54`) |
 | `Lemma59Iso`, `Lemma59Recipes`, `Lemma59` | Lemma 5.9 (`lemma59`) |
 | `Lemma510` | Lemma 5.10, from Fourier-ACVF (`lemma510`) |
@@ -100,15 +106,16 @@ Status: **proved** (proved here), **adapter** (proved here from a pinned result)
 
 | Item | Lean name (`SpecializingHK.PaperII.…`) | Status | Notes |
 | --- | --- | --- | --- |
-| Definition 5.1 | `definition_5_1_shift` (`Section5.Def51Shift`); `definition_5_1_shift_code` (`Section5.Def51ShiftCode`) | proved | `𝐄[c]` exists and is bounded over every base containing `𝕊` and `c`; for data given by formulas, the evident code (with `c` as a parameter) defines it, and in each `L` its points are `{x ∈ A(L) \| ξ(x) - c ∈ 𝔪_L}` where `ξ` is functional. The notions themselves are the definitions `ExpDatum`, `Cond51`, `Negligible`, `StablyNegligible`. |
+| Definition 5.1 | `definition_5_1_shift` (`Section5.Def51Shift`); `definition_5_1_shift_code` (`Section5.Def51ShiftCode`); `definition_5_1_shift_code_qf` (`Section5.Def51ShiftCodeQF`) | proved | `𝐄[c]` exists and is bounded over every base containing `𝕊` and `c`. For data given by formulas: the evident formula (with an existential quantifier over the value of `ξ`, and `c` as a parameter) defines `𝐄[c]` in every model and has the points `{x ∈ A(L) \| ξ(x) - c ∈ 𝔪_L}` in each `L` where `ξ` is functional (`Def51ShiftCode`); and, as the paper says, a quantifier-free code (Convention I.4.2) defines `𝐄[c]` in every model and has these points in every `L` with `p_L > N`, for one `N` and with no hypothesis on `ξ` in `L` (`Def51ShiftCodeQF`). The notions themselves are the definitions `ExpDatum`, `Cond51`, `Negligible`, `StablyNegligible`. |
 | Text after Definition 5.1 | `definition_5_1_base_change` (`Section5.StableBaseChange`) | proved | |
-| Remark 5.2 | — | remark | comparison with [HK, §11]. |
-| Example 5.3 (1) | `example_5_3_1` (`Section5.Exam53_1`) | proved | the morphism is an essential bijection satisfying (I.2.1) (a representative of the germ); the restriction to an isomorphism `𝐄[c] ≅ 𝐄'[c]` over `𝕊⟨c⟩` is part of the statement. |
-| Example 5.3 (2) | `example_5_3_2` (`Section5.Exam53_2`) | proved | existence of `𝐄⁺` and its negligibility. |
+| Remark 5.2 | `remark_5_2` (`Section5.Rem52`) | proved | (a) `c ↦ ∑_i n_i [𝐄_i[c]]`, with values in `K^b μVF[k]_{𝕊⟨c⟩}`, is `𝔪`-invariant, and the combination is negligible iff its class in the quotient of the `𝔪`-invariant functions by the `𝒪`-invariant ones is zero; (b) the same with values in the localized rings `K^b μVF[*]_{𝕊⟨c⟩}[[𝔪]⁻¹]` (paper I's graded ring localized at the class of `𝔪`) and stable negligibility; the dimension-free ring is the degree-`0` part (paper I, Corollary 5.4), and since the `𝐄_i` all have dimension `k`, multiplying by the unit `[𝔪]^{-k}` does not change invariance, so this is the paper's statement. Invariance under `W` compares `f(c)` and `f(c + t)` after base change to `𝕊⟨c, t⟩`, for all `c` and `t ∈ W` (HK, Definition 11.1); in (b) the exponent `j` depends on `(c, t)`. The first sentences of the remark describe [HK, §11]. |
+| Example 5.3 (1) | `example_5_3_1` (`Section5.Exam53_1Restrict`); `example_5_3_1_iso` (`Section5.Exam53_1`) | proved | the morphism `F` is an essential bijection satisfying (I.2.1) (a representative of the germ). For every `c`, `F` restricts to an isomorphism `𝐄[c] → 𝐄'[c]` over `𝕊⟨c⟩`: a morphism of the shifted objects represented by an essential bijection that agrees with `F` on its source (and preserves the weights at every point of its source, which is more than (I.2.1) asks); and `𝐄 - 𝐄'` is negligible. `example_5_3_1_iso` keeps the weaker form with an unnamed isomorphism. |
+| Example 5.3 (2) | `example_5_3_2` (`Section5.Exam53_2Translate`); `example_5_3_2_negligible` (`Section5.Exam53_2`) | proved | existence of `𝐄⁺`; for all `c ∈ VF` and `t ∈ 𝒪`, the translation `(x, z) ↦ (x, z + t)` is a bijection of the whole domain of `𝐄⁺[c]` onto that of `𝐄⁺[c + t]` that induces an isomorphism over `𝕊⟨c, t⟩`; and `𝐄⁺` is negligible. The last sentence (the cancellation rule for characters) is commentary; its instance for `ψ ∈ Ψ_L` on `𝒪_L` is Lemma 5.5 with `γ = -1`, `a = 0`. |
 | `Ψ_L`, `𝐄_L(ψ)` | `Section5.Psi`, `Section5.ExpCode.expIntL`; `theorem_5_4_well_defined` (`Section5.ExpWellDefined`) | proved | the sentence "this is the case for `p_L` large". |
 | Theorem 5.4 | `theorem_5_4` (`Section5.Thm54`) | proved | the numbering is frozen; family form over a quantifier-free `B ⊆ VF^p × RV_∞^q`; also asserts that each `(𝐄_{i,b})_L(ψ)` is well defined. |
 | §5.2, `𝒮(L^n)` and the Fourier transform | `section_5_2_fourier_mem` (`Section5.FourierMem`); `Section5.schwartzBruhat`, `Section5.fourier` | proved | |
-| §5.2, `abs(G)_L` as a distribution | `section_5_2_abs_locally_bounded` (`Section5.AbsLocallyBounded`); `Section5.fourierAbs`, `Section5.AgreesOn` | proved | |
+| §5.2, `abs(G)_L` as a distribution | `section_5_2_abs_locally_bounded` (`Section5.AbsLocallyBounded`); `section_5_2_distributions` (`Section5.Distr52`); `Section5.fourierAbs`, `Section5.AgreesOn` | proved | `abs(G)_L` is bounded on compact sets and `φ abs(G)_L` is integrable for `φ ∈ 𝒮(L^n)`; `φ ↦ ∫ φ abs(G)_L` and `φ ↦ ∫ φ̂ abs(G)_L` are `ℂ`-linear maps `𝒮(L^n) → ℂ`, the Fourier transform is a linear map `𝒮(L^n) → 𝒮(L^n)`, and `𝓕(abs(G)_L)` is the composite. Distributions are linear functionals on `𝒮(L^n)` (the algebraic convention for nonarchimedean local fields). |
+| §5.2, the zero set of `G` | `section_5_2_zero_set` (`Section5.ZeroSetNull`) | proved | for every nonzero `G ∈ L[y_1, …, y_n]` the zero set has Haar measure zero (by induction on `n` with Fubini). |
 | §5.2, the cube | `section_5_2_cube` (`Section5.CubeFacts`) | proved | translate of `(𝔪_L^{γ+1})^n`, measure `q_L^{-nγ}`. |
 | Lemma 5.5 | `lemma_5_5` (`Section5.Lemma55`) | proved | |
 | §5.2, `𝐃_{a,γ}` | `section_5_2_bern_datum` (`Section5.BernDatum`) | proved | (i) over bases containing `a` and an element of valuation `γ`; (ii) over `𝕊⟨a⟩` for `γ = ρ(a)`, `ρ` an `𝕊`-definable `Γ`-valued map. |
@@ -133,16 +140,16 @@ groups from Mathlib.
 
 ## Deviations and notes
 
-- **Theorem 5.4: boundedness of the family.** `ExpCode.IsFamily` asks the members to be bounded over every
-  `𝕄 ⊨ HEN₀` at `b ∈ B(𝕄)`. The paper's family has members bounded over `𝕊_ϖ⟨b⟩ ⊆ 𝕄`, which implies this, so the
-  Lean theorem implies the paper's.
+- **Theorem 5.4: boundedness of the family.** By Definition I.4.3 the members `𝐄_b` of a definable family are objects
+  over every base that contains `ϖ` and `b` (the structure `𝕊_ϖ⟨b⟩` itself need not be a base when `b` has `RV`
+  coordinates), in particular over every `𝕄 ⊨ HEN₀` with `b ∈ B(𝕄)`. `ExpCode.IsFamily` asks the members to be
+  bounded over these `𝕄`, which is what the paper's family of bounded objects gives.
 - **Theorem 5.4: the proof** is split into the certificates of (P1)–(P3) and the computation in `L`
   (`Interfaces`). (P2) is recorded as "`ξ` defines a function and the sets `{x ∈ A_t(L) \| ξ(x) - c ∈ 𝔪_L}` are Borel",
   which is what the computation uses.
-- **Remark 5.8 (2)** says "every nontrivial additive character"; the statement needs continuity (a discontinuous
-  character of `(L, +)` is not of the form `x ↦ ψ(ex)`), and the Lean statements assume it.
-- **`𝐃_{a,ρ(a)}` over `𝕊⟨a⟩`** (the text before (5.2)) needs `ρ` definable over `𝕊`; the paper says "a definable
-  function `ρ`".
+- **Remark 5.8 (2)** concerns continuous characters, as the paper says: a discontinuous character of `(L, +)` is
+  not of the form `x ↦ ψ(ex)`.
+- **`𝐃_{a,ρ(a)}` over `𝕊⟨a⟩`** (the text before (5.2)) needs `ρ` definable over `𝕊`, as the paper says.
 - **Theorem 5.7** quantifies over all nonarchimedean local fields (with the Borel σ-algebra); the proof chooses a
   point `ϖ_L` to apply the results for `𝔏`, as the paper does.
 - **Theorem 5.6** states (5.1) over `𝕊⟨a, a', r'⟩⟨c, t⟩` for the data `𝐃_{a', vv(r')}`, `𝐃_{a, ρ(a)}` over

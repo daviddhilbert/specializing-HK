@@ -161,8 +161,7 @@ private theorem p1_certified (R : HenRealization) (E : Fin r → ExpCode p q k)
 
 open Lean Elab Command in
 local elab "open_certificate_helpers" : command => do
-  let pointedQE := mkPrivateNameCore `SpecializingHK.PaperII.Section3.Thm36Three
-    `SpecializingHK.PaperII.Section3.Thm36Three.pointedQE
+  let pointedQE := `SpecializingHK.PaperII.Section3.Thm36Three.pointedQE
   let families := mkPrivateNameCore `SpecializingHK.PaperI.Section4.Families
     `SpecializingHK.PaperI.Section4
   let pointedRV := mkPrivateNameCore `SpecializingHK.PaperI.Section2.Logic.PointedRV

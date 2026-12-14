@@ -4,9 +4,10 @@ Lean 4 formalization of Section 6 of paper II, [`paper/uniform-integration.tex`]
 Remark 6.1, the results of Sections 3–5 over the base `𝕊_{E,ϖ} = dcl(ϑ, ϖ)` and for the class `𝔏_E` of paper I,
 Section 6.
 
-**Status (2026-12-14).** `lake build` passes with no `sorry`; the axiom audit passes (423 declarations in 10 modules use only `propext`, `Classical.choice`, `Quot.sound`) and so does the light
+**Status (2026-12-14).** `lake build` passes with no `sorry`; the axiom audit passes (431 declarations in 10 modules use only `propext`, `Classical.choice`, `Quot.sound`) and so does the light
 check. Every result of Remark 6.1 has a declaration in `SpecializingHK.PaperII.Section6.Paper`, formalized in full,
-with no cited hypothesis; the statements were reviewed against the paper (see the notes).
+with no cited hypothesis, Theorem 3.6 (3) included with arbitrary presentations and the independence of the
+presentation; the statements were reviewed against the paper (see the notes).
 
 ## Building
 
@@ -26,9 +27,9 @@ sections share the module root `SpecializingHK`). The axiom audit is
 
 | Module (`SpecializingHK.PaperII.Section6.…`) | Content |
 | --- | --- |
-| `Statements` | the encodings and every statement of the section as a proposition (`Thm36_1E`, `Thm36DataE`, `Thm36_2E`, `Thm36_3E`, `EPoly`, `EPolyFacts`, `UnifHypE`, `Thm42E`, `Cor43E`, `Rem61_5`, `Cor46E`, `Rem47PolesE`, `GammaCodeP`, `tensorP`, `GammaWellDefinedE`, `Prop41_1E`, `Prop41_2E`, `Prop41_3E`, `Prop41NotInvariantE`, `ExpIsFamilyE`, `Thm54E`, `ExpWellDefinedE`, `Thm56At`, `Thm57E`) |
-| `Thm36E` | Theorem 3.6 (1)–(3) over `𝕊_{E,ϖ}` (`thm36_1E`, `thm36_2E`, `thm36_3E`) |
-| `EPoly` | polynomials with coefficients in `E` (`ePolyFacts`); integers of absolute value `< p_L` are units of `𝒪_L` (`intCast_unit_of_natAbs_lt`) |
+| `Statements` | the encodings and every statement of the section as a proposition (`Thm36_1E`, `Thm36DataE`, `Thm36_2E`, `Thm36_3GraphE`, `JacPresValidE`, `Thm36_3E`, `Thm36_3IndepE`, `EPoly`, `EPolyFacts`, `UnifHypE`, `Thm42E`, `Cor43E`, `Rem61_5`, `Cor46E`, `Rem47PolesE`, `GammaCodeP`, `tensorP`, `GammaWellDefinedE`, `Prop41_1E`, `Prop41_2E`, `Prop41_3E`, `Prop41NotInvariantE`, `ExpIsFamilyE`, `Thm54E`, `ExpWellDefinedE`, `Thm56At`, `Thm57E`) |
+| `Thm36E` | Theorem 3.6 (1)–(3) over `𝕊_{E,ϖ}` (`thm36_1E`, `thm36_2E`, `thm36_3E`, `thm36_3IndepE`, `thm36_3GraphE`) |
+| `EPoly` | polynomials with coefficients in `E` (`ePolyFacts`); nonzero integers of absolute value `< p_L` are units of `𝒪_L` (`intCast_unit_of_natAbs_lt`) |
 | `Thm42E` | Theorem 4.2, Corollary 4.3 and Remark 4.4 (1) over `𝕊_{E,ϖ}` (`thm42E`, `cor43E`, `rem61_5`) |
 | `ValuesE` | the hypotheses of the family form of Corollary 4.6 at the set of roots of `P` (`valuesInZPi_root`, `integralParams_root`) |
 | `Cor46E` | Corollary 4.6 and Remark 4.7 (3) over `𝕊_{E,ϖ}` (`cor46E`, `rem47PolesE`) |
@@ -80,9 +81,9 @@ Status: **proved** (proved here), **remark** (no declaration; see the next table
 
 | Item | Lean name (`SpecializingHK.PaperII.…`) | Status | Notes |
 | --- | --- | --- | --- |
-| Main sentence: the route through `B_C` | `remark_6_1_BC_route` (paper I's `setup_6_BC_correspondence`) | proved | every statement below is proved by applying the family form of Sections 3–5 to `B_C`, as the remark suggests |
+| Main sentence: the route through `B_C` | `remark_6_1_BC_route` (paper I's `setup_6_BC_correspondence`) | proved | the statements below about families definable over `𝕊_{E,ϖ}` (Theorem 3.6, the sentence before Proposition 4.1, Proposition 4.1 and the text after it, Theorem 4.2, Corollaries 4.3 and 4.6, Remark 4.7 (3), Theorem 5.4 and the sentence before it) are proved by applying the family forms of Sections 3–5 to `B_C`, as the remark suggests; Theorem 5.6 is the arbitrary-base theorem at the base `dcl(ϖ, ϑ)`, and Theorem 5.7 is the theorem for all local fields |
 | Main sentence: `N` does not depend on the root | `remark_6_1_uniform_in_root` (paper I's `eventually_largePE_iff`) | proved | the quantifier order of every statement below |
-| Main sentence: Theorem 3.6 (1)–(3) | `remark_6_1_theorem_3_6_1`, `_2`, `_3` (`Section6.Thm36_1E`, `Thm36_2E`, `Thm36_3E`) | proved | in family form over `C ⊆ VF^p × RV_∞^q` definable over `𝕊_{E,ϖ}`; the paper's statement is the case `p = q = 0` |
+| Main sentence: Theorem 3.6 (1)–(3) | `remark_6_1_theorem_3_6_1`, `_2`, `_3`, `remark_6_1_theorem_3_6_3_independent`, `remark_6_1_theorem_3_6_3_graph` (`Section6.Thm36_1E`, `Thm36_2E`, `Thm36_3E`, `Thm36_3IndepE`, `Thm36_3GraphE`) | proved | in family form over `C ⊆ VF^p × RV_∞^q` definable over `𝕊_{E,ϖ}`; the paper's statement is the case `p = q = 0`. In (3), as in Section 3: arbitrary presentations of the fibre Jacobians in the sense of Lemma I.2.2 (`JacPresValidE`), finiteness (a) and the change of variables formula (b), and the last sentence (two valid presentations give the same `J_L` for `p_L` large); `Thm36_3GraphE` is the form with the canonical presentations |
 | Main sentence: the sentence before Proposition 4.1 | `remark_6_1_before_proposition_4_1` (`Section6.GammaWellDefinedE`) | proved | |
 | Main sentence: Proposition 4.1 (1)–(3) | `remark_6_1_proposition_4_1` (`Section6.Prop41_1E`, `Prop41_2E`, `Prop41_3E`) | proved | `𝐗` in `μRV[r]`, more general than the paper's `μRES[r]`, as in Section 4 |
 | Main sentence: the text after Proposition 4.1 | `remark_6_1_proposition_4_1_not_invariant` (`Section6.Prop41NotInvariantE`) | proved | Section 4's example, with codes that do not use the root |
@@ -99,23 +100,25 @@ Status: **proved** (proved here), **remark** (no declaration; see the next table
 | (6) Theorem 5.6 | `remark_6_1_6_theorem_5_6` (`Section6.Thm56At`) | proved | Section 5's Theorem 5.6 at the base `dcl(ϖ, ϑ)` of a model of `HEN_{0,E}` (paper I's `generatedPaperBase`) |
 | (6) Theorem 5.7 | `remark_6_1_6_theorem_5_7` (`Section6.Thm57E`) | proved | Section 5's Theorem 5.7 for the underlying fields of the members of `𝔏_E` |
 
-The results of Sections 3–5 not restated here hold verbatim over `𝕊_{E,ϖ}` or for the members of `𝔏_E`, since
-their statements do not involve `𝕊_ϖ`, `HEN₀` or `𝔏`:
+The results of Sections 3–5 not restated here hold verbatim over `𝕊_{E,ϖ}` or for the members of `𝔏_E`: some are
+stated over an arbitrary base, some are families over any quantifier-free parameter set (applied to `B_C`), and some
+concern only the underlying local fields:
 
-| Item (Sections 3–5) | Why no restatement is needed |
-| --- | --- |
-| Fact 3.1, Proposition 3.2, Lemma 3.3, Proposition 3.5 | stated for an arbitrary base `𝕊` (and an arbitrary expansion by symbols on `RV`); `𝕊_{E,ϖ}` is a case |
-| the claim before Theorem 3.6 | stated over an arbitrary base (`GammaGroundContext`) |
-| Remark 3.4 | an example over `ℚ((t))`, no base |
-| Fact 4.5 | about integer linear systems, no base |
-| Remark 4.4 (2) | an example over `𝕊_ϖ ⊆ 𝕊_{E,ϖ}`; its values are computed in the underlying pointed local field. Its last sentence is the integrality clause of `Cor43E` |
-| Remark 4.7 (2) | about local fields only |
-| Definition 5.1, the text after it, Example 5.3, the data `𝐃_{a,γ}` (`BernDatum`) | stated over an arbitrary base |
-| `Def51ShiftCode` (exponential data given by formulas) | a family statement over any quantifier-free `B`; it applies to `B_C` with the domain guarded by `P(y) = 0` (paper I's `guardRootVF`) |
-| `BernCode` and (5.2) | `G` ranges over the polynomials `G_b` with coefficients given by parameters `b`, so over all polynomials with coefficients in `VF(𝕊_{E,ϖ})` |
-| §5.2 on local fields, Lemma 5.5, Remark 5.8 (2) | about local fields only |
-| Lemmas 5.9, 5.10, 5.11 | stated over an arbitrary base |
-| the Claim in the proof of Theorem 4.2 | a claim inside a proof |
+| Item (Sections 3–5) | Kind | Why no restatement is needed |
+| --- | --- | --- |
+| Fact 3.1, Proposition 3.2, Lemma 3.3, Proposition 3.5 | arbitrary base | stated for an arbitrary base `𝕊` (and an arbitrary expansion by symbols on `RV`); `𝕊_{E,ϖ}` is a case |
+| the claim before Theorem 3.6 | arbitrary base | stated over an arbitrary base (`GammaGroundContext`) |
+| Definition 5.1, the text after it, Remark 5.2, Example 5.3 (with the restriction of `F` and the translation), the data `𝐃_{a,γ}` (`BernDatum`), Lemmas 5.9, 5.10, 5.11 | arbitrary base | stated over an arbitrary base |
+| `Def51ShiftCode`, `Def51ShiftCodeQF` (exponential data given by formulas) | family statement | stated for families over any quantifier-free `B` and the pointed local fields; they apply to `B_C` with the domain guarded by `P(y) = 0` (paper I's `guardRootVF`) |
+| `BernCode` and (5.2) | family statement | `G` ranges over the polynomials `G_b` with coefficients given by parameters `b`, so over all polynomials with coefficients in `VF(𝕊_{E,ϖ})` |
+| Remark 4.4 (2) | local fields | an example over `𝕊_ϖ ⊆ 𝕊_{E,ϖ}`; its values are computed in the underlying pointed local field. Its last sentence is the clause `ExpWitness` of `Thm42E` (for any form with `ω = 0`) and the integrality clause of `Cor43E` (for the integrals of Corollary 4.3) |
+| Remark 4.4 (3) | local fields; fixed base | the integral of `abs(x)_L` over `𝔪_L`, its codes and their specialization hold for every pointed local field, so for the underlying fields of the members of `𝔏_E`; the non-image statement is about [HK, Proposition 10.10(2)] over the Laurent base of paper I's Remark 2.12 and does not involve `𝕊_ϖ` |
+| Remark 4.7 (2), the example `F_1 = 1` of Remark 4.7 (3) | local fields | about the pointed local fields (the data for `F_1 = 1` do not depend on `ϖ`, and serve all `L`) |
+| §5.2 on local fields (the distributions, the zero set of `G`), Lemma 5.5, Remark 5.8 (2) | local fields | about local fields only |
+| Remark 3.4 | example | an example over `ℚ((t))`, no base |
+| Fact 4.5 and the paragraph after it | no base | about integer linear systems and semilinear sets |
+| the composite after Proposition 4.1 | numbers | its number-level identities over `𝕊_{E,ϖ}` are Proposition 4.1 (1) and (3) over `𝕊_{E,ϖ}` (`remark_6_1_proposition_4_1`); the homomorphism `ev` of Corollary I.4.17 is not restated for `𝕊_{E,ϖ}` |
+| the Claim in the proof of Theorem 4.2 | — | a claim inside a proof |
 
 ## Cited hypotheses
 
@@ -142,9 +145,9 @@ None. No `axiom` is used, and no paper-facing statement has a literature hypothe
   (residue characteristic `0`). The `β_i` of the family form are absorbed into the `V_i`. The integer denominators
   `d_j` of the `F_j` are units of `𝒪_L` for `p_L > |d_j|`. The hypothesis that the `F_j` are nonzero is kept, as in
   the paper, though the proof does not use it.
-- **Remark 6.1 (5).** The Lean statement makes `ϑ_L = ι(ϑ_F)` a hypothesis on the extension, the reading under which
-  the inclusion `F ⊆ L` is an embedding of `L_RV(ϖ, ϑ)`-structures; it also proves that `ι(ϑ_F)` is always a root of
-  `P` in `L`.
+- **Remark 6.1 (5).** As in the paper, `ϑ_L = ι(ϑ_F)` is a choice, made a hypothesis on the extension, so that the
+  inclusion `F ⊆ L` is an embedding of `L_RV(ϖ, ϑ)`-structures; the Lean statement also proves that `ι(ϑ_F)` is always
+  a root of `P` in `L`.
 - **Theorem 5.7** is stated for the underlying fields of the members of `𝔏_E` with any Borel σ-algebra, and for all
   polynomials over `L`, in particular those with coefficients in `ℤ[ϑ_L]`.
 - **Faithfulness.** The paper-facing statements were compared with the paper item by item, in both directions.

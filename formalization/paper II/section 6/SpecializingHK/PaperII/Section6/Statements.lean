@@ -146,16 +146,19 @@ def Thm36_2E (P : Polynomial ℤ) : Prop :=
       LRVpt.Formula ((Fin (p + 1) ⊕ Fin q) ⊕ (Fin (k + k) ⊕ Fin (l i + l i)))),
     Thm36DataE P C χX χY χF r l ξ ε θ
 
-/-- **Theorem 3.6 (3) over `𝕊_{E,ϖ}`** (Remark 6.1, main sentence), family form, for every datum
-`(ξ_i, ε_i, H_i)` as in (2):
+/-- **Theorem 3.6 (3) over `𝕊_{E,ϖ}`** with the canonical presentations (Remark 6.1, main sentence),
+family form, for every datum `(ξ_i, ε_i, H_i)` as in (2):
 * quantifier-free presentations `vv ∘ g_i` of `(x, z) ↦ J_{H_{i,z}}(x)` exist (at every root of `P`
   in every model of `ACVFpt`);
 * for every such presentation and every quantifier-free `σ` that defines a function `VF^k → Γ`
   there is `N_σ` such that for every `(L, ϖ_L, ϑ_L) ∈ 𝔏_E` with `p_L > N_σ`, every `(b, c)` with
   `(ϑ_L, b, c) ∈ C(L)` and every bijection `F_L : X_L → Y_L` with graph `χ_F(L)`: `σ` is finite on
   `L^k`, `J_L` is finite on `X_L`, and
-  `∫_{Y_L} q_L^{-σ(y)} dμ_L(y) = ∫_{X_L} q_L^{-σ(F_L(x)) - J_L(x)} dμ_L(x)`. -/
-def Thm36_3E (P : Polynomial ℤ) : Prop :=
+  ```
+  ∫_{Y_L} q_L^{-σ(y)} dμ_L(y) = ∫_{X_L} q_L^{-σ(F_L(x)) - J_L(x)} dμ_L(x).
+  ```
+The statement for arbitrary presentations, as in the paper, is `Thm36_3E`. -/
+def Thm36_3GraphE (P : Polynomial ℤ) : Prop :=
   ∀ {p q k : ℕ} (C : LRVpt.Formula (Fin (p + 1) ⊕ Fin q)), C.IsQF →
   ∀ (χX χY : LRVpt.Formula ((Fin (p + 1) ⊕ Fin q) ⊕ (Fin k ⊕ Fin 0)))
     (χF : LRVpt.Formula ((Fin (p + 1) ⊕ Fin q) ⊕ (Fin (k + k) ⊕ Fin 0)))
@@ -189,6 +192,83 @@ def Thm36_3E (P : Polynomial ℤ) : Prop :=
           ∫⁻ x in {x : Fin k → L.carrier | L.HoldsAt₂ χX u c x Fin.elim0},
             qpowQ L.carrier (σ.valueL L (Sum.elim (L.assign u c) (L.assign (F x) Fin.elim0)) +
               jacobianL L ξ ε g u c x) ∂(haarPi L.carrier k)
+
+/-- The presentations `τ_i` of `(x, z) ↦ J_{H_{i,z}}(x)` are valid over `𝕊_{E,ϖ}`: every `τ_i` is
+quantifier-free, and in every model of `ACVFpt`, at every root of `P` and every point of the fibre
+of `C`, `τ_i` presents `(x, z) ↦ J_{H_{i,z}}(x)` on the domain of `θ_i` (Lemma I.2.2). -/
+def JacPresValidE (P : Polynomial ℤ) {p q k r : ℕ} (C : LRVpt.Formula (Fin (p + 1) ⊕ Fin q))
+    {l : Fin r → ℕ}
+    (θ : (i : Fin r) →
+      LRVpt.Formula ((Fin (p + 1) ⊕ Fin q) ⊕ (Fin (k + k) ⊕ Fin (l i + l i))))
+    (τ : (i : Fin r) → PresCode ((Fin (p + 1) ⊕ Fin q) ⊕ (Fin k ⊕ Fin (l i)))) : Prop :=
+  (∀ i, (τ i).IsQF) ∧
+  ∀ (K : Type) [LRV.Structure K] [K ⊨ Axioms.ACVF] (ϖ : K), ModelsTheory ϖ ACVFpt →
+    OnRootFibres ϖ P C fun s => ∀ i, Section3.PresentsFibreJacobianVal ϖ s (θ i) (τ i)
+
+/-- **Theorem 3.6 (3) over `𝕊_{E,ϖ}`** (Remark 6.1, main sentence), family form, for every datum
+`(ξ_i, ε_i, H_i)` as in (2):
+* the functions `(x, z) ↦ J_{H_{i,z}}(x)` have valid presentations (Lemma I.2.2);
+* for any valid presentations, with `J_L` their value (`jacobianPresL`), and every quantifier-free
+  `σ` that defines a function `VF^k → Γ` there is `N_σ` such that for every
+  `(L, ϖ_L, ϑ_L) ∈ 𝔏_E` with `p_L > N_σ`, every `(b, c)` with `(ϑ_L, b, c) ∈ C(L)` and every
+  bijection `F_L : X_L → Y_L` with graph `χ_F(L)`:
+  (a) `σ` takes values in `ℚ` on `L^k` and `J_L` takes values in `ℚ` on `X_L`;
+  (b) the change of variables formula holds:
+  ```
+  ∫_{Y_L} q_L^{-σ(y)} dμ_L(y) = ∫_{X_L} q_L^{-σ(F_L(x)) - J_L(x)} dμ_L(x).
+  ```
+The last sentence of (3) is `Thm36_3IndepE`. -/
+def Thm36_3E (P : Polynomial ℤ) : Prop :=
+  ∀ {p q k : ℕ} (C : LRVpt.Formula (Fin (p + 1) ⊕ Fin q)), C.IsQF →
+  ∀ (χX χY : LRVpt.Formula ((Fin (p + 1) ⊕ Fin q) ⊕ (Fin k ⊕ Fin 0)))
+    (χF : LRVpt.Formula ((Fin (p + 1) ⊕ Fin q) ⊕ (Fin (k + k) ⊕ Fin 0)))
+    (r : ℕ) (l : Fin r → ℕ)
+    (ξ : Fin r → LRVpt.Formula ((Fin (p + 1) ⊕ Fin q) ⊕ (Fin k ⊕ Fin 0)))
+    (ε : (i : Fin r) → LRVpt.Formula ((Fin (p + 1) ⊕ Fin q) ⊕ (Fin k ⊕ Fin (l i))))
+    (θ : (i : Fin r) →
+      LRVpt.Formula ((Fin (p + 1) ⊕ Fin q) ⊕ (Fin (k + k) ⊕ Fin (l i + l i)))),
+    Thm36DataE P C χX χY χF r l ξ ε θ →
+    (∃ τ : (i : Fin r) → PresCode ((Fin (p + 1) ⊕ Fin q) ⊕ (Fin k ⊕ Fin (l i))),
+      JacPresValidE P C θ τ) ∧
+    ∀ τ : (i : Fin r) → PresCode ((Fin (p + 1) ⊕ Fin q) ⊕ (Fin k ⊕ Fin (l i))),
+      JacPresValidE P C θ τ →
+    ∀ σ : FormCode ((Fin (p + 1) ⊕ Fin q) ⊕ (Fin k ⊕ Fin 0)), σ.IsQF →
+      (∀ (K : Type) [LRV.Structure K] (ϖ : K), ModelsTheory ϖ ACVFpt →
+        OnRootFibres ϖ P C fun s => FormCode.IsTotalIn ϖ s σ) →
+    EventuallyOnRoots P C fun L u c =>
+      ∀ F : (Fin k → L.carrier) → (Fin k → L.carrier), IsBijGraphL L χX χY χF u c F →
+        ((∀ y : Fin k → L.carrier,
+            σ.valueL L (Sum.elim (L.assign u c) (L.assign y Fin.elim0)) ≠ ⊤) ∧
+          (∀ x, L.HoldsAt₂ χX u c x Fin.elim0 → jacobianPresL L ξ ε τ u c x ≠ ⊤)) ∧
+        ∫⁻ y in {y : Fin k → L.carrier | L.HoldsAt₂ χY u c y Fin.elim0},
+            qpowQ L.carrier (σ.valueL L (Sum.elim (L.assign u c) (L.assign y Fin.elim0)))
+              ∂(haarPi L.carrier k) =
+          ∫⁻ x in {x : Fin k → L.carrier | L.HoldsAt₂ χX u c x Fin.elim0},
+            qpowQ L.carrier (σ.valueL L (Sum.elim (L.assign u c) (L.assign (F x) Fin.elim0)) +
+              jacobianPresL L ξ ε τ u c x) ∂(haarPi L.carrier k)
+
+/-- **Theorem 3.6 (3) over `𝕊_{E,ϖ}`**, last sentence: two valid presentations give the same values
+on `D_i(L)`, and the same `J_L` on `X_L`, for all `(L, ϖ_L, ϑ_L) ∈ 𝔏_E` with `p_L` large. -/
+def Thm36_3IndepE (P : Polynomial ℤ) : Prop :=
+  ∀ {p q k : ℕ} (C : LRVpt.Formula (Fin (p + 1) ⊕ Fin q)), C.IsQF →
+  ∀ (χX χY : LRVpt.Formula ((Fin (p + 1) ⊕ Fin q) ⊕ (Fin k ⊕ Fin 0)))
+    (χF : LRVpt.Formula ((Fin (p + 1) ⊕ Fin q) ⊕ (Fin (k + k) ⊕ Fin 0)))
+    (r : ℕ) (l : Fin r → ℕ)
+    (ξ : Fin r → LRVpt.Formula ((Fin (p + 1) ⊕ Fin q) ⊕ (Fin k ⊕ Fin 0)))
+    (ε : (i : Fin r) → LRVpt.Formula ((Fin (p + 1) ⊕ Fin q) ⊕ (Fin k ⊕ Fin (l i))))
+    (θ : (i : Fin r) →
+      LRVpt.Formula ((Fin (p + 1) ⊕ Fin q) ⊕ (Fin (k + k) ⊕ Fin (l i + l i)))),
+    Thm36DataE P C χX χY χF r l ξ ε θ →
+    ∀ τ₁ τ₂ : (i : Fin r) → PresCode ((Fin (p + 1) ⊕ Fin q) ⊕ (Fin k ⊕ Fin (l i))),
+      JacPresValidE P C θ τ₁ → JacPresValidE P C θ τ₂ →
+    EventuallyOnRoots P C fun L u c =>
+      (∀ i (x y : Fin k → L.carrier) (z : Fin (l i) → L.RV),
+        L.HoldsAt₂ (θ i) u c (Fin.append x y) (Fin.append z z) →
+        (τ₁ i).valueL L (Sum.elim (L.assign u c) (L.assign x z)) =
+          (τ₂ i).valueL L (Sum.elim (L.assign u c) (L.assign x z))) ∧
+      ∀ F : (Fin k → L.carrier) → (Fin k → L.carrier), IsBijGraphL L χX χY χF u c F →
+        ∀ x, L.HoldsAt₂ χX u c x Fin.elim0 →
+          jacobianPresL L ξ ε τ₁ u c x = jacobianPresL L ξ ε τ₂ u c x
 
 /-! ## Polynomials with coefficients in `E` -/
 

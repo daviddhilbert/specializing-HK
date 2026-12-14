@@ -48,8 +48,19 @@ theorem remark_6_1_theorem_3_6_1 (P : Polynomial ℤ) : Thm36_1E P := thm36_1E P
 /-- **Remark 6.1, main sentence, Theorem 3.6 (2)** over `𝕊_{E,ϖ}`, in family form. -/
 theorem remark_6_1_theorem_3_6_2 (P : Polynomial ℤ) : Thm36_2E P := thm36_2E P
 
-/-- **Remark 6.1, main sentence, Theorem 3.6 (3)** over `𝕊_{E,ϖ}`, in family form. -/
+/-- **Remark 6.1, main sentence, Theorem 3.6 (3)** over `𝕊_{E,ϖ}`, in family form, for arbitrary
+presentations of the fibre Jacobians (Lemma I.2.2): (a) finiteness of `σ` and `J_L`, (b) the change
+of variables formula. -/
 theorem remark_6_1_theorem_3_6_3 (P : Polynomial ℤ) : Thm36_3E P := thm36_3E P
+
+/-- **Remark 6.1, main sentence, Theorem 3.6 (3), last sentence** over `𝕊_{E,ϖ}`: another choice of
+the presentations changes `J_L` only for finitely many values of `p_L`. -/
+theorem remark_6_1_theorem_3_6_3_independent (P : Polynomial ℤ) : Thm36_3IndepE P :=
+  thm36_3IndepE P
+
+/-- **Remark 6.1, main sentence, Theorem 3.6 (3)** over `𝕊_{E,ϖ}` with the canonical presentations
+`vv ∘ g_i`. -/
+theorem remark_6_1_theorem_3_6_3_graph (P : Polynomial ℤ) : Thm36_3GraphE P := thm36_3GraphE P
 
 /-- **Remark 6.1, main sentence, the sentence before Proposition 4.1** over `𝕊_{E,ϖ}`. -/
 theorem remark_6_1_before_proposition_4_1 (P : Polynomial ℤ) : GammaWellDefinedE P :=
@@ -127,12 +138,12 @@ class `𝔏` hold over `𝕊_{E,ϖ}` and for the members of `𝔏_E`, with one `
 Theorem 4.2, Corollaries 4.3 and 4.6, Remark 4.4 (1), Remark 4.7 (3), Theorem 5.4 and the sentence
 before it, Theorem 5.7); Theorem 5.6 is `remark_6_1_6_theorem_5_6`. -/
 theorem remark_6_1 (D : PrimitivePolynomial) :
-    (Thm36_1E D.P ∧ Thm36_2E D.P ∧ Thm36_3E D.P) ∧
+    (Thm36_1E D.P ∧ Thm36_2E D.P ∧ Thm36_3E D.P ∧ Thm36_3IndepE D.P) ∧
     (GammaWellDefinedE D.P ∧ Prop41_1E D.P ∧ Prop41_2E D.P ∧ Prop41_3E D.P ∧
       Prop41NotInvariantE D.P) ∧
     (Thm42E D.P ∧ Cor43E D ∧ Rem61_5 D.P ∧ Cor46E D ∧ Rem47PolesE D) ∧
     (ExpWellDefinedE D.P ∧ Thm54E D.P ∧ Thm57E D.P) :=
-  ⟨⟨thm36_1E _, thm36_2E _, thm36_3E _⟩,
+  ⟨⟨thm36_1E _, thm36_2E _, thm36_3E _, thm36_3IndepE _⟩,
     ⟨gammaWellDefinedE _, prop41_1E _, prop41_2E _, prop41_3E _, prop41NotInvariantE _⟩,
     ⟨thm42E _, cor43E D, rem61_5 _, cor46E D, rem47PolesE D⟩,
     ⟨expWellDefinedE _, thm54E _, thm57E _⟩⟩

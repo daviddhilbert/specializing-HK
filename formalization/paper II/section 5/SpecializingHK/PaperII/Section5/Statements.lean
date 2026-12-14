@@ -155,7 +155,8 @@ section Classes
 variable [CharZero (VF M)] {G : Type} [LinearOrderedCommGroupWithZero G] [Valued (VF M) G]
   (hv : ∀ x y : VF M, VFValued.predV x y ↔ Valued.v x ≤ Valued.v y)
 
-/-- **Condition (5.1)** over a base `𝕋` that contains `𝕊`, `c` and `t`: for all objects `𝐄_i[c]`
+/-- **Condition (5.1)** over a base `𝕋` that contains `𝕊` (it is used, in `Cond51`, for the base
+`𝕊⟨c, t⟩`, which contains `c` and `t`, so that the objects below exist): for all objects `𝐄_i[c]`
 and `𝐄_i[c + t]` over `𝕋`,
 `∑_i n_i [𝔪^j × 𝐄_i[c]] = ∑_i n_i [𝔪^j × 𝐄_i[c + t]]` in `K^b μVF[j + k]_𝕋`. -/
 def Cond51Over (T : PaperBase M) {S : PaperBase M} (hST : S.base ≤ T.base) {r k : ℕ}
@@ -262,8 +263,7 @@ def IsBernD {T : PaperBase M} {n : ℕ} (G : MvPolynomial (Fin n) (VF M))
 datum of dimension `n`
 * (i) over every base `𝕋 ⊇ 𝕊` that contains `a` and an element `r` of valuation `γ`;
 * (ii) over `𝕊⟨a⟩` if `γ = ρ(a)` for a function `ρ : V → Γ` definable over `𝕊` on a set
-  `V ⊆ VF^n` definable over `𝕊` and `a ∈ V` (the paper says "a definable function `ρ`"; it must be
-  definable over `𝕊`). -/
+  `V ⊆ VF^n` definable over `𝕊` and `a ∈ V`. -/
 def BernDatum : Prop :=
   ∀ (S : PaperBase M) {n : ℕ} (G : MvPolynomial (Fin n) (VF M)), G ≠ 0 → CoeffsIn S G →
     (∀ (T : PaperBase M), S.base ≤ T.base → ∀ (a : Fin n → VF M) (r : VF M) (hr : r ≠ 0),

@@ -9,7 +9,7 @@ import «section 3».GammaMeasuredVFProductArrows
 /-!
 # Theorem 3.6 (3)
 
-Family form of Theorem 3.6 (3) (`thm36_3 : Thm36_3`):
+Family form of Theorem 3.6 (3) with the canonical presentations (`thm36_3Graph : Thm36_3Graph`):
 * **(a)** quantifier-free presentations `g_i` of the fibre Jacobians of the commuting bijections
   `θ_i` in every model of `ACVFpt` at every `(b, c) ∈ B`;
 * **(b)** finiteness of `σ` on `L^k`, non-vanishing / finiteness of `jacobianL` on `X_L`, and the
@@ -48,7 +48,7 @@ private theorem qfSubst {α β : Type} {n : ℕ} {φ : LRV.BoundedFormula α n}
     · exact (BoundedFormula.IsAtomic.rel _ _).isQF
   | imp _ _ h₁ h₂ => exact h₁.imp h₂
 
-private theorem pointedQE {α : Type} (φ : LRVpt.Formula α) :
+theorem pointedQE {α : Type} (φ : LRVpt.Formula α) :
     ∃ ψ : LRVpt.Formula α, ψ.IsQF ∧
       ∀ (K : Type) [LRV.Structure K] (pt : K), ModelsTheory pt ACVFpt →
         ∀ a, Holds pt ψ a ↔ Holds pt φ a := by
@@ -75,7 +75,7 @@ private theorem pointedQE {α : Type} (φ : LRVpt.Formula α) :
     (BoundedFormula.realize_constantsVarsEquiv (M := Pointed K pt) (φ := φ)
       (v := a) (xs := default))
 
-private theorem hasFibreJacobian_unique {K : Type} [LRV.Structure K] [K ⊨ Axioms.ACVF]
+theorem hasFibreJacobian_unique {K : Type} [LRV.Structure K] [K ⊨ Axioms.ACVF]
     {ϖ : K} {α : Type} {s : α → K} {k l : ℕ}
     {θ : LRVpt.Formula (α ⊕ (Fin (k + k) ⊕ Fin (l + l)))}
     (hbij : IsCommutingBij ϖ s θ) {z : Fin l → K}
@@ -97,7 +97,7 @@ section FibreJacobianFormula
 
 attribute [local instance] FirstOrder.Ring.compatibleRingOfRing
 
-private theorem holds_inf {K β : Type} [LRV.Structure K] (ϖ : K)
+theorem holds_inf {K β : Type} [LRV.Structure K] (ϖ : K)
     (φ ψ : LRVpt.Formula β) (a : β → K) :
     Holds ϖ (φ ⊓ ψ) a ↔ Holds ϖ φ a ∧ Holds ϖ ψ a :=
   Formula.realize_inf
@@ -107,17 +107,17 @@ private theorem holds_sup {K β : Type} [LRV.Structure K] (ϖ : K)
     Holds ϖ (φ ⊔ ψ) a ↔ Holds ϖ φ a ∨ Holds ϖ ψ a :=
   Formula.realize_sup
 
-private theorem holds_imp {K β : Type} [LRV.Structure K] (ϖ : K)
+theorem holds_imp {K β : Type} [LRV.Structure K] (ϖ : K)
     (φ ψ : LRVpt.Formula β) (a : β → K) :
     Holds ϖ (φ.imp ψ) a ↔ (Holds ϖ φ a → Holds ϖ ψ a) :=
   Formula.realize_imp
 
-private theorem holds_not {K β : Type} [LRV.Structure K] (ϖ : K)
+theorem holds_not {K β : Type} [LRV.Structure K] (ϖ : K)
     (φ : LRVpt.Formula β) (a : β → K) :
     Holds ϖ (∼φ) a ↔ ¬ Holds ϖ φ a :=
   Formula.realize_not
 
-private theorem holds_relabel {K β γ : Type} [LRV.Structure K] (ϖ : K)
+theorem holds_relabel {K β γ : Type} [LRV.Structure K] (ϖ : K)
     (φ : LRVpt.Formula β) (f : β → γ) (a : γ → K) :
     Holds ϖ (φ.relabel f) a ↔ Holds ϖ φ (a ∘ f) :=
   Formula.realize_relabel
@@ -127,7 +127,7 @@ private theorem holds_iInf {K β ι : Type} [LRV.Structure K] [Finite ι] (ϖ : 
     Holds ϖ (Formula.iInf φ) a ↔ ∀ i, Holds ϖ (φ i) a :=
   BoundedFormula.realize_iInf
 
-private theorem holds_equal {K β : Type} [LRV.Structure K] (ϖ : K)
+theorem holds_equal {K β : Type} [LRV.Structure K] (ϖ : K)
     (t₁ t₂ : LRVpt.Term β) (a : β → K) :
     Holds ϖ (t₁.equal t₂) a ↔
       t₁.realize (M := Section2.Pointed K ϖ) a = t₂.realize (M := Section2.Pointed K ϖ) a :=
@@ -146,7 +146,7 @@ private theorem realize_ptVFZero {K β : Type} [LRV.Structure K] (ϖ : K) (a : �
     (Sum.inl Fn.vfZero) Fin.elim0).trans
     (congrArg (Structure.funMap (L := LRV) (M := K) Fn.vfZero) (Subsingleton.elim _ _))
 
-private theorem realize_ptRVZero {K β : Type} [LRV.Structure K] (ϖ : K) (a : β → K) :
+theorem realize_ptRVZero {K β : Type} [LRV.Structure K] (ϖ : K) (a : β → K) :
     (PtTerm.rvZero : LRVpt.Term β).realize (M := Section2.Pointed K ϖ) a = iRVZero :=
   (Term.realize_func (L := LRVpt) (M := Section2.Pointed K ϖ) (Section2.Pointed.mk ϖ ∘ a)
     (Sum.inl Fn.rvZero) Fin.elim0).trans
@@ -382,7 +382,7 @@ private theorem holds_allVF {K β : Type} [LRV.Structure K] (ϖ : K) {n : ℕ}
     rw [hv_eq]
     exact h _
 
-private theorem holds_exVF {K β : Type} [LRV.Structure K] (ϖ : K) {n : ℕ}
+theorem holds_exVF {K β : Type} [LRV.Structure K] (ϖ : K) {n : ℕ}
     (φ : LRVpt.Formula (β ⊕ (Fin n ⊕ Fin 0))) (a : β → K) :
     Holds ϖ (exT φ) a ↔
       ∃ x : Fin n → VFType (M := K),
@@ -1590,7 +1590,7 @@ private theorem downward_iInf {α : Type} {r : ℕ} (f : Fin r → LRVpt.Formula
     | cons i xs ih => exact (hf i).inf ih
   exact fold _
 
-private theorem eventually_of_downward_on {p q : ℕ}
+theorem eventually_of_downward_on {p q : ℕ}
     (B : LRVpt.Formula (Fin p ⊕ Fin q)) (hB : B.IsQF)
     (Θ : LRVpt.Formula (Fin p ⊕ Fin q)) (hΘ : Downward Θ)
     (hAmb : ∀ (R : HenRealization) (s : Fin p ⊕ Fin q → R.M),
@@ -1603,12 +1603,12 @@ private theorem eventually_of_downward_on {p q : ℕ}
   exact hAmb R (Subtype.val ∘ s) (sorted_in_ambient R s hs)
     ((holds_substructure_iff_of_isQF R.S.base R.mem hB s).mp hBs)
 
-private def θRel {p q k l_i : ℕ} {W : Type}
+def θRel {p q k l_i : ℕ} {W : Type}
     (f_bc : Fin p ⊕ Fin q → W) (f_xy : Fin (k + k) → W) (f_e : Fin l_i → W) :
     (Fin p ⊕ Fin q) ⊕ (Fin (k + k) ⊕ Fin (l_i + l_i)) → W :=
   Sum.elim f_bc (Sum.elim f_xy (Fin.addCases (motive := fun _ => W) f_e f_e))
 
-private theorem holds_θRel {K W : Type} [LRV.Structure K] (ϖ : K) {p q k l_i : ℕ}
+theorem holds_θRel {K W : Type} [LRV.Structure K] (ϖ : K) {p q k l_i : ℕ}
     (θ_i : LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin (k + k) ⊕ Fin (l_i + l_i))))
     (f_bc : Fin p ⊕ Fin q → W) (f_xy : Fin (k + k) → W) (f_e : Fin l_i → W) (a : W → K) :
     Holds ϖ (θ_i.relabel (θRel f_bc f_xy f_e)) a ↔
@@ -1784,7 +1784,7 @@ private theorem eventually_sigma_finite {p q k : ℕ}
   rw [FormCode.valueL, Finset.sum_congr rfl fun j _ => hval j, ← WithTop.coe_sum]
   exact WithTop.coe_ne_top
 
-private theorem eventually_g_functional {p q k l_i : ℕ}
+theorem eventually_g_functional {p q k l_i : ℕ}
     (B : LRVpt.Formula (Fin p ⊕ Fin q)) (hB : B.IsQF)
     (θ_i : LRVpt.Formula ((Fin p ⊕ Fin q) ⊕ (Fin (k + k) ⊕ Fin (l_i + l_i)))) (hθ : θ_i.IsQF)
     (g_i : LRVpt.Formula (((Fin p ⊕ Fin q) ⊕ (Fin k ⊕ Fin l_i)) ⊕ (Fin 1 ⊕ Fin 0)))
@@ -2674,7 +2674,7 @@ end Thm36Three
 
 open Thm36Three in
 /-- **Theorem 3.6 (3)**, family form. -/
-theorem thm36_3 : Thm36_3 := by
+theorem thm36_3Graph : Thm36_3Graph := by
   intro p q k B hB χX χY χF N r l ξ ε θ hData
   obtain ⟨hθ_qf, hθ_bij, hDataL⟩ := hData
   constructor

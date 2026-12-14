@@ -10,6 +10,7 @@ import SpecializingHK.PaperII.Section3.Thm36One
 import SpecializingHK.PaperII.Section3.Thm36Two
 import SpecializingHK.PaperII.Section3.JacobianMorphism
 import SpecializingHK.PaperII.Section3.Thm36Three
+import SpecializingHK.PaperII.Section3.Thm36Pres
 
 /-!
 # Paper II, Section 3: the statements in the paper's numbering
@@ -82,16 +83,31 @@ graph `χ_F(L)`, for `p_L > N` and `(b, c) ∈ B(L)`. -/
 theorem theorem_3_6_2 : Section3.Thm36_2 :=
   Section3.thm36_2_of_prop35 proposition_3_5
 
-/-- **Theorem 3.6 (3)**, family form, for every datum `(ξ_i, ε_i, H_i)` as in (2): quantifier-free
-presentations `vv ∘ g_i` of `(x, z) ↦ J_{H_{i,z}}(x)` exist, and for every such presentation and
-every definable `σ : VF^k → Γ` there is `N_σ` such that for `p_L > N_σ`, `J_L` is a function
-`X_L → ℚ` and `∫_{Y_L} q_L^{-σ(y)} dμ_L(y) = ∫_{X_L} q_L^{-σ(F_L(x)) - J_L(x)} dμ_L(x)`. -/
+/-- **Theorem 3.6 (3)**, family form, for every datum `(ξ_i, ε_i, H_i)` as in (2): the functions
+`(x, z) ↦ J_{H_{i,z}}(x)` have presentations in the sense of Lemma I.2.2; for any such
+presentations, with `J_L` their value, and every `σ : VF^k → Γ` definable over `𝕊_ϖ` and given with
+a presentation, there is `N_σ ≥ N` such that for `p_L > N_σ`:
+(a) `σ` takes values in `ℚ` on `L^k` and `J_L` takes values in `ℚ` on `X_L`;
+(b) the change of variables formula holds:
+```
+∫_{Y_L} q_L^{-σ(y)} dμ_L(y) = ∫_{X_L} q_L^{-σ(F_L(x)) - J_L(x)} dμ_L(x).
+``` -/
 theorem theorem_3_6_3 : Section3.Thm36_3 := Section3.thm36_3
 
+/-- **Theorem 3.6 (3)**, last sentence: another choice of the presentations changes `J_L` only for
+finitely many values of `p_L`. -/
+theorem theorem_3_6_3_independent : Section3.Thm36_3Indep := Section3.thm36_3Indep
+
+/-- **Theorem 3.6 (3)** with the canonical presentations `vv ∘ g_i`, `g_i` the graph of the
+Jacobian of `H_{i,z}` where it is defined and nonzero and of `1` elsewhere (the form from which
+`theorem_3_6_3` is derived). -/
+theorem theorem_3_6_3_graph : Section3.Thm36_3Graph := Section3.thm36_3Graph
+
 /-- **Theorem 3.6**, (1)–(3) together, in family form (the paper's statement is the case of no
-parameters, `p = q = 0`, `B` a point). -/
-theorem theorem_3_6 : Section3.Thm36_1 ∧ Section3.Thm36_2 ∧ Section3.Thm36_3 :=
-  ⟨theorem_3_6_1, theorem_3_6_2, theorem_3_6_3⟩
+parameters, `p = q = 0`, `B` a point), with the independence of the presentation in (3). -/
+theorem theorem_3_6 :
+    Section3.Thm36_1 ∧ Section3.Thm36_2 ∧ Section3.Thm36_3 ∧ Section3.Thm36_3Indep :=
+  ⟨theorem_3_6_1, theorem_3_6_2, theorem_3_6_3, theorem_3_6_3_independent⟩
 
 /-- **Remark 3.4** (the example): the origin is the only `ℚ((t))`-point of `y₁² = 2 y₂²`, and it is
 not isolated. -/
