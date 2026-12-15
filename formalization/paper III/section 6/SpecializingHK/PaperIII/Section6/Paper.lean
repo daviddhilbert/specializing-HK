@@ -8,6 +8,10 @@ import SpecializingHK.PaperIII.Section6.Uniform61
 import SpecializingHK.PaperIII.Section6.Ultra61
 import SpecializingHK.PaperIII.Section6.Laurent62
 import SpecializingHK.PaperIII.Section6.Density63
+import SpecializingHK.PaperIII.Section3.NoUnit
+import SpecializingHK.PaperIII.Section6.AfterProp35E
+import SpecializingHK.PaperIII.Section6.FnPrEDomainE
+import SpecializingHK.PaperIII.Section6.AfterProp37FourierE
 
 /-!
 # Paper III, Section 6: the statements in the paper's numbering
@@ -66,6 +70,51 @@ abbrev remark_6_1_1_largePPE := @Section6.largePPE
 the comparison with `K^b μVF`, and base change from `𝕊_{E,ϖ}` to larger bases. -/
 theorem remark_6_1_1_section_3_1 : type_of% @Section6.section_3_1_E :=
   @Section6.section_3_1_E
+
+/-- **Remark 6.1 (1), §3.1: the rings `fn(A, KRC)` and `fn(A, KCC)` need not have a unit**, over `𝕊_{E,ϖ}`. Section 3's
+statement holds for every paper-I base `S`, in particular for the base `S` with `S.base = 𝕊_{E,ϖ}` used here: for
+`A = VF` every function has bounded support, the characteristic function `g` of a ball disjoint from the support of `f`
+satisfies `f g = 0 ≠ g`, and there is no unit. -/
+theorem remark_6_1_1_no_unit :
+    (type_of% @Section3.fn_VF_no_unit) ∧ (type_of% @Section3.fn_VFn_no_unit) :=
+  ⟨@Section3.fn_VF_no_unit, @Section3.fn_VFn_no_unit⟩
+
+/-- **Remark 6.1 (1), the sentence after Proposition 3.5** over `𝕊_{E,ϖ}`, for the complex specialization `spCE` on
+`KCC`, the map the sentence follows, for the pairs `(T, ψ)` with `v_T(ϖ_T)` of a given parity. -/
+theorem remark_6_1_1_not_injective_KCC :
+    (type_of% @Section6.spCE_not_injective_odd) ∧ (type_of% @Section6.spCE_not_injective_even) :=
+  ⟨@Section6.spCE_not_injective_odd, @Section6.spCE_not_injective_even⟩
+
+/-- **Remark 6.1 (1), Proposition 3.5 (5), the last sentence** over `𝕊_{E,ϖ}`: for finitely many functions in
+`fn(A, KCC)` and finitely many identities between them, the numerical identities hold for all `T ∈ 𝔏_E` with `p_T`
+larger than one bound, uniformly in the root, `a` and `ψ`. -/
+theorem remark_6_1_1_proposition_3_5_5_finite :
+    (type_of% @Section6.proposition_3_5_5_finite_E) ∧ (type_of% @Section6.proposition_3_5_5_finite_eq_E) :=
+  ⟨@Section6.proposition_3_5_5_finite_E, @Section6.proposition_3_5_5_finite_eq_E⟩
+
+/-- **Remark 6.1 (1), Corollary 3.4 (2), partial integrals over the fibres of `A`** over `𝕊_{E,ϖ}`: for
+`f ∈ fn(A, KRC)`, `pr_E(f) ∈ fn(pr_E(A), KRC)`, and for `p_T` large, uniformly in the root and in `a`, its local value
+at `a` is `∫_{A_a(T)} f_T dx`; the same for definable families over `𝕊_{E,ϖ}⟨c⟩`, uniformly in `c ∈ C(T)`. -/
+theorem remark_6_1_1_corollary_3_4_2_domain : type_of% @Section6.corollary_3_4_2_domain_E :=
+  @Section6.corollary_3_4_2_domain_E
+
+/-- **Remark 6.1 (1), the text after Proposition 3.7, the Fourier half of (3) on a bounded range** over `𝕊_{E,ϖ}`: for
+a distribution that need not be uniform, the specialization of `fourierDist 𝔇` on a bounded range is the Fourier
+transform of the specialization of `𝔇` on the dual range, with one bound for all roots and characters. -/
+theorem remark_6_1_1_proposition_3_7_fourier_range :
+    (type_of% @Section6.fourierDist_bounded_range_spec_E) ∧
+      (type_of% @Section6.fourierDist_bounded_range_linear_E) :=
+  ⟨@Section6.fourierDist_bounded_range_spec_E, @Section6.fourierDist_bounded_range_linear_E⟩
+
+/-- **Remark 6.1 (1), further results of Section 3 over `𝕊_{E,ϖ}`**, bundled: no unit in the function rings, the
+non-injectivity of `spCE` per parity, one bound for finitely many identities in Proposition 3.5 (5), partial integrals
+over the fibres in Corollary 3.4 (2), and the bounded-range Fourier half of Proposition 3.7 (3). -/
+theorem remark_6_1_1_supplements :
+    (type_of% @remark_6_1_1_no_unit) ∧ (type_of% @remark_6_1_1_not_injective_KCC) ∧
+      (type_of% @remark_6_1_1_proposition_3_5_5_finite) ∧ (type_of% @remark_6_1_1_corollary_3_4_2_domain) ∧
+      (type_of% @remark_6_1_1_proposition_3_7_fourier_range) :=
+  ⟨remark_6_1_1_no_unit, remark_6_1_1_not_injective_KCC, remark_6_1_1_proposition_3_5_5_finite,
+    remark_6_1_1_corollary_3_4_2_domain, remark_6_1_1_proposition_3_7_fourier_range⟩
 
 /-- **Remark 6.1 (1), Proposition 3.1** over `𝕊_{E,ϖ}`: the real specialization. -/
 noncomputable abbrev remark_6_1_1_spE := @Section6.spE

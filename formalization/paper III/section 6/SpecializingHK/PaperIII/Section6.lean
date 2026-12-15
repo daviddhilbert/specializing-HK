@@ -15,6 +15,9 @@ import SpecializingHK.PaperIII.Section6.Uniform61Aux3
 import SpecializingHK.PaperIII.Section6.Uniform61Aux4
 import SpecializingHK.PaperIII.Section6.Uniform61
 import SpecializingHK.PaperIII.Section6.Ultra61
+import SpecializingHK.PaperIII.Section6.AfterProp35E
+import SpecializingHK.PaperIII.Section6.FnPrEDomainE
+import SpecializingHK.PaperIII.Section6.AfterProp37FourierE
 import SpecializingHK.PaperIII.Section6.Paper
 
 /-!

@@ -14,6 +14,10 @@ import SpecializingHK.PaperIII.Section3.ClosureCorollaries
 import SpecializingHK.PaperIII.Section3.FamilyKRCClosure
 import SpecializingHK.PaperIII.Section3.FamilyKCCClosure
 import SpecializingHK.PaperIII.Section3.AfterProp37Dist
+import SpecializingHK.PaperIII.Section3.NoUnit
+import SpecializingHK.PaperIII.Section3.FnPrEDomain
+import SpecializingHK.PaperIII.Section3.AfterProp35
+import SpecializingHK.PaperIII.Section3.AfterProp37Fourier
 import SpecializingHK.PaperI.Section5.Paper
 
 /-!
@@ -87,6 +91,13 @@ alias defn_F_rings_bounded := SpecializingHK.PaperI.input_diamond_boundedness
 /-- **§3.1**: objects with the same class in `K^⋄_𝕊` have the same class in `K^b μVF[k]_𝕊`. -/
 alias defn_F_rings_bounded_class := Section3.diamond_class_bdd
 
+/-- **§3.1, the rings `fn(A, KRC)` and `fn(A, KCC)` need not have a unit**: for `A = VF` (and `A = VFⁿ`, `n ≥ 1`),
+every function has bounded support, the characteristic function `g` of a ball disjoint from the support of `f`
+satisfies `f g = 0 ≠ g`, and there is no unit. -/
+theorem defn_F_rings_no_unit :
+    (type_of% @Section3.fn_VF_no_unit) ∧ (type_of% @Section3.fn_VFn_no_unit) :=
+  ⟨@Section3.fn_VF_no_unit, @Section3.fn_VFn_no_unit⟩
+
 /-- **§3.1, base change** (rings, functions, integrals, `KCC`, `fn(A, KCC)`, objects). -/
 theorem base_change :
     (type_of% @Section3.base_change) ∧ (type_of% @Section3.base_change_objects) ∧
@@ -128,6 +139,20 @@ theorem proposition_3_5_not_injective :
     (type_of% @Section3.sp_not_injective_odd) ∧ (type_of% @Section3.sp_not_injective_even) :=
   ⟨@Section3.sp_not_injective_odd, @Section3.sp_not_injective_even⟩
 
+/-- **The sentence after Proposition 3.5**, for the complex specialization `sp : KCC_{𝕊_ϖ} → ℂ^𝔓/𝔉` of Proposition
+3.5 (4), the map the sentence follows, for the pairs `(L, ψ)` with `v_L(ϖ_L)` of a given parity; the formula of
+Proposition 3.5 (4) determines the homomorphism (`spC_unique`). -/
+theorem proposition_3_5_not_injective_KCC :
+    (type_of% @Section3.spC_not_injective_odd) ∧ (type_of% @Section3.spC_not_injective_even) ∧
+      (type_of% @Section3.spC_unique) :=
+  ⟨@Section3.spC_not_injective_odd, @Section3.spC_not_injective_even, @Section3.spC_unique⟩
+
+/-- **Proposition 3.5 (5), the last sentence**: for finitely many functions in `fn(A, KCC)` and finitely many
+identities between them (integer polynomial expressions without constant term), the numerical identities hold for all
+`L` with `p_L` larger than one bound, uniformly in `a` and `ψ`. -/
+theorem proposition_3_5_5_finitely_many : type_of% @Section3.proposition_3_5_5_finite :=
+  @Section3.proposition_3_5_5_finite
+
 /-- **Proposition 3.2** (1), (2), (3). -/
 theorem proposition_3_2 :
     (type_of% @Section3.proposition_3_2_1_values) ∧ (type_of% @Section3.proposition_3_2_1_q) ∧
@@ -160,6 +185,20 @@ theorem corollary_3_4 :
     @Section3.corollary_3_4_2_family_prPerm, @Section3.corollary_3_4_2_family_integral,
     @Section3.corollary_3_4_3_family_jac, @Section3.KRCFamily.exists_prPerm, @Section3.KRCFamily.exists_integral,
     @Section3.KRCFamily.exists_affine, @Section3.KRCFamily.exists_jac⟩
+
+/-- **Corollary 3.4 (2), partial integrals over the fibres of `A`**: for `f ∈ fn(A, KRC)` and `E ⊆ [n]`,
+`pr_E(f) ∈ fn(pr_E(A), KRC)`, and for `p_L` large, uniformly in `a`, its specialization at `a` is `∫_{A_a(L)} f_L dx`;
+the same for definable families over `𝕊_ϖ⟨c⟩`, uniformly in `c ∈ C(L)`. -/
+theorem corollary_3_4_2_domain :
+    (type_of% @Section3.corollary_3_4_2_prE_domain) ∧ (type_of% @Section3.corollary_3_4_2_prE_domain_germ) ∧
+      (type_of% @Section3.corollary_3_4_2_pint_domain) ∧ (type_of% @Section3.corollary_3_4_2_prPerm_domain) ∧
+      (type_of% @Section3.corollary_3_4_2_family_prE_domain_closed) ∧
+      (type_of% @Section3.corollary_3_4_2_family_prPerm_domain_closed) ∧
+      (type_of% @Section3.corollary_3_4_2_family_pint_domain) :=
+  ⟨@Section3.corollary_3_4_2_prE_domain, @Section3.corollary_3_4_2_prE_domain_germ,
+    @Section3.corollary_3_4_2_pint_domain, @Section3.corollary_3_4_2_prPerm_domain,
+    @Section3.corollary_3_4_2_family_prE_domain_closed, @Section3.corollary_3_4_2_family_prPerm_domain_closed,
+    @Section3.corollary_3_4_2_family_pint_domain⟩
 
 /-- **Proposition 3.5** (1)–(5), and the same for definable families of representatives over a set of parameters,
 uniformly in the parameters (`proposition_3_5_family_*`). -/
@@ -225,6 +264,18 @@ theorem proposition_3_7_remarks :
   ⟨@Section3.almostInt_bounded_family_zero, @Section3.almostInt_one_box_spec,
     @Section3.dist_bounded_range_spec, @Section3.exp_uniform, @Section3.exp_dist_uniform,
     @Section3.almostInt_bounded_range_dist⟩
+
+/-- **The text after Proposition 3.7, the Fourier half of (3) on a bounded range**: for a distribution `𝔇` that need
+not be uniform and a bounded range of boxes and radii (the box of `e`, the radii between `v(c₁)` and `v(c₂)`), the
+specialization of `fourierDist 𝔇` on that range is, for `p_L` larger than a bound depending on the range, the Fourier
+transform of the specialization of `𝔇` on the dual range (`fourierDist_bounded_range_spec`; as linear functionals on
+the Schwartz–Bruhat functions of the range, `fourierDist_bounded_range_linear`). -/
+theorem proposition_3_7_remarks_fourier :
+    (type_of% @Section3.fourierDist_bounded_range_spec) ∧
+      (type_of% @Section3.fourierDist_bounded_range_linear) ∧
+      (type_of% @Section3.extend_cube_additive_on_range) :=
+  ⟨@Section3.fourierDist_bounded_range_spec, @Section3.fourierDist_bounded_range_linear,
+    @Section3.extend_cube_additive_on_range⟩
 
 /-- **Proposition 3.8**, with `L* ⊨ HEN₀` and the existence of the ultraproduct. -/
 theorem proposition_3_8 :

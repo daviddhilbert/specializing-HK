@@ -9,6 +9,12 @@ import SpecializingHK.PaperIII.Section4.RelativeK
 import SpecializingHK.PaperIII.Section4.RunningText
 import SpecializingHK.PaperIII.Section4.TransportsBases
 import SpecializingHK.PaperIII.Section4.SettingExists
+import SpecializingHK.PaperIII.Section4.InvolutionKExp
+import SpecializingHK.PaperIII.Section4.CoefficientLociUniform
+import SpecializingHK.PaperIII.Section4.BaseChangeKDiffers
+import SpecializingHK.PaperIII.Section4.WeilRelative
+import SpecializingHK.PaperIII.Section4.EvZPoints
+import SpecializingHK.PaperIII.Section4.ExpPrescribedH
 
 /-!
 # Paper III, Section 4: the statements in the paper's numbering
@@ -78,6 +84,11 @@ noncomputable abbrev definition_4_2 := @Section4.LaurentSetting.evZ
 /-- **Definition 4.2, the sum is finite.** -/
 alias definition_4_2_finite := Section4.LaurentSetting.evZ_finite
 
+/-- **After Definition 4.2**: the points of `U_{γ,w}` over `k^a` correspond to the points `u ∈ U(K′)` with
+`vrv(u) = γ` and `ω_f(u) = w`, through `u ↦ u rv(t)^{-γ}`, with inverse `ξ ↦ ξ rv(t)^γ` (`γ ∈ ℤ^m`). -/
+theorem definition_4_2_points : type_of% @Section4.evSet_points_bijOn :=
+  @Section4.evSet_points_bijOn
+
 /-- **Lemma 4.3.** `ev^ℤ` induces a ring homomorphism `K μRV^db[*]_K → 𝐊_k`. -/
 theorem lemma_4_3 :
     (type_of% @Section4.LaurentSetting.evZRing_objectClass) :=
@@ -128,6 +139,25 @@ theorem proposition_4_7 :
       (type_of% @Section4.LaurentSetting.proposition_4_7_3) :=
   ⟨@Section4.LaurentSetting.proposition_4_7_2, @Section4.LaurentSetting.proposition_4_7_3⟩
 
+/-- **Proposition 4.7 (3) and the paragraph after Example 4.12**: `μ_{K_e}` differs from `μ_K` and is not
+determined by it, for every `e ≥ 2` (the disc values for `δ = -v(t)/e`), on `K^⋄_K`, `KRC_K` and `KCC_K`; the
+settings `K_e` exist; the nonvanishing input is `𝕃 ≠ 1` in `𝐊_k`, by the finite-field realizations. -/
+theorem proposition_4_7_3_differs :
+    (type_of% @Section4.KL_one_ne_one) ∧ (type_of% @Section4.LaurentSetting.exists_ramified) ∧
+      (type_of% @Section4.LaurentSetting.proposition_4_7_3_e_values) ∧
+      (type_of% @Section4.LaurentSetting.muK_ramified_e_differs) ∧
+      (type_of% @Section4.LaurentSetting.muK_ramified_e_not_determined) ∧
+      (type_of% @Section4.LaurentSetting.muK_ramified_differs) ∧
+      (type_of% @Section4.LaurentSetting.muK_ramified_not_determined) ∧
+      (type_of% @Section4.LaurentSetting.muKRC_ramified_not_determined) ∧
+      (type_of% @Section4.LaurentSetting.muExpK_ramified_not_determined) :=
+  ⟨@Section4.KL_one_ne_one, @Section4.LaurentSetting.exists_ramified,
+    @Section4.LaurentSetting.proposition_4_7_3_e_values, @Section4.LaurentSetting.muK_ramified_e_differs,
+    @Section4.LaurentSetting.muK_ramified_e_not_determined, @Section4.LaurentSetting.muK_ramified_differs,
+    @Section4.LaurentSetting.muK_ramified_not_determined,
+    @Section4.LaurentSetting.muKRC_ramified_not_determined,
+    @Section4.LaurentSetting.muExpK_ramified_not_determined⟩
+
 /-! ## §4.3, jets, families and integrals with an additive character -/
 
 /-- **§4.3, the fields `E_F = F((t))`** embedded in `𝕌` over `K` exist. -/
@@ -146,6 +176,14 @@ theorem cutoff_coefficient_loci :
     (type_of% @Section4.LaurentSetting.exists_cutoff) ∧
       (type_of% @Section4.LaurentSetting.coeffLocus_finite) :=
   ⟨@Section4.LaurentSetting.exists_cutoff, @Section4.LaurentSetting.coeffLocus_finite⟩
+
+/-- **Before Proposition 4.9, the values of the form**: for a presentation `(d, τ)` of the form over `K`, at the
+points over every field `E_F` the `d`-th powers of the values lie in the value group, and the values lie in
+`d^{-1}ℤ ∩ [-β, β]` for one `β` chosen before `F`. -/
+theorem proposition_4_9_form_values :
+    (type_of% @Section4.coefficientFormPowers_in_valueGroup_uniform) ∧
+      (type_of% @Section4.coefficientFormValues_uniform) :=
+  ⟨@Section4.coefficientFormPowers_in_valueGroup_uniform, @Section4.coefficientFormValues_uniform⟩
 
 /-- **Proposition 4.9 (jet formula)**, and the independence of the cutoff from its proof. -/
 theorem proposition_4_9 :
@@ -177,6 +215,15 @@ theorem theorem_4_11 :
       (type_of% @Section4.LaurentSetting.theorem_4_11_baseChange) :=
   ⟨@Section4.LaurentSetting.theorem_4_11, @Section4.LaurentSetting.theorem_4_11_baseChange⟩
 
+/-- **The definition before Theorem 4.11, for a prescribed `h`**: for every `h ≥ 0` such that `Φ` vanishes outside
+`t^{-h} 𝒪`, `Φ` has a representative with fibres depending only on the coset modulo `𝔐` for which `D_Φ = 𝔸^{h+1}_k`
+and `H = 1` work, and every such `h` and representative give `μ^exp_K(Φ)`. -/
+theorem definition_4_11_prescribed_h :
+    (type_of% @Section4.LaurentSetting.existsNormalizedPhaseRep_prescribedH) ∧
+      (type_of% @Section4.LaurentSetting.muExpK_eq_of_prescribedH) :=
+  ⟨@Section4.LaurentSetting.existsNormalizedPhaseRep_prescribedH,
+    @Section4.LaurentSetting.muExpK_eq_of_prescribedH⟩
+
 /-- **Example 4.12.** -/
 theorem example_4_12 :
     (type_of% @Section4.example_4_12_unit) ∧ (type_of% @Section4.LaurentSetting.example_4_12_weil) ∧
@@ -188,6 +235,12 @@ theorem example_4_12 :
     @Section4.LaurentSetting.example_4_12_half, @Section4.LaurentSetting.weilObject_mem,
     @Section4.LaurentSetting.weilObject_labels, @Section4.LaurentSetting.weilObject_form,
     @Section4.LaurentSetting.weilFn_rep⟩
+
+/-- **Example 4.12, the relative class**: over the coefficient `z` of `t^0` in `x`, the relative class of the
+representative of `exp(u x²/2)` on `𝒪` is the point `ū z²/2` with weight `𝕃^{-1/2}` (`weilRelativeClass`: the weight
+of one `x`-jet times `μ^exp_{/D}` of Proposition 4.15). -/
+theorem example_4_12_relative : type_of% @Section4.LaurentSetting.example_4_12_weil_relative :=
+  @Section4.LaurentSetting.example_4_12_weil_relative
 
 /-- **After Example 4.12**: for `k ⊆ k'`, relative classes, `μ^exp_K` and `μ^exp_{/D_A}` are compatible
 with base change (`KR.baseChangeAff`, determined by its fibres). -/
@@ -398,6 +451,14 @@ theorem corollary_4_16 :
 
 /-- **The involution `*` of `𝐊^exp_D`**, `[Y → D, g]^* = [Y → D, -g]` (it fixes the powers of `𝕃`). -/
 noncomputable abbrev involution_KExp := @Section4.KR.star
+
+/-- **The involution `*` of `𝐊^exp_D`** is an involution, sends `[Y → D, g]` to `[Y → D, -g]` and fixes the powers
+of `𝕃`. -/
+theorem involution_KExp_properties :
+    (type_of% @Section4.involution_KExp_involutive) ∧ (type_of% @Section4.involution_KExp_involutive_apply) ∧
+      (type_of% @Section4.involution_KExp_cls) ∧ (type_of% @Section4.involution_KExp_L) :=
+  ⟨@Section4.involution_KExp_involutive, @Section4.involution_KExp_involutive_apply,
+    @Section4.involution_KExp_cls, @Section4.involution_KExp_L⟩
 
 /-- **The involution `*`** of `KCC` and of `fn(A, KCC)`. -/
 theorem involution :

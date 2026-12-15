@@ -135,4 +135,10 @@ import SpecializingHK.PaperIII.Section4.Weil
 import SpecializingHK.PaperIII.Section4.WeilAux1
 import SpecializingHK.PaperIII.Section4.WeilAux2
 import SpecializingHK.PaperIII.Section4.WeilAux3
+import SpecializingHK.PaperIII.Section4.InvolutionKExp
+import SpecializingHK.PaperIII.Section4.CoefficientLociUniform
+import SpecializingHK.PaperIII.Section4.BaseChangeKDiffers
+import SpecializingHK.PaperIII.Section4.WeilRelative
+import SpecializingHK.PaperIII.Section4.EvZPoints
+import SpecializingHK.PaperIII.Section4.ExpPrescribedH
 import SpecializingHK.PaperIII.Section4.Paper

@@ -9,12 +9,13 @@ Proposition 4.10, `μ^exp_K`, Theorem 4.11, Example 4.12, the objects `R_e(𝐀)
 Corollary 4.16, the involutions `*`, the finite-field realizations `T_{q,ψ}`, Proposition 4.17 and the example after
 it).
 
-**Status (2026-12-14).** `lake build` passes with no `sorry`; the axiom audit passes (6686 declarations in 139 modules
+**Status (2026-12-15).** `lake build` passes with no `sorry`; the axiom audit passes (6805 declarations in 145 modules
 use only `propext`, `Classical.choice`, `Quot.sound`) and so does the light check. Every numbered item 4.1–4.17 and the
 results of the running text listed below have declarations in `SpecializingHK.PaperIII.Section4.Paper`, formalized in
-full (about 65,000 lines). Two results from Engler–Prestel enter Corollary 4.16 as explicit hypotheses (see "Cited
+full (about 66,800 lines). Two results from Engler–Prestel enter Corollary 4.16 as explicit hypotheses (see "Cited
 hypotheses"); nothing else is cited. The paper-facing statements of Lemma 4.14 and Proposition 4.15 are the paper's,
-for a single pair `(l_A, H_A)`; the general forms are in `Rel`. The readings are listed under "Deviations and notes".
+for a single pair `(l_A, H_A)`; more general forms (a box and a cutoff per variable) are in `Rel` for the definition,
+(1) and (2), and for (3) with one box on the integrated block. The readings are listed under "Deviations and notes".
 
 ## Building
 
@@ -55,6 +56,12 @@ unused` from the repository root. Do not run `lake update` or `lake exe cache ge
 | `FiniteField` (with `*Aux*`) | models over subrings of `k`, `T_{q,ψ}` |
 | `Positivity` (with `*Aux*`), `PositivityExample` (with `*Aux*`) | the involutions `*`, Proposition 4.17, the example after it |
 | `RunningText` (with `Aux`) | `Γ(K') = ℤ`, `k^a ⊆ 𝕂`, base change along `k ⊆ k'`, Proposition 4.17 (3) in the paper's order |
+| `EvZPoints` | the points of `U_{γ,w}` over `k^a` and of `U(K′)` (after Definition 4.2) |
+| `BaseChangeKDiffers` | `𝕃 ≠ 1` in `𝐊_k`; the settings `K_e`; Proposition 4.7 (3) for every `e ≥ 2`: `μ_{K_e}` differs from `μ_K` and is not determined by it |
+| `CoefficientLociUniform` | the values of the form before Proposition 4.9, in the paper's order of quantifiers |
+| `ExpPrescribedH` | the definition before Theorem 4.11 for a prescribed `h` |
+| `WeilRelative` | the relative class of Example 4.12 |
+| `InvolutionKExp` | the involution `*` of `𝐊^exp_D` is an involution |
 | `Paper` | the statements in the paper's numbering, `SpecializingHK.PaperIII.<kind>_4_<n>` |
 
 ## Encodings
@@ -110,20 +117,23 @@ proofs do not. Status: **proved**, **definition**.
 | §4, the setting `K = k((t)) ⊆ K' = k^a((t)) ⊆ 𝕌` | `setup_4_laurent`, `setup_4_exists`, `setup_4` (`LaurentSetting`, `exists_laurentSetting`, `setup_residueField`, `setup_valueGroup`, `setup_valueGroup'`, `setup_divisibleHull`, `setup_K'_dclClosed`, `setup_residue`) | definition, proved | the embeddings exist (saturation above `|k^a((t))|`); residue field `k`; `Γ(K) = Γ(K') = ℤ`; values definable over `K` rational; `K'` definably closed; `𝕂` algebraically closed, `k^a ⊆ 𝕂` |
 | Lemma 4.1 | `lemma_4_1` (`lemma_4_1_1`, `lemma_4_1_2`) | proved | (1) by ACF quantifier elimination; (2) by rational graph pieces |
 | Definition 4.2 | `definition_4_2_residueSet`, `definition_4_2`, `definition_4_2_finite` (`evSet`, `evZ`, `evZ_finite`) | definition, proved | `γ ∈ (ℤ ∪ {∞})^m` |
+| After Definition 4.2: the points of `U_{γ,w}` over `k^a` | `definition_4_2_points` (`evSet_points_bijOn`) | proved | `u ↦ u rv(t)^{-γ}` is a bijection onto `U_{γ,w}(k^a)`, for `γ ∈ ℤ^m` |
 | Lemma 4.3 | `lemma_4_3` (`evZRing`, `evZRing_objectClass`) | proved | |
 | Lemma 4.4 | `lemma_4_4` (`evZRing_generator`, `evZRing_jvar`) | proved | the generators of Forey–Yin, Notation 4.17, from diamond-integral |
 | Theorem 4.5 | `theorem_4_5` (`muK`, `theorem_4_5`, `muK_u`, `muKRC`, `muKRC_unique`) | proved | Theorem I.5.6 (paper I) |
 | Proposition 4.6 | `proposition_4_6` (`proposition_4_6_1` … `_4`, `proposition_4_6_3_half`; `redObject`, `redObject_labels`, `redObject_mem`, `redObject_form`) | proved | |
 | Proposition 4.7 | `proposition_4_7_1` (`muKRCBase`), `proposition_4_7_1_KD` (`muKBase`), `proposition_4_7` (`proposition_4_7_2`, `_3`) | definition, proved | (2) for `k ⊆ k'` with `K_{k'}` embedded over `K` |
+| Proposition 4.7 (3) and the paragraph after Example 4.12: `μ_{K_e}` differs from `μ_K` and is not determined by it | `proposition_4_7_3_differs` (`KL_one_ne_one`, `exists_ramified`, `proposition_4_7_3_e_values`, `muK_ramified_e_differs`, `muK_ramified_e_not_determined`, `muK_ramified_differs`, `muK_ramified_not_determined`, `muKRC_ramified_not_determined`, `muExpK_ramified_not_determined`) | proved | every `e ≥ 2`, `δ = -v(t)/e`; on `K^⋄_K`, `KRC_K` and `KCC_K`; `𝕃 ≠ 1` by the finite-field realizations |
 | §4.3, the fields `E_F` | `setup_4_EF` (`exists_ext`, `exists_ext_resField`) | proved | for `|F| ≤ |k|` |
 | Lemma 4.8 | `lemma_4_8` (`KVar.eq_of_fibre`, `lemma_4_8_2`) | proved | (1) by the definable comparison and compactness |
+| Before Proposition 4.9: the values of the form | `proposition_4_9_form_values` (`coefficientFormPowers_in_valueGroup_uniform`, `coefficientFormValues_uniform`) | proved | `d` from the given presentation and `β` chosen before the fields `E_F` |
 | Cutoffs, `D_{N,r}(𝐀)` | `cutoff_coefficient_loci` (`exists_cutoff`, `coeffLocus_finite`; `IsCutoff`, `coeffLocus`, `coeffClass`) | proved | |
 | Proposition 4.9 | `proposition_4_9` (`proposition_4_9`, `jetSum_cutoff_indep`) | proved | the chain of Forey–Yin, Corollary 6.37, from diamond-integral |
 | `I_{f/D_A}` | `relative_class` (`relClass`) | definition | boxes per variable |
 | Proposition 4.10 | `proposition_4_10` (`proposition_4_10_1`, `relClass_eq_of_equivalent`, `relClass_change_H`, `relClass_change_l`, `proposition_4_10_2`) | proved | |
-| `μ^exp_K(Φ)` | `mu_exp_of` (`muExpOf`) | definition | |
+| `μ^exp_K(Φ)` | `mu_exp_of` (`muExpOf`); for a prescribed `h`: `definition_4_11_prescribed_h` (`existsNormalizedPhaseRep_prescribedH`, `muExpK_eq_of_prescribedH`) | definition, proved | every `h ≥ 0` bounding the support has a representative with coset fibres for `D_Φ = 𝔸^{h+1}_k`, `H = 1` |
 | Theorem 4.11 | `theorem_4_11` (`theorem_4_11`, `theorem_4_11_baseChange`) | proved | `μ^exp_K` pinned by its value `muExpOf` on every representative with coset fibres |
-| Example 4.12 | `example_4_12` (`example_4_12_unit`, `example_4_12_weil`, `example_4_12_half`; `weilObject`, `weilFn` and their specifications) | proved | through Theorem 4.11 |
+| Example 4.12 | `example_4_12` (`example_4_12_unit`, `example_4_12_weil`, `example_4_12_half`; `weilObject`, `weilFn` and their specifications) | proved | through Theorem 4.11; the relative class over `z`: `example_4_12_relative` (`example_4_12_weil_relative`, `weilRelativeClass` = the weight `𝕃^{-1/2}` of one `x`-jet times `μ^exp_{/D}` of Proposition 4.15) |
 | After Example 4.12, base change along `k ⊆ k'` | `base_change_residue_field` (`KR.baseChangeAff`, `KR.baseChangeAff_fibre`, `relClass_baseChange`, `muExpK_baseChange`, `muExpRel_baseChange`) | definition, proved | the base change over `𝔸^n` is determined by its fibres |
 | `R_e(𝐀)` | `ramified_object` (`ramObject`, `ramObject_labels`, `ramObject_mem`, `ramObject_form`) | definition, proved | Vandermonde; proper invariant |
 | Proposition 4.13 | `proposition_4_13` | proved | `K_2 ⊇ K` with the same constants (see "Deviations") |
@@ -131,9 +141,9 @@ proofs do not. Status: **proved**, **definition**.
 | §4.4, before Lemma 4.14 | `relative_fibre`, `relative_pull`, `relative_push`, `relative_setup` (`KR.push_ι_cls`, `KR.fibre_pull`, `ConsSet.fibreOver`, `KR.restrictFibre`, `KR.restrictFibre_fibre`, `KR.fibre_push`) | definition, proved | the restriction to `ρ^{-1}(p)` is determined by its fibres (Lemma 4.14 over `κ(p)`) |
 | Lemma 4.14 | `lemma_4_14` (`KExp.eq_of_fibre`) | proved | |
 | `(l_A, H_A)` works; `μ^exp_{/D_A}` | `works_setup`, `works_mono`, `exists_works`, `mu_exp_rel` | definition, proved | |
-| Proposition 4.15 | `proposition_4_15_1`, `_1_indep`, `_1_point`, `_1_H`, `_1_l`, `_2`, `_3`, `_3_integral`, `_3_FOrder`, `_4`, `_4_comp`, `_4_phiD`, `_4_condition`, `_4_integral` | proved | single pair `(l_A, H_A)`; general forms in `Rel` |
+| Proposition 4.15 | `proposition_4_15_1`, `_1_indep`, `_1_point`, `_1_H`, `_1_l`, `_2`, `_3`, `_3_integral`, `_3_FOrder`, `_4`, `_4_comp`, `_4_phiD`, `_4_condition`, `_4_integral` | proved | single pair `(l_A, H_A)`; per-variable boxes in `Rel` for (1), (2), and (3) with one box on the integrated block |
 | Corollary 4.16 | `corollary_4_16` (`corollary_4_16_1`, `_2`, `_bases`, `_3`; `transportKRC`, `transportKCC` and their properties) | proved | Engler–Prestel inputs (see "Cited hypotheses"); transports determined by `transportKRC_cls`, `transportFn_value` |
-| The involutions `*` | `involution`, `involution_KExp` (`starFn`, `starKCC`, `starIFn`, `KR.star`) | proved | |
+| The involutions `*` | `involution`, `involution_KExp` (`starFn`, `starKCC`, `starIFn`, `KR.star`); on `𝐊^exp_D`: `involution_KExp_properties` (`involution_KExp_involutive`, `involution_KExp_cls`, `involution_KExp_L`) | proved | |
 | `T_{q,ψ}` | `finite_field_realization` (`ExpModel`, `T_eq_of_cls_eq`, `exists_model`, `T_add`, `T_mul`, `T_timesLine`, `T_star`, `T_pi`, `T_lPow`) | proved | spreading out by quantifier elimination in all characteristics |
 | Proposition 4.17 | `proposition_4_17` (`proposition_4_17_1`, `_2`, `_3_paper`; `proposition_4_17_3_FOrder`) | proved | (3) in the paper's order of the variables; the general lemma in Fourier-ACVF's order |
 | The example after Proposition 4.17 | `example_4_17` (`example_4_17_class`, `example_4_17_not_sum`) | proved | `Φ = 1_A` given by its values; the contradiction through `T_{p,ψ}`, `𝔽_{p^2}` and algebraic integers |
@@ -175,12 +185,20 @@ Everything else is proved here or in the pinned packages, with no cited hypothes
 - **Proposition 4.15 in the paper's conventions.** The paper-facing statements (`lemma_4_14`,
   `proposition_4_15_1` … `proposition_4_15_4_integral` in `Paper`) take a single pair `(l_A, H_A)`
   (`Box.const`, with `D_A = 𝔸^{m(H_A - l_A)}`, `works_setup`), and in (3) two blocks with the variables of `A`
-  first and `D_A × D_B`. They are corollaries of general lemmas in `Rel`:
+  first and `D_A × D_B`. They are corollaries of more general lemmas in `Rel`:
   - boxes with a bound and a cutoff per variable (`Box`), as the paper allows ("the variables of `A` may be
-    divided into blocks");
+    divided into blocks"), for the definition of `μ^exp_{/D_A}` and for (1) and (2); Fubini (3) takes one box
+    (`Box.const`) on the integrated variables and any box on the others, and the affine substitution (4) takes
+    one box on each side. The paper's claim that (3) and (4) also hold with blocks among those variables "with the
+    same proofs" has no Lean statement: (3) would need the jet formula with several groups of cutoffs and (4) the
+    elementary-divisor count for a product of lattices; nothing in the paper uses these forms;
   - Fubini in Fourier-ACVF's order, the variables of `B` first and those of `A` last, with `innerIFn`
     integrating the last block (`proposition_4_15_3_FOrder`); the paper's order is obtained by the block swap
     `swapIFn` (`integralFirst`, `proposition_4_15_3`).
+- **Functions on `A` as functions on the ambient space.** In Propositions 4.10, 4.15 and 4.17 the functions on
+  `A` (or on `C`) are functions on the whole tuple space, read as extended by zero; the statements do not
+  require the representatives to lie over `A`, and the domain and support assertions for projected and substituted
+  functions are not stated separately.
 - **The phase variable first.** Fourier-ACVF's representatives of `fn(A, KCC)` put the phase variable first
   (the paper puts it last). It enters only the definition of `μ^exp_{/D_A}`, and Proposition 4.15 (1)
   (`proposition_4_15_1_indep`: every representative and every `l_Φ ≤ 0 < H_Φ`, `N` witnessing that
@@ -203,7 +221,8 @@ Everything else is proved here or in the pinned packages, with no cited hypothes
 - **`RV_∞`-coordinates in Definition 4.2.** See "Encodings"; the paper writes `U ⊆ RV^m`.
 - **Lemma 4.8 (2)** describes the tuples `(z, ξ)` with all `ξ_i ≠ 0` (the substitution `r_i = ξ_i rv(t)^{γ_i}`
   requires it): the constructible set is pinned down on `{ξ_i ≠ 0}`, which is the paper's set.
-- **Proposition 4.7 (3)** is the paper's example `e = 2`, `δ = -v(t)/2`, which shows that `μ_{K_e}` differs from `μ_K`.
+- **Proposition 4.7 (3)** (`proposition_4_7_3`) is the paper's example `e = 2`, `δ = -v(t)/2`; `proposition_4_7_3_differs`
+  adds that `μ_{K_e}` differs from `μ_K` and is not determined by it, for every `e ≥ 2`, which needs `𝕃 ≠ 1` in `𝐊_k`.
 - **Morphisms of constructible sets** (`ConsSet.Hom`) are morphisms of the ambient affine spaces mapping one
   set into the other; all the maps of §4 (truncations, embeddings of coefficient spaces, projections, `φ_D`) are of
   this kind.

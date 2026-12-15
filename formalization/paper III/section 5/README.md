@@ -77,18 +77,18 @@ Status: **proved** (proved here), **cited hypothesis** (a literature input, an e
 | Proposition 5.1 | `proposition_5_1` (= `proposition_5_1_1` ∧ `proposition_5_1_2`) | proved | |
 | Proposition 5.1 (1) | `proposition_5_1_1` | proved | hypothesis: `HenselizationInput` (fact (c)). |
 | Proposition 5.1 (2) | `proposition_5_1_2` | proved | hypotheses: `HenselizationInput`, `LangWeil`, `GeometricIntegralityOfFibres`, `ChebotarevQuadratic`. |
-| Fact (a), Lang–Weil | `Section5.LangWeil` | cited hypothesis | affine form; see below. |
+| Fact (a), Lang–Weil | `Section5.LangWeil` | cited hypothesis | affine form; see below. The bound `O(q^{d-1})` for algebraic sets of dimension less than `d` is not stated; the Lean proof does not use it. |
 | Fact (b), Chebotarev | `Section5.ChebotarevQuadratic` | cited hypothesis | quadratic case. |
-| Fact (c) | `Section5.HenselizationInput`; `Section5.exists_henselian_rv_eq` | cited hypothesis; proved | the last sentence (the henselization is immediate) is cited; the four extensions are proved for subfields of an algebraically closed valued field. |
+| Fact (c) | `Section5.HenselizationInput`; `Section5.exists_henselian_rv_eq` | cited hypothesis; proved | the last sentence (the henselization is immediate) is cited. The four extensions are not stated with their value groups, residue fields and degrees; what the proof uses of them is proved inside an algebraically closed valued field: adjoining an element of one of these kinds keeps the leading terms in the prescribed set (lemmas of `RVExtension`), and so a henselian subfield with prescribed `rv` exists (`exists_henselian_rv_eq`). |
 | Fact (d), saturation of ultraproducts | — | not used | see the deviations. |
 | EGA IV₃ 9.7.7 | `Section5.GeometricIntegralityOfFibres` | cited hypothesis | |
 | Gordan's alternative | `Section5.gordan_alternative` | proved | over `ℚ`. |
 | Statement `(*)` of Step 1 | `Section5.exists_ringHom_finiteField`; `Section5.ResidueChoiceTwo`, `Section5.residueChoiceTwo` | proved | |
 | After 5.1: the condition on `ϖ` cannot be dropped | `remark_5_1_condition_necessary`, `remark_5_1_condition_necessary_instance` | proved | if `φ` contains `y_i² = ϖ`: `v(ϖ) ∈ 2Γ_F` in `𝕌`, and `v_L(ϖ_L) = 2 v_L(b'_i)` in every `L`; with `b = (-1, √ϖ)` and `φ = (y_2² = ϖ)` all the other hypotheses of (2) hold (`k_F = ℚ`, under `HenselizationInput`), so the conclusion of (2) fails without the condition on `ϖ`. |
 | After 5.1: complete types | `remark_5_1_type_not_realized` | proved | a model with `b ≠ 0`, `0 < n v(ϖ) < v(b)` for all `n`, whose quantifier-free type over `ϖ` is realized in no `L ∈ 𝔏`. |
-| After 5.1: a unit as first coordinate | `remark_5_1_unit_first` | proved | the graph of `h` is quantifier-free definable (paper I's `singletonFormula_tuple`): `φ'(y₀, b)` holds exactly for `y₀ = u`, `φ'` implies `φ`, and `𝕊_ϖ⟨u, b⟩ = 𝕊_ϖ⟨b⟩`. |
+| After 5.1: a unit as first coordinate | `remark_5_1_unit_first` | proved | a quantifier-free `φ'(y₀, y)` (from paper I's `singletonFormula_tuple`) such that `φ'(y₀, b)` holds exactly for `y₀ = u`, `φ'` implies `φ`, and `𝕊_ϖ⟨u, b⟩ = 𝕊_ϖ⟨b⟩`. Uniqueness is stated at `b` only: `φ'` is not shown to be the graph of a function at other tuples, which the application does not need. |
 | After 5.1: algebraic `b` | `remark_5_1_algebraic` | proved | in a saturated `𝕌`, under `HenselizationInput`; the fundamental inequality (Bourbaki VI §8) is proved. |
-| After 5.1: the example | `remark_5_1_example` | proved | for every pseudo-limit `b` of the `a_n`, `Γ_F ⊇ ℤ[1/3] v(ϖ)` and `Γ_F` is not finitely generated; such `b` exist. |
+| After 5.1: the example | `remark_5_1_example` | proved | for every pseudo-limit `b` of the `a_n`, `Γ_F ⊇ ℤ[1/3] v(ϖ)` and `Γ_F` is not finitely generated; such `b` exist. The steps of the paper's argument (the conjugates of `a_n`, and `3^{n+1} v(f_n(b)) ∈ (3ℤ - 1) v(ϖ)` for the minimal polynomial `f_n`) are not stated: the Lean proof computes the valuation of a resultant instead. |
 | After 5.1: "`k_F` need not be finitely generated" | — | not formalized | the paper gives no example or argument for `k_F` (only for `Γ_F`); see the notes. |
 
 ## Cited hypotheses

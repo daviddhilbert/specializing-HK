@@ -15,6 +15,10 @@ import SpecializingHK.PaperIII.Section3.Uniform
 import SpecializingHK.PaperIII.Section3.Ultra
 import SpecializingHK.PaperIII.Section3.BaseChange
 import SpecializingHK.PaperIII.Section3.KRCForm
+import SpecializingHK.PaperIII.Section3.NoUnit
+import SpecializingHK.PaperIII.Section3.FnPrEDomain
+import SpecializingHK.PaperIII.Section3.AfterProp35
+import SpecializingHK.PaperIII.Section3.AfterProp37Fourier
 import SpecializingHK.PaperIII.Section3.Paper
 import SpecializingHK.PaperIII.Section3.SchwartzFamilies
 import SpecializingHK.PaperIII.Section3.FnPrE
