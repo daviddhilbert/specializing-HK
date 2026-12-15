@@ -204,6 +204,10 @@ digraph specializing_hk_stage_1 {
     "input-chebotarev-quadratic" [label="Input\nChebotarev density theorem (quadratic case)", fillcolor="#e7dcf7", tooltip="cited"];
     "input-geometric-integrality-fibres" [label="Input\nGeometric integrality of fibres", fillcolor="#e7dcf7", tooltip="cited"];
   }
+  subgraph cluster_106 {
+    label="III.6. Number-field bases";
+    "iii-remark-6-1" [label="Remark III.6.1\nFourier specialization over number-field bases", fillcolor="#8fd19e", tooltip="formalized"];
+  }
   "notation-2-1" -> "input-acvf-qe" [style=solid];
   "lemma-2-2" -> "notation-2-1" [style=solid];
   "lemma-2-2" -> "input-divisible-hull" [style=dashed];
@@ -901,4 +905,30 @@ digraph specializing_hk_stage_1 {
   "ii-remark-6-1" -> "ii-theorem-5-4" [style=dashed];
   "ii-remark-6-1" -> "ii-theorem-5-6" [style=dashed];
   "ii-remark-6-1" -> "ii-theorem-5-7" [style=dashed];
+  "iii-remark-6-1" -> "setup-numfield" [style=solid];
+  "iii-remark-6-1" -> "proposition-9-1" [style=solid];
+  "iii-remark-6-1" -> "proposition-9-2" [style=solid];
+  "iii-remark-6-1" -> "proposition-9-3" [style=solid];
+  "iii-remark-6-1" -> "corollary-9-4" [style=solid];
+  "iii-remark-6-1" -> "proposition-9-5" [style=solid];
+  "iii-remark-6-1" -> "proposition-9-6" [style=solid];
+  "iii-remark-6-1" -> "defn-uniform" [style=solid];
+  "iii-remark-6-1" -> "proposition-9-7" [style=solid];
+  "iii-remark-6-1" -> "proposition-9-8" [style=solid];
+  "iii-remark-6-1" -> "iii-corollary-4-16" [style=solid];
+  "iii-remark-6-1" -> "proposition-4-18" [style=solid];
+  "iii-remark-6-1" -> "lemma-6-1" [style=dashed];
+  "iii-remark-6-1" -> "lemma-6-2" [style=dashed];
+  "iii-remark-6-1" -> "theorem-6-3" [style=dashed];
+  "iii-remark-6-1" -> "corollary-6-4" [style=dashed];
+  "iii-remark-6-1" -> "proposition-9-1" [style=dashed];
+  "iii-remark-6-1" -> "proposition-9-2" [style=dashed];
+  "iii-remark-6-1" -> "proposition-9-3" [style=dashed];
+  "iii-remark-6-1" -> "corollary-9-4" [style=dashed];
+  "iii-remark-6-1" -> "proposition-9-5" [style=dashed];
+  "iii-remark-6-1" -> "proposition-9-6" [style=dashed];
+  "iii-remark-6-1" -> "proposition-9-7" [style=dashed];
+  "iii-remark-6-1" -> "proposition-9-8" [style=dashed];
+  "iii-remark-6-1" -> "iii-corollary-4-16" [style=dashed];
+  "iii-remark-6-1" -> "proposition-4-18" [style=dashed];
 }

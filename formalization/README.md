@@ -11,7 +11,7 @@ statements.
 | --- | --- | --- |
 | I. Specialization of the Hrushovski–Kazhdan integral to local fields ([`specializing-hk.tex`](../paper/specializing-hk.tex)) | [`paper I`](<paper I>) | 2, 3, 4, 5 |
 | II. Uniform p-adic integration and Bernstein's theorem via the Hrushovski–Kazhdan integral ([`uniform-integration.tex`](../paper/uniform-integration.tex)) | [`paper II`](<paper II>) | 3, 4, 5 |
-| III. The motivic Fourier transform over local fields and over fields of Laurent series ([`motivic-fourier.tex`](../paper/motivic-fourier.tex)) | [`paper III`](<paper III>) | 3, 4, 5 |
+| III. The motivic Fourier transform over local fields and over fields of Laurent series ([`motivic-fourier.tex`](../paper/motivic-fourier.tex)) | [`paper III`](<paper III>) | 3, 4, 5, 6 |
 
 Statements of paper I are cited in papers II and III as, for instance, Lemma I.4.4; the Lean
 names follow the numbering of each paper.

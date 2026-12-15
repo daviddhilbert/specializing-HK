@@ -4,7 +4,7 @@ The tables keep the paper's numbering. Quoted inputs have their own rows. The fu
 
 ## 1. Introduction
 
-This blueprint covers paper I, Yimu Yin, Specialization of the Hrushovski–Kazhdan integral to local fields (Sections 2–6), Sections 3–6 of paper II, Uniform p-adic integration and Bernstein's theorem via the Hrushovski–Kazhdan integral, and Sections 3–5 of paper III, The motivic Fourier transform over local fields and over fields of Laurent series. Remarks II.3.7 and II.5.12 are marked later; Section 6 of paper III (Remark 6.1) belongs to a later stage. Provided entries refer to provider declarations that give a quoted input. An adapter translates an available result to the paper's interface. Cited results enter as explicit hypotheses. Planned entries need declarations in this package. The numbered entries keep the numbering of their paper.
+This blueprint covers paper I, Yimu Yin, Specialization of the Hrushovski–Kazhdan integral to local fields (Sections 2–6), Sections 3–6 of paper II, Uniform p-adic integration and Bernstein's theorem via the Hrushovski–Kazhdan integral, and Sections 3–6 of paper III, The motivic Fourier transform over local fields and over fields of Laurent series. Remarks II.3.7 and II.5.12 are marked later; Provided entries refer to provider declarations that give a quoted input. An adapter translates an available result to the paper's interface. Cited results enter as explicit hypotheses. Planned entries need declarations in this package. The numbered entries keep the numbering of their paper.
 
 ## I.2. Preliminaries
 
@@ -233,6 +233,12 @@ This blueprint covers paper I, Yimu Yin, Specialization of the Hrushovski–Kazh
 | Input | Chebotarev density theorem (quadratic case) | cited | — | Explicit hypothesis Section5.ChebotarevQuadratic in SpecializingHK/PaperIII/Section5/Hypotheses.lean, specializing the paper’s fact (b) to an integer c of k₀. |
 | Input | Geometric integrality of fibres | cited | — | Explicit hypothesis Section5.GeometricIntegralityOfFibres in SpecializingHK/PaperIII/Section5/Hypotheses.lean. |
 
+## III.6. Number-field bases
+
+| Number | Title | Status | Lean target or provider declaration | Note |
+| --- | --- | --- | --- | --- |
+| Remark III.6.1 | Fourier specialization over number-field bases | formalized | `SpecializingHK.PaperIII.remark_6_1` | remark_6_1 bundles remark_6_1_1 (§3.1 and Propositions 3.1–3.3, 3.5–3.8, Corollary 3.4, §3.4 and the text after Proposition 3.7 over 𝕊_{E,ϖ}, with their versions for definable families; the real and complex specializations spE and spCE, the latter on the pairs (L, ψ) with the filter largePPE; one bound for all roots; Proposition 3.8 with the ultraproduct of the roots named and L* ⊨ HEN_{0,E}), remark_6_1_2 (Corollary 4.16 for the transports, the constant terms −1 and 0, the embedding ϖ ↦ t + t² and the two distinct phases of exp(1/ϖ)) and remark_6_1_3 (Proposition 5.1 for formulas with the root). The henselianity of 𝕊_{E,ϖ} is proved, not assumed. As in Section 3, the sentence after Proposition 3.5 that sp need not be injective is proved for the points with v_L(ϖ_L) of a given parity and is open for all points together. Cited hypotheses: those of Corollary 4.16 for item (2) and of Proposition 5.1 for item (3). |
+
 ## Cited inputs
 
 - **Henselization of the pointed base.** Antonio J. Engler and Alexander Prestel, Valued Fields, Springer Monographs in Mathematics, Springer, Berlin, 2005, Theorems 5.2.2 and 5.2.5 (the henselization and its immediacy) and §3.2 (conjugacy of extensions of valuations). Explicit hypotheses of the construction of the pointed base (setup-local). The identification of the field sort of dcl of the point with the henselization of the rational function field is then proved from them and Fact I.3.2, as in paper I, and used in Lemma I.4.7 and Proposition III.3.2.
@@ -244,10 +250,10 @@ This blueprint covers paper I, Yimu Yin, Specialization of the Hrushovski–Kazh
 
 | Status | Nodes |
 | --- | ---: |
-| formalized | 143 |
+| formalized | 144 |
 | provided | 16 |
 | adapter | 2 |
 | cited | 4 |
 | planned | 0 |
 | later | 2 |
-| **Total** | **167** |
+| **Total** | **168** |

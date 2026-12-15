@@ -5455,5 +5455,53 @@
    "reference": "A. Grothendieck, EGA IV₃, Publ. Math. IHÉS 28 (1966), Théorème 9.7.7; in the Stacks Project, Lemmas 37.26.5 (Tag 0579) and 37.27.7 (Tag 055B).",
    "form": "Explicit hypothesis Section5.GeometricIntegralityOfFibres of Proposition III.5.1(2), ensuring geometric integrality of all but finitely many special fibres of an integral model over 𝓞_{k₀} in Step 1."
   }
+ },
+ {
+  "id": "iii-remark-6-1",
+  "label": "iii-rem:numfield",
+  "section": 106,
+  "number": "Remark 6.1",
+  "kind": "remark",
+  "title": "Fourier specialization over number-field bases",
+  "statement": "Let $E = \\Q(\\vartheta)$ be a number field, and let $P$, $\\bb S_{E, \\varpi} = \\dcl(\\vartheta, \\varpi)$, $\\hen_{0,E}$, $\\gL_E$ and $\\gF_E$ be as in \\S~I.6.\n\\begin{enumerate}\n \\item The results of \\S~\\ref{paper-III-section-3} hold over the base $\\bb S_{E, \\varpi}$ and for the members of $\\gL_E$, with $\\gF_E$ in place of $\\gF$, and with the same proofs, in which Lemma~I.6.2, Theorem~I.6.3 and Corollary~I.6.4 replace Lemma~I.4.7, the results of \\S~I.4 and Corollaries~I.4.17, I.5.4 and I.5.7. The complex specialization takes values in the ring of complex-valued functions on the pairs $(L, \\psi)$ with $L \\in \\gL_E$ and $\\psi \\in \\Psi_L$, modulo agreement for $p_L$ large. In Proposition~\\ref{sp:values} the radii are read through $\\vv(\\varpi) \\efun \\vv_L(\\varpi_L)$, since $\\Gamma(\\bb S_{E, \\varpi}) = \\Z \\vv(\\varpi)$ (Lemma~I.6.1(3)). In Proposition~\\ref{sp:ultra} the ultraproduct of the roots $\\vartheta_L$ is named together with $\\varpi^*$, and $L^* \\models \\hen_{0,E}$. The bounds do not depend on the choice of the roots $\\vartheta_L$.\n \\item For an embedding $E \\sub k$ and the transports $\\varpi \\efun \\alpha t^m$, the realizations over $k(\\!(t)\\!)$ of classes over $\\bb S_{E, \\varpi}$ are given by Corollary~\\ref{laurent:transports}. Other embeddings of $\\bb S_{E, \\varpi}$ into $k(\\!(t)\\!)$ can give other phases: if $\\varpi \\efun t + t^2$ then $\\mathrm{ct}(1/(t + t^2)) = -1$, whereas $\\mathrm{ct}(1/(\\alpha t^m)) = 0$.\n \\item Proposition~\\ref{density} applies to quantifier-free formulas $\\phi(\\vartheta, \\varpi, y)$: apply it to the formula $\\phi(y_0, \\varpi, y) \\wedge P(y_0) = 0$ in the variables $(y, y_0)$, at the tuple $(b, \\vartheta)$, so that the hypotheses of (2) are read over $\\dcl(\\vartheta, \\varpi, b)$.\n\\end{enumerate}",
+  "proof": "(1) An object or function over $\\bb S_{E, \\varpi}$ is a definable family over the roots of $P$ over $\\bb S_\\varpi$ (Lemma~I.6.1(2)); the versions of the results of \\S~\\ref{paper-III-section-3} for definable families, with the root as a parameter, evaluated at $\\vartheta_L$, give the statements over $\\bb S_{E, \\varpi}$, with one bound for all $(L, \\varpi_L, \\vartheta_L) \\in \\gL_E$ with $p_L > N$ (Theorem~I.6.3, Corollary~I.6.4). (2) Corollary~\\ref{laurent:transports} for the transports; an automorphism of $\\bb U$ fixing $\\vartheta$ and sending $\\varpi$ to $t + t^2$ exists, and the constant terms of $1/(t + t^2)$ and $1/(\\alpha t^m)$ are $-1$ and $0$. (3) Proposition~\\ref{density} for the formula $\\phi(y_0, \\varpi, y) \\wedge P(y_0) = 0$ at $(b, \\vartheta)$.",
+  "uses": [
+   "setup-numfield",
+   "proposition-9-1",
+   "proposition-9-2",
+   "proposition-9-3",
+   "corollary-9-4",
+   "proposition-9-5",
+   "proposition-9-6",
+   "defn-uniform",
+   "proposition-9-7",
+   "proposition-9-8",
+   "iii-corollary-4-16",
+   "proposition-4-18"
+  ],
+  "proof_uses": [
+   "lemma-6-1",
+   "lemma-6-2",
+   "theorem-6-3",
+   "corollary-6-4",
+   "proposition-9-1",
+   "proposition-9-2",
+   "proposition-9-3",
+   "corollary-9-4",
+   "proposition-9-5",
+   "proposition-9-6",
+   "proposition-9-7",
+   "proposition-9-8",
+   "iii-corollary-4-16",
+   "proposition-4-18"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "remark_6_1 bundles remark_6_1_1 (§3.1 and Propositions 3.1–3.3, 3.5–3.8, Corollary 3.4, §3.4 and the text after Proposition 3.7 over 𝕊_{E,ϖ}, with their versions for definable families; the real and complex specializations spE and spCE, the latter on the pairs (L, ψ) with the filter largePPE; one bound for all roots; Proposition 3.8 with the ultraproduct of the roots named and L* ⊨ HEN_{0,E}), remark_6_1_2 (Corollary 4.16 for the transports, the constant terms −1 and 0, the embedding ϖ ↦ t + t² and the two distinct phases of exp(1/ϖ)) and remark_6_1_3 (Proposition 5.1 for formulas with the root). The henselianity of 𝕊_{E,ϖ} is proved, not assumed. As in Section 3, the sentence after Proposition 3.5 that sp need not be injective is proved for the points with v_L(ϖ_L) of a given parity and is open for all points together. Cited hypotheses: those of Corollary 4.16 for item (2) and of Proposition 5.1 for item (3).",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.remark_6_1",
+   "file": "formalization/paper III/section 6/SpecializingHK/PaperIII/Section6/Paper.lean"
+  },
+  "cited": null
  }
 ]
