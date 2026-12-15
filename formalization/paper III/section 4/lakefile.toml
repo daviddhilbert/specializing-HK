@@ -1,0 +1,20 @@
+name = "specializing_hk_paper_iii_section4"
+version = "0.1.0"
+description = "Paper III, Section 4 (Realization over a field of Laurent series) of specializing-HK"
+defaultTargets = ["SpecializingHKPaperIIISection4"]
+
+# Section 4 of paper III realizes the rings of Section 3 over a field of Laurent series k((t)). It
+# requires paper III, Section 3, by path (the rings K^⋄, KRC, KCC and base change). Through it come
+# paper II, Sections 3-5, paper I, Sections 2-6, and Fourier-ACVF at release v1.1.1 (commit
+# c3afe73eca49bbbb3998ec30045553792d5333d3), whose pins are those of paper I. `.lake/packages`
+# must be a clone of paper III Section 3's: two builds of the same revisions give different
+# .olean files, and Lake rejects a mix.
+
+[[require]]
+name = "specializing_hk_paper_iii_section3"
+path = "../section 3"
+
+[[lean_lib]]
+name = "SpecializingHKPaperIIISection4"
+roots = ["SpecializingHK.PaperIII.Section4"]
+globs = ["SpecializingHK.PaperIII.Section4.*"]

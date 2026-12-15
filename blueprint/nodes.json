@@ -1403,17 +1403,31 @@
   "number": "Proposition 5.1",
   "kind": "proposition",
   "title": "Local points at large residue characteristic",
-  "statement": "If a quantifier-free pointed formula $\\phi(y)$ in VF variables holds at $b\\in\\bb U$, it holds at a local point $b'$ for arbitrarily large $p_L$. Put $F=\\VF(\\bb S_\\varpi\\la b\\ra)$. If $\\vv(\\varpi)\\notin 2\\Gamma_F$ and $b_1$ is a unit with nonsquare residue in $k_F$, one can in addition require $\\vv_L(\\varpi_L)$ odd and $b'_1$ a unit with nonsquare residue.",
-  "proof": null,
+  "statement": "Let $\\phi(y)$ be a quantifier-free $\\lan{}{RV}{}(\\varpi)$-formula, where $y$ is a tuple of variables of the sort $\\VF$, and let $b$ be a tuple in $\\bb U$ with $\\bb U \\models \\phi(b)$. Let $F = \\VF(\\bb S_\\varpi \\la b \\ra)$, with residue field $k_F$ and value group $\\Gamma_F$.\n\\begin{enumerate}\n \\item For every $N$ there are $L \\in \\gL$ with $p_L > N$ and a tuple $b'$ in $L$ with $L \\models \\phi(b')$.\n \\item Suppose in addition that $\\vv(\\varpi) \\notin 2 \\Gamma_F$ and that the first coordinate $b_1$ of $b$ is a unit whose residue is not a square in $k_F$. Then in (1) one can moreover require that $\\vv_L(\\varpi_L)$ is odd and that $b'_1$ is a unit whose residue is not a square in the residue field of $L$.\n\\end{enumerate}",
+  "proof": "Put $F_0 = \\Q(\\varpi, b)$; its henselization $F = \\VF(\\bb S_\\varpi \\la b \\ra)$ has countable residue field $k_F$ and value group $\\Gamma_F$ (Fact~I.3.2). Fix a nonprincipal ultrafilter $\\mdl U$ on $\\N$. First, for each finitely generated subring $R \\sub k_F$, spread its regular extension over the number field $k_0 = \\overline{\\Q} \\cap \\mathrm{Frac}(R)$ out to a geometrically integral affine variety over $\\OO_{k_0}[1/M]$; EGA~IV$_3$ Th\\'eor\\`eme~9.7.7 and the Lang--Weil estimate give a ring homomorphism $\\chi : R \\fun \\F_q$ of large characteristic, and under the hypotheses of~(2) either the Chebotarev density theorem or the Lang--Weil count on the double cover $z^2 = \\bar u$ makes $\\chi(\\bar u)$ a non-square, yielding an embedding\n\\[\n\\iota_k : k_F \\fun k^* = \\prod_{\\mdl U} \\F_{q_i}.\n\\]\nSecond, Gordan's alternative produces positive homomorphisms $h_i : \\Delta_i \\fun \\Z$ on finitely generated subgroups $\\Delta_i \\sub \\Gamma_F$ (with $h_i(\\vv(\\varpi))$ odd in~(2)), giving an ordered embedding\n\\[\n\\iota_\\Gamma : \\Gamma_F \\fun \\Gamma^* = \\prod_{\\mdl U} \\Z.\n\\]\nThird, form $L^* = \\prod_{\\mdl U} L_i$ for local fields $L_i \\in \\gL$ with residue field $\\F_{q_i}$ and\n\\[\n\\vv_{L_i}(\\varpi_{L_i}) = h_i(\\vv(\\varpi)).\n\\]\nConstructing a henselian extension $K \\supseteq F$ with an $\\lan{}{RV}{}(\\varpi)$-isomorphism $\\RV(K) \\xrightarrow{\\sim} \\RV(L^*)$ transfers $\\exists y\\,\\phi(y)$ (and the non-square unit condition in~(2)) from $K$ to $L^*$ by Proposition~II.3.2 and thence to $L_i$ for $\\mdl U$-many $i$ by \\L{}o\\'s's theorem.",
   "uses": [
    "setup-local",
    "convention-4-2"
   ],
-  "proof_uses": [],
-  "lean_status": "later",
-  "scope_note": "Outside stage 1. Included to retain the paper's number.",
+  "proof_uses": [
+   "input-henselization",
+   "input-lang-weil",
+   "input-chebotarev-quadratic",
+   "input-geometric-integrality-fibres",
+   "fact-3-2",
+   "ii-proposition-3-2",
+   "lemma-4-1",
+   "input-los",
+   "input-acvf-qe",
+   "input-monster-models"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Bundles proposition_5_1_1 (under Section5.HenselizationInput) and proposition_5_1_2 (under HenselizationInput, LangWeil, GeometricIntegralityOfFibres and ChebotarevQuadratic), stated for every model 𝕌 of ACVF ∪ {ϖ ∈ 𝔪 ∖ 0} and working with F₀ = ℚ(ϖ, b). Steps 3–4 avoid fact (d) (ℵ₁-saturation of ultraproducts) and cross-sections by splitting finitely generated subgroups of RV(F₀)^×, embedding into a saturated canonical model via ACVF quantifier elimination, building a henselian subfield with the same RV sort (Section5.exists_henselian_rv_eq, proving the extensions of fact (c)), and transferring via Proposition II.3.2. The claims after Proposition 5.1 are proved in Remarks.lean, RemarkNecessary.lean, RemarkAlgebraic.lean and Example.lean (remark_5_1_condition_necessary, remark_5_1_condition_necessary_instance, remark_5_1_type_not_realized, remark_5_1_unit_first, remark_5_1_algebraic and remark_5_1_example); the remark that k_F need not be finitely generated has no example or argument in the paper and is not formalized.",
   "declarations": [],
-  "lean_target": null,
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.proposition_5_1",
+   "file": "formalization/paper III/section 5/SpecializingHK/PaperIII/Section5/Paper.lean"
+  },
   "cited": null
  },
  {
@@ -2074,7 +2088,7 @@
  },
  {
   "id": "defn-F-rings",
-  "label": null,
+  "label": "sec:F:rings",
   "section": 103,
   "number": "Fourier coefficient rings",
   "kind": "definition",
@@ -2091,8 +2105,8 @@
    "input-complex-representatives"
   ],
   "proof_uses": [],
-  "lean_status": "adapter",
-  "scope_note": "Assemble the normalization and representative comparisons in the paper's notation. For functions on general A, use the nonunital ring interface.",
+  "lean_status": "formalized",
+  "scope_note": "Fourier-ACVF defines KRC as K^⋄ ⧸ (u - 1) (defn_F_rings_KRC), identified with the zeroth graded piece of K^⋄[√u][√u⁻¹] (defn_F_rings_degZero, defn_F_rings_degZero_mem, defn_F_rings_grading) via input_krc_normalization. Further declarations: defn_F_rings_KD, defn_F_rings_fn (as the nonunital ring Section3.funOnSubring), defn_F_rings_KCC, defn_F_rings_fnKCC, defn_F_rings_rep, defn_F_rings_bounded, defn_F_rings_bounded_class and defn_F_rings_valueGroup.",
   "declarations": [
    {
     "name": "FourierSection2.Setting.KRCDiamond",
@@ -2288,8 +2302,8 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.PaperIII.defn_F_rings",
-   "file": "SpecializingHK/PaperIII.lean"
+   "name": "SpecializingHK.PaperIII.defn_F_rings_KRC",
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/Paper.lean"
   },
   "cited": null
  },
@@ -2306,8 +2320,8 @@
    "defn-F-rings"
   ],
   "proof_uses": [],
-  "lean_status": "adapter",
-  "scope_note": "Use inclusion in a common ambient, keeping each radius witness and each point-adjoined base change. Compare the representative and quotient maps with the provider inclusion maps.",
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section3.base_change, base_change_objects, base_change_morphisms and base_change_kcc for objects, morphisms, products, disjoint unions, K^⋄, KRC, functions, integrals, supports, invariance, convolution, KCC, exp(a) and fn(A, KCC), with no finiteness condition on the enlarged base.",
   "declarations": [
    {
     "name": "FourierSection2.Bounded.baseChangeKRC",
@@ -2372,7 +2386,7 @@
   ],
   "lean_target": {
    "name": "SpecializingHK.PaperIII.base_change",
-   "file": "SpecializingHK/PaperIII.lean"
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/Paper.lean"
   },
   "cited": null
  },
@@ -2390,12 +2404,12 @@
    "corollary-4-17"
   ],
   "proof_uses": [],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "Reuses paper II’s Psi (Ψ_L) and haarPi (μ_L(𝔪_L) = 1), defining dx = q_L^{-1/2} μ_L (Section3.dxMeasure), 𝔓 (CharPair), its filter (largePP), fourierDx and convDx, and proving self-duality and the transforms of 𝟙_{𝒪_L} and 𝟙_{𝔪_L}.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperIII.defn_dx",
-   "file": "SpecializingHK/PaperIII.lean"
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/Paper.lean"
   },
   "cited": null
  },
@@ -2417,12 +2431,12 @@
    "input-krc-normalization",
    "setup-local"
   ],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section3.sp_cls, sp_cls_dx and sp_unique for Section3.sp : KRC_{𝕊_ϖ} → Filter.Germ largeP ℝ. The sentence after Proposition 3.1 (sending √u ↦ -q_L^{1/2} gives sp ∘ ι) is formalized as proposition_3_1_other_root.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperIII.proposition_3_1",
-   "file": "SpecializingHK/PaperIII.lean"
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/Paper.lean"
   },
   "cited": null
  },
@@ -2446,12 +2460,12 @@
    "setup-local",
    "input-opposite-radius-units"
   ],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section3.proposition_3_2_1_values, proposition_3_2_1_q, gammaNamed_ratRadius, proposition_3_2_2, proposition_3_2_2_half and proposition_3_2_3. In Lean Γ is multiplicative (δ^s = v(ϖ)^r, proved GammaNamed by gammaNamed_ratRadius), and in (3) definable residue sets over 𝕊_ϖ are given by quantifier-free ring formulas with integer coefficients (RingQF).",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperIII.proposition_3_2",
-   "file": "SpecializingHK/PaperIII.lean"
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/Paper.lean"
   },
   "cited": null
  },
@@ -2477,12 +2491,12 @@
    "convention-4-2",
    "setup-local"
   ],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section3.proposition_3_3 and the fixed-model form Section3.bridge_fixed (over 𝕊_ϖ⟨b⟩ in one saturated model, via countable elementary submodels embedded in the ambient model). Models of HEN₀ are henselian realizations, families are quantifier-free codes, and B ⊆ VF^p × RV^q need not be quantifier-free.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperIII.proposition_3_3",
-   "file": "SpecializingHK/PaperIII.lean"
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/Paper.lean"
   },
   "cited": null
  },
@@ -2511,12 +2525,12 @@
    "input-affine-substitution",
    "convention-4-2"
   ],
-  "lean_status": "planned",
-  "scope_note": "Use a nonunital homomorphism on arbitrary function domains and total real-valued codes at exceptional primes.",
+  "lean_status": "formalized",
+  "scope_note": "Bundles (1)–(3), code independence (fibre_volL_code_indep), partial integrals over arbitrary coordinate subsets via permutations (corollary_3_4_2_prPerm), and the uniform definable-family forms over VF-parameters (KRCFamily, closed under sums, products, projections, integrals, affine maps and Jacobians). The set A is given by a quantifier-free code, (1) is a nonunital ring homomorphism, and (3) uses Fourier-ACVF’s Fun.affine (f ∘ φ⁻¹) with coefficients specialized by Lemma I.4.7.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperIII.corollary_3_4",
-   "file": "SpecializingHK/PaperIII.lean"
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/Paper.lean"
   },
   "cited": null
  },
@@ -2546,12 +2560,12 @@
    "lemma-4-7",
    "input-affine-substitution"
   ],
-  "lean_status": "planned",
-  "scope_note": "For functions on arbitrary A use a nonunital ring homomorphism. Retain the character support witness uniformly over integration variables.",
+  "lean_status": "formalized",
+  "scope_note": "Bundles (1)–(5) (with proposition_3_5_5_hom as a nonunital ring homomorphism and proposition_3_5_5_slices) and the uniform definable-family forms (KCCFamily, closed under operations); sp_ψ is a finsum over L ⧸ 𝔪_L and Fourier-ACVF puts the character coordinate first. The sentence after Proposition 3.5 that sp need not be injective is proved as proposition_3_5_not_injective only for the points with v_L(ϖ_L) of a given parity (sp_not_injective_odd, sp_not_injective_even); the unrestricted statement for all points together remains open.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperIII.proposition_3_5",
-   "file": "SpecializingHK/PaperIII.lean"
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/Paper.lean"
   },
   "cited": null
  },
@@ -2579,12 +2593,12 @@
    "input-fourier-ball",
    "input-haar-translation"
   ],
-  "lean_status": "planned",
-  "scope_note": "Choose bounds in the actual value group by enlarging a support ball and shrinking a constancy ball when starting with a definable radius in its divisible hull.",
+  "lean_status": "formalized",
+  "scope_note": "Bundles (1) (both for radii in ℤ v(ϖ) and for given fractional radii (r/s) v(ϖ) in proposition_3_6_1_radii), (2), (3), the example 𝟙̂_𝔪 = 𝐪⁻¹ 𝟙_𝒪 (proposition_3_6_example), and the uniform definable-family forms (including closed forms without output-family hypotheses). Partial transforms and convolutions are encoded as the family forms with the remaining variables as parameters; in (1) for families, the radii depend on c and L (not on ψ).",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperIII.proposition_3_6",
-   "file": "SpecializingHK/PaperIII.lean"
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/Paper.lean"
   },
   "cited": null
  },
@@ -2602,12 +2616,12 @@
    "input-distribution-formulas"
   ],
   "proof_uses": [],
-  "lean_status": "planned",
-  "scope_note": "Each fibre has an admissible bounded representative. The total family may have unbounded support as the box and cube radii vary.",
+  "lean_status": "formalized",
+  "scope_note": "Also defn_uniform_dist for uniform distributions (Section3.UniformAlmostInt and Section3.UniformDist). Uniformity is witnessed by a single KCCFamily over e (resp. (c, e)) whose fibre represents each piece, without requiring bounded support as the box and cube radii vary.",
   "declarations": [],
   "lean_target": {
-   "name": "SpecializingHK.PaperIII.defn_uniform",
-   "file": "SpecializingHK/PaperIII.lean"
+   "name": "SpecializingHK.PaperIII.defn_uniform_almostInt",
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/Paper.lean"
   },
   "cited": null
  },
@@ -2631,12 +2645,12 @@
    "proposition-9-2",
    "corollary-9-4"
   ],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "Bundles (1)–(3), extension of finitely additive functions on compact open cubes (extend_cube_additive), independence of the uniform family (proposition_3_7_witness_indep), and closure of uniformity under regular distributions and Fourier transforms (uniformDist_dist, uniformDist_fourierDist, giving proposition_3_7_3_uniform as stated). The remarks around Proposition 3.7 (zero-function parenthetical, bounded ranges with cutoff depending on the range, and uniformity of exp_b on boxes and its distributions) are formalized as proposition_3_7_remarks.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperIII.proposition_3_7",
-   "file": "SpecializingHK/PaperIII.lean"
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/Paper.lean"
   },
   "cited": null
  },
@@ -2670,12 +2684,12 @@
    "proposition-9-6",
    "proposition-9-7"
   ],
-  "lean_status": "planned",
-  "scope_note": null,
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section3.proposition_3_8, UltraPresentation.models_HEN0 and exists_ultraPresentation, with no cited hypothesis (ℵ₁-saturation of the ultraproduct is proved as input_saturation). A set of members of 𝔏 is given by a small index type I with a map I → PointedLocalField and an ultrafilter on I containing all large-p_L tails; placement of L* as a henselian base of a saturated model (Lemma I.4.1) is supplied as data, and objects over L* are coded at VF-tuples.",
   "declarations": [],
   "lean_target": {
    "name": "SpecializingHK.PaperIII.proposition_3_8",
-   "file": "SpecializingHK/PaperIII.lean"
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/Paper.lean"
   },
   "cited": null
  },
@@ -2692,8 +2706,8 @@
    "theorem-5-6"
   ],
   "proof_uses": [],
-  "lean_status": "adapter",
-  "scope_note": "Compare Fourier's dehomogenization at u = 1 to the literal degree-zero localization by the square root. Preserve the images of homogeneous generators and the parity decomposition.",
+  "lean_status": "formalized",
+  "scope_note": "Identifies Fourier-ACVF’s Bounded.KRCD = K^⋄ ⧸ (u - 1) with the zeroth graded piece KRCAlgebra.degZeroSubring of K^⋄[√u][√u⁻¹], sending [𝐗] to [𝐗] √u⁻ᵏ (input_krc_normalization_cls), together with the grading defn_F_rings_grading and the parity decomposition input_krc_parity.",
   "declarations": [
    {
     "name": "FourierSection2.Setting.KRCDiamond",
@@ -2764,7 +2778,7 @@
   ],
   "lean_target": {
    "name": "SpecializingHK.PaperIII.input_krc_normalization",
-   "file": "SpecializingHK/PaperIII.lean"
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/Paper.lean"
   },
   "cited": null
  },
@@ -2781,8 +2795,8 @@
    "input-krc-normalization"
   ],
   "proof_uses": [],
-  "lean_status": "adapter",
-  "scope_note": "Fourier, Corollary 6.8(1). Use the named-radius product identity in the normalized presentation and transport it through the comparison, including fractional radii.",
+  "lean_status": "formalized",
+  "scope_note": "Fourier, Corollary 6.8(1). Proved inside Section3.proposition_3_2_2 (bundled in SpecializingHK.PaperIII.proposition_3_2 in Paper.lean), combining gammaNamed_ratRadius for fractional radii δ = (r/s) v(ϖ) with FourierSection3.Bdd.oD_mul_cD_named.",
   "declarations": [
    {
     "name": "FourierSection6.corollary_6_8_one",
@@ -2804,8 +2818,8 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.PaperIII.input_opposite_radius_units",
-   "file": "SpecializingHK/PaperIII.lean"
+   "name": "SpecializingHK.PaperIII.Section3.proposition_3_2_2",
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/Spec32.lean"
   },
   "cited": null
  },
@@ -2822,8 +2836,8 @@
    "input-krc-normalization"
   ],
   "proof_uses": [],
-  "lean_status": "adapter",
-  "scope_note": "Fourier, §2. Identify the two-list representatives and the support-over-A condition. Combine the submodule presentation with the pointwise multiplication law.",
+  "lean_status": "formalized",
+  "scope_note": "Fourier, §2. Signed representatives (defn_F_rings_rep, i.e., Section3.signedRep) and the nonunital function ring fn(A, KRC) (defn_F_rings_fn, i.e., Section3.funOnSubring) over Fourier-ACVF’s Bounded.Rep and Setting.funOn.",
   "declarations": [
    {
     "name": "FourierSection2.Bounded.Rep",
@@ -2863,8 +2877,8 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.PaperIII.input_real_representatives",
-   "file": "SpecializingHK/PaperIII.lean"
+   "name": "SpecializingHK.PaperIII.defn_F_rings_rep",
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/Paper.lean"
   },
   "cited": null
  },
@@ -2881,8 +2895,8 @@
    "input-real-representatives"
   ],
   "proof_uses": [],
-  "lean_status": "adapter",
-  "scope_note": "Fourier, §2 and Lemma A. Match the permutation-based fibre formula and the two point-adjoined bases with the coordinate-subset formulation.",
+  "lean_status": "formalized",
+  "scope_note": "Fourier, §2 and Lemma A. Proved as Section3.corollary_3_4_2, corollary_3_4_2_pint and corollary_3_4_2_prPerm (all bundled in SpecializingHK.PaperIII.corollary_3_4 in Paper.lean), matching permutation-based fibre integration with coordinate subsets.",
   "declarations": [
    {
     "name": "FourierSection2.Bounded.Rep.integral",
@@ -2916,8 +2930,8 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.PaperIII.input_real_integration",
-   "file": "SpecializingHK/PaperIII.lean"
+   "name": "SpecializingHK.PaperIII.Section3.corollary_3_4_2",
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/Fn.lean"
   },
   "cited": null
  },
@@ -3122,8 +3136,8 @@
    "input-kcc-quotient"
   ],
   "proof_uses": [],
-  "lean_status": "adapter",
-  "scope_note": "Fourier, Definition 3.7 and Notation 3.8. Move the provider's first character coordinate to the last and compare extension by zero and the reduced point extensions.",
+  "lean_status": "formalized",
+  "scope_note": "Fourier, Definition 3.7 and Notation 3.8. fn(A, KCC) is defn_F_rings_fnKCC (FourierSection3.Bdd.ifnAKCC, with the character coordinate first); specialization of representatives and products is proved in Section3.proposition_3_5_5 and proposition_3_5_5_hom (bundled in SpecializingHK.PaperIII.proposition_3_5 in Paper.lean).",
   "declarations": [
    {
     "name": "FourierSection3.Bdd.IRep",
@@ -3169,8 +3183,8 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.PaperIII.input_complex_representatives",
-   "file": "SpecializingHK/PaperIII.lean"
+   "name": "SpecializingHK.PaperIII.defn_F_rings_fnKCC",
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/Paper.lean"
   },
   "cited": null
  },
@@ -3233,8 +3247,8 @@
    "input-coefficient-exponential"
   ],
   "proof_uses": [],
-  "lean_status": "adapter",
-  "scope_note": "Transport the two paper bases into the same ambient and compare their real-part inclusions with the provider settings. Retain the same representatives and the maps on point extensions.",
+  "lean_status": "formalized",
+  "scope_note": "Proved as Section3.base_change together with base_change_objects, base_change_morphisms and base_change_kcc (all bundled in SpecializingHK.PaperIII.base_change in Paper.lean), matching Fourier-ACVF’s base-change maps on rings, functions, integrals, KCC and exponentials.",
   "declarations": [
    {
     "name": "FourierSection2.Bounded.baseChangeKRC",
@@ -3298,8 +3312,8 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.PaperIII.input_fourier_base_change",
-   "file": "SpecializingHK/PaperIII.lean"
+   "name": "SpecializingHK.PaperIII.Section3.base_change",
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/BaseChange.lean"
   },
   "cited": null
  },
@@ -3442,8 +3456,8 @@
    "input-fourier-transform"
   ],
   "proof_uses": [],
-  "lean_status": "adapter",
-  "scope_note": "Fourier, Lemma 3.14. Use the coded open unit ball, extend the base by the frequency, and combine the inside and outside formulas by extensionality.",
+  "lean_status": "formalized",
+  "scope_note": "Fourier, Lemma 3.14. Proved as Section3.proposition_3_6_example (bundled in SpecializingHK.PaperIII.proposition_3_6 in Paper.lean), specializing 𝟙̂_𝔪 = 𝐪⁻¹ 𝟙_𝒪 to 𝓕_ψ(𝟙_{𝔪_L}) = q_L^{-1/2} 𝟙_{𝒪_L}.",
   "declarations": [
    {
     "name": "FourierSection3.Bdd.Paper.charIFn",
@@ -3465,8 +3479,8 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.PaperIII.input_fourier_ball",
-   "file": "SpecializingHK/PaperIII.lean"
+   "name": "SpecializingHK.PaperIII.Section3.proposition_3_6_example",
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/Schwartz.lean"
   },
   "cited": null
  },
@@ -3518,8 +3532,8 @@
    "input-real-integration"
   ],
   "proof_uses": [],
-  "lean_status": "adapter",
-  "scope_note": "Assemble block twists, coordinate permutations and partial integration into a coordinate-subset interface.",
+  "lean_status": "formalized",
+  "scope_note": "Partial integration over arbitrary coordinate subsets is Section3.corollary_3_4_2_prPerm (and corollary_3_4_2_family_prPerm, bundled in SpecializingHK.PaperIII.corollary_3_4), and partial Fourier transforms and convolutions are formalized as the closed family forms Section3.proposition_3_6_2_families_closed and proposition_3_6_3_families_closed (bundled in SpecializingHK.PaperIII.proposition_3_6 in Paper.lean).",
   "declarations": [
    {
     "name": "FourierSection4.Bdd.twistBlk",
@@ -3541,8 +3555,8 @@
    }
   ],
   "lean_target": {
-   "name": "SpecializingHK.PaperIII.input_selected_coordinates",
-   "file": "SpecializingHK/PaperIII.lean"
+   "name": "SpecializingHK.PaperIII.Section3.corollary_3_4_2_prPerm",
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/FnPrE.lean"
   },
   "cited": null
  },
@@ -3661,14 +3675,831 @@
   "proof": null,
   "uses": [],
   "proof_uses": [],
-  "lean_status": "cited",
-  "scope_note": "First try generalizing CountableSaturatedExtension.CountableUltrapower.satAt in hilbert_mathlib from its fixed ultrapower to varying factors and an arbitrary countably incomplete ultrafilter.",
+  "lean_status": "formalized",
+  "scope_note": "Proved as input_saturation (an alias of SpecializingHK.PaperIII.Section3.UltraPresentation.aleph1Saturated) by generalizing hilbert-mathlib’s saturation of countable ultrapowers to varying factors over an ultrafilter containing 𝔉, with no cited hypothesis.",
   "declarations": [],
-  "lean_target": null,
-  "cited": {
-   "reference": "Chen Chung Chang and H. Jerome Keisler, Model Theory, 3rd ed., Studies in Logic and the Foundations of Mathematics 73, North-Holland, Amsterdam, 1990, Theorem 6.1.1.",
-   "form": "Pass saturation of the actual varying local-field ultraproduct, via the countably incomplete ultraproduct theorem, as an explicit hypothesis of Proposition III.3.8."
-  }
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.input_saturation",
+   "file": "formalization/paper III/section 3/SpecializingHK/PaperIII/Section3/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-setup-4",
+  "label": null,
+  "section": 104,
+  "number": "Laurent series setting",
+  "kind": "definition",
+  "title": "Laurent series fields and the localized Grothendieck ring",
+  "statement": "Let $k$ be a field of characteristic zero, $k^a$ an algebraic closure of $k$, $K = k(\\!(t)\\!)$ and $K' = k^a(\\!(t)\\!)$, with the $t$-adic valuations. We embed $K'$, and hence $K$, as valued fields into the saturated model $\\bb U$. Both are henselian substructures, hence bases (Fact~I.3.2). We normalize the value group so that $\\vv(t) = 1$; then $\\Gamma(K) = \\Gamma(K') = \\Z$, and every element of $\\Gamma$ that is definable over $K$ lies in $\\Q$ (Lemma~I.2.2). The residue field $\\K$ of $\\bb U$ is an algebraically closed field that contains $k^a$, and the residue field of $K$ is $k$.\n\nLet $\\mathbf{K}_k$ be the ring obtained from $K_0(\\mathrm{Var}_k)[\\bb L^{-1}]$, where $\\bb L$ is the class of the affine line, by adjoining a compatible system of roots $\\bb L^{1/N}$, $N \\geq 1$.",
+  "proof": "In a saturated, strongly homogeneous model $\\bb U$ of $\\ACVF(0,0)$ of saturation exceeding $\\abs{k^a(\\!(t)\\!)}$, the fields $K' = k^a(\\!(t)\\!)$ and $K = k(\\!(t)\\!)$ embed as henselian valued subfields, hence as definably closed bases by Fact~I.3.2. With $\\vv(t) = 1$, Lemma~I.2.2 shows that every value definable over $K$ is rational.",
+  "uses": [
+   "notation-2-1",
+   "fact-3-2",
+   "lemma-2-2"
+  ],
+  "proof_uses": [
+   "fact-3-2",
+   "lemma-2-2",
+   "input-monster-models"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "setup_4_laurent (Section4.LaurentSetting) packages the embeddings of K = k((t)) and K' = k^a((t)) as henselian substructures with K a paper-I base, setup_4_exists proves existence above |k^a((t))|, and setup_4 bundles setup_residueField, setup_valueGroup, setup_valueGroup', setup_divisibleHull, setup_K'_dclClosed and setup_residue. 𝐊_k is constructed as ℤ[𝕃^ℚ] ⊗_{ℤ[𝕃]} K_0(Var_k) (KR).",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.setup_4",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-lemma-4-1",
+  "label": "res:sets",
+  "section": 104,
+  "number": "Lemma 4.1",
+  "kind": "lemma",
+  "title": "Constructibility and bijections of definable residue sets",
+  "statement": "\\begin{enumerate}\n \\item Let $Y \\sub \\K^m$ be a set that is definable over $K$. Then $Y$ is defined in the field $\\K$ by a quantifier-free formula of the language of rings with parameters in $k$. So $Y = Z(\\K)$ for a unique constructible subset $Z$ of $\\bb A^m_k$, and we write $[Y] \\in K_0(\\mathrm{Var}_k)$ for the class of $Z$.\n \\item If $Y \\sub \\K^m$ and $Y' \\sub \\K^{m'}$ are definable over $K$ and $h : Y \\fun Y'$ is a bijection that is definable over $K$, then $[Y] = [Y']$.\n\\end{enumerate}",
+  "proof": "(1) Stable embeddedness of $\\K$ in $\\ACVF$, elimination of imaginaries for algebraically closed fields, and $\\dcl(K) \\cap \\K = k$ show that $Y$ is definable in $\\K$ over $k$, hence quantifier-free definable over $k$ by quantifier elimination for algebraically closed fields. (2) By (1) the graph of $h$ is constructible over $k$. Proceeding by Noetherian induction on $Z \\sub Y$, at a generic point $\\xi$ of a maximal-dimension irreducible component $W$ of $\\overline{Z}$ we have $h(\\xi) \\in k(\\xi)$ in characteristic zero, so $h$ agrees on a dense open $W_0 \\sub W \\cap Z$ with a birational isomorphism over $k$, giving $[W_0] = [h(W_0)]$.",
+  "uses": [
+   "iii-setup-4"
+  ],
+  "proof_uses": [
+   "iii-setup-4",
+   "fact-3-2"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section4.lemma_4_1_1 (proved using the package’s ACF quantifier elimination ProvedACFExtension.fullQE, with no cited hypothesis) and lemma_4_1_2 (by rational graph pieces).",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.lemma_4_1",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-definition-4-2",
+  "label": "defn:evZ",
+  "section": 104,
+  "number": "Definition 4.2",
+  "kind": "definition",
+  "title": "Integral-valuation residue evaluation",
+  "statement": "For $u \\in \\RV^m$ and $\\gamma \\in \\Z^m$ write $u \\, \\rv(t)^{-\\gamma} = (u_i \\rv(t)^{-\\gamma_i})_i$. Points of $\\RV$ with valuation $0$ are identified with the nonzero elements of $\\K$.\n\nLet $\\bm U = (U, f, \\omega)$ be an object of $\\mgRV^{\\dbd}[n]$ over $K$, with $U \\sub \\RV^m$. For $\\gamma \\in \\Z^m$ and $w \\in \\Q$ let\n\\[\nU_{\\gamma, w} = \\set{u \\, \\rv(t)^{-\\gamma} \\given u \\in U, \\ \\vrv(u) = \\gamma, \\ \\omega_f(u) = w} \\sub (\\K^\\times)^m,\n\\]\na set that is definable over $K$, and let\n\\[\n\\mathrm{ev}^{\\Z}(\\bm U) = \\sum_{\\gamma \\in \\Z^m} \\, \\sum_{w \\in \\Q} \\, [U_{\\gamma, w}] \\, \\bb L^{-w} \\in \\mathbf{K}_k.\n\\]\n\nThe sum is finite: since $U$ is doubly bounded, only finitely many $\\gamma \\in \\Z^m$ occur, and on $U \\cap \\gamma^\\sharp$ the function $\\omega_f$ takes finitely many values, by Fact~I.2.14(1), each of them definable over $K$ and hence rational. The points of $U_{\\gamma, w}$ over $k^a$ correspond to the points $u \\in U(K')$ with $\\vrv(u) = \\gamma$ and $\\omega_f(u) = w$; so $\\mathrm{ev}^{\\Z}(\\bm U)$ is the motivic analogue of $\\ev_L(\\bm U)$, in which the points of nonintegral valuation do not count.",
+  "proof": "Double boundedness of $U$ allows only finitely many $\\gamma \\in \\Z^m$, and on each $U \\cap \\gamma^\\sharp$ Fact~I.2.14(1) restricts $\\omega_f$ to finitely many values, each definable over $K$ and hence rational by Lemma~I.2.2.",
+  "uses": [
+   "iii-setup-4",
+   "iii-lemma-4-1",
+   "theorem-5-6"
+  ],
+  "proof_uses": [
+   "fact-2-14",
+   "lemma-2-2"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "definition_4_2 is Section4.LaurentSetting.evZ, with U_{γ,w} given by definition_4_2_residueSet (evSet) and finiteness by definition_4_2_finite (evZ_finite). Objects of μRV^db may carry RV_∞-coordinates, so evSet takes γ ∈ (ℤ ∪ {∞})^m and reads γ_i = ∞ as residue 0.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.definition_4_2",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-lemma-4-3",
+  "label": "evZ:hom",
+  "section": 104,
+  "number": "Lemma 4.3",
+  "kind": "lemma",
+  "title": "Ring homomorphism on the doubly bounded RV ring",
+  "statement": "$\\mathrm{ev}^{\\Z}$ is invariant under isomorphisms in $\\mgRV^{\\dbd}[n]$ over $K$, additive on disjoint unions and multiplicative on products. So it induces a ring homomorphism $\\mathrm{ev}^{\\Z} : \\ggk \\mgRV^{\\dbd}[*]_K \\fun \\mathbf{K}_k$.",
+  "proof": "For an isomorphism $F : \\bm U \\fun \\bm V$, partition each $U \\cap \\gamma^\\sharp$ ($\\gamma \\in \\Z^m$) into pieces $P_{\\gamma,\\delta}$ of constant $\\vrv \\circ F = \\delta$ (Fact~I.2.14(1)). If the residue set $(P_{\\gamma,\\delta})\\rv(t)^{-\\gamma}$ is nonempty, a $k^a$-point $\\xi$ gives $u = \\xi \\rv(t)^\\gamma \\in U(K')$, hence $F(u) \\in V(K')$ by Fact~I.3.2 and $\\delta \\in \\Z^{m'}$; Lemma~\\ref{res:sets}(2) equates the classes on each piece. Additivity on disjoint unions follows from integral-valuation tags in $\\RV(K)$ and multiplicativity from additivity of combined weights.",
+  "uses": [
+   "iii-definition-4-2",
+   "theorem-5-6"
+  ],
+  "proof_uses": [
+   "iii-lemma-4-1",
+   "fact-2-14",
+   "fact-3-2"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Proved as Section4.LaurentSetting.evZRing_objectClass for the induced ring homomorphism Section4.LaurentSetting.evZRing.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.lemma_4_3",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-lemma-4-4",
+  "label": "evZ:Jvar",
+  "section": 104,
+  "number": "Lemma 4.4",
+  "kind": "lemma",
+  "title": "Vanishing on the ideal J_var",
+  "statement": "$\\mathrm{ev}^{\\Z}$ vanishes on the ideal $J_{\\mathrm{var}}$ of Theorem~I.5.6.",
+  "proof": "Take a generator $[\\bm U^{\\tau, j}] - [\\bm U]$ of $J_{\\mathrm{var}}$ (Forey--Yin, Notation~4.17) and stratify $U \\cap \\gamma^\\sharp$ by the integer values $n = \\vrv(\\tau(u)) \\in [0, \\Delta]$ and combined weights $w$. Over $U^{(n)}_{\\gamma, w}$, the integral-valuation points of $\\bm U^{\\tau, j}$ contribute\n\\[\n[U^{(n)}_{\\gamma, w}] \\, \\bb L^{-w} \\Bigl( \\sum_{i = 1}^n (\\bb L - 1) \\bb L^{-i} + \\bb L^{-n} \\Bigr) = [U^{(n)}_{\\gamma, w}] \\, \\bb L^{-w},\n\\]\nusing Lemma~\\ref{res:sets}(2) for the graph of $\\tau$; summing over $n$, $\\gamma$ and $w$ gives\n\\[\n\\mathrm{ev}^{\\Z}(\\bm U^{\\tau, j}) = \\mathrm{ev}^{\\Z}(\\bm U).\n\\]",
+  "uses": [
+   "iii-lemma-4-3",
+   "theorem-5-6"
+  ],
+  "proof_uses": [
+   "iii-lemma-4-1",
+   "iii-lemma-4-3",
+   "fact-2-14",
+   "fact-3-2"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section4.LaurentSetting.evZRing_generator and evZRing_jvar, using the generators of J_var (Forey–Yin, Notation 4.17) from diamond-integral.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.lemma_4_4",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-theorem-4-5",
+  "label": "laurent:real",
+  "section": 104,
+  "number": "Theorem 4.5",
+  "kind": "theorem",
+  "title": "Realization of the diamond and real coefficient rings",
+  "statement": "There is a unique ring homomorphism\n\\[\n\\mu_K : \\ggk \\mgVF^\\diamond[*]_K \\fun \\mathbf{K}_k\n\\]\nsuch that $\\mu_K([\\mgL \\bm U]) = \\bb L^{-n/2} \\, \\mathrm{ev}^{\\Z}(\\bm U)$ for every object $\\bm U$ of $\\mgRV^{\\dbd}[n]$ over $K$. It satisfies $\\mu_K(\\bm c_0 \\bm o_0) = 1$, and it extends uniquely to a ring homomorphism $\\KRC_K \\fun \\mathbf{K}_k$ with $\\sqrt{\\bm c_0 \\bm o_0} \\efun 1$.",
+  "proof": "By Theorem~I.5.6 over $K$, $\\mgL$ induces a graded ring isomorphism\n\\[\n\\mgL : \\ggk \\mgRV^{\\dbd}[*]_K / J_{\\mathrm{var}} \\xrightarrow{\\sim} \\ggk \\mgVF^\\diamond[*]_K\n\\]\nwith inverse $\\int^\\diamond$. Lemmas~\\ref{evZ:hom} and~\\ref{evZ:Jvar} descend $\\mathrm{ev}^{\\Z}$ to the quotient, and twisting degree $n$ by $\\bb L^{-n/2}$ gives the unique ring homomorphism $\\mu_K$. Since $\\mu_K(\\bm c_0 \\bm o_0) = 1$ (evaluating $\\MM$ and $\\OO$ directly from Definition~\\ref{defn:evZ}, as in Proposition~\\ref{laurent:values}(1)), $\\mu_K$ extends uniquely to the localization of $\\ggk^\\diamond_K[\\sqrt u]$ at $\\sqrt u$ via $\\sqrt u \\efun 1$ and restricts to $\\KRC_K$.",
+  "uses": [
+   "iii-definition-4-2",
+   "defn-F-rings",
+   "theorem-5-6"
+  ],
+  "proof_uses": [
+   "iii-lemma-4-3",
+   "iii-lemma-4-4",
+   "theorem-5-6",
+   "input-krc-normalization"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section4.LaurentSetting.theorem_4_5, muK_u and muKRC_unique for muK and muKRC, over Fourier-ACVF’s KRCD = K^⋄ ⧸ (u - 1).",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.theorem_4_5",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-proposition-4-6",
+  "label": "laurent:values",
+  "section": 104,
+  "number": "Proposition 4.6",
+  "kind": "proposition",
+  "title": "Values on standard discs, spheres and residue preimages",
+  "statement": "Notation as in \\S~\\ref{sec:F:rings}, over the base $K$.\n\\begin{enumerate}\n \\item $\\mu_K(\\bm o_0) = \\bb L^{-1/2}$, $\\mu_K(\\bm a_0) = \\bb L^{-1/2}(\\bb L - 1)$ and $\\mu_K(\\bm c_0) = \\bb L^{1/2}$. Hence $\\mu_K(\\bm q) = \\bb L^{1/2}$ and $\\mu_K(\\bm c_0 \\bm o_0^{-1}) = \\bb L$.\n \\item For $\\gamma \\in \\Z$: $\\mu_K([\\gamma]_0) = \\bb L^{-\\gamma}$, $\\mu_K(\\bm o_\\gamma) = \\bb L^{-1/2 - \\gamma}$ and $\\mu_K(\\bm c_\\gamma) = \\bb L^{1/2 - \\gamma}$.\n \\item For $\\delta \\in \\Q \\mi \\Z$ let $\\bm o_\\delta$, $\\bm c_\\delta$ be the classes of $\\set{x \\given \\vv(x) > \\delta}$ and $\\set{x \\given \\vv(x) \\geq \\delta}$ with the form $0$. Then $\\mu_K(\\bm o_\\delta) = \\mu_K(\\bm c_\\delta) = \\bb L^{1/2 - \\lceil \\delta \\rceil}$, so $\\mu_K(\\bm c_\\delta \\bm o_\\delta^{-1}) = 1$; here $\\bm o_\\delta$ is a unit in $\\KRC_K$ by \\cite[Corollary~6.8(1)]{F}. In particular, for $\\delta = -1/2 = - \\vv(t)/2$ both are $\\bb L^{1/2}$.\n \\item Let $\\bar Y \\sub \\K^n$ be definable over $K$ and $\\llbracket \\bar Y \\rrbracket = \\bm o_0^{-n} [\\mathrm{red}^{-1}(\\bar Y)]$. Then $\\mu_K(\\llbracket \\bar Y \\rrbracket) = [\\bar Y]$.\n\\end{enumerate}",
+  "proof": "(1) Translate $\\MM$ to $1 + \\MM = \\mgL(\\{1\\}, \\id, 0)$ and split\n\\[\n\\OO = \\MM \\sqcup \\mgL(0^\\sharp, \\id, 0).\n\\]\n(2) Compute $\\mathrm{ev}^{\\Z}$ on the point class $[\\gamma]_0$ and scale by $t^\\gamma$. (3) Split $\\set{x \\given \\vv(x) > \\delta}$ into $\\gc(0, \\lceil\\delta\\rceil)$ and a lift whose $\\RV$-set has no integral valuations, and adjoin $\\mgL(\\delta^\\sharp, \\id, 0)$ for $\\vv(x) \\geq \\delta$. (4) Partition $\\mathrm{red}^{-1}(\\bar Y)$ by the set $I \\sub [n]$ of coordinates of vanishing residue into products of $\\MM^I$ and lifts $\\mgL(\\bar Y_I, \\id, 0)$.",
+  "uses": [
+   "defn-F-rings",
+   "iii-theorem-4-5",
+   "iii-lemma-4-1",
+   "input-opposite-radius-units"
+  ],
+  "proof_uses": [
+   "iii-theorem-4-5",
+   "iii-definition-4-2"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section4.LaurentSetting.proposition_4_6_1 through proposition_4_6_4, proposition_4_6_3_half and the specification of redObject (redObject_labels, redObject_mem, redObject_form).",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.proposition_4_6",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-proposition-4-7",
+  "label": "laurent:base",
+  "section": 104,
+  "number": "Proposition 4.7",
+  "kind": "proposition",
+  "title": "Base change, residue field extensions and ramification",
+  "statement": "\\begin{enumerate}\n \\item If $\\bb S \\sub K$ is a base, for instance $\\bb S = \\dcl(t)$, then $\\mu_K$ composed with the base change maps $\\ggk \\mgVF^\\diamond[*]_{\\bb S} \\fun \\ggk \\mgVF^\\diamond[*]_K$ and $\\KRC_{\\bb S} \\fun \\KRC_K$ of \\S~\\ref{sec:F:rings} is a ring homomorphism. For $\\KCC$ see Theorem~\\ref{laurent:exp}.\n \\item Let $k \\sub k'$ be a field extension, $K_{k'} = k'(\\!(t)\\!)$, and embed $K_{k'}$ into $\\bb U$ over $K$. Then $\\mu_{K_{k'}}(x) = (\\mu_K(x))_{k'}$ for $x \\in \\ggk \\mgVF^\\diamond[*]_K$, where $(-)_{k'} : \\mathbf{K}_k \\fun \\mathbf{K}_{k'}$ is the base change.\n \\item Let $e \\geq 2$ and $K_e = k(\\!(t^{1/e})\\!) \\supseteq K$. Then $\\mu_{K_e}$, computed with $\\vv(t^{1/e})$ as the unit, differs in general from $\\mu_K$ on $\\ggk \\mgVF^\\diamond[*]_K$: for $e = 2$ and $\\delta = -\\vv(t)/2$, $\\mu_K(\\bm c_\\delta) = \\mu_K(\\bm o_\\delta)$, whereas $\\mu_{K_2}(\\bm c_\\delta) = \\bb L \\, \\mu_{K_2}(\\bm o_\\delta)$.\n\\end{enumerate}",
+  "proof": "(1) Composes the base-change ring homomorphisms of \\S~\\ref{sec:F:rings} with $\\mu_K$. (2) Objects and contractions over $K$ remain valid over $K_{k'}$ with the same $k$-defined residue sets $U_{\\gamma, w}$ and $\\vv(t) = 1$, so their classes undergo base change $(-)_{k'}$. (3) Over $K_2$ with $\\vv(t^{1/2}) = 1$, $\\delta = -\\vv(t)/2$ becomes the integer $-1$, so Proposition~\\ref{laurent:values}(2) applies instead of Proposition~\\ref{laurent:values}(3).",
+  "uses": [
+   "iii-theorem-4-5",
+   "base-change"
+  ],
+  "proof_uses": [
+   "base-change",
+   "iii-theorem-4-5",
+   "iii-proposition-4-6"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Part (1) is exposed as proposition_4_7_1 (muKRCBase) and proposition_4_7_1_KD (muKBase); proposition_4_7 bundles (2) (for k ⊆ k' with K_{k'} embedded over K) and (3) (the example e = 2, δ = -v(t)/2 showing μ_{K_e} differs from μ_K).",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.proposition_4_7",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-setup-4-ef",
+  "label": null,
+  "section": 104,
+  "number": "Before Lemma 4.8",
+  "kind": "definition",
+  "title": "Extension fields E_F and relative Grothendieck rings",
+  "statement": "For a field $F \\supseteq k$ write $E_F = F(\\!(t)\\!)$, embedded in $\\bb U$ over $K$. Statements over $F$ are statements over the base $E_F$, which is again a field of Laurent series over a field of characteristic zero, so the results above apply to it, with $\\mathbf K_F$ in place of $\\mathbf K_k$. For a constructible set $D$ over $k$ let $\\mathbf K_D$ be the localization of the Grothendieck ring $K_0(\\mathrm{Var}_D)$ of varieties over $D$ obtained in the same way as $\\mathbf K_k$. For a point $p$ of the scheme $D$ (not necessarily closed), with residue field $\\kappa(p)$, the fibre over $p$ is a ring homomorphism $\\mathbf K_D \\fun \\mathbf K_{\\kappa(p)}$.",
+  "proof": "In the saturated ambient model $\\bb U$, every field extension $F \\supseteq k$ with $\\abs{F} \\leq \\abs{k}$ (in particular the residue field $\\kappa(p)$ of any scheme point of a constructible set over $k$) embeds as a Laurent series setting $E_F = F(\\!(t)\\!)$ over $K$.",
+  "uses": [
+   "iii-setup-4",
+   "iii-theorem-4-5"
+  ],
+  "proof_uses": [
+   "iii-setup-4",
+   "input-monster-models"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section4.LaurentSetting.exists_ext (for |F| ≤ |k|) and exists_ext_resField. Constructible sets are constructible subsets of affine spaces 𝔸^m_k (ConsSet), varieties over D are reduced separated finite-type schemes over k mapping into D (RelVar), and 𝐊_D is KR (K0 D).",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.setup_4_EF",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-lemma-4-8",
+  "label": "rel:classes",
+  "section": 104,
+  "number": "Lemma 4.8",
+  "kind": "lemma",
+  "title": "Fibre detection and coefficient loci",
+  "statement": "\\begin{enumerate}\n \\item Two elements of $\\mathbf K_D$ whose fibres agree at every point $p$ of $D$ are equal.\n \\item (Coefficient loci) Let $\\phi(x, r)$ be a quantifier-free formula over $K$, where $x$ is an $n$-tuple of variables of the sort $\\VF$ and $r$ an $m$-tuple of variables of the sort $\\RV$. Fix integers $l < N$ and $\\gamma \\in \\Z^m$, and substitute $x_i = \\sum_{l \\leq j < N} z_{ij} t^j$ and $r_i = \\xi_i \\rv(t)^{\\gamma_i}$ with new variables $z_{ij}$ and $\\xi_i \\neq 0$. The set of the tuples $(z, \\xi)$ for which $\\phi$ holds is constructible over $k$, and the same constructible set describes the corresponding points in $E_F$ for every field $F \\supseteq k$.\n\\end{enumerate}",
+  "proof": "(1) At the generic point $p$ of an irreducible component of $D$, an equality in $\\mathbf K_{\\kappa(p)}$ is witnessed by finitely many varieties, isomorphisms, cut-and-paste relations and roots of $\\bb L$, which spread out over a dense open subset $D_0$; conclude by Noetherian induction. (2) Substituting the truncated series turns each polynomial $P(x)$ into $\\sum_{j \\geq j_0} p_j(z) t^j$ with $p_j \\in k[z]$; finite generation of the ideal generated by all $p_j$ expresses vanishing, valuations and leading coefficients by polynomial conditions over $k$, uniformly over every $E_F$.",
+  "uses": [
+   "iii-setup-4-ef"
+  ],
+  "proof_uses": [
+   "iii-setup-4-ef"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section4.KVar.eq_of_fibre (proved via comparison with definable sets and compactness) and Section4.LaurentSetting.lemma_4_8_2. Part (2) describes the tuples (z, ξ) with all ξ_i ≠ 0, pinning down the constructible set on {ξ_i ≠ 0}.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.lemma_4_8",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-cutoff-loci",
+  "label": null,
+  "section": 104,
+  "number": "Before Proposition 4.9",
+  "kind": "definition",
+  "title": "Cutoffs and coefficient loci of diamond objects",
+  "statement": "Let $\\bm A = (A, \\omega)$ be an object of $\\mgVF^\\diamond[n]$ over $K$, with $A \\sub \\VF^n \\times \\RV^m$. Since $A$ is bounded, its coordinates in $\\VF$ have valuation at least some integer $l$, and only finitely many integral valuation tuples $\\gamma$ occur in its coordinates in $\\RV$; by Corollary~6.23 of \\cite{FY:bounded} the form is doubly bounded, and if $(d, \\tau)$ is a presentation of the form, then at the points over the fields $E_F$ its values lie in the finite set $d^{-1} \\Z \\cap [-\\beta, \\beta]$ for some $\\beta$. Since $A$ and $\\omega$ are proper invariant there is an integer $N > l$ such that, for fixed coordinates in $\\RV$, membership in $A$ and the value of $\\omega$ are unchanged by adding elements of $t^N \\OO^n$ \\cite[Definition~6.2 and Lemma~2.41; for the levels of $\\omega$, the proof of Corollary~6.23]{FY:bounded}. We call such an $N$ a cutoff for $\\bm A$. For $r \\in \\Q$ let $D_{N, r}(\\bm A)$ be the coefficient locus, in the sense of Lemma~\\ref{rel:classes}(2), of the points of $A$ whose coordinates in $\\VF$ are $\\sum_{l \\leq j < N} z_{ij} t^j$, whose coordinates in $\\RV$ have integral valuations, and at which $\\omega = r$. Only finitely many $r$ occur, by the preceding remark.",
+  "proof": "Boundedness supplies a lower bound $l$ and finitely many integral $\\RV$-valuations; Forey--Yin, Corollary~6.23 restricts $\\omega$ over the fields $E_F$ to a finite set $d^{-1}\\Z \\cap [-\\beta, \\beta]$, and proper invariance (Forey--Yin, Definition~6.2 and Lemma~2.41) yields a cutoff $N > l$.",
+  "uses": [
+   "iii-lemma-4-8",
+   "input-diamond-boundedness",
+   "defn-F-rings"
+  ],
+  "proof_uses": [
+   "input-diamond-boundedness",
+   "iii-lemma-4-8"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section4.LaurentSetting.exists_cutoff and coeffLocus_finite for IsCutoff, coeffLocus and coeffClass.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.cutoff_coefficient_loci",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-proposition-4-9",
+  "label": "jet:formula",
+  "section": 104,
+  "number": "Proposition 4.9",
+  "kind": "proposition",
+  "title": "Jet formula for the realization",
+  "statement": "For every object $\\bm A$ of $\\mgVF^\\diamond[n]$ over $K$ and every cutoff $N$ for it,\n\\[\n\\mu_K([\\bm A]) = \\bb L^{n/2} \\sum_{r} [D_{N, r}(\\bm A)] \\, \\bb L^{-n N - r}.\n\\]",
+  "proof": "Raising $N$ by $1$ multiplies each $[D_{N,r}]$ by $\\bb L^n$, so the right-hand side $J(\\bm A)$ is independent of $N$ and $l$, and counting free coefficients above the leading terms checks $J(\\mgL \\bm U) = \\mu_K([\\mgL \\bm U])$. In general, the surjectivity proof of Forey--Yin, Corollary~6.37 factors an isomorphism $\\bm A \\xrightarrow{\\sim} \\mgL \\bm U$ into (i) regularizations, (ii) translations by definable points, and (iii) covariant shifts\n\\[\n(a, x, s) \\efun (a + c(x, s), x, s);\n\\]\nsteps (i) and (ii) act by piecewise isomorphisms on coefficient loci, while for (iii), Fact~I.3.2 puts $c(x_p, s) \\in E_{\\kappa(p)}$ at every point $p$ of the base locus, giving fibrewise translation isomorphisms and equality by Lemma~\\ref{rel:classes}(1).",
+  "uses": [
+   "iii-theorem-4-5",
+   "iii-cutoff-loci"
+  ],
+  "proof_uses": [
+   "iii-theorem-4-5",
+   "iii-lemma-4-8",
+   "fact-3-2"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section4.LaurentSetting.proposition_4_9 and jetSum_cutoff_indep, using the isomorphism chain of Forey–Yin, Corollary 6.37 from diamond-integral.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.proposition_4_9",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-relative-class",
+  "label": null,
+  "section": 104,
+  "number": "Before Proposition 4.10",
+  "kind": "definition",
+  "title": "Relative class of a real motivic function",
+  "statement": "For a function $f \\in \\fn(A, \\KRC)$ over $K$, with $A \\sub \\VF^m$, choose a representative $\\sum_i \\epsilon_i \\bm X_i$ (\\S~\\ref{sec:F:rings}); the $\\bm X_i$ are objects of $\\mgVF^\\diamond[m + k_i]$, and we choose cutoffs $H$ in the variables of $A$ and $N$ in the others that work for all of them. The projections of the $X_i$ to $\\VF^m$ are bounded; let $l$ be an integer such that they are contained in $\\gc(0, l)^m$, let $D_A = \\bb A^{m(H - l)}_k$ be the space of the coefficients of degrees $l, \\ldots, H - 1$ of the points of $\\gc(0, l)^m$, and, for a point $p$ of $D_A$, let $a_p$ be the Laurent polynomial with these coefficients and $f(a_p)$ the value of the representative at $a_p$, which is $0$ if $a_p \\notin A$. Define\n\\[\nI_{f / D_A} = \\sum_i \\epsilon_i \\sum_r [D_{H, N, r}(\\bm X_i) \\fun D_A] \\, \\bb L^{k_i/2 - k_i N - r} \\in \\mathbf K_{D_A},\n\\]\nwhere $D_{H, N, r}(\\bm X_i)$ is the coefficient locus of $\\bm X_i$ with the cutoffs $H$ and $N$ in the two groups of variables, mapped to $D_A$.",
+  "proof": null,
+  "uses": [
+   "defn-F-rings",
+   "iii-cutoff-loci",
+   "iii-setup-4-ef"
+  ],
+  "proof_uses": [],
+  "lean_status": "formalized",
+  "scope_note": "Defined as Section4.LaurentSetting.relClass, allowing a Box with a lower bound and a cutoff per variable (the uniform pair (l, H) is Box.const m l H).",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.relative_class",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-proposition-4-10",
+  "label": "laurent:fubini",
+  "section": 104,
+  "number": "Proposition 4.10",
+  "kind": "proposition",
+  "title": "Fibres of relative classes and Fubini theorem",
+  "statement": "\\begin{enumerate}\n \\item The fibre of $I_{f / D_A}$ at a point $p$ of $D_A$ is $\\mu_{E_{\\kappa(p)}}(f(a_p))$. Consequently $I_{f / D_A}$ depends only on $f$, up to the pull-back along the truncation for a change of $H$ and the push-forward along the embedding of coefficient spaces for a change of $l$.\n \\item (Fubini) $\\mu_K(\\int_A f) = \\bb L^{m/2 - m H} \\pi_!(I_{f / D_A})$, where $\\pi_! : \\mathbf K_{D_A} \\fun \\mathbf K_k$ forgets the map to $D_A$.\n\\end{enumerate}",
+  "proof": "(1) By Lemma~\\ref{rel:classes}(2) and the cutoff $H$, the fibre of $D_{H, N, r}(\\bm X_i)$ over $p$ is the coefficient locus of $\\bm X_{i, a_p}$ over $E_{\\kappa(p)}$, so Proposition~\\ref{jet:formula} over $E_{\\kappa(p)}$ identifies the fibre with $\\mu_{E_{\\kappa(p)}}(f(a_p))$; independence of the representative follows from Lemma~\\ref{rel:classes}(1). (2) Apply the proof of Proposition~\\ref{jet:formula} with separate cutoffs $H$ and $N$ to\n\\[\n\\int_A f = \\sum_i \\epsilon_i [\\bm X_i] \\sqrt u^{-(m + k_i)}.\n\\]",
+  "uses": [
+   "iii-relative-class",
+   "iii-theorem-4-5",
+   "input-real-integration"
+  ],
+  "proof_uses": [
+   "iii-lemma-4-8",
+   "iii-proposition-4-9"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section4.LaurentSetting.proposition_4_10_1, relClass_eq_of_equivalent, relClass_change_H, relClass_change_l and proposition_4_10_2.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.proposition_4_10",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-mu-exp-of",
+  "label": null,
+  "section": 104,
+  "number": "Before Theorem 4.11",
+  "kind": "definition",
+  "title": "Grothendieck ring with exponentials and exponential realization",
+  "statement": "Let $\\mathbf K_k^{\\exp}$ be the Grothendieck ring of varieties with exponentials over $k$, generated by the classes $[Y, g]$ of varieties $Y$ over $k$ with a morphism $g : Y \\fun \\bb A^1_k$, subject to the cut-and-paste relations, isomorphisms over $\\bb A^1$, and $[Y \\times \\bb A^1, g \\circ \\pr_1 + \\pr_2] = 0$, with the product $[Y, g][Y', g'] = [Y \\times Y', g \\circ \\pr_1 + g' \\circ \\pr_2]$, localized at $\\bb L$ and with the roots of $\\bb L$ adjoined; $\\mathbf K_k$ maps to it by $[Y] \\efun [Y, 0]$. For $a \\in K$ let $\\mathrm{ct}(a) \\in k$ be the coefficient of $t^0$ in $a$. It is additive, vanishes on $\\MM_K$ and is the residue map on $\\OO_K$.\n\nLet $\\Phi \\in \\fn^b(\\Omega)$ over $K$, vanishing outside $t^{-h} \\OO$ for an integer $h \\geq 0$. By \\cite[Lemma~3.3]{F} it has a representative whose fibres depend only on the coset modulo $\\MM$, so $H = 1$ is a cutoff in its variable, and $D_\\Phi = \\bb A^{h+1}_k$, with the coordinates $(a_{-h}, \\ldots, a_0)$, parametrizes $t^{-h} \\OO / \\MM$. Write $I_\\Phi = I_{\\Phi/D_\\Phi}$, and let\n\\[\n\\mu^{\\exp}_K(\\Phi) = \\sum [Y, a_0 \\circ \\rho] \\quad \\text{if } I_\\Phi = \\sum [Y \\xrightarrow{\\rho} D_\\Phi],\n\\]\nextended to the formal combinations with powers of $\\bb L$ that occur in $I_\\Phi$.",
+  "proof": null,
+  "uses": [
+   "defn-F-rings",
+   "iii-relative-class",
+   "input-invariant-representatives"
+  ],
+  "proof_uses": [],
+  "lean_status": "formalized",
+  "scope_note": "Defined as Section4.LaurentSetting.muExpOf; 𝐊^exp_k is Section4.KExp over a point, built from varieties with a phase morphism to 𝔸^1_k and roots of 𝕃 adjoined via KR.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.mu_exp_of",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-theorem-4-11",
+  "label": "laurent:exp",
+  "section": 104,
+  "number": "Theorem 4.11",
+  "kind": "theorem",
+  "title": "Exponential realization of the complex coefficient ring",
+  "statement": "$\\mu^{\\exp}_K$ is well defined and induces a ring homomorphism $\\mu^{\\exp}_K : \\KCC_K \\fun \\mathbf K^{\\exp}_k$, which extends $\\mu_K$ on $\\KRC_K \\sub \\KCC_K$ and sends $\\exp(a)$ to $[\\mathrm{Spec}\\, k, \\mathrm{ct}(a)]$ for $a \\in K$. If $\\bb S \\sub K$ is a base, then the composition of $\\mu^{\\exp}_K$ with the base change $\\KCC_{\\bb S} \\fun \\KCC_K$ of \\S~\\ref{sec:F:rings} is a ring homomorphism $\\KCC_{\\bb S} \\fun \\mathbf K^{\\exp}_k$, which restricts on $\\KRC_{\\bb S}$ to the homomorphism of Proposition~\\ref{laurent:base}(1) followed by $\\mathbf K_k \\fun \\mathbf K^{\\exp}_k$, and sends $\\exp(a)$ to $[\\mathrm{Spec}\\, k, \\mathrm{ct}(a)]$ for $a \\in \\VF(\\bb S)$.",
+  "proof": "Well-definedness on $\\fn^b(\\Omega)$ and independence of $h$ follow from Proposition~\\ref{laurent:fubini}(1). If $\\Phi$ is $\\OO$-invariant, Lemma~\\ref{rel:classes}(1) shows $I_\\Phi$ is pulled back from $\\{a_0 = 0\\}$, so every term vanishes by\n\\[\n[Y' \\times \\bb A^1, g \\circ \\pr_1 + \\pr_2] = 0.\n\\]\nFor normalized convolution, Proposition~\\ref{laurent:fubini} over each $E_{\\kappa(p)}$ and $\\mu(\\bm q) = \\bb L^{1/2}$ (Proposition~\\ref{laurent:values}) give\n\\[\nI_{\\Phi * \\Psi} = (+)_!(I_\\Phi \\boxtimes I_\\Psi),\n\\]\nyielding multiplicativity since $a_0$ is additive; the values on $\\KRC_K$, $\\exp(a)$ and base changes follow immediately.",
+  "uses": [
+   "iii-mu-exp-of",
+   "iii-theorem-4-5",
+   "iii-proposition-4-7",
+   "base-change",
+   "input-kcc-quotient",
+   "input-coefficient-exponential"
+  ],
+  "proof_uses": [
+   "iii-proposition-4-10",
+   "iii-lemma-4-8",
+   "iii-proposition-4-6",
+   "base-change"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section4.LaurentSetting.theorem_4_11 and theorem_4_11_baseChange; μ^exp_K is pinned by its value muExpOf on every representative with coset fibres.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.theorem_4_11",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-example-4-12",
+  "label": "laurent:weil",
+  "section": 104,
+  "number": "Example 4.12",
+  "kind": "example",
+  "title": "One-variable Weil integrals and quadratic phase units",
+  "statement": "Let $u \\in k[\\![t]\\!]^\\times$ with residue $\\bar u$. The integral of $\\exp(u x^2/2)$ over $\\OO$, an integral of the kind that defines the one-variable Weil index, has the representative $(x, d) \\efun \\bm 1_{u x^2 / 2 + \\MM}(d)$ on $\\OO$. Its relative class over the coefficient $z$ of $t^0$ in $x$ is the point $\\bar u z^2 / 2$ with weight $\\bb L^{-1/2}$, so its image is $\\bb L^{-1/2} [\\bb A^1_k, \\bar u z^2/2]$. The integral of $\\exp(t u x^2/2)$ over $\\set{x \\given \\vv(x) \\geq -1/2}$ has image $\\bb L^{1/2}$: the annulus $\\set{x \\given -1/2 \\leq \\vv(x) < 0}$ has no points of integral valuation, and on $\\OO$ the phase $t u x^2 / 2$ lies in $\\MM$. The class $[\\bb A^1_k, a z^2]$, $a \\in k^\\times$, is a unit, since $[\\bb A^1, a z^2][\\bb A^1, -a z^2] = [\\bb A^2, a(z^2 - w^2)] = [\\bb A^2, a z w] = \\bb L$; the last equality holds because the fibres over $z \\neq 0$ contribute $[\\mathbb G_m \\times \\bb A^1, \\pr_2] = 0$.",
+  "proof": "Apply Theorem~\\ref{laurent:exp} to the representatives on $\\OO$ and on $\\set{x \\given \\vv(x) \\geq -1/2}$. For the unit identity, changing variables to $(z + w, z - w)$ gives\n\\[\n[\\bb A^1, a z^2][\\bb A^1, -a z^2] = [\\bb A^2, a z w] = \\bb L,\n\\]\nsince the fibres over $z \\neq 0$ vanish by the exponential relation.",
+  "uses": [
+   "iii-theorem-4-11"
+  ],
+  "proof_uses": [
+   "iii-theorem-4-11",
+   "iii-proposition-4-10"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section4.example_4_12_unit, LaurentSetting.example_4_12_weil, example_4_12_half and the specifications of weilObject and weilFn.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.example_4_12",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-base-change-residue",
+  "label": null,
+  "section": 104,
+  "number": "After Example 4.12",
+  "kind": "proposition",
+  "title": "Compatibility with residue field extensions",
+  "statement": "For a residue field extension $k \\sub k'$ the classes, relative classes and phases above are compatible with base change, as in Proposition~\\ref{laurent:base}(2), since all the coefficient loci are defined over $k$.",
+  "proof": "Since all coefficient loci are defined over $k$ (Lemma~\\ref{rel:classes}(2)), base change over $\\bb A^n$ along $k \\sub k'$ is determined by its fibres and commutes with relative classes, $\\mu^{\\exp}_K$ and $\\mu^{\\exp}_{/D_A}$.",
+  "uses": [
+   "iii-proposition-4-7",
+   "iii-proposition-4-10",
+   "iii-theorem-4-11"
+  ],
+  "proof_uses": [
+   "iii-lemma-4-8",
+   "iii-proposition-4-7",
+   "iii-proposition-4-10",
+   "iii-theorem-4-11"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section4.KR.baseChangeAff_fibre, LaurentSetting.relClass_baseChange, muExpK_baseChange and muExpRel_baseChange; base change over 𝔸^n (KR.baseChangeAff) is determined by its fibres.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.base_change_residue_field",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-ramified-object",
+  "label": null,
+  "section": 104,
+  "number": "Before Proposition 4.13",
+  "kind": "definition",
+  "title": "Restriction of scalars R_e(A) for ramified extensions",
+  "statement": "Let $s \\in \\bb U$ with $s^2 = t$ and $K_2 = k(\\!(s)\\!) \\supseteq K$, and normalize $\\mu_{K_2}$ by $\\vv(s) = 1$. For an object $\\bm A = (A, \\omega)$ of $\\mgVF^\\diamond[n]$ over $K$ with $A \\sub \\VF^n$ let\n\\[\nR(A) = \\set{(x_0, x_1) \\in \\VF^{2n} \\given x_0 + s' x_1 \\in A \\text{ for both } s' \\text{ with } s'^2 = t}, \\qquad \\omega^R(x_0, x_1) = \\sum_{s'^2 = t} \\omega(x_0 + s' x_1),\n\\]\nwhich are definable over $K$, since the set of the two roots $s'$ is; $\\omega^R$ is measured with $\\vv(t) = 1$.",
+  "proof": "Evaluation at the $e$ roots of $Z^e = t$ is a linear automorphism given by a Vandermonde matrix whose inverse is bounded in residue characteristic zero. Boundedness and translation invariance under $t^H \\OO^{en}$ carry over from $\\bm A$, so $R_e(\\bm A)$ is a proper-invariant object of $\\mgVF^\\diamond[en]$ over $K$.",
+  "uses": [
+   "iii-setup-4",
+   "iii-proposition-4-7",
+   "defn-F-rings"
+  ],
+  "proof_uses": [
+   "input-diamond-boundedness",
+   "iii-cutoff-loci"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section4.LaurentSetting.ramObject_labels, ramObject_mem and ramObject_form for ramObject (constructed for general e ≥ 2 via the Vandermonde automorphism and proper invariance).",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.ramified_object",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-proposition-4-13",
+  "label": "laurent:ramified",
+  "section": 104,
+  "number": "Proposition 4.13",
+  "kind": "proposition",
+  "title": "Realization over a quadratic ramified extension",
+  "statement": "$R(\\bm A) = (R(A), \\omega^R)$ is an object of $\\mgVF^\\diamond[2n]$ over $K$, and\n\\[\n\\mu_{K_2}([\\bm A]) = \\bb L^{-n/2} \\, \\mu_K([R(\\bm A)]),\n\\]\nwhere on the left $[\\bm A]$ is the class of $\\bm A$ over $K_2$.",
+  "proof": "First, the linear automorphism\n\\[\nT(x_0, x_1) = (x_0 + s x_1, x_0 - s x_1)\n\\]\nshows that $R(A)$ and the level sets of $\\omega^R$ are bounded and invariant under $t^H \\OO^{2n}$, hence proper invariant (Forey--Yin, Lemma~6.5 and Corollary~6.23). Second, $X^2 - t$ is Eisenstein over the henselian field $E_F$, so the valuation extends uniquely to $E_F(s)$ and an automorphism $\\sigma$ of $\\bb U$ over $E_F$ sends $s \\efun -s$, yielding\n\\[\n(x_0, x_1) \\in R(A) \\iff x_0 + s x_1 \\in A, \\qquad \\omega^R(x_0, x_1) = 2 \\omega(x_0 + s x_1).\n\\]\nThird, matching the coefficients of $s^{2i}$ and $s^{2i+1}$ with those of $t^i$ in $x_0$ and $x_1$ identifies the coefficient loci $D_{2N, r}(\\bm A)$ over $K_2$ and $D_{N, r}(R(\\bm A))$ over $K$ (Lemma~\\ref{rel:classes}(2)), and Proposition~\\ref{jet:formula} yields the identity.",
+  "uses": [
+   "iii-ramified-object",
+   "iii-theorem-4-5"
+  ],
+  "proof_uses": [
+   "iii-cutoff-loci",
+   "iii-lemma-4-8",
+   "iii-proposition-4-9",
+   "input-acvf-qe",
+   "input-monster-models"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Alias of Section4.LaurentSetting.proposition_4_13. K_2 = k((s)) is embedded over K with s^2 = t and the same constants k (hconst), without which the statement fails; uniqueness of the valuation extension to F((s)) is proved directly with no cited hypothesis.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.proposition_4_13",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-ramified-e",
+  "label": null,
+  "section": 104,
+  "number": "After Proposition 4.13",
+  "kind": "proposition",
+  "title": "Degree-e ramified extensions and examples",
+  "statement": "For example $R(\\OO) = \\OO \\times \\gc(0, -1/2)$ and $R(\\MM) = \\MM \\times \\go(0, -1/2)$, and Proposition~\\ref{laurent:values} gives $\\mu_{K_2}(\\bm c_0) = \\bb L^{-1/2} \\bb L^{1/2} \\bb L^{1/2} = \\bb L^{1/2}$ and $\\mu_{K_2}(\\bm o_0) = \\bb L^{-1/2} \\bb L^{-1/2} \\bb L^{1/2} = \\bb L^{-1/2}$, as it should be.\n\nThe same argument works for $K_e = k(\\!(s)\\!)$ with $s^e = t$, $e \\geq 2$, normalized by $\\vv(s) = 1$. For $x = (x_0, \\ldots, x_{e-1}) \\in (\\VF^n)^e$ put $P_x(Z) = \\sum_{j < e} x_j Z^j$, let $R_e(A)$ be the set of the $x$ with $P_x(\\theta) \\in A$ for every root $\\theta$ of $Z^e = t$, and let $\\omega^{R_e}(x) = \\sum_\\theta \\omega(P_x(\\theta))$. Evaluation at the $e$ roots is a linear automorphism given by a Vandermonde matrix, whose inverse is bounded since the residue characteristic is $0$. Since $Z^e - t$ is Eisenstein over $E_F$, the roots are conjugate over $E_F$, also when $F$ does not contain the $e$th roots of unity. An order-preserving permutation of a finite subset of $\\Gamma$ is the identity, so $\\omega^{R_e}(x) = e \\, \\omega(P_x(s))$ for tuples $x$ in $E_F$. The coefficient of $s^{ei + j}$ is the coefficient of $t^i$ in $x_j$. The same computation then gives\n\\[\n\\mu_{K_e}([\\bm A]) = \\bb L^{-(e-1)n/2} \\, \\mu_K([R_e(\\bm A)]).\n\\]\n\nFor the exponential realization the phase over $K_2$ is the coefficient of $s^0$, that is, the coefficient of $t^0$ in $x_0$. We do not prove an analogue of Proposition~\\ref{laurent:ramified} for $\\mu^{\\exp}$. The representatives of functions (\\S~\\ref{sec:F:rings}) may have coordinates in $\\RV$, to which the construction of $R$ does not apply as it stands: for instance, the set $\\set{\\xi \\in \\RV \\given \\xi^2 = \\rv(t)}$ has two points over $F(\\!(s)\\!)$ and none over $F(\\!(t)\\!)$.",
+  "proof": "The Vandermonde map at the $e$ roots of $Z^e = t$ has bounded inverse in residue characteristic zero, and $Z^e - t$ is Eisenstein over $E_F$, so the roots are conjugate over $E_F$ and\n\\[\n\\omega^{R_e}(x) = e \\, \\omega(P_x(s))\n\\]\nsince every order-preserving permutation of a finite subset of $\\Gamma$ is the identity. Identifying the coefficient of $s^{ei+j}$ with that of $t^i$ in $x_j$ and applying Proposition~\\ref{jet:formula} gives the degree-$e$ formula; the examples follow from Proposition~\\ref{laurent:values}.",
+  "uses": [
+   "iii-proposition-4-13",
+   "iii-ramified-object",
+   "iii-proposition-4-6"
+  ],
+  "proof_uses": [
+   "iii-proposition-4-13",
+   "iii-proposition-4-9",
+   "iii-proposition-4-6"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section4.LaurentSetting.ramified_e (for K_e = k((s)) embedded over K with s^e = t and the same constants k), proposition_4_13_examples (R(𝒪) and R(𝔪)) and rv_sqrt_t_points (the RV-set {ξ^2 = rv(t)}).",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.ramified_e",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-relative-setup",
+  "label": null,
+  "section": 104,
+  "number": "Before Lemma 4.14",
+  "kind": "definition",
+  "title": "Relative exponential Grothendieck rings and functoriality",
+  "statement": "For a constructible set $D$ over $k$ let $\\mathbf K^{\\exp}_D$ be the Grothendieck ring of the varieties $Y$ over $D$ with a morphism $g : Y \\fun \\bb A^1_k$, subject to the cut-and-paste relations, isomorphisms over $D \\times \\bb A^1_k$, and $[Y \\times \\bb A^1, g \\circ \\pr_1 + \\pr_2] = 0$, with the fibre product over $D$ and the addition of the morphisms to $\\bb A^1$ as product, localized at $\\bb L$ and with the roots of $\\bb L$ adjoined as for $\\mathbf K^{\\exp}_k$. For a point $p$ of $D$ the fibre over $p$ is a ring homomorphism $\\mathbf K^{\\exp}_D \\fun \\mathbf K^{\\exp}_{\\kappa(p)}$. A morphism $\\rho : D' \\fun D$ of constructible sets induces the pull-back $\\rho^* : \\mathbf K^{\\exp}_D \\fun \\mathbf K^{\\exp}_{D'}$, a ring homomorphism, and the push-forward $\\rho_! : \\mathbf K^{\\exp}_{D'} \\fun \\mathbf K^{\\exp}_D$, which sends $[Y \\xrightarrow{h} D', g]$ to $[Y \\xrightarrow{\\rho \\circ h} D, g]$. They are compatible with fibres: the fibre of $\\rho^* x$ at $p'$ is the fibre of $x$ at $\\rho(p')$, extended to $\\kappa(p')$, and the fibre of $\\rho_! x$ at $p$ is the push-forward to the point of the restriction of $x$ to the fibre $\\rho^{-1}(p)$, a constructible set over $\\kappa(p)$. We write $\\pi_!$ for the push-forward to a point.",
+  "proof": "Fibres, pull-backs $\\rho^*$ and push-forwards $\\rho_!$ are defined on generators $[Y \\xrightarrow{h} D, g]$ by reduced fibre products and composition, preserving cut-and-paste and exponential relations and commuting with fibres over scheme points.",
+  "uses": [
+   "iii-mu-exp-of",
+   "iii-setup-4-ef"
+  ],
+  "proof_uses": [],
+  "lean_status": "formalized",
+  "scope_note": "relative_fibre (KR.fibre), relative_pull (KR.pull) and relative_push (KR.push) define the operations on 𝐊^exp_D; relative_setup bundles push_ι_cls, fibre_pull, restrictFibre_fibre and fibre_push. Morphisms of constructible sets (ConsSet.Hom) are morphisms of the ambient affine spaces mapping one set into the other.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.relative_setup",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-lemma-4-14",
+  "label": "rel:exp",
+  "section": 104,
+  "number": "Lemma 4.14",
+  "kind": "lemma",
+  "title": "Fibre detection in relative exponential Grothendieck rings",
+  "statement": "Two elements of $\\mathbf K^{\\exp}_D$ whose fibres agree at every point $p$ of $D$ are equal.",
+  "proof": "Expanding uniquely in the fractional powers $\\bb L^\\rho$ ($\\rho \\in \\Q \\cap [0, 1)$) reduces to the localized ring $R_D$ without roots of $\\bb L$. If $x \\in R_D$ vanishes on every fibre, then at the generic point $p$ of an irreducible component of $D$ an equality $\\bb L^M x_p = 0$ is witnessed by finitely many varieties, phases, isomorphisms and relations that spread out over a dense open subset $D_0$; conclude by Noetherian induction as in Lemma~\\ref{rel:classes}(1).",
+  "uses": [
+   "iii-relative-setup"
+  ],
+  "proof_uses": [
+   "iii-lemma-4-8"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Alias of Section4.KExp.eq_of_fibre, proved via comparison with definable sets with phases and compactness.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.lemma_4_14",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-works-mu-exp-rel",
+  "label": null,
+  "section": 104,
+  "number": "Before Proposition 4.15",
+  "kind": "definition",
+  "title": "Working boxes and relative exponential realization",
+  "statement": "Let $A \\sub \\VF^m$ be definable over $K$ and $f \\in \\fn(A, \\KCC)$ over $K$ (\\S~\\ref{sec:F:rings}), with a representative $\\tilde f \\in \\fn(A \\times \\VF, \\KRC)$ given by objects $\\bm X_i$ of $\\mgVF^\\diamond[m + 1 + k_i]$, $\\epsilon_i = \\pm 1$, lying over $A \\times \\VF$; the last coordinate of $A \\times \\VF$ is the \\memph{phase variable}. Let $l_A < H_A$ and $l_\\Phi \\leq 0 < H_\\Phi$ be integers such that the projections of the $X_i$ to $\\VF^m \\times \\VF$ are contained in $\\gc(0, l_A)^m \\times \\gc(0, l_\\Phi)$, and such that $H_A$ is a cutoff for all the $\\bm X_i$ in the variables of $A$ and $H_\\Phi$ in the phase variable; let $N$ be a cutoff in the remaining variables. We say that $(l_A, H_A)$ \\memph{works} for $f$ if such a representative and such $l_\\Phi$, $H_\\Phi$ and $N$ exist; if it works, so does $(l'_A, H'_A)$ for $l'_A \\leq l_A$ and $H'_A \\geq H_A$. Some pair works for every $f$, since a representative consists of finitely many bounded objects, which have cutoffs (before Proposition~\\ref{jet:formula}). Let $D_A = \\bb A^{m(H_A - l_A)}_k$ and $D_\\Phi = \\bb A^{H_\\Phi - l_\\Phi}_k$ be the spaces of the coefficients of degrees $l_A, \\ldots, H_A - 1$ of $m$-tuples and of degrees $l_\\Phi, \\ldots, H_\\Phi - 1$, and let $d_0$ be the coordinate of $D_\\Phi$ of degree $0$. Let $I_{\\tilde f / (D_A \\times D_\\Phi)} \\in \\mathbf K_{D_A \\times D_\\Phi}$ be the relative class defined before Proposition~\\ref{laurent:fubini}, with the cutoffs $H_A$ and $H_\\Phi$ in the variables of $A$ and in the phase variable, for which Proposition~\\ref{laurent:fubini}(1) holds with the same proof. More generally, the variables of $A$ may be divided into blocks, with a box and a cutoff for each block; then $D_A$ is the product of the coefficient spaces of the blocks, and the definitions and Proposition~\\ref{laurent:rel} below hold with the same proofs. Let $P : \\mathbf K_{D_A \\times D_\\Phi} \\fun \\mathbf K^{\\exp}_{D_A}$ be the homomorphism of groups, compatible with multiplication by the powers of $\\bb L$, given by $P[Y \\xrightarrow{\\rho} D_A \\times D_\\Phi] = [Y \\xrightarrow{\\pr_1 \\circ \\rho} D_A, d_0 \\circ \\rho]$, and put\n\\[\n\\mu^{\\exp}_{/D_A}(f) = \\bb L^{1 - H_\\Phi} \\, P\\bigl(I_{\\tilde f / (D_A \\times D_\\Phi)}\\bigr) \\in \\mathbf K^{\\exp}_{D_A}.\n\\]\nFor a point $p$ of $D_A$ let $a_p$ be the $m$-tuple of Laurent polynomials with the coefficients given by $p$, and $f(a_p) \\in \\KCC_{E_{\\kappa(p)}}$ the value of $f$ at $a_p$, which is $0$ if $a_p \\notin A$.",
+  "proof": "A representative consists of finitely many bounded proper-invariant objects, which admit lower bounds and cutoffs (before Proposition~\\ref{jet:formula}), so some pair $(l_A, H_A)$ works; decreasing $l_A$ and increasing $H_A$ preserves the box and cutoff conditions.",
+  "uses": [
+   "defn-F-rings",
+   "iii-cutoff-loci",
+   "iii-relative-class",
+   "iii-proposition-4-10",
+   "iii-relative-setup"
+  ],
+  "proof_uses": [
+   "iii-cutoff-loci"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "mu_exp_rel (Section4.LaurentSetting.muExpRel) defines μ^exp_{/D_A}(f) for a single pair (l_A, H_A) (Box.const), with works_setup, works_mono and exists_works giving box dimension, monotonicity and existence. Fourier-ACVF puts the phase variable first in fn(A, KCC), while the paper puts it last; general per-variable boxes (Box) are in Rel.lean.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.mu_exp_rel",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-proposition-4-15",
+  "label": "laurent:rel",
+  "section": 104,
+  "number": "Proposition 4.15",
+  "kind": "proposition",
+  "title": "Properties of relative exponential realizations",
+  "statement": "Let $f \\in \\fn(A, \\KCC)$ over $K$ and let $(l_A, H_A)$ work for $f$.\n\\begin{enumerate}\n \\item The fibre of $\\mu^{\\exp}_{/D_A}(f)$ at a point $p$ of $D_A$ is $\\mu^{\\exp}_{E_{\\kappa(p)}}(f(a_p))$. Consequently $\\mu^{\\exp}_{/D_A}(f)$ depends only on $f$ and on $(l_A, H_A)$, and not on the representative or on $l_\\Phi$, $H_\\Phi$ and $N$; for $m = 0$ it is $\\mu^{\\exp}_K(f)$. If $H_A$ is replaced by $H'_A > H_A$, then $\\mu^{\\exp}_{/D_A}(f)$ is replaced by its pull-back along the truncation $D'_A \\fun D_A$; if $l_A$ is replaced by $l'_A < l_A$, it is replaced by its push-forward along the embedding $D_A \\fun D'_A$ that sets the coefficients of degrees $l'_A, \\ldots, l_A - 1$ to $0$.\n \\item For $f, g \\in \\fn(A, \\KCC)$ and $(l_A, H_A)$ that works for both, and hence for $f + g$ and $f g$, which are represented by the sum of the representatives and by $(x, d) \\efun \\bm q \\int_z \\tilde f(x, z) \\, \\tilde g(x, d - z)$, $\\mu^{\\exp}_{/D_A}(f + g) = \\mu^{\\exp}_{/D_A}(f) + \\mu^{\\exp}_{/D_A}(g)$ and $\\mu^{\\exp}_{/D_A}(f g) = \\mu^{\\exp}_{/D_A}(f) \\, \\mu^{\\exp}_{/D_A}(g)$, where $f g$ is the product of values in $\\KCC$.\n \\item (Fubini) Let $C \\sub \\VF^m \\times \\VF^{m'}$ be definable, $B$ its projection to $\\VF^{m'}$, $f \\in \\fn(C, \\KCC)$, and let $(l_A, H_A)$ and $(l_B, H_B)$ work for $f$ in the first $m$ and in the last $m'$ variables, for one and the same representative, with coefficient spaces $D_A$ and $D_B$, and let $\\mu^{\\exp}_{/D_A \\times D_B}(f)$ be defined with these two blocks of variables. Let $\\int_A f \\in \\fn(B, \\KCC)$ be the function $b \\efun \\int_{C_b} f(-, b)$. Then\n \\[\n \\mu^{\\exp}_{/D_B}\\Bigl(\\int_A f\\Bigr) = \\bb L^{m(1/2 - H_A)} \\, (\\pr_{D_B})_! \\, \\mu^{\\exp}_{/D_A \\times D_B}(f).\n \\]\n In particular $\\mu^{\\exp}_K(\\int_A f) = \\bb L^{m(1/2 - H_A)} \\, \\pi_! \\, \\mu^{\\exp}_{/D_A}(f)$ for $f \\in \\fn(A, \\KCC)$.\n \\item (Affine substitutions) Let $a \\in \\GL_m(K)$, $b \\in K^m$ and $\\phi(x) = x a + b$. Let $(l, H)$ work for $f$, with a representative whose objects have projections to $\\VF^m$ with union $S$, and coefficient space $D$. Let $l' < H'$ be integers with $t^{H'} \\OO^m a \\sub t^H \\OO^m$, $\\phi^{-1}(S) \\sub t^{l'} \\OO^m$ and $\\phi(t^{l'} \\OO^m) \\sub t^l \\OO^m$, with coefficient space $D'$; the last condition can always be achieved by decreasing $l$. Then $(l', H')$ works for $f \\circ \\phi \\in \\fn(\\phi^{-1}(A), \\KCC)$, and\n \\[\n \\mu^{\\exp}_{/D'}(f \\circ \\phi) = \\phi_D^* \\, \\mu^{\\exp}_{/D}(f),\n \\]\n where $\\phi_D : D' \\fun D$ is the affine map that sends the coefficients of $x$ to the coefficients of degrees $l, \\ldots, H - 1$ of $x a + b$. Moreover $\\mu^{\\exp}_K(\\int_{\\phi^{-1}(A)} f \\circ \\phi) = \\bb L^{\\vv(\\det a)} \\mu^{\\exp}_K(\\int_A f)$.\n\\end{enumerate}",
+  "proof": "(1) Restricting $I_{\\tilde f / (D_A \\times D_\\Phi)}$ to $\\{p\\} \\times D_\\Phi$ and comparing with a coset-fibre representative (Fourier, Lemma~3.3) via Proposition~\\ref{laurent:fubini}(1) over $E_{\\kappa(p)}$ identifies the fibre with $\\mu^{\\exp}_{E_{\\kappa(p)}}(f(a_p))$; independence of choices and changes of $H_A$ and $l_A$ follow by Lemma~\\ref{rel:exp}. (2) Additivity is direct; the convolution representative works for $(l_A, H_A)$ and multiplicativity follows fibrewise from Theorem~\\ref{laurent:exp} and Lemma~\\ref{rel:exp}. (3) Moving the variables of $A$ into the remaining variables gives\n\\[\nI_{(\\int_A \\tilde f) / (D_B \\times D_\\Phi)} = \\bb L^{m/2 - m H_A} \\, (\\pr_{D_B \\times D_\\Phi})_! \\, I_{\\tilde f / (D_A \\times D_B \\times D_\\Phi)},\n\\]\nto which $\\bb L^{1 - H_\\Phi} P$ is applied. (4) Transporting the representative along $\\phi$ shows $(l', H')$ works and matches fibres via (1) and Lemma~\\ref{rel:exp}; for integrals, shrinking $l'$ and $l$ makes $\\phi_D$ an affine fibration over its image $D_0$ of fibre dimension\n\\[\ne = m H' - m H + \\vv(\\det a),\n\\]\noutside which $\\mu^{\\exp}_{/D}(f)$ has zero fibres, and (3) produces the factor $\\bb L^{\\vv(\\det a)}$.",
+  "uses": [
+   "iii-works-mu-exp-rel",
+   "iii-theorem-4-11",
+   "iii-relative-setup",
+   "input-complex-representatives",
+   "input-complex-integration"
+  ],
+  "proof_uses": [
+   "iii-lemma-4-8",
+   "iii-proposition-4-10",
+   "iii-theorem-4-11",
+   "iii-base-change-residue",
+   "iii-lemma-4-14",
+   "input-invariant-representatives"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Exposed in Paper.lean as proposition_4_15_1 (with _1_indep, _1_point, _1_H, _1_l), proposition_4_15_2, proposition_4_15_3 (with _3_integral, _3_FOrder) and proposition_4_15_4 (with _4_comp, _4_phiD, _4_condition, _4_integral). The paper-facing statements take a single pair (l_A, H_A) (two blocks with the variables of A first in (3)), deduced from the general forms in Rel.lean (a box and cutoff per variable, and Fubini in Fourier-ACVF’s order with B first via swapIFn). Part (1) holds for every embedding of κ(p)((t)) into 𝕌 over K (exists_ext_resField) and is independent of the representative despite Fourier-ACVF putting the phase variable first; in (4), φ(x) = x a + b uses row vectors (built from Fun.affine) with hypotheses stated for every representative witnessing that (l, H) works.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.proposition_4_15_1",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-corollary-4-16",
+  "label": "laurent:transports",
+  "section": 104,
+  "number": "Corollary 4.16",
+  "kind": "corollary",
+  "title": "Transports from number-field bases into Laurent series",
+  "statement": "Let $E \\sub k$ be a number field, $E = \\Q(\\vartheta)$, and let $\\bb S_{E, \\varpi} = \\dcl(\\vartheta, \\varpi)$ be the base of \\S~I.6, for an element $\\varpi \\in \\MM \\mi 0$ of $\\bb U$; here $E \\sub k \\sub K \\sub \\bb U$.\n\nLet $\\alpha \\in k^\\times$ and $m \\geq 1$.\n\\begin{enumerate}\n \\item There is an automorphism $\\tau$ of $\\bb U$ with $\\tau(\\vartheta) = \\vartheta$ and $\\tau(\\varpi) = \\alpha t^m$. Its restriction $\\sigma_{\\alpha, m}$ to $\\bb S_{E, \\varpi}$ does not depend on the choice of $\\tau$, fixes $E$, and maps $\\bb S_{E, \\varpi}$ onto the base $\\dcl(\\vartheta, \\alpha t^m) \\sub K$, whose value group is $m \\Z$ and whose residue field is $E$.\n \\item Transport by $\\tau$ gives ring isomorphisms $\\KRC_{\\bb S_{E, \\varpi}} \\fun \\KRC_{\\sigma_{\\alpha, m}(\\bb S_{E, \\varpi})}$ and $\\KCC_{\\bb S_{E, \\varpi}} \\fun \\KCC_{\\sigma_{\\alpha, m}(\\bb S_{E, \\varpi})}$, which do not depend on the choice of $\\tau$. Composed with the homomorphisms of Proposition~\\ref{laurent:base}(1) and Theorem~\\ref{laurent:exp} for the base $\\sigma_{\\alpha, m}(\\bb S_{E, \\varpi}) \\sub K$, they give ring homomorphisms\n \\[\n \\mu_{\\alpha, m} : \\KRC_{\\bb S_{E, \\varpi}} \\fun \\mathbf K_k \\dand \\mu^{\\exp}_{\\alpha, m} : \\KCC_{\\bb S_{E, \\varpi}} \\fun \\mathbf K^{\\exp}_k.\n \\]\n The second restricts on $\\KRC_{\\bb S_{E,\\varpi}}$ to the first followed by $\\mathbf K_k \\fun \\mathbf K^{\\exp}_k$, and sends $\\exp(a)$ to $[\\mathrm{Spec}\\, k, \\mathrm{ct}(\\sigma_{\\alpha, m}(a))]$ for $a \\in \\VF(\\bb S_{E, \\varpi})$.\n \\item Embed $\\VF(\\bb S_{E, \\varpi})$, the henselization of $E(\\varpi)$ (Lemma~I.6.1(3)), into $E(\\!(T)\\!)$ over $E$ by $\\varpi \\efun T$. If $a$ has the image $\\sum_j a_j T^j$ then $\\mathrm{ct}(\\sigma_{\\alpha, m}(a)) = a_0$. So the phase of $\\exp(a)$ does not depend on $\\alpha$ and $m$.\n\\end{enumerate}",
+  "proof": "(1) By Lemma~I.6.1(1), $(\\vartheta, \\varpi)$ and $(\\vartheta, \\alpha t^m)$ have the same type, so homogeneity yields $\\tau$; its restriction to $\\dcl(\\vartheta, \\varpi)$ is canonical, lands in $K$ by Fact~I.3.2, and carries the value group and residue field of Lemma~I.6.1(3). (2) Transporting the defining formulas yields canonical ring isomorphisms on $\\KRC$ and $\\KCC$, and composing with Proposition~\\ref{laurent:base}(1) and Theorem~\\ref{laurent:exp} gives $\\mu_{\\alpha, m}$ and $\\mu^{\\exp}_{\\alpha, m}$. (3) The complete henselian field $E(\\!(T)\\!)$ contains the henselization $\\VF(\\bb S_{E,\\varpi})$ via $\\varpi \\efun T$, and continuity extends $\\varpi \\efun \\alpha t^m$ to\n\\[\n\\sum_j a_j T^j \\efun \\sum_j a_j \\alpha^j t^{mj},\n\\]\nwhose restriction to the henselization agrees with $\\sigma_{\\alpha, m}$ by uniqueness of embeddings into the henselian field $K$ (Engler--Prestel, Theorem~5.2.2) and has constant term $a_0$.",
+  "uses": [
+   "setup-numfield",
+   "lemma-6-1",
+   "iii-proposition-4-7",
+   "iii-theorem-4-11",
+   "iii-setup-4"
+  ],
+  "proof_uses": [
+   "lemma-6-1",
+   "fact-3-2",
+   "iii-proposition-4-7",
+   "iii-theorem-4-11",
+   "input-henselization",
+   "input-monster-models"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section4.LaurentSetting.corollary_4_16_1, _2, _bases (existence of the paper-I bases), _3 and the transport characterizations for KRC and KCC (transportKRC_cls, transportFn_value, etc.). Uses two explicit Engler–Prestel hypotheses (reusing input-henselization): paper I’s HenselizationInputFor (rootRatField ϖ ϑ) in (1) and (3), and input_henselization_universal (LaurentSetting.HenselizationUniversal, Theorem 5.2.2) in (3); henselianity of Laurent series fields is proved from Mathlib’s IsAdicComplete.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.corollary_4_16",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-involution",
+  "label": null,
+  "section": 104,
+  "number": "Involutions before Proposition 4.17",
+  "kind": "definition",
+  "title": "Involutions on complex coefficients and relative exponential rings",
+  "statement": "Let $*$ be the involution of $\\KCC$ over a base given by $d \\efun -d$ in the phase variable of representatives; it preserves normalized convolution and the functions that are invariant under $\\OO$, and sends $\\exp(a)$ to $\\exp(-a)$. For $\\Phi \\in \\fn(A, \\KCC)$ let $\\Phi^*$ be the function $x \\efun \\Phi(x)^*$. On $\\mathbf K^{\\exp}_D$ let $*$ be the involution $[Y \\fun D, g]^* = [Y \\fun D, -g]$, which fixes the powers of $\\bb L$; it preserves the relation $[Y \\times \\bb A^1, g \\circ \\pr_1 + \\pr_2] = 0$, by the change of variable $z \\efun -z$ in the factor $\\bb A^1$.",
+  "proof": "Negating the phase variable ($d \\efun -d$) preserves bounded support, $\\MM$- and $\\OO$-invariance and normalized convolution, sending $\\exp(a)$ to $\\exp(-a)$. On $\\mathbf K^{\\exp}_D$, negating the phase preserves the exponential relation via $z \\efun -z$ on the factor $\\bb A^1$.",
+  "uses": [
+   "defn-F-rings",
+   "iii-relative-setup",
+   "input-kcc-quotient",
+   "input-complex-representatives"
+  ],
+  "proof_uses": [
+   "input-kcc-quotient",
+   "iii-relative-setup"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "involution bundles Section4.starFn_value, starFn_mem_fnVOIdeal, starKCC_starKCC, starKCC_toKCC, starKCC_exp and starIFn_valueKCC; the involution on 𝐊^exp_D is involution_KExp (Section4.KR.star).",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.involution",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-finite-field-realization",
+  "label": null,
+  "section": 104,
+  "number": "Finite-field realizations before Proposition 4.17",
+  "kind": "definition",
+  "title": "Finite-field realizations T_{q,ψ}",
+  "statement": "A finite-field realization of a class in $\\mathbf K^{\\exp}_D$, for $D$ an affine space over $k$, is defined as follows. Choose a finitely generated $\\Z$-subalgebra $R \\sub k$ over which given varieties $Y \\fun D$ and morphisms $g : Y \\fun \\bb A^1$ are defined. For a ring homomorphism $R \\fun \\F_q$, a nontrivial additive character $\\psi$ of $\\F_q$ and $y \\in D(\\F_q)$ put\n\\[\nT_{q, \\psi}([Y \\fun D, g])(y) = \\sum_{x \\in Y_y(\\F_q)} \\psi(g(x)), \\qquad T_{q, \\psi}(\\bb L^r) = q^r,\n\\]\nwith positive real roots of $q$, where $Y_y$ is the fibre of the model of $Y$ over $y$. An equality in $\\mathbf K^{\\exp}_D$ is witnessed by finitely many varieties, isomorphisms and relations, which are defined over $R$ after enlarging $R$ and inverting finitely many elements. On such a model $T_{q, \\psi}$ is additive and multiplicative, kills the relation above since $\\sum_{z \\in \\F_q} \\psi(z) = 0$, takes $*$ to complex conjugation, and takes the push-forward $\\pi_!$ to a point to the sum over $D(\\F_q)$.",
+  "proof": "Every class admits an affine model over a finitely generated subring $R \\sub k$, and an equality in $\\mathbf K^{\\exp}_D$ is witnessed by finitely many varieties, isomorphisms and relations that spread out after enlarging $R$ and inverting finitely many elements (by quantifier elimination for algebraically closed fields in all characteristics). On such a model, $T_{q, \\psi}$ respects addition, multiplication, complex conjugation under $*$ and push-forward $\\pi_!$ as summation over $D(\\F_q)$, and kills the exponential relation via character orthogonality\n\\[\n\\sum_{z \\in \\F_q} \\psi(z) = 0.\n\\]",
+  "uses": [
+   "iii-relative-setup",
+   "iii-involution"
+  ],
+  "proof_uses": [
+   "input-character-orthogonality",
+   "iii-involution"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section4.ExpModel.T_eq_of_cls_eq, exists_model, T_add, T_mul, T_timesLine, T_star, T_pi and T_lPow. Models are affine (finite unions of locally closed sets given by polynomials over R ⊆ k); spreading out uses quantifier elimination in all characteristics, and statements quantify over all subrings R ⊆ k (with finitely generated R provided by exists_model).",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.finite_field_realization",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-proposition-4-17",
+  "label": "laurent:positivity",
+  "section": 104,
+  "number": "Proposition 4.17",
+  "kind": "proposition",
+  "title": "Positivity of finite-field realizations",
+  "statement": "Let $A \\sub \\VF^n$ be definable over $K$, let $\\Phi \\in \\fn(A, \\KCC)$ over $K$, let $(l_A, H_A)$ work for $\\Phi$, and put $Z = \\mu^{\\exp}_{/D_A}(\\Phi)$.\n\\begin{enumerate}\n \\item $(l_A, H_A)$ works for $\\Phi^*$ and $\\Phi \\Phi^*$, $\\mu^{\\exp}_{/D_A}(\\Phi^*) = Z^*$, and\n \\[\n \\mu^{\\exp}_K\\Bigl(\\int_A \\Phi \\Phi^*\\Bigr) = \\bb L^{n(1/2 - H_A)} \\, \\pi_!(Z Z^*).\n \\]\n \\item On a model over $R$ as above, for every ring homomorphism $R \\fun \\F_q$ and every nontrivial additive character $\\psi$ of $\\F_q$,\n \\[\n T_{q, \\psi}\\Bigl(\\mu^{\\exp}_K\\Bigl(\\int_A \\Phi \\Phi^*\\Bigr)\\Bigr) = q^{n(1/2 - H_A)} \\sum_{y \\in D_A(\\F_q)} \\abs{T_{q, \\psi}(Z)(y)}^2 \\geq 0.\n \\]\n \\item In the situation of Proposition~\\ref{laurent:rel}(3), with $f \\in \\fn(C, \\KCC)$ and $Z = \\mu^{\\exp}_{/D_A \\times D_B}(f)$, the same holds for $\\int_A f f^* \\in \\fn(B, \\KCC)$ with $(\\pr_{D_B})_!$ in place of $\\pi_!$, and with the sum over $y \\in D_A(\\F_q)$ of $\\abs{T_{q, \\psi}(Z)(y, b)}^2$ at every $b \\in D_B(\\F_q)$, on one model for the whole family.\n\\end{enumerate}",
+  "proof": "(1) Replacing $d$ by $-d$ represents $\\Phi^*$ with the same box and cutoff and negates $D_\\Phi$, giving $\\mu^{\\exp}_{/D_A}(\\Phi^*) = Z^*$; Proposition~\\ref{laurent:rel}(2) and~(3) then yield the formula for $\\int_A \\Phi \\Phi^*$. (2) Apply $T_{q, \\psi}$ to (1), using that $T_{q, \\psi}$ takes $*$ to complex conjugation and $\\pi_!$ to summation over $D_A(\\F_q)$. (3) Apply the same argument to the relative Fubini identity of Proposition~\\ref{laurent:rel}(3) on a single model over $D_B$.",
+  "uses": [
+   "iii-proposition-4-15",
+   "iii-involution",
+   "iii-finite-field-realization"
+  ],
+  "proof_uses": [
+   "iii-proposition-4-15",
+   "iii-involution",
+   "iii-finite-field-realization"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section4.LaurentSetting.proposition_4_17_1, _2 and _3_paper (in the paper’s order of variables); the general lemma in Fourier-ACVF’s order (variables of B first) is proposition_4_17_3_FOrder.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.proposition_4_17",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
+ },
+ {
+  "id": "iii-example-4-17",
+  "label": null,
+  "section": 104,
+  "number": "After Proposition 4.17",
+  "kind": "example",
+  "title": "Non-representability as a sum of Hermitian squares",
+  "statement": "The class in Proposition~\\ref{laurent:positivity}(1) need not be a finite sum of classes $\\bb L^r [X, h] [X, h]^* = \\bb L^r [X \\times X, h \\circ \\pr_1 - h \\circ \\pr_2]$, even when $\\Phi$ is a characteristic function. Let $k = \\Q$, $Y = \\set{z \\given z^2 + 1 = 0} \\sub \\bb A^1_\\Q$, $A = \\mathrm{red}^{-1}(Y) \\sub \\OO$ and $\\Phi = \\bm 1_A$, so that $\\Phi \\Phi^* = \\Phi$ and $\\mu^{\\exp}_K(\\int_A \\Phi \\Phi^*) = \\bb L^{-1/2} [Y, 0]$.",
+  "proof": "Suppose\n\\[\n\\bb L^{-1/2} [Y, 0] = \\sum_i \\bb L^{r_i} [X_i, h_i][X_i, h_i]^*\n\\]\nand spread the equality out over $\\Z[1/N]$. For a prime $p \\nmid 2N$ with $p \\equiv 3 \\pmod 4$ and nontrivial $\\psi$, $Y(\\F_p) = \\emptyset$ forces every character sum\n\\[\nS_i = \\sum_{x \\in X_i(\\F_p)} \\psi(h_i(x))\n\\]\n(and likewise with $z \\efun \\psi(2z)$) to vanish. Over $\\F_{p^2}$ with $\\psi \\circ \\mathrm{Tr}$, Frobenius pairs the points outside $X_i(\\F_p)$, putting each sum in $2 \\Z[\\zeta_p]$ and the right-hand side in $4 \\Z[\\zeta_p]$ times $2$-adic units, contradicting the left-hand side $2/p$ at a place above $2$.",
+  "uses": [
+   "iii-proposition-4-17",
+   "iii-proposition-4-6"
+  ],
+  "proof_uses": [
+   "iii-finite-field-realization",
+   "iii-proposition-4-6"
+  ],
+  "lean_status": "formalized",
+  "scope_note": "Bundles Section4.example_4_17_class and example_4_17_not_sum, with Φ = 1_A specified by its values and the contradiction proved through T_{p,ψ}, 𝔽_{p^2} and algebraic integers.",
+  "declarations": [],
+  "lean_target": {
+   "name": "SpecializingHK.PaperIII.example_4_17",
+   "file": "formalization/paper III/section 4/SpecializingHK/PaperIII/Section4/Paper.lean"
+  },
+  "cited": null
  },
  {
   "id": "ii-fact-3-1",
@@ -4564,5 +5395,65 @@
    "file": "formalization/paper II/section 6/SpecializingHK/PaperII/Section6/Paper.lean"
   },
   "cited": null
+ },
+ {
+  "id": "input-lang-weil",
+  "label": null,
+  "section": 105,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Lang–Weil estimate for affine varieties",
+  "statement": "For all $n, m, D \\in \\N$ there is a constant $C$ such that for every finite field $\\F_q$ and every geometrically integral affine variety $V \\sub \\bb A^n$ over $\\F_q$ of dimension $d$ defined by $m$ polynomials of degree at most $D$,\n\\[\n\\bigl\\lvert \\abs{V(\\F_q)} - q^d \\bigr\\rvert \\leq C q^{d - 1/2}.\n\\]",
+  "proof": null,
+  "uses": [],
+  "proof_uses": [],
+  "lean_status": "cited",
+  "scope_note": "Explicit hypothesis Section5.LangWeil in SpecializingHK/PaperIII/Section5/Hypotheses.lean (derived from Theorem 1 for the projective closure and Lemma 1 for the boundary), with Krull dimension of 𝔽_q[X_1, …, X_n]/(f).",
+  "declarations": [],
+  "lean_target": null,
+  "cited": {
+   "reference": "S. Lang and A. Weil, Number of points of varieties in finite fields, Amer. J. Math. 76 (1954), 819–827, Theorem 1 and Lemma 1.",
+   "form": "Explicit hypothesis Section5.LangWeil of Proposition III.5.1(2), giving uniform point-count bounds for geometrically integral affine varieties over finite fields in Step 1."
+  }
+ },
+ {
+  "id": "input-chebotarev-quadratic",
+  "label": null,
+  "section": 105,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Chebotarev density theorem (quadratic case)",
+  "statement": "If an integer $c$ of a number field $k_0$ is not a square in $k_0$, then there are infinitely many primes $\\gp$ of $k_0$ modulo which $c$ is not a square.",
+  "proof": null,
+  "uses": [],
+  "proof_uses": [],
+  "lean_status": "cited",
+  "scope_note": "Explicit hypothesis Section5.ChebotarevQuadratic in SpecializingHK/PaperIII/Section5/Hypotheses.lean, specializing the paper’s fact (b) to an integer c of k₀.",
+  "declarations": [],
+  "lean_target": null,
+  "cited": {
+   "reference": "J. Neukirch, Algebraic Number Theory, Grundlehren 322, Springer, 1999, Chapter VII, §13.",
+   "form": "Explicit hypothesis Section5.ChebotarevQuadratic of Proposition III.5.1(2), providing infinitely many primes of k₀ modulo which a non-square integer remains a non-square in Step 1."
+  }
+ },
+ {
+  "id": "input-geometric-integrality-fibres",
+  "label": null,
+  "section": 105,
+  "number": "Input",
+  "kind": "fact",
+  "title": "Geometric integrality of fibres",
+  "statement": "Let $k_0$ be a number field and $f_1, \\ldots, f_m \\in \\OO_{k_0}[X_1, \\ldots, X_n]$ be polynomials whose generic fibre over $k_0$ is geometrically integral. Then for all but finitely many maximal ideals $\\gp$ of $\\OO_{k_0}$, the reductions of the $f_j$ modulo $\\gp$ define a geometrically integral affine variety over the residue field $\\OO_{k_0}/\\gp$.",
+  "proof": null,
+  "uses": [],
+  "proof_uses": [],
+  "lean_status": "cited",
+  "scope_note": "Explicit hypothesis Section5.GeometricIntegralityOfFibres in SpecializingHK/PaperIII/Section5/Hypotheses.lean.",
+  "declarations": [],
+  "lean_target": null,
+  "cited": {
+   "reference": "A. Grothendieck, EGA IV₃, Publ. Math. IHÉS 28 (1966), Théorème 9.7.7; in the Stacks Project, Lemmas 37.26.5 (Tag 0579) and 37.27.7 (Tag 055B).",
+   "form": "Explicit hypothesis Section5.GeometricIntegralityOfFibres of Proposition III.5.1(2), ensuring geometric integrality of all but finitely many special fibres of an integral model over 𝓞_{k₀} in Step 1."
+  }
  }
 ]

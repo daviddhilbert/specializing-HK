@@ -3,7 +3,7 @@
   "number": 1,
   "title": "Introduction",
   "label": "section-1",
-  "intro": "This stage-1 blueprint covers paper I, Yimu Yin, \\emph{Specialization of the Hrushovski--Kazhdan integral to local fields} (Sections~2--6), Sections~3--6 of paper II, \\emph{Uniform p-adic integration and Bernstein's theorem via the Hrushovski--Kazhdan integral}, and Section~3 of paper III, \\emph{The motivic Fourier transform over local fields and over fields of Laurent series}. Remarks~II.3.7 and~II.5.12 and Proposition~III.5.1 are marked \\emph{later}; paper II is covered and Section~4 of paper III belongs to later stages. \\emph{Provided} entries refer to provider declarations that give a quoted input. An \\emph{adapter} translates an available result to the paper's interface. \\emph{Cited} results enter as explicit hypotheses. \\emph{Planned} entries need declarations in this package. The numbered entries keep the numbering of their paper.",
+  "intro": "This blueprint covers paper I, Yimu Yin, \\emph{Specialization of the Hrushovski--Kazhdan integral to local fields} (Sections~2--6), Sections~3--6 of paper II, \\emph{Uniform p-adic integration and Bernstein's theorem via the Hrushovski--Kazhdan integral}, and Sections~3--5 of paper III, \\emph{The motivic Fourier transform over local fields and over fields of Laurent series}. Remarks~II.3.7 and~II.5.12 are marked \\emph{later}; Section~6 of paper III (Remark~6.1) belongs to a later stage. \\emph{Provided} entries refer to provider declarations that give a quoted input. An \\emph{adapter} translates an available result to the paper's interface. \\emph{Cited} results enter as explicit hypotheses. \\emph{Planned} entries need declarations in this package. The numbered entries keep the numbering of their paper.",
   "paper": "",
   "paper_section": 1
  },
@@ -88,11 +88,19 @@
   "paper_section": 3
  },
  {
+  "number": 104,
+  "paper": "III",
+  "paper_section": 4,
+  "title": "Realization over a field of Laurent series",
+  "label": "sec:laurent",
+  "intro": "Over a field of Laurent series $K = k(\\!(t)\\!)$ in characteristic zero, integral-valuation evaluation of definable residue sets descends through the bounded integral to a ring homomorphism $\\mu_K$ from the diamond and real coefficient rings to the localized Grothendieck ring of varieties $\\mathbf{K}_k$ with roots of $\\bb L$ adjoined. Jet-space coefficient loci express $\\mu_K$ on objects, yield relative classes with a Fubini theorem, extend the realization to $\\KCC_K$ and $\\fn(A, \\KCC)$ with values in relative exponential Grothendieck rings $\\mathbf{K}^{\\exp}_D$, relate ramified extensions to restrictions of scalars, and produce nonnegative finite-field realizations of Hermitian-square integrals together with transports from number-field bases. Two unnumbered illustrations are omitted from the formalization: the paragraph after Theorem~4.5 comparing $\\mu_K$ with the Denef--Loeser and Cluckers--Loeser motivic integrals, and the example after Proposition~4.10 illustrating the failure of Fubini via the Hodge--Deligne realization."
+ },
+ {
   "number": 105,
   "paper": "III",
   "paper_section": 5,
   "title": "Points with large residue characteristic",
   "label": "paper-III-section-5",
-  "intro": "Proposition~5.1 of paper III (formerly Proposition~4.18 of the single paper) is outside stage 1."
+  "intro": "Every quantifier-free $\\lan{}{RV}{}(\\varpi)$-formula in $\\VF$-variables satisfiable in $\\bb U$ is satisfiable in nonarchimedean local fields of arbitrarily large residue characteristic, with odd $\\vv_L(\\varpi_L)$ and a prescribed unit retaining non-square residue when $\\vv(\\varpi) \\notin 2\\Gamma_F$ and the residue of $b_1$ is not a square in $k_F$. The proof combines finite-field specializations of finitely generated subrings of the residue field, Gordan's alternative on finitely generated subgroups of the value group, ultraproducts of local fields, and transfer by Proposition~II.3.2 between henselian fields whose $\\RV$-sorts are isomorphic."
  }
 ]
