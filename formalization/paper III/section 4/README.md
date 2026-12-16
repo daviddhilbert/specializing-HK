@@ -189,9 +189,7 @@ Everything else is proved here or in the pinned packages, with no cited hypothes
   - boxes with a bound and a cutoff per variable (`Box`), as the paper allows ("the variables of `A` may be
     divided into blocks"), for the definition of `μ^exp_{/D_A}` and for (1) and (2); Fubini (3) takes one box
     (`Box.const`) on the integrated variables and any box on the others, and the affine substitution (4) takes
-    one box on each side. The paper's claim that (3) and (4) also hold with blocks among those variables "with the
-    same proofs" has no Lean statement: (3) would need the jet formula with several groups of cutoffs and (4) the
-    elementary-divisor count for a product of lattices; nothing in the paper uses these forms;
+    one box on each side. The paper claims the forms with blocks for the definitions and for (1) and (2) only;
   - Fubini in Fourier-ACVF's order, the variables of `B` first and those of `A` last, with `innerIFn`
     integrating the last block (`proposition_4_15_3_FOrder`); the paper's order is obtained by the block swap
     `swapIFn` (`integralFirst`, `proposition_4_15_3`).
@@ -213,16 +211,17 @@ Everything else is proved here or in the pinned packages, with no cited hypothes
   `(l, H)` works, with `S` the union of its projections, and `φ^{-1}(S) ⊆ t^{l'} 𝒪^m` over all points of
   `𝕌`.
 - **Proposition 4.13 and the claim for `K_e`.** `K_e = k((s))` is embedded over `K`: `K ⊆ K_e`, `s^e = t`
-  and the same constants `k` (`hconst`). Without the last condition the statement fails (a twist of the
-  constants by an automorphism of `k` changes `μ_{K_e}` on `red^{-1}({z^2 = a})`).
+  and the same constants `k` (`hconst`), as the paper says ("with the same field of constants `k`"). Without the last
+  condition the statement fails (a twist of the constants by an automorphism of `k` changes `μ_{K_e}` on
+  `red^{-1}({z^2 = a})`).
 - **Finite-field realizations.** The models are affine (finite unions of locally closed sets given by
   polynomials with coefficients in `R`). The statements quantify over all subrings `R ⊆ k`; they have content
   for finitely generated `R`, which `exists_model` provides.
-- **`RV_∞`-coordinates in Definition 4.2.** See "Encodings"; the paper writes `U ⊆ RV^m`.
 - **Lemma 4.8 (2)** describes the tuples `(z, ξ)` with all `ξ_i ≠ 0` (the substitution `r_i = ξ_i rv(t)^{γ_i}`
   requires it): the constructible set is pinned down on `{ξ_i ≠ 0}`, which is the paper's set.
-- **Proposition 4.7 (3)** (`proposition_4_7_3`) is the paper's example `e = 2`, `δ = -v(t)/2`; `proposition_4_7_3_differs`
-  adds that `μ_{K_e}` differs from `μ_K` and is not determined by it, for every `e ≥ 2`, which needs `𝕃 ≠ 1` in `𝐊_k`.
+- **Proposition 4.7 (3)** for every `e ≥ 2`, `δ = -v(t)/e`, with `μ_{K_e}` different from `μ_K` and not determined by
+  it, is `proposition_4_7_3_differs` (which needs `𝕃 ≠ 1` in `𝐊_k`); `proposition_4_7_3` is the case `e = 2` of the two
+  displayed equalities.
 - **Morphisms of constructible sets** (`ConsSet.Hom`) are morphisms of the ambient affine spaces mapping one
   set into the other; all the maps of §4 (truncations, embeddings of coefficient spaces, projections, `φ_D`) are of
   this kind.

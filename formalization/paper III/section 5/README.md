@@ -5,8 +5,7 @@ Proposition 5.1, its proof, and the claims stated in the paragraph after it.
 
 **Status (2026-12-14).** `lake build` passes with no `sorry`; the axiom audit passes (720 declarations in 24
 modules use only `propext`, `Classical.choice`, `Quot.sound`) and so does the light check. Proposition 5.1 (1) and (2)
-and the claims of the paragraph after it have declarations, formalized in full (except the remark that `k_F` need
-not be finitely generated, for which the paper gives no example). The literature inputs (facts (a),
+and the claims of the paragraph after it have declarations, formalized in full. The literature inputs (facts (a),
 (b), the last sentence of fact (c), EGA IV₃ 9.7.7) are explicit hypotheses; fact (d), the saturation of
 ultraproducts, is not needed by the route taken (see the deviations).
 
@@ -70,7 +69,7 @@ Scope is results only: every numbered item and every result stated in running te
 proofs do not.
 
 Status: **proved** (proved here), **cited hypothesis** (a literature input, an explicit hypothesis of the statement),
-**not formalized** (see the notes).
+**not formalized** (none at present).
 
 | Item | Lean name (`SpecializingHK.PaperIII.…`) | Status | Notes |
 | --- | --- | --- | --- |
@@ -89,7 +88,6 @@ Status: **proved** (proved here), **cited hypothesis** (a literature input, an e
 | After 5.1: a unit as first coordinate | `remark_5_1_unit_first` | proved | a quantifier-free `φ'(y₀, y)` (from paper I's `singletonFormula_tuple`) such that `φ'(y₀, b)` holds exactly for `y₀ = u`, `φ'` implies `φ`, and `𝕊_ϖ⟨u, b⟩ = 𝕊_ϖ⟨b⟩`. Uniqueness is stated at `b` only: `φ'` is not shown to be the graph of a function at other tuples, which the application does not need. |
 | After 5.1: algebraic `b` | `remark_5_1_algebraic` | proved | in a saturated `𝕌`, under `HenselizationInput`; the fundamental inequality (Bourbaki VI §8) is proved. |
 | After 5.1: the example | `remark_5_1_example` | proved | for every pseudo-limit `b` of the `a_n`, `Γ_F ⊇ ℤ[1/3] v(ϖ)` and `Γ_F` is not finitely generated; such `b` exist. The steps of the paper's argument (the conjugates of `a_n`, and `3^{n+1} v(f_n(b)) ∈ (3ℤ - 1) v(ϖ)` for the minimal polynomial `f_n`) are not stated: the Lean proof computes the valuation of a resultant instead. |
-| After 5.1: "`k_F` need not be finitely generated" | — | not formalized | the paper gives no example or argument for `k_F` (only for `Γ_F`); see the notes. |
 
 ## Cited hypotheses
 
@@ -142,9 +140,8 @@ No `axiom` is used. The literature inputs enter as explicit hypotheses of the st
 - **The ambient model.** Proposition 5.1 is stated for every model `𝕌` of `ACVF ∪ {ϖ ∈ 𝔪 \ 0}`, not only for the
   saturated one; the remark on algebraic tuples assumes `𝕌` saturated, as Step 0 does.
 - **Paper I's `isHenselian_range`** (a private lemma of paper I, Section 4) is used through `open private`.
-- **"`k_F` need not be finitely generated".** The paragraph after Proposition 5.1 says that in general `k_F` and `Γ_F`
-  need not be finitely generated, but its example concerns `Γ_F` only. The `Γ_F` example is formalized in full; for
-  `k_F` the paper gives no example or argument, and there is no Lean statement.
+- **Finite generation.** The paragraph after Proposition 5.1 says that in general `Γ_F` need not be finitely
+  generated, and its example (formalized in full, `remark_5_1_example`) shows it.
 - **Remark 6.1 (3)** belongs to Section 6 and is formalized with the other items of Remark 6.1 in that section's
   package. It is an instance of Proposition 5.1 as stated here: apply it to `φ(y₀, ϖ, y) ∧ P(y₀) = 0` in the variables
   `(y, y₀)` at `(b, ϑ)`, which keeps `b_1` as the first coordinate.

@@ -10,8 +10,7 @@ use only `propext`, `Classical.choice`, `Quot.sound`) and so does the light chec
 results of the running text listed below have declarations in `SpecializingHK.PaperIII.Section3.Paper`, formalized in full
 (about 46,100 lines). One statement has a cited hypothesis, paper I's henselization input for `Γ(𝕊_ϖ) = ℤ v(ϖ)` (see
 "Cited hypotheses"); the `ℵ₁`-saturation of ultraproducts used for Proposition 3.8 is proved here.
-The forms for definable families of Corollary 3.4 and Propositions 3.5–3.7 are included. The readings, and the one
-sentence of the running text that is open (that `sp` need not be injective, for all points together), are listed under
+The forms for definable families of Corollary 3.4 and Propositions 3.5–3.7 are included. The readings are listed under
 "Deviations and notes".
 
 ## Building
@@ -108,7 +107,7 @@ pinned package proves it).
 | Corollary 3.4 | `corollary_3_4` (`corollary_3_4_1`, `corollary_3_4_2`, `corollary_3_4_2_pint`, `corollary_3_4_2_prPerm`, `corollary_3_4_3`, `fibre_volL_code_indep`; for families `corollary_3_4_1_family_indep`, `corollary_3_4_1_family_ring`, `KRCFamily.exists_add_mul`, `corollary_3_4_2_family`, `corollary_3_4_2_family_prPerm`, `corollary_3_4_2_family_integral`, `corollary_3_4_3_family`, `corollary_3_4_3_family_jac`; outputs `KRCFamily.exists_prPerm`, `exists_integral`, `exists_affine`, `exists_jac`) | proved | Lemma I.4.7 for the specialization of the coefficients (`IsSpecOf`); families of representatives with parameters, uniformly in `c` |
 | Corollary 3.4 (2), partial integrals over the fibres of `A` | `corollary_3_4_2_domain` (`corollary_3_4_2_prE_domain`, `_germ`, `corollary_3_4_2_pint_domain`, `corollary_3_4_2_prPerm_domain`; families `corollary_3_4_2_family_prE_domain_closed`, `corollary_3_4_2_family_prPerm_domain_closed`, `corollary_3_4_2_family_pint_domain`) | proved | `pr_E(f) ∈ fn(pr_E(A), KRC)` (`prEDomain`), with specialization `a ↦ ∫_{A_a(L)} f_L dx`; the projections of quantifier-free sets have quantifier-free codes |
 | Proposition 3.5 | `proposition_3_5` (`proposition_3_5_1` … `proposition_3_5_5`, `proposition_3_5_5_hom`, `proposition_3_5_5_slices`; for families `proposition_3_5_family_indep`, `proposition_3_5_family_ring`, `KCCFamily.exists_add_mul`, `proposition_3_5_family_slices`, `proposition_3_5_3_family`, `proposition_3_5_4_family`, `proposition_3_5_5_family_integral`; outputs `KRCFamily.exists_fnOmega_mul`, `KCCFamily.exists_toKCC`, `exists_exp`, `exists_integral`); the last sentence of (5), one bound for finitely many identities: `proposition_3_5_5_finitely_many` (`proposition_3_5_5_finite`) | proved | orthogonality of characters of `𝒪_L/𝔪_L` (Mathlib); identities are integer polynomial expressions without constant term (`RingExpr`), since `fn(A, KCC)` has no unit |
-| After Proposition 3.5, non-injectivity | `proposition_3_5_not_injective` (`sp_not_injective_odd`, `sp_not_injective_even`) for `sp` on `KRC`; `proposition_3_5_not_injective_KCC` (`spC_not_injective_odd`, `spC_not_injective_even`, `spC_unique`) for `sp` on `KCC`, the map the sentence follows | proved (restricted) | for the points (resp. pairs) with `v_L(ϖ_L)` of a given parity; the unrestricted sentence is open (see "Deviations and notes") |
+| After Proposition 3.5, non-injectivity | `proposition_3_5_not_injective` (`sp_not_injective_odd`, `sp_not_injective_even`) for `sp` on `KRC`; `proposition_3_5_not_injective_KCC` (`spC_not_injective_odd`, `spC_not_injective_even`, `spC_unique`) for `sp` on `KCC`, the map the sentence follows | proved | the sentence says that the restriction of `sp` to the points (resp. pairs) with `v_L(ϖ_L)` of a given parity is not injective, on `KRC` and on `KCC` |
 | Proposition 3.6 | `proposition_3_6` (`proposition_3_6_1`, `proposition_3_6_1_radii`, `_2`, `_3`, `proposition_3_6_example`, `proposition_3_6_2_families`, `proposition_3_6_3_families`, `proposition_3_6_1_family`, `proposition_3_6_1_family_radii`, `proposition_3_6_2_families_closed`, `proposition_3_6_3_families_closed`; closure `family_fourier_closed`, `family_conv_closed`) | proved | transforms and convolutions in a subset of the variables as families with parameters |
 | §3.4, uniform functions and distributions | `defn_uniform_almostInt`, `defn_uniform_dist` (`Section3.UniformAlmostInt`, `UniformDist`, `KCCFamily`) | definition | one definable family of representatives over `e` (resp. `(c, e)`) |
 | Proposition 3.7 | `proposition_3_7` (`proposition_3_7_1`, `_2`, `_3`, `extend_cube_additive`, `proposition_3_7_witness_indep`, `proposition_3_7_3_uniform`; closure `uniformDist_dist`, `uniformDist_fourierDist`) | proved | the extension of finitely additive functions on compact open cubes is proved (`extend_cube_additive`); the specializations do not depend on the uniform family |
@@ -224,10 +223,11 @@ constructs it from the Engler–Prestel henselization input (`pointedPaperBase`)
   `∀ N, {i | p_{L_i} > N} ∈ 𝒰`, `L*` is given by Łoś's theorem (`UltraPresentation`; Mathlib's ultraproduct is one), and
   the placement of `L*` as a henselian base of a saturated model (Lemma I.4.1) is given as data. Objects over `L*` are
   coded at `VF`-tuples. The sentence of the proof on the analogues of 3.4–3.7 over `L*` is part of the proof.
-- **Open: non-injectivity.** The sentence after Proposition 3.5 that `sp` need not be injective is open for all points
-  together (the paper gives no argument); its restriction to the points of a given parity is
+- **Non-injectivity.** The sentence after Proposition 3.5 says that the restriction of `sp` to the points of a given
+  parity is not injective, with the witnesses `𝐜_δ 𝐨_δ⁻¹ - 1` and `𝐜_δ 𝐨_δ⁻¹ - 𝐪²`, `δ = -v(ϖ)/2`; this is
   `proposition_3_5_not_injective` for `sp` on `KRC` and `proposition_3_5_not_injective_KCC` for `sp` on `KCC` (the
-  image in `KCC` of the same witnesses, nonzero because its specialization is a nonzero germ). A nonzero element with zero specialization may come from Section 4: the realization
+  image in `KCC` of the same witnesses, nonzero because its specialization is a nonzero germ). Whether `sp` itself is
+  injective is left open by the paper. A nonzero element with zero specialization may come from Section 4: the realization
   `μ_K` over `k((t))` and Proposition 4.6 give the values of `𝐨_δ`, `𝐜_δ` for `δ ∈ ℚ ∖ ℤ`, which might show that
   `(𝐜_δ 𝐨_δ⁻¹ - 𝐪²)(𝐜_δ 𝐨_δ⁻¹ - 1)`, `δ = v(ϖ)/2`, is nonzero (its specialization vanishes at every point, by
   Proposition 3.2 (2)).

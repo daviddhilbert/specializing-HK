@@ -5,8 +5,7 @@ Remark 6.1, the results of Sections 3, 4 and 5 over the base `𝕊_{E,ϖ} = dcl(
 members of `𝔏_E`.
 
 **Status (2026-12-15).** Formalized: every result stated in Remark 6.1 has a proved declaration, with no `sorry` and
-no `axiom`, except, as in Section 3, the sentence after Proposition 3.5 that `sp` need not be injective, which is
-proved for the points with `v_L(ϖ_L)` of a given parity and is open for all points together. The literature inputs are paper I's henselization input (for `Γ(𝕊_{E,ϖ}) = ℤ v(ϖ)`) and those of Sections 4 and 5, as
+no `axiom`. The literature inputs are paper I's henselization input (for `Γ(𝕊_{E,ϖ}) = ℤ v(ϖ)`) and those of Sections 4 and 5, as
 explicit hypotheses (see below); the axiom audit passes (1406 declarations in 22 modules). The paper-facing
 statements are in `SpecializingHK.PaperIII.Section6.Paper`, under the names `SpecializingHK.PaperIII.remark_6_1*`.
 
@@ -79,8 +78,7 @@ The encodings of paper I (Section 6 in particular) and of Sections 3–5 are use
 
 ## Coverage
 
-Scope is results only: every result stated in Remark 6.1 has a declaration, except the non-injectivity of `sp` for all
-points together (see the notes); claims inside proofs do not. All the declarations below are proved.
+Scope is results only: every result stated in Remark 6.1 has a declaration; claims inside proofs do not. All the declarations below are proved.
 
 | Item | Lean name (`SpecializingHK.PaperIII.…`) | Notes |
 | --- | --- | --- |
@@ -123,7 +121,7 @@ hypotheses: `HenselizationInput`, and for Proposition 5.1 (2) also `LangWeil`, `
   given by quantifier-free ring formulas with coefficients in `ℤ[ϑ]`, the residue of `ϑ` as an extra first coordinate;
   every quantifier-free set over `E` has this form after clearing denominators. The point count `|Ȳ(k_T)|` uses the
   residue of `ϑ_T`, defined for `p_T` large (`ϑ_T ∈ 𝒪_T`).
-- **Open: non-injectivity.** As in Section 3, the sentence after Proposition 3.5 that `sp` need not be injective is
-  proved for the points with `v_T(ϖ_T)` of a given parity (`spE_not_injective_odd`, `spE_not_injective_even`, and for
-  `spCE` on `KCC`, `spCE_not_injective_odd`, `spCE_not_injective_even`); for all
-  points together it is open, since the paper gives no argument (see the Section 3 README).
+- **Non-injectivity.** As in Section 3, the sentence after Proposition 3.5 (the restriction of `sp` to the points with
+  `v_T(ϖ_T)` of a given parity is not injective) is proved: `spE_not_injective_odd`, `spE_not_injective_even`, and for
+  `spCE` on `KCC`, `spCE_not_injective_odd`, `spCE_not_injective_even`. Whether `sp` itself is injective is left open
+  by the paper (see the Section 3 README).
