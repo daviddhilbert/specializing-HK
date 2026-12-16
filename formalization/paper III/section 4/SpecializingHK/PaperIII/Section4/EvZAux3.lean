@@ -3,22 +3,23 @@ import SpecializingHK.PaperIII.Section4.EvZAux2
 /-!
 # Auxiliary lemmas for `Section4.EvZ` (Part 3)
 
-This file proves the two main theorems of Section 4.1–4.2 (Lemmas 4.3 and 4.4) and isolates the
-precise obstruction in the unmodified `evSet` definition of `EvZ.lean`:
+This file proves the two main theorems of Section 4.1–4.2 (Lemmas 4.3 and 4.4) and shows why `evSet`
+in `EvZ.lean` reads a coordinate `∞` of a chart as the residue `0` (the condition
+`∀ i, γ i = ⊤ → x i = 0`): without it, `ev^ℤ` would not be invariant under isomorphisms of charts.
 
 1. **`K'`-point integrality (`slice_scalar_map_finite_integral`, `slice_tuple_map_integral`)**:
    On a fixed-valuation slice `L.rvSlice U γ`, any `K`-definable RV-valued map takes nonzero values
    in a finite subset of `ℤ · v(t)`, proved by combining Fact I.2.14(1), existence of `K'`-rational
    residue points (`exists_S'_point_of_resDef`), and Fact I.3.2 (`L.henselian'.rvMap_mem_rvTrace`).
 2. **Lemma 4.3 (`evZGen_iso_strict`, `evZInvariantStrict`, `evZRingStrict`)**:
-   For `strict = true` (which imposes `∀ i, γ i = ⊤ → x i = 0`, matching the paper and the docstring
-   of `EvZ.lean`), `ev^ℤ` is invariant under `RVMeasuredCharts.Iso` and induces a sorry-free ring
-   homomorphism `evZRingStrict : RVBoundedRing.Ring L.baseRVAux →+* KVarPt k`.
-3. **Obstruction for unmodified `evSet` (`evZGen_false_iso_implies_L_eq_one`)**:
-   For `strict = false` (matching the literal body of `evSet` in `EvZ.lean`), the chart
-   `tagZeroBounded` with singleton domain `{![iRVZero]}` is isomorphic to `RVBoundedRing.unit` via
-   `RVNamedTuples.tupleUnitIso`, yet `evZGen false tagZeroBounded = 𝕃`, so invariance under `Iso`
-   for the unmodified `evSet` implies `𝕃 = 1` in `𝐊_k`.
+   For `strict = true` (which imposes `∀ i, γ i = ⊤ → x i = 0`, the condition in `evSet`), `ev^ℤ`
+   is invariant under `RVMeasuredCharts.Iso` and induces a ring homomorphism
+   `evZRingStrict : RVBoundedRing.Ring L.baseRVAux →+* KVarPt k`.
+3. **The strict reading is forced (`evZGen_false_iso_implies_L_eq_one`)**:
+   For `strict = false`, where a coordinate `∞` admits any residue, the chart `tagZeroBounded` with
+   singleton domain `{![iRVZero]}` is isomorphic to `RVBoundedRing.unit` via
+   `RVNamedTuples.tupleUnitIso`, yet `evZGen false tagZeroBounded = 𝕃`; so invariance under `Iso` for
+   that reading would give `𝕃 = 1` in `𝐊_k`.
 4. **Lemma 4.4 (`evZGen_blowup`, `evZRingStrict_generator`, `evZRingStrict_jvar`)**:
    For **both** `strict = false` and `strict = true`, every `AnnularDatum` satisfies
    `ev^ℤ(shell) + ev^ℤ(endpoint) = ev^ℤ(source)`, proved by decomposing by the integral valuation
