@@ -1,4 +1,7 @@
-# Stage-1 blueprint for specializing-HK
+# Blueprint for specializing-HK
+
+Published at <https://daviddhilbert.github.io/specializing-HK/>
+([dependency graph](https://daviddhilbert.github.io/specializing-HK/dependency-graph.svg)).
 
 This blueprint follows three papers by Yimu Yin, in [`../paper`](../paper): paper I, *Specialization of the Hrushovski–Kazhdan integral to local fields*; paper II, *Uniform p-adic integration and Bernstein's theorem via the Hrushovski–Kazhdan integral*; and paper III, *The motivic Fourier transform over local fields and over fields of Laurent series*. It covers paper I (Sections 2–6), Sections 3–6 of paper II, and Sections 3–6 of paper III, from the positive HK integral and rational traces through definable sets over henselian fields, specialization of the bounded Fourier rings, functions and distributions, realization over a field of Laurent series, points with large residue characteristic, and number-field bases. Remarks II.3.7 and II.5.12 are marked `later`. Numbers are written with the paper in front, as in Lemma I.4.4, Theorem II.3.6 or Proposition III.3.8.
 
@@ -14,6 +17,21 @@ This blueprint follows three papers by Yimu Yin, in [`../paper`](../paper): pape
 - `later` records the deferred numbered item.
 
 The JSON files are the source for the overview, dependency graph and leanblueprint content fragment. Regenerate those three views from this directory with `python3 scripts/render.py`. The content fragment uses the paper's LaTeX macros and the leanblueprint theorem environments.
+
+## The blueprint site
+
+The site is rendered from `src/web.tex` by plasTeX with Patrick Massot's `leanblueprint` 0.0.20 plugins, and the print version is `src/print.tex` (any LaTeX engine run in `src`). `src/common.tex` holds the theorem environments and the macros of the papers that the nodes use, and `src/references.tex` the bibliography entries that they cite; `scripts/make_common.py` writes both from the preambles and bibliographies of the papers. In the dependency graph each node is coloured by its status, as in `dependency-graph.dot`, and links to its statement. With Python, Graphviz and its development headers available, at the repository root:
+
+```sh
+python -m pip install -r blueprint/requirements.txt
+python blueprint/scripts/render.py
+python blueprint/scripts/make_common.py
+(cd blueprint/src && plastex -c plastex.cfg web.tex)
+```
+
+Then open `blueprint/web/index.html` and select **Open the theorem dependency graph**. The workflow `.github/workflows/blueprint.yml` checks that the generated files are up to date, renders the site on GitHub and publishes it with GitHub Pages (source: GitHub Actions) on every push to `main` that touches the blueprint or the papers.
+
+The scaffolding and the clickable graph helper `src/dependency_graph.py` are adapted from the blueprint of [Fourier-ACVF](https://github.com/daviddhilbert/Fourier-ACVF/tree/main/blueprint), which goes back through the blueprints of diamond-integral, Fubini-theorems and ACVF-QE to the MIT-licensed blueprint of special-transformations; `src/dependency_graph.py` keeps its notice.
 
 ## Cited inputs
 

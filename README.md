@@ -46,12 +46,13 @@ Papers II and III cite statements of paper I as, for instance, Lemma I.4.4.
 A Lean 4 formalization is in [`formalization/`](formalization/README.md), one folder per paper and one Lake
 package per section: paper I (Sections 2–6), paper II (Sections 3–6) and paper III (Sections 3–6) are formalized.
 Results quoted from the literature enter as explicit hypotheses, and the CI axiom audit allows only `propext`,
-`Classical.choice` and `Quot.sound`; the formalizations of papers I and II are tagged `paper-I-v1` and `paper-II-v1`.
+`Classical.choice` and `Quot.sound`; the formalizations of papers I, II and III are tagged `paper-I-v1`, `paper-II-v1` and `paper-III-v1`.
 The [blueprint](blueprint/README.md) lists every numbered item of these sections with its Lean declaration,
 the declarations of the formalized dependencies
 ([Fourier-ACVF](https://github.com/daviddhilbert/Fourier-ACVF) v1.1.1 and the projects it pins)
 that supply the quoted results, and the dependencies between items; see the
-[overview](blueprint/BLUEPRINT.md).
+[overview](blueprint/BLUEPRINT.md), the [blueprint site](https://daviddhilbert.github.io/specializing-HK/) and its
+[dependency graph](https://daviddhilbert.github.io/specializing-HK/dependency-graph.svg).
 
 ## Building
 

@@ -1,0 +1,11 @@
+# Build output of the blueprint site and of the print version
+web/
+lean_decls
+src/*.paux
+src/*.aux
+src/*.log
+src/*.out
+src/*.toc
+src/*.pdf
+src/*.fls
+src/*.fdb_latexmk

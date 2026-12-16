@@ -1,0 +1,17 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage[thms=definition+lemma+proposition+theorem+corollary+fact+remark+notation+convention+example+blueprintentry]{blueprint}
+\usepackage{dependency_graph}
+\input{common}
+\github{https://github.com/daviddhilbert/specializing-HK}
+\begin{document}
+\maketitle
+\noindent\href{dependency-graph.svg}{\textbf{Open the theorem dependency graph}}\par
+The graph records the dependencies between the numbered results of the three papers and the
+quoted inputs, as the statements and proofs use them. Each node links to its statement. This
+documentation build reads the sources; it is not a Lean build or audit.
+\tableofcontents
+\input{content}
+\input{references}
+\end{document}
