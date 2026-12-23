@@ -148,3 +148,10 @@ jobs:
 
       - name: Axiom audit
         run: python3 ci/axiom_audit.py "${{ matrix.package }}"
+
+      # Lake writes a .setup.json for every module it compiles, often several megabytes, and neither
+      # deletes it nor reads it again. Only these files are removed; the compiled modules stay.
+      - name: Remove leftover setup files
+        if: ${{ always() && runner.environment == 'self-hosted' }}
+        continue-on-error: true
+        run: find "${{ matrix.package }}/.lake" -type f -name '*.setup.json' -path '*/.lake/build/ir/*' -delete
