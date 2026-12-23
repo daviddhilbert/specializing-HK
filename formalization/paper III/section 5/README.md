@@ -30,7 +30,7 @@ not run `lake update` or `lake exe cache get`. Compile single files with `lake l
 | --- | --- |
 | `Hypotheses` | the literature inputs as propositions: `LangWeil` (fact (a)), `ChebotarevQuadratic` (fact (b)), `GeometricIntegralityOfFibres` (EGA IV₃ 9.7.7), `HenselizationInput` (fact (c), last sentence) |
 | `ResidueMaps`, `FieldAux`, `Presentations`, `ResidueSquares` | Step 1: statement `(*)`, without the condition on `ū` (Jacobson rings) and with it (`ResidueChoiceTwo`, from facts (a), (b) and EGA IV₃ 9.7.7: number fields, regular extensions, the quadratic dichotomy, varieties over `𝓞_{k₀}`, the count) |
-| `ValueMaps` | Step 2: Gordan's alternative and homomorphisms `Δ → ℤ` |
+| `ValueMaps` (imported, like `FieldAux`, from [hilbert-mathlib](https://github.com/daviddhilbert/hilbert-mathlib)) | Step 2: Gordan's alternative and homomorphisms `Δ → ℤ` |
 | `LaurentLocal` | `𝔽_q((t))` is a nonarchimedean local field (the fields `L_i` of Step 3) |
 | `Splitting` | homomorphisms on finitely generated groups of leading terms |
 | `Ultraproduct`, `PartialEmbedding` | `L* = ∏_𝒰 L_i`, Łoś's theorem for `L_RV(ϖ)`, `L* ⊨ HEN₀`; embeddings of substructures of a valued field into `L*` |

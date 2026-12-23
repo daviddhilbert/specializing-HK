@@ -33,20 +33,23 @@ Each section folder is a Lake package (Lean 4.35.0), laid out as in `integration
 
 Section 2 requires, by git, the packages that paper I uses, at the pins of
 [Fourier-ACVF](https://github.com/daviddhilbert/Fourier-ACVF) release v1.1.1 (commit `c3afe73`), the release the
-papers cite; its pins and Lean version are those of v1.0.0:
+papers cite; its pins and Lean version are those of v1.0.0. The exception is `hilbert-mathlib`: it is at a later
+commit that adds modules to the one Fourier-ACVF pins (`3f3efa8`) and changes no existing one. Four of the new
+modules were extracted from paper III (`RationalGraphsAux1` and `Roots` of Section 4, `ValueMaps` and `FieldAux` of
+Section 5), whose files import them:
 
 | Package | Revision |
 | --- | --- |
 | `mathlib` | `56a005855ea17e0b0958f73ec801ae140b0a1679` |
 | `acvf_qe` | `1018f7a36f0c2435e9146915ef7a0f60ba19dbd4` |
-| `hilbert-mathlib` | `3f3efa86f6dd85c00db1cb9a7ad242b1e0a49ecf` |
+| `hilbert-mathlib` | `cc6cace1f1b0b1319259318269ae39a800ad93a8` |
 | `special_transformations` | `37e4dfacb293f38db28b2d8eca46a285eead3127` |
 | `integration_in_acvf` | `7238c3863ef7ea65ab3c21bcb0982be4cac9728f` |
 | `diamond_integral` | `3924de213bae694a226810b5ee5aa0db8d208dec` |
 | `fubini_theorems` (through `diamond_integral`) | `5b547c1ab198c59ca380993afb3a779579696a80` |
 
 Fourier-ACVF itself is not required by paper I; Section 3 of paper III requires it at `c3afe73`, with the same
-pins.
+pins except `hilbert-mathlib`.
 
 To build a section, `lake build` in its folder. The dependencies are large (about 80 GB of compiled files, most of
 them not in any cache), so `.lake/packages` is filled from an existing build of the same revisions instead of being

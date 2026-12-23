@@ -15,11 +15,12 @@ import sys
 from pathlib import Path
 
 # The pins of Fourier-ACVF release v1.1.1 (commit c3afe73; the same as v1.0.0), used by all packages of the
-# repository, and Fourier-ACVF itself at that release.
+# repository, and Fourier-ACVF itself at that release. hilbert-mathlib is at a later commit, which
+# only adds modules.
 PINS = {
     "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
     "acvf_qe": "1018f7a36f0c2435e9146915ef7a0f60ba19dbd4",
-    "hilbert-mathlib": "3f3efa86f6dd85c00db1cb9a7ad242b1e0a49ecf",
+    "hilbert-mathlib": "cc6cace1f1b0b1319259318269ae39a800ad93a8",
     "special_transformations": "37e4dfacb293f38db28b2d8eca46a285eead3127",
     "integration_in_acvf": "7238c3863ef7ea65ab3c21bcb0982be4cac9728f",
     "fubini_theorems": "5b547c1ab198c59ca380993afb3a779579696a80",

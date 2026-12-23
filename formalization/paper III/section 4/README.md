@@ -236,7 +236,8 @@ The package imports ten modules of the pinned Fubini-theorems library: `FubiniTh
 `SubordinateConstructiblePartitions`, `VFFieldSmallPresentation`, and
 `FubiniTheorems.Prerequisites.Grothendieck.ACFDefinableRationalValues`. Three files adapt constructions of
 that library and generalize them from `ℂ` to an arbitrary field (and to varieties with phases over a
-constructible set): `RationalGraphsAux1` (basic constructible schemes, graph projections), `RationalGraphsAux2`
+constructible set): `RationalGraphsAux1` (basic constructible schemes, graph projections; now imported, like `Roots`,
+from [hilbert-mathlib](https://github.com/daviddhilbert/hilbert-mathlib)), `RationalGraphsAux2`
 (rational graph covers by compactness) and `Scissors` (cut-and-paste for subsets of varieties); each carries a
 source notice naming the modules and the library's MIT licence. Neither the Fubini-theorems nor the diamond-integral
 repository was modified: the package uses them at their pinned revisions (`lake-manifest.json`).

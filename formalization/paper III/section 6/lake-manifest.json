@@ -172,10 +172,10 @@
    "type": "git",
    "subDir": null,
    "scope": "",
-   "rev": "3f3efa86f6dd85c00db1cb9a7ad242b1e0a49ecf",
+   "rev": "cc6cace1f1b0b1319259318269ae39a800ad93a8",
    "name": "«hilbert-mathlib»",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "3f3efa86f6dd85c00db1cb9a7ad242b1e0a49ecf",
+   "inputRev": "cc6cace1f1b0b1319259318269ae39a800ad93a8",
    "inherited": true,
    "configFile": "lakefile.toml"
   },

@@ -5,7 +5,8 @@ defaultTargets = ["SpecializingHKPaperISection2"]
 
 # The pins are those of Fourier-ACVF release v1.1.1 (commit c3afe73; the same as v1.0.0), which are the pins of
 # diamond-integral at 3924de2. Paper I does not use Fourier-ACVF itself; Fubini-theorems comes in
-# through diamond-integral.
+# through diamond-integral. Only hilbert-mathlib is at a later commit, which adds modules to the one pinned
+# there (3f3efa8) and changes no existing one; it owns four generic modules of paper III.
 # Change a pin only as a deliberate, documented compatibility change.
 
 [[require]]
@@ -21,7 +22,7 @@ rev = "1018f7a36f0c2435e9146915ef7a0f60ba19dbd4"
 [[require]]
 name = "hilbert-mathlib"
 git = "https://github.com/daviddhilbert/hilbert-mathlib.git"
-rev = "3f3efa86f6dd85c00db1cb9a7ad242b1e0a49ecf"
+rev = "cc6cace1f1b0b1319259318269ae39a800ad93a8"
 
 [[require]]
 name = "special_transformations"

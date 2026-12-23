@@ -46,7 +46,7 @@ The Lean CI axiom audit will allow only `propext`, `Classical.choice` and `Quot.
 
 ## Lean packages and pins
 
-The formalization has one Lake package per paper section, in `formalization/paper <I, II or III>/section <N>/`, with Lean 4.35.0; see [`../formalization/paper I/README.md`](<../formalization/paper I/README.md>) for paper I. The packages use the pins of `fourier_acvf` `c3afe73` (release v1.1.1), and those that use Fourier-ACVF itself require it at that commit. The release manifest supplies these pins.
+The formalization has one Lake package per paper section, in `formalization/paper <I, II or III>/section <N>/`, with Lean 4.35.0; see [`../formalization/paper I/README.md`](<../formalization/paper I/README.md>) for paper I. The packages use the pins of `fourier_acvf` `c3afe73` (release v1.1.1), and those that use Fourier-ACVF itself require it at that commit. The release manifest supplies these pins, except `hilbert-mathlib`, which is at a later commit that only adds modules; four of them were extracted from paper III of this repository and are imported here.
 
 | Package | Revision |
 | --- | --- |
@@ -54,7 +54,7 @@ The formalization has one Lake package per paper section, in `formalization/pape
 | `diamond_integral` | `3924de213bae694a226810b5ee5aa0db8d208dec` |
 | `integration_in_acvf` | `7238c3863ef7ea65ab3c21bcb0982be4cac9728f` |
 | `special_transformations` | `37e4dfacb293f38db28b2d8eca46a285eead3127` |
-| `hilbert-mathlib` | `3f3efa86f6dd85c00db1cb9a7ad242b1e0a49ecf` |
+| `hilbert-mathlib` | `cc6cace1f1b0b1319259318269ae39a800ad93a8` |
 | `acvf_qe` | `1018f7a36f0c2435e9146915ef7a0f60ba19dbd4` |
 | `mathlib` | `56a005855ea17e0b0958f73ec801ae140b0a1679` |
 | `plausible` | `dfa4f38190d07c37e315953e08b90fe2d95b3c24` |
